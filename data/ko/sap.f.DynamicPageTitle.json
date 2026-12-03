@@ -1,0 +1,58 @@
+{
+  "api": "sap.f.DynamicPageTitle",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "cbc9fd69ad4c",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "sap.f.DynamicPage 의 제목 영역. 펼친 상태와 접힌 상태에 서로 다른 내용을 둘 수 있습니다.",
+    "summaryBasis": "공식 클래스 설명: “Title of the sap.f.DynamicPage.”",
+    "whenToUse": [
+      {
+        "text": "DynamicPage 의 제목, 동작 버튼, 접혔을 때 보일 요약을 구성할 때.",
+        "kind": "service",
+        "basis": "공식 설명: DynamicPage 의 제목 컨트롤."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.f.DynamicPage",
+        "role": "이 제목을 담는 페이지"
+      }
+    ]
+  },
+  "members": {
+    "aggregation:heading": {
+      "text": "제목 영역 왼쪽의 머리 컨트롤."
+    },
+    "aggregation:actions": {
+      "text": "제목 영역의 동작 버튼."
+    },
+    "aggregation:expandedContent": {
+      "text": "펼친 상태에서만 보이는 내용."
+    },
+    "aggregation:snappedContent": {
+      "text": "접힌 상태에서 보이는 내용."
+    },
+    "event:stateChange": {
+      "text": "펼침·접힘이 바뀌면 발생합니다."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

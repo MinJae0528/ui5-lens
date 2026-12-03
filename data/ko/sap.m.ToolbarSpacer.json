@@ -1,0 +1,46 @@
+{
+  "api": "sap.m.ToolbarSpacer",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "5406983eb259",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "툴바 안의 컨트롤 사이에 가로 여백을 넣는 컨트롤.",
+    "summaryBasis": "공식 클래스 설명: “Adds horizontal space between the items used within a sap.m.Toolbar.”",
+    "whenToUse": [
+      {
+        "text": "제목은 왼쪽, 버튼은 오른쪽 끝에 두고 싶을 때.",
+        "kind": "service",
+        "basis": "공식 설명: 툴바 항목 사이에 가로 공간을 추가."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.m.OverflowToolbar",
+        "role": "이 여백을 주로 넣는 툴바"
+      }
+    ]
+  },
+  "members": {
+    "property:width": {
+      "text": "여백의 너비. 비워 두면 남는 공간을 채웁니다."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

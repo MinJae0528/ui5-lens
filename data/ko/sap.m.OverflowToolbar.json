@@ -1,0 +1,50 @@
+{
+  "api": "sap.m.OverflowToolbar",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "4d41409fb4d1",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "공간이 모자라면 넘치는 컨트롤을 더보기 메뉴로 옮기는 툴바.",
+    "summaryBasis": "공식 클래스 설명: “A container control based on sap.m.Toolbar, that provides overflow when its content does not fit.”",
+    "whenToUse": [
+      {
+        "text": "표의 headerToolbar 처럼 화면이 좁아지면 버튼이 잘릴 수 있는 곳에.",
+        "kind": "service",
+        "basis": "공식 설명: 내용이 보이는 영역에 맞지 않으면 overflow 를 제공."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.m.Toolbar",
+        "role": "넘침 처리가 없는 기본 툴바"
+      },
+      {
+        "api": "sap.m.ToolbarSpacer",
+        "role": "툴바 안의 여백"
+      }
+    ]
+  },
+  "members": {
+    "property:asyncMode": {
+      "text": "넘침 계산을 비동기로 할지 정합니다."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

@@ -6,7 +6,7 @@
     "review": "unreviewed",
     "executed": false,
     "note": "비슷해서 헷갈리는 개념을 나란히 비교한 AI 초안입니다. 문법 사전의 해당 항목(수업 정리노트 기반 AI 요약)에서 차이만 골라 모은 것이라 공식 문서로 직접 확인한 문장이 아니고 ABAP 시스템에서 실행해 검증하지 않았습니다.",
-    "checkedAt": "2026-11-24"
+    "checkedAt": "2026-12-03"
   },
   "entries": [
     {
@@ -404,6 +404,191 @@
         "Standard",
         "Sorted",
         "Hashed"
+      ]
+    },
+    {
+      "id": "value-table-vs-check-table",
+      "title": "Value Table vs Check Table",
+      "tagline": "제안과 검사",
+      "diff": "Value Table 은 Domain 에 적는 후보 제안이고, Check Table 은 외래키로 실제 입력 검사를 하는 테이블입니다.",
+      "heads": [
+        "Value Table",
+        "Check Table"
+      ],
+      "rows": [
+        [
+          "어디에 정하나",
+          "Domain 의 Value Range",
+          "테이블 필드의 외래키"
+        ],
+        [
+          "입력 검사",
+          "하지 않음",
+          "함"
+        ],
+        [
+          "역할",
+          "외래키를 만들 때 후보 제안",
+          "등록된 값만 허용"
+        ]
+      ],
+      "related": [
+        [
+          "foreign-key",
+          "외래키"
+        ],
+        [
+          "input-check-fixed-values",
+          "자동 입력 검사"
+        ]
+      ]
+    },
+    {
+      "id": "structure-vs-transparent-table",
+      "title": "Structure vs Transparent Table",
+      "tagline": "타입만 vs 저장",
+      "diff": "Structure 는 한 줄의 모양만 정하고, Transparent Table 은 활성화하면 DB 에 실제 테이블이 생겨 데이터를 저장합니다.",
+      "heads": [
+        "Structure",
+        "Transparent Table"
+      ],
+      "rows": [
+        [
+          "데이터 저장",
+          "안 함",
+          "함"
+        ],
+        [
+          "기본 키·Technical Settings",
+          "없음",
+          "있음"
+        ],
+        [
+          "프로그램에서 TYPE 으로",
+          "한 줄 구조",
+          "한 줄 구조"
+        ]
+      ],
+      "related": [
+        [
+          "transparent-table",
+          "Transparent Table"
+        ],
+        [
+          "ddic-structure-table-type",
+          "Structure 와 Table Type"
+        ]
+      ]
+    },
+    {
+      "id": "primary-vs-secondary-index",
+      "title": "Primary vs Secondary Index",
+      "tagline": "키 인덱스와 추가 인덱스",
+      "diff": "Primary Index 는 기본 키로 자동 생성되고, Secondary Index 는 다른 필드로 찾기 위해 직접 만듭니다.",
+      "heads": [
+        "Primary",
+        "Secondary"
+      ],
+      "rows": [
+        [
+          "기준 필드",
+          "기본 키",
+          "직접 고른 필드"
+        ],
+        [
+          "만드는 법",
+          "활성화 때 자동",
+          "SE11 의 Indexes 에서 생성"
+        ],
+        [
+          "주의",
+          "키 조건이 있어야 효과",
+          "변경 때마다 갱신 비용"
+        ]
+      ],
+      "related": [
+        [
+          "table-index",
+          "Index"
+        ]
+      ]
+    },
+    {
+      "id": "buffering-types",
+      "title": "Full vs Generic vs Single-record 버퍼",
+      "tagline": "버퍼에 담는 범위",
+      "diff": "Full 은 테이블 전체, Generic 은 앞쪽 키가 같은 묶음, Single-record 는 읽은 한 줄을 버퍼에 담습니다.",
+      "heads": [
+        "Full",
+        "Generic",
+        "Single-record"
+      ],
+      "rows": [
+        [
+          "담는 범위",
+          "테이블 전체",
+          "앞쪽 키 n개가 같은 줄들",
+          "읽은 한 줄"
+        ],
+        [
+          "추가 설정",
+          "없음",
+          "키 개수 n (전체 키 - 1 까지)",
+          "없음"
+        ],
+        [
+          "어울리는 경우",
+          "작고 거의 안 바뀜",
+          "묶음 단위로 읽음",
+          "큰 테이블에서 특정 줄만 반복"
+        ]
+      ],
+      "related": [
+        [
+          "table-buffering",
+          "테이블 버퍼링"
+        ]
+      ]
+    },
+    {
+      "id": "view-types-db-projection-maint",
+      "title": "Database vs Projection vs Maintenance View",
+      "tagline": "View 고르기",
+      "diff": "Database View 는 프로그램에서 조인 결과를 읽고, Projection View 는 한 테이블의 필드를 추리고, Maintenance View 는 데이터를 관리하는 화면용입니다.",
+      "heads": [
+        "Database",
+        "Projection",
+        "Maintenance"
+      ],
+      "rows": [
+        [
+          "테이블 수",
+          "여러 개",
+          "1개",
+          "외래키로 이어진 하나 이상"
+        ],
+        [
+          "조인",
+          "Inner Join",
+          "없음",
+          "Outer Join"
+        ],
+        [
+          "주 용도",
+          "프로그램의 SELECT",
+          "필드 숨기기",
+          "SM30 데이터 유지보수"
+        ]
+      ],
+      "related": [
+        [
+          "ddic-views",
+          "View 4종"
+        ],
+        [
+          "maintenance-view",
+          "Maintenance View"
+        ]
       ]
     }
   ]

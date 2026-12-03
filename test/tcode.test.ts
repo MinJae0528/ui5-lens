@@ -51,13 +51,13 @@ test('명령 설명 줄: /nse38 = /n + se38', () => {
 });
 
 test('그룹 필터: 그룹 안에서만 찾고, 빈 검색어는 그룹 전체', () => {
-  assert.deepEqual(ids('', '이관·설정').sort(), ['se09', 'se10', 'stms', 'su3'].sort());
+  assert.deepEqual(ids('', '이관·설정').sort(), ['se03', 'se09', 'se10', 'stms', 'su3'].sort());
   assert.deepEqual(ids('se11', '이관·설정'), []);
   assert.equal(matchTcode(tc.entries[0], ''), true);
 });
 
 test('자료 구조: 그룹 수, 관련 tcode·개념 항목 연결이 모두 실제로 있다', () => {
-  assert.equal(tc.entries.length, 15);
+  assert.equal(tc.entries.length, 20);
   const tids = new Set(tc.entries.map((e) => e.id)), bids = new Set(basics.entries.map((e) => e.id));
   for (const e of tc.entries) {
     assert.ok(tc.groups.includes(e.group), e.id);
@@ -72,8 +72,8 @@ test('개념·환경 그룹과 새 문법 항목이 문법 사전에 들어 있�
   const g = (name: string) => basics.entries.filter((e) => e.group === name).length;
   assert.equal(g('개념·환경'), 11);
   assert.equal(g('모듈화'), 7);
-  assert.equal(g('ABAP Dictionary'), 7);
-  for (const id of ['builtin-types-fixed', 'builtin-types-length', 'like-global-type', 'initial-default', 'text-symbol', 'arithmetic-assign', 'chained-comments', 'sy-index', 'comparison-operators', 'builtin-functions', 'message-class', 'debugger', 'sy-fields', 'structure-types', 'internal-table-kinds', 'lines-of', 'itab-clear-free', 'modularization-overview', 'subroutine', 'parameter-passing', 'function-module', 'bapi', 'global-class', 'select-three-forms', 'select-into-variants', 'select-order-distinct', 'select-aggregate', 'where-operators', 'package-size', 'join-select', 'open-sql-db-interface', 'report-events', 'select-options-table', 'write-position-options', 'header-line', 'class-method-call', 'p-type-length', 'ddic-overview', 'domain-data-element', 'ddic-structure-table-type', 'ddic-curr-cuky', 'nested-include-structure', 'deep-structure', 'type-group', 'loop-select-pattern']) assert.ok(basics.entries.some((e) => e.id === id), id);
+  assert.equal(g('ABAP Dictionary'), 19);
+  for (const id of ['builtin-types-fixed', 'builtin-types-length', 'like-global-type', 'initial-default', 'text-symbol', 'arithmetic-assign', 'chained-comments', 'sy-index', 'comparison-operators', 'builtin-functions', 'message-class', 'debugger', 'sy-fields', 'structure-types', 'internal-table-kinds', 'lines-of', 'itab-clear-free', 'modularization-overview', 'subroutine', 'parameter-passing', 'function-module', 'bapi', 'global-class', 'select-three-forms', 'select-into-variants', 'select-order-distinct', 'select-aggregate', 'where-operators', 'package-size', 'join-select', 'open-sql-db-interface', 'report-events', 'select-options-table', 'write-position-options', 'header-line', 'class-method-call', 'p-type-length', 'ddic-overview', 'domain-data-element', 'ddic-structure-table-type', 'ddic-curr-cuky', 'nested-include-structure', 'deep-structure', 'type-group', 'loop-select-pattern', 'range-type', 'transparent-table', 'table-technical-settings', 'table-index', 'table-buffering', 'input-check-fixed-values', 'foreign-key', 'text-table', 'table-conversion', 'append-structure', 'ddic-views', 'maintenance-view', 'search-help']) assert.ok(basics.entries.some((e) => e.id === id), id);
 });
 
 test('수업 서버 정보는 자료에 없다 (공개 저장소에 올라가므로)', () => {

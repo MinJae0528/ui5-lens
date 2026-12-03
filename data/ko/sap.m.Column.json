@@ -1,0 +1,65 @@
+{
+  "api": "sap.m.Column",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "8147ba8bb196",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "sap.m.Table 의 열 하나를 정의합니다. 너비·정렬·좁은 화면에서의 표시 방식을 정합니다.",
+    "summaryBasis": "공식 클래스 설명: “allows to define column specific properties that will be applied when rendering the sap.m.Table.”",
+    "whenToUse": [
+      {
+        "text": "표의 열 제목과 너비, 정렬을 정할 때.",
+        "kind": "service",
+        "basis": "공식 설명: 열 단위 속성을 정의."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.m.Table",
+        "role": "열을 담는 표"
+      },
+      {
+        "api": "sap.m.ColumnListItem",
+        "role": "열에 대응하는 칸(cells)을 담는 줄"
+      }
+    ]
+  },
+  "members": {
+    "property:width": {
+      "text": "열 너비."
+    },
+    "property:hAlign": {
+      "text": "열 내용의 가로 정렬."
+    },
+    "property:minScreenWidth": {
+      "text": "열을 보이거나 숨기는 기준 화면 너비."
+    },
+    "property:demandPopin": {
+      "text": "좁은 화면에서 숨기는 대신 줄 아래로 내려 보여 줄지 정합니다."
+    },
+    "aggregation:header": {
+      "text": "열 제목 자리에 놓는 컨트롤."
+    },
+    "aggregation:footer": {
+      "text": "열 바닥글 자리에 놓는 컨트롤."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

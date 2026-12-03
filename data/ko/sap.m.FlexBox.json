@@ -1,0 +1,62 @@
+{
+  "api": "sap.m.FlexBox",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "d4c536e8e6aa",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "자식 컨트롤을 flexbox 규칙(방향·정렬·줄바꿈)으로 배치하는 컨테이너.",
+    "summaryBasis": "공식 클래스 설명: “builds the container for a flexible box layout.”",
+    "whenToUse": [
+      {
+        "text": "가로·세로 방향과 정렬을 속성으로 정해 컨트롤을 줄 세우고 싶을 때.",
+        "kind": "service",
+        "basis": "공식 설명: flexible box layout 의 컨테이너."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.m.VBox",
+        "role": "세로로 고정한 FlexBox"
+      },
+      {
+        "api": "sap.m.HBox",
+        "role": "가로로 고정한 FlexBox"
+      }
+    ]
+  },
+  "members": {
+    "property:direction": {
+      "text": "자식을 놓는 방향(가로·세로)."
+    },
+    "property:justifyContent": {
+      "text": "주축 방향의 정렬 방식."
+    },
+    "property:alignItems": {
+      "text": "교차축 방향의 정렬 방식."
+    },
+    "property:wrap": {
+      "text": "자식이 넘칠 때 줄바꿈하는 방식."
+    },
+    "aggregation:items": {
+      "text": "배치할 자식 컨트롤."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

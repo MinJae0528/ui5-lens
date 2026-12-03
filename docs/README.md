@@ -9,6 +9,9 @@ ERP Lens는 UI5 API 후보를 검색하고, 선택한 API의 구조·사용 조�
 
 | 문서 | 내용 |
 | --- | --- |
+| [개발자 안내서](developer-guide.md) | 2026-12-03 기준. MVC 대응, 흐름 다이어그램, 설계, 항목·화면 추가 방법, 방향 |
+| [수업 자료 반영 현황](coverage-2026-12-03.md) | 일차별 반영 여부 |
+| [UI5 개념 구역 기획](plan-ui5-concepts.md) | 승인 전 초안 |
 | [요구사항 정의서](requirements.md) | 기능 요구사항 24개, 품질 요구사항 8개, 인수 시나리오 8개 |
 | [MVC 역할 설계](mvc-design.md) | 실제 React 파일에 대응한 View·Controller·Model 역할과 구조도 |
 | [시스템 아키텍처](system-architecture.md) | 수집·빌드·정적 제공·브라우저 실행과 데이터 흐름 |

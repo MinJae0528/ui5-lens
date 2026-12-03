@@ -7,7 +7,7 @@
     "executed": false,
     "note": "수업 정리노트(교재 BC400)와 수업 노션 필기를 정리한 AI 초안입니다. SAP 시스템에서 실행해 검증하지 않았고, 수업 서버 정보는 담지 않았습니다. 링크는 노트에 실린 SAP 공식 주소와 SAP 공개 저장소에 쓰인 주소 중 열리는 것만 골랐으며 오래된 판의 문서도 있어 화면이 지금과 다를 수 있습니다.",
     "linkSource": "수업 정리노트(2026-11-11~11-18)에 실린 SAP Help 주소와 SAP 공개 저장소(abap-cheat-sheets)에 쓰인 주소",
-    "checkedAt": "2026-11-23"
+    "checkedAt": "2026-12-03"
   },
   "sites": {
     "help": "SAP Help Portal (SAP Library) — 오래된 판의 설명 문서. 지금 시스템과 화면이 조금 다를 수 있음",
@@ -332,7 +332,8 @@
       "inClass": "SE80 에서 프로그램 우클릭 → Create → Transaction 으로도 같은 화면에서 만들 수 있습니다.",
       "notes": [
         "tcode 이름도 Z 또는 Y 로 시작해야 하고, 보통 프로그램 이름과 같게 지어 헷갈리지 않게 합니다.",
-        "만든 tcode 는 TSTC 테이블에 한 줄로 저장됩니다."
+        "만든 tcode 는 TSTC 테이블에 한 줄로 저장됩니다.",
+        "유지보수 화면을 바로 여는 tcode 는 Transaction with parameters 로 만듭니다: Transaction = SM30, Skip initial screen 체크, 기본값 VIEWNAME = View 이름, UPDATE = X."
       ],
       "related": [
         {
@@ -530,6 +531,57 @@
       "concept": {
         "id": "easy-access",
         "label": "SAP Easy Access 와 Command Field"
+      }
+    },
+    {
+      "id": "se03",
+      "code": "SE03",
+      "name": "Transport Organizer Tools",
+      "group": "이관·설정",
+      "summary": "요청(Transport Request)을 검색하고 분석하는 도구 모음입니다.",
+      "keywords": "request 요청 추적 누가 지웠나 오브젝트 transport organizer",
+      "routes": [
+        {
+          "input": "se03",
+          "opens": "Transport Organizer Tools 첫 화면",
+          "when": "SAP Easy Access 첫 화면에서"
+        },
+        {
+          "input": "/nse03",
+          "opens": "Transport Organizer Tools 첫 화면",
+          "when": "다른 tcode 화면 안에 있을 때"
+        },
+        {
+          "input": "/ose03",
+          "opens": "새 창에서 Transport Organizer Tools",
+          "when": "하던 작업을 그대로 두고 열 때"
+        }
+      ],
+      "does": [
+        "Search for Objects in Requests/Tasks 선택",
+        "오브젝트 종류와 이름 입력, 필요하면 수정 가능(Modifiable) 상태 포함",
+        "결과의 Task 를 열어 변경·삭제 기록 확인"
+      ],
+      "inClass": "오브젝트가 사라졌거나 다른 요청에 잠겼을 때 원인을 찾습니다.",
+      "notes": [
+        "$TMP 로 만든 로컬 오브젝트는 요청 기록이 없습니다."
+      ],
+      "related": [
+        {
+          "id": "se09",
+          "why": "내 요청 관리"
+        }
+      ],
+      "links": [
+        {
+          "label": "Transaction Codes (일반 설명)",
+          "site": "help",
+          "url": "https://help.sap.com/saphelp_em92/helpdata/en/4d/6b8ed80f241783e10000000a42189b/content.htm"
+        }
+      ],
+      "concept": {
+        "id": "cts",
+        "label": "CTS 와 이관"
       }
     },
     {
@@ -845,6 +897,213 @@
           "when": "하던 작업을 그대로 두고 열 때"
         }
       ]
+    },
+    {
+      "id": "se14",
+      "code": "SE14",
+      "name": "Database Utility",
+      "group": "개발 도구",
+      "summary": "Dictionary 의 변경을 실제 DB 테이블에 맞추는(변환하는) 도구입니다.",
+      "keywords": "database utility 테이블 변환 convert 길이 변경 활성화 오류",
+      "routes": [
+        {
+          "input": "se14",
+          "opens": "Database Utility 첫 화면",
+          "when": "SAP Easy Access 첫 화면에서"
+        },
+        {
+          "input": "/nse14",
+          "opens": "Database Utility 첫 화면",
+          "when": "다른 tcode 화면 안에 있을 때"
+        },
+        {
+          "input": "/ose14",
+          "opens": "새 창에서 Database Utility",
+          "when": "하던 작업을 그대로 두고 열 때"
+        }
+      ],
+      "does": [
+        "대상 테이블 선택",
+        "Activate and adjust database 로 변환 실행"
+      ],
+      "inClass": "필드 타입·길이를 줄여 활성화가 막혔을 때 씁니다. SE11 의 Utilities → Database Object → Database Utility 로도 들어갑니다.",
+      "notes": [
+        "데이터가 잘리거나 지워질 수 있는 작업이니 먼저 확인하고 실행합니다."
+      ],
+      "related": [
+        {
+          "id": "se11",
+          "why": "구조 정의"
+        }
+      ],
+      "links": [
+        {
+          "label": "Transaction Codes (일반 설명)",
+          "site": "help",
+          "url": "https://help.sap.com/saphelp_em92/helpdata/en/4d/6b8ed80f241783e10000000a42189b/content.htm"
+        }
+      ],
+      "concept": {
+        "id": "table-conversion",
+        "label": "테이블 구조 변경과 Convert"
+      }
+    },
+    {
+      "id": "se54",
+      "code": "SE54",
+      "name": "Table View 유지보수 화면 생성",
+      "group": "개발 도구",
+      "summary": "테이블·View 의 유지보수 화면(Maintenance Dialog)을 만들고 관리합니다.",
+      "keywords": "maintenance dialog 유지보수 화면 생성 table maintenance generator",
+      "routes": [
+        {
+          "input": "se54",
+          "opens": "Table View 유지보수 화면 생성 첫 화면",
+          "when": "SAP Easy Access 첫 화면에서"
+        },
+        {
+          "input": "/nse54",
+          "opens": "Table View 유지보수 화면 생성 첫 화면",
+          "when": "다른 tcode 화면 안에 있을 때"
+        },
+        {
+          "input": "/ose54",
+          "opens": "새 창에서 Table View 유지보수 화면 생성",
+          "when": "하던 작업을 그대로 두고 열 때"
+        }
+      ],
+      "does": [
+        "테이블·View 이름을 넣고 유지보수 화면 생성"
+      ],
+      "inClass": "SE11 의 Utilities → Table Maintenance Generator 와 같은 일을 합니다.",
+      "notes": [
+        "만든 화면은 SM30 에서 사용합니다."
+      ],
+      "related": [
+        {
+          "id": "sm30",
+          "why": "만든 화면으로 데이터 관리"
+        },
+        {
+          "id": "se11",
+          "why": "View 정의"
+        }
+      ],
+      "links": [
+        {
+          "label": "Transaction Codes (일반 설명)",
+          "site": "help",
+          "url": "https://help.sap.com/saphelp_em92/helpdata/en/4d/6b8ed80f241783e10000000a42189b/content.htm"
+        }
+      ],
+      "concept": {
+        "id": "maintenance-view",
+        "label": "Maintenance View"
+      }
+    },
+    {
+      "id": "sm30",
+      "code": "SM30",
+      "name": "Maintain Table Views",
+      "group": "개발 도구",
+      "summary": "유지보수 화면이 만들어진 테이블·View 의 데이터를 추가·수정·삭제합니다.",
+      "keywords": "maintain view 유지보수 데이터 입력 수정 삭제",
+      "routes": [
+        {
+          "input": "sm30",
+          "opens": "Maintain Table Views 첫 화면",
+          "when": "SAP Easy Access 첫 화면에서"
+        },
+        {
+          "input": "/nsm30",
+          "opens": "Maintain Table Views 첫 화면",
+          "when": "다른 tcode 화면 안에 있을 때"
+        },
+        {
+          "input": "/osm30",
+          "opens": "새 창에서 Maintain Table Views",
+          "when": "하던 작업을 그대로 두고 열 때"
+        }
+      ],
+      "does": [
+        "View 이름 입력",
+        "Maintain 으로 들어가 New Entries·수정·삭제",
+        "저장"
+      ],
+      "inClass": "Maintenance View 를 만든 뒤 데이터를 넣을 때 씁니다.",
+      "notes": [
+        "유지보수 화면을 만들지 않은 View 는 여기서 열리지 않습니다."
+      ],
+      "related": [
+        {
+          "id": "se54",
+          "why": "화면 생성"
+        },
+        {
+          "id": "se93",
+          "why": "바로 여는 tcode 만들기"
+        }
+      ],
+      "links": [
+        {
+          "label": "Transaction Codes (일반 설명)",
+          "site": "help",
+          "url": "https://help.sap.com/saphelp_em92/helpdata/en/4d/6b8ed80f241783e10000000a42189b/content.htm"
+        }
+      ],
+      "concept": {
+        "id": "maintenance-view",
+        "label": "Maintenance View"
+      }
+    },
+    {
+      "id": "scu3",
+      "code": "SCU3",
+      "name": "Table History",
+      "group": "개발 도구",
+      "summary": "로그를 남기도록 설정한 테이블의 데이터 변경 이력을 봅니다.",
+      "keywords": "log 변경 이력 history 로그 data changes",
+      "routes": [
+        {
+          "input": "scu3",
+          "opens": "Table History 첫 화면",
+          "when": "SAP Easy Access 첫 화면에서"
+        },
+        {
+          "input": "/nscu3",
+          "opens": "Table History 첫 화면",
+          "when": "다른 tcode 화면 안에 있을 때"
+        },
+        {
+          "input": "/oscu3",
+          "opens": "새 창에서 Table History",
+          "when": "하던 작업을 그대로 두고 열 때"
+        }
+      ],
+      "does": [
+        "테이블 이름과 기간을 넣고 변경 이력 조회"
+      ],
+      "inClass": "Technical Settings 의 Log data changes 와 함께 배웠습니다.",
+      "notes": [
+        "시스템 설정에서 로그 기록이 켜져 있지 않으면 이력이 남지 않습니다."
+      ],
+      "related": [
+        {
+          "id": "se11",
+          "why": "테이블의 로그 설정"
+        }
+      ],
+      "links": [
+        {
+          "label": "Transaction Codes (일반 설명)",
+          "site": "help",
+          "url": "https://help.sap.com/saphelp_em92/helpdata/en/4d/6b8ed80f241783e10000000a42189b/content.htm"
+        }
+      ],
+      "concept": {
+        "id": "table-technical-settings",
+        "label": "Technical Settings"
+      }
     }
   ]
 }

@@ -8,7 +8,7 @@ const cmp = JSON.parse(readFileSync('data/abap/compare.json', 'utf8')) as Compar
 const basics = JSON.parse(readFileSync('data/abap/basics.json', 'utf8')) as AbapDoc;
 
 test('헷갈리는 짝: 10개이고 표 모양과 연결된 문법 항목이 맞는다', () => {
-  assert.equal(cmp.entries.length, 10);
+  assert.equal(cmp.entries.length, 15);
   const bids = new Set(basics.entries.map((e) => e.id));
   const ids = new Set<string>();
   for (const e of cmp.entries) {
