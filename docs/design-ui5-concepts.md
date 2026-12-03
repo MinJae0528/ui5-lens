@@ -1,6 +1,6 @@
 # 설계: UI5 개념 구역
 
-상태: **3단계(설계·목업). 목업 버전 선택 승인 전.** 앱 코드는 쓰지 않았다. 기획은 [plan-ui5-concepts.md](plan-ui5-concepts.md).
+상태: **3단계(설계·목업). A 개선판 승인 전.** 앱 코드는 쓰지 않았다. 기획은 [plan-ui5-concepts.md](plan-ui5-concepts.md).
 
 확정(2026-12-03 승인): UI5 탭의 찾는 방법에 "개념" 추가, 첫 12항목, 예제는 코드 보기만, 시험용 코드 틀은 제외.
 
@@ -20,6 +20,22 @@
 
 확인한 것(2026-12-03, Edge): 1280px 라이트·다크와 390px에서 가로 넘침 없음, 항목 4개 열기, 관련 API 버튼, A·C 검색, 콘솔 오류와 외부 요청 0. 실제 휴대폰과 스크린리더는 확인하지 않았다.
 
+## 1-1. A 개선판: 관계가 보이는 목록과 상세
+
+주인 의견(2026-12-03): A는 개념끼리의 관계가 안 보인다. 개선판: [mockups/ui5-concepts-a2-relations.html](mockups/ui5-concepts-a2-relations.html)
+
+- 상세가 비었을 때: View·Controller·Model 세 열의 관계 지도. 12항목과 관계 16개, 아래에 관계 이름 목록. "자주 나는 오류"로 가는 점선 4개는 관련 상자에 올렸을 때만 보인다.
+- 상세: "이 개념과 이어지는 것"(먼저 알 것 → 지금 → 다음에 볼 것, 관계 이름). 눌러서 이동하고 "관계 지도에서 위치 보기"로 돌아간다.
+- 목록: 항목마다 MVC 위치와 "먼저 알 것".
+- 휴대폰(760px 이하): 선 대신 상자마다 "다음 →"을 글로 보여 준다.
+- 문구는 [ui-copy-review.md](ui-copy-review.md)의 추천안을 적용했다.
+
+관계의 순서와 이름은 AI가 정한 초안이다. 설명 내용은 4개 항목에만 있다. 상자 위치는 목업에서 손으로 정했으므로 코드 단계에서도 자료에 위치(`col`, `row`)를 둔다. 작업량 추정: 3~4일.
+
+캡처: `docs/assets/mockups/concept-a2-{list,map,map-hover,detail}-*.png` (목록은 휴대폰, hover는 데스크톱만)
+
+확인한 것(Edge): 1280px와 390px, 라이트·다크에서 가로 넘침 없음, 12항목 모두 지도에서 열리고 관계가 1개 이상, 선 16개, 관계 따라 이동, 콘솔 오류와 외부 요청 0. 실제 휴대폰과 스크린리더는 확인하지 않았다.
+
 ## 2. 자료 모양
 
 파일: `data/ui5/concepts.json` (UI5 버전과 무관). 빌드가 `public/data/ui5/concepts.json`으로 복사한다.
@@ -38,7 +54,8 @@
     "code": [{ "label": "Main.view.xml", "text": "<Text text=\"{/user/name}\" />" }],
     "notes": ["주의할 점"],
     "apis": [{ "name": "sap.ui.model.json.JSONModel", "why": "화면용 데이터" }],
-    "related": ["binding-mode"],
+    "next": [{ "id": "binding-mode", "label": "값이 흐르는 방향 정하기" }],
+    "map": { "col": 3, "row": 3, "layer": "View ↔ Model" },
     "links": [{ "label": "공식 문서", "topic": "32자리 목차 키" }],
     "basis": "links 가 비었을 때 필수"
   }]
@@ -65,7 +82,7 @@
 `scripts/check-ui5-concepts.mjs`(새 파일). `build:data`에서 실행하고 단위 테스트에서도 모양을 확인한다.
 
 - id 형식과 중복, 필수 칸(`group`, `term`, `summary`, `whenToUse`, `code`, `notes`, `apis`)
-- `group`은 `groups` 안, `related` id는 실제 항목
+- `group`은 `groups` 안, `next[].id`는 실제 항목, `label` 필수, 순환 없음, 모든 항목은 관계가 1개 이상("먼저 알 것"은 `next`에서 계산)
 - `apis[].name`은 기준 버전(1.154) 색인에 존재
 - `links[].topic`은 기준 버전 문서 목차에 존재(주소는 화면이 만든다). 없으면 `basis` 필수
 - 금지 정보: `check-abap.mjs`의 패턴과 로컬 `forbidden.local.txt`를 함께 쓴다
@@ -78,7 +95,9 @@
 - [x] 기획과 결정 4가지 승인
 - [x] 설계: 자료 모양, 주소 규칙, 점검 규칙
 - [x] 목업 3개와 캡처
-- [ ] **주인: 목업 버전 선택(추천 A)**
+- [x] 주인 의견 반영: A 개선판(관계 지도, 이어지는 것)과 문구 검토표
+- [ ] **주인: A 개선판과 문구 추천안 승인**
+- [ ] 문구 적용과 시험 수정([ui-copy-review.md](ui-copy-review.md))
 - [ ] 코드: `types.ts`, `data.ts`(loadConcepts), `routeState.ts`(`concept`, `cp`), `ModeTabs.tsx`, `shell/Concepts.tsx`, `App.tsx`
 - [ ] `check-ui5-concepts.mjs`, `build-data.mjs` 복사
 - [ ] 내용 12항목 작성(AI 초안)과 주인 확인
