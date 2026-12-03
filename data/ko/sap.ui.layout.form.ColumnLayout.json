@@ -1,0 +1,52 @@
+{
+  "api": "sap.ui.layout.form.ColumnLayout",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "905072845e4c",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "화면 크기에 따라 Form 을 여러 열로 나누는 레이아웃.",
+    "summaryBasis": "공식 클래스 설명: “The ColumnLayout control renders a Form control in a column-based responsive way.”",
+    "whenToUse": [
+      {
+        "text": "넓은 화면에서 폼을 2열 이상으로 보이고 싶을 때.",
+        "kind": "service",
+        "basis": "공식 설명: 크기에 따라 하나 이상의 열로 나눔."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.ui.layout.form.Form",
+        "role": "이 레이아웃을 쓰는 폼"
+      }
+    ]
+  },
+  "members": {
+    "property:columnsM": {
+      "text": "중간 크기 화면의 열 수."
+    },
+    "property:columnsL": {
+      "text": "큰 화면의 열 수."
+    },
+    "property:columnsXL": {
+      "text": "아주 큰 화면의 열 수."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

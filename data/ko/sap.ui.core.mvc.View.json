@@ -1,0 +1,56 @@
+{
+  "api": "sap.ui.core.mvc.View",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "49a55e6e61e7",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "화면(View)의 바탕 클래스. Controller 와 연결되고 그 안의 컨트롤 ID 범위를 만듭니다.",
+    "summaryBasis": "공식 클래스 설명: “A base class for Views.”",
+    "whenToUse": [
+      {
+        "text": "Controller 에서 this.getView() 로 화면의 컨트롤을 찾을 때.",
+        "kind": "service",
+        "basis": "공식 설명: Controller 와의 관계를 정하고 ID 범위를 가짐."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.ui.core.mvc.XMLView",
+        "role": "XML 로 만드는 View"
+      },
+      {
+        "api": "sap.ui.core.mvc.Controller",
+        "role": "View 의 동작을 맡는 객체"
+      }
+    ]
+  },
+  "members": {
+    "method:byId": {
+      "text": "View 안의 ID 로 요소를 찾습니다."
+    },
+    "method:getController": {
+      "text": "연결된 Controller 를 돌려줍니다."
+    },
+    "method:createId": {
+      "text": "View 안의 ID 를 전체에서 유일한 ID 로 바꿉니다."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

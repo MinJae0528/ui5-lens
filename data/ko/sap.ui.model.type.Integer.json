@@ -1,0 +1,42 @@
+{
+  "api": "sap.ui.model.type.Integer",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "aa6d15e443b7",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "정수 값을 서식화하고 입력을 해석하는 타입.",
+    "summaryBasis": "공식 클래스 설명: “This class represents integer simple types.”",
+    "whenToUse": [
+      {
+        "text": "입력칸에서 정수만 받고 형식 검사를 하고 싶을 때.",
+        "kind": "service",
+        "basis": "공식 설명: 정수 단순 타입."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.ui.model.type.Currency",
+        "role": "금액 타입"
+      }
+    ]
+  },
+  "members": {},
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

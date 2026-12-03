@@ -1,0 +1,49 @@
+{
+  "api": "sap.ui.core.Title",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "18f1d3da9d28",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "Form 묶음처럼 다른 컨트롤의 제목 자리에 넣는 제목 요소.",
+    "summaryBasis": "공식 클래스 설명: “Represents a title element that can be used for aggregation with other controls.”",
+    "whenToUse": [
+      {
+        "text": "FormContainer 나 SimpleForm 안에서 구역 제목을 둘 때.",
+        "kind": "service",
+        "basis": "공식 설명: 다른 컨트롤의 aggregation 에 쓰는 제목."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.m.Title",
+        "role": "화면에 직접 놓는 제목 컨트롤"
+      }
+    ]
+  },
+  "members": {
+    "property:text": {
+      "text": "제목 글자."
+    },
+    "property:level": {
+      "text": "제목 단계."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

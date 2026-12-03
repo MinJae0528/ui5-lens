@@ -1,0 +1,46 @@
+{
+  "api": "sap.ui.core.routing.Route",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "d66f7c7bfaa1",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "라우터의 경로 하나. 그 경로와 주소가 맞을 때의 처리를 연결합니다.",
+    "summaryBasis": "공식 메서드 설명: attachPatternMatched 는 이 Route 의 patternMatched 이벤트에 처리 함수를 붙입니다.",
+    "whenToUse": [
+      {
+        "text": "상세 화면이 주소의 값(예: 선택한 번호)을 받아 데이터를 연결할 때.",
+        "kind": "service",
+        "basis": "공식 설명: patternMatched 이벤트에 함수를 붙임."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.ui.core.routing.Router",
+        "role": "경로를 모아 이동하는 객체"
+      }
+    ]
+  },
+  "members": {
+    "method:attachPatternMatched": {
+      "text": "주소가 이 경로와 맞았을 때 실행할 함수를 붙입니다."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

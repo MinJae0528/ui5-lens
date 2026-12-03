@@ -1,0 +1,56 @@
+{
+  "api": "sap.ui.core.Element",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "d46d721536e9",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "모든 UI 요소의 바탕 클래스. ID, 바인딩 context, 부속 객체를 다룹니다.",
+    "summaryBasis": "공식 클래스 설명: “Base Class for UI Elements.”",
+    "whenToUse": [
+      {
+        "text": "컨트롤에 element binding 을 걸거나 Dialog 를 View 의 dependents 로 붙일 때.",
+        "kind": "service",
+        "basis": "공식 설명: UI 요소의 바탕 클래스."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.ui.core.Control",
+        "role": "화면에 그려지는 요소의 바탕"
+      },
+      {
+        "api": "sap.ui.model.Context",
+        "role": "바인딩의 기준 위치"
+      }
+    ]
+  },
+  "members": {
+    "method:bindElement": {
+      "text": "모델의 한 항목을 이 요소의 바인딩 기준으로 연결합니다."
+    },
+    "method:data": {
+      "text": "요소에 붙인 사용자 정의 데이터를 읽거나 바꿉니다."
+    },
+    "method:addDependent": {
+      "text": "dependents 에 객체를 붙입니다."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}
