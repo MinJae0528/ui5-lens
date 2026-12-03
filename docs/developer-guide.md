@@ -98,7 +98,7 @@ sequenceDiagram
     C->>D: search(색인, 별칭, q)
     C->>M: loadMemberRows(버전)
     C->>D: searchMembers(멤버, q)
-  else 기능으로 추천 (m=feature)
+  else 하고 싶은 일로 찾기 (m=feature)
     C->>M: loadRecIndex, loadIntents, loadHybrid
     C->>D: recommend · recommendMembers · recommendHybrid
   end
@@ -159,7 +159,7 @@ flowchart LR
 ```text
 src/          앱 코드 (controller, domain, shell, detail, security, data.ts, types.ts)
 scripts/      Node 스크립트 (수집, 빌드, 점검, 평가, E2E, 문서 캡처)
-data/         직접 관리하는 자료 (ko, abap, 별칭, 추천표, 번역 캐시, 평가)
+data/         직접 관리하는 자료 (ko, abap, ui5 개념, 별칭, 추천표, 번역 캐시, 평가)
 public/       그대로 배포되는 파일 (example-runner.html, _headers, data/는 생성물)
 test/         단위 테스트 (Node 내장 실행기)
 docs/         문서와 목업
@@ -174,6 +174,7 @@ docs/         문서와 목업
 | ABAP 문법 | `data/abap/basics.json` | `public/data/abap/` | 100개, 10개 그룹 |
 | tcode | `data/abap/tcodes.json` | 같음 | 20개(개발 도구 14, 이관·설정 5, 명령 1) |
 | 헷갈리는 짝 | `data/abap/compare.json` | 같음 | 15쌍 |
+| UI5 개념 | `data/ui5/concepts.json` | `public/data/ui5/` | 12개, 링크 16개(AI 초안, 사람 검토 0) |
 | 한국어 별칭 / 용어 사전 / 레시피 | `data/aliases.json`, `intents.json`, `recipes.json` | `public/data/` | 15 / 219 / 84 |
 
 로딩 시점(`src/data.ts`): 시작할 때 버전 목록·가용성·별칭, 버전을 고르면 색인, 나머지는 처음 필요할 때. 대부분의 로더는 실패한 Promise를 캐시에서 지워 다시 시도할 수 있다.
@@ -203,9 +204,10 @@ docs/         문서와 목업
 | --- | --- | --- |
 | ABAP 점검 | `node scripts/check-abap.mjs` | 135개 통과(문법 100 + tcode 20 + 비교 15) |
 | 타입 검사 | `npm run typecheck` | 통과 |
-| 단위 테스트 | `npm test` | 113/113 |
-| E2E(빌드 미리보기) | `npx vite preview` 후 `node scripts/e2e.mjs <주소>` | 175/175 |
-| E2E(개발 서버) | `npm run dev` 후 `npm run test:e2e` | 174/174(빌드 전용 CSP 항목 1개가 빠짐) |
+| 개념 점검 | `node scripts/check-ui5-concepts.mjs`(데이터 빌드 뒤) | 12개 통과 |
+| 단위 테스트 | `npm test` | 121/121 |
+| E2E(빌드 미리보기) | `npx vite preview` 후 `node scripts/e2e.mjs <주소>` | 209/209 |
+| E2E(개발 서버) | `npm run dev` 후 `npm run test:e2e` | 208/208(빌드 전용 CSP 항목 1개가 빠짐) |
 | 의존성 취약점 | `npm audit` | 0개 |
 
 - E2E는 Windows의 Edge를 쓴다. 인터넷이 필요한 예제 실행 항목이 있다.
@@ -241,6 +243,10 @@ npm run dev                 # 자료 빌드 후 http://localhost:5173
 7. `node scripts/check-abap.mjs` → `npm run build` → E2E.
 8. 수치를 적은 문서(README, 이 문서)를 갱신한다.
 
+### 4.8-2 UI5 개념 항목 고치기·더하기
+
+`data/ui5/concepts.json`만 고친다. 설명(`text`)에 `[[항목id|보일 글자]]`를 쓰면 가는 링크, 백링크, 맥락 문장, 작은 그림이 자동으로 나온다. 같은 id를 `next`에 관계 이름과 함께 적는다. 순환은 만들 수 없다. 고친 뒤 `npm run build:data`가 점검한다. 계산은 `src/domain/concepts.ts`, 화면은 `src/shell/Concepts.tsx`, 주소는 `m=concept&cp=<id>`다.
+
 ### 4.9 새 한국어 API 설명 추가(간단판)
 
 1. `scripts/ko-brief-spec-N.mjs`에 원고를 추가한다. 멤버 키는 `property:이름`, `aggregation:이름`, `event:이름`.
@@ -271,7 +277,7 @@ npm run dev                 # 자료 빌드 후 http://localhost:5173
 | --- | --- | --- | --- |
 | 1 | ABAP 사전·한국어 설명 사람 검토 | 전부 AI 초안이고 검토 0건. 틀린 설명이 가장 큰 위험 | 큼(나눠서) |
 | 2 | SAP 이용 조건 확인, 라이선스 결정 | 공개 배포 중인데 `data/mt`는 SAP 설명의 번역이고 코드 라이선스가 없음(README 고지) | 작음~중간 |
-| 3 | UI5 개념 구역(MVC·바인딩·Fragment·라우팅) | 수업 내용 중 앱에 자리가 없는 부분. [설계와 목업](design-ui5-concepts.md) | 중간 |
+| 3 | UI5 개념 12항목 사람 검토 | 구현은 끝났고 내용은 AI 초안. [설계](design-ui5-concepts.md) | 작음 |
 | 4 | 시험의 고정 숫자 줄이기 | 자료를 늘릴 때마다 시험 여러 줄을 고친다. 자료에서 개수를 읽어 비교 | 작음 |
 | 5 | 작은 시험 자료로 CI에서 E2E | 지금은 PC에서 직접 돌려야 함([테스트 문서](testing.md)) | 중간 |
 | 6 | 로딩 훅과 검색 규칙을 `shell/Abap.tsx`에서 분리 | 2.3의 어긋난 경계. 화면 변화 없는 정리 | 작음 |

@@ -71,8 +71,8 @@ export type AbapZoneId = 'syntax' | 'tcode' | 'compare';
 export function AbapZones({ zone, onZone, syntaxCount, tcodeCount, compareCount }: { zone: AbapZoneId; onZone: (z: AbapZoneId) => void; syntaxCount?: number; tcodeCount?: number; compareCount?: number }) {
   const items = [
     { id: 'syntax' as const, label: '문법 사전', sub: '명령문·타입·개념', n: syntaxCount },
-    { id: 'tcode' as const, label: 'tcode 사전', sub: '어디로 가서 무엇을 하나', n: tcodeCount },
-    { id: 'compare' as const, label: '헷갈리는 짝', sub: '나란히 비교', n: compareCount },
+    { id: 'tcode' as const, label: 'tcode 사전', sub: '어느 화면에서 무엇을 하나', n: tcodeCount },
+    { id: 'compare' as const, label: '헷갈리는 짝', sub: '차이를 나란히', n: compareCount },
   ];
   const onKey = (e: React.KeyboardEvent, i: number) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -116,13 +116,13 @@ export function AbapList({ res, ab, group, onPick }: { res: ReturnType<typeof us
   const total = res.doc?.entries.length ?? 0;
   return (
     <div className="stack pad">
-      <div className="notice">ABAP 기본 문법 사전 · <b>AI 초안 · 미검토 · 실행 검증 안 함</b>. 틀린 부분이 있을 수 있으니 항목마다 있는 공식 링크로 확인하세요.</div>
+      <div className="notice">ABAP 문법 사전 · <b>AI 초안 · 사람이 검토하지 않음 · ABAP 시스템에서 실행해 보지 않음</b>. 틀린 부분이 있을 수 있으니 항목마다 있는 공식 링크로 확인하세요.</div>
       <label className="sr-only" htmlFor="abap-q">ABAP 항목 검색</label>
       <input id="abap-q" type="search" className="inline-search" placeholder="키워드 검색 (예: SELECT, 반복, 내부 테이블)" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" spellCheck={false} />
       {res.loading && <p className="muted" role="status">불러오는 중…</p>}
-      {res.error && <div className="notice warn" role="alert">ABAP 자료를 불러오지 못했습니다. “항목 없음”이 아니라 조회 실패입니다.</div>}
+      {res.error && <div className="notice warn" role="alert">ABAP 자료를 불러오지 못했습니다. 항목이 없는 것이 아니라 불러오기에 실패한 것입니다.</div>}
       {res.doc && <p className="muted small">{groups.reduce((a, [, v]) => a + v.length, 0)} / {total}개</p>}
-      {res.doc && groups.length === 0 && <div className="empty">{q ? <>“{q}” 와 맞는 항목이 없습니다.{group && <> “{group}” 그룹 안에서만 찾고 있어요. 위에서 “전체”를 누르면 모든 그룹에서 찾습니다.</>}</> : '이 그룹에는 항목이 없습니다.'}</div>}
+      {res.doc && groups.length === 0 && <div className="empty">{q ? <>“{q}” 와 맞는 항목이 없습니다.{group && <> “{group}” 그룹 안에서만 찾고 있습니다. 위에서 “전체”를 누르면 모든 그룹에서 찾습니다.</>}</> : '이 그룹에는 항목이 없습니다.'}</div>}
       {groups.map(([g, list]) => (
         <section key={g}>
           <h4>{g}</h4>
@@ -151,7 +151,7 @@ export function AbapDetail({ res, ab, onBack, tcodes, onTcode, compares, onCompa
     return (
       <div className="detail-empty stack">
         <h2>ABAP 기본 문법</h2>
-        <p className="muted">왼쪽에서 항목을 고르면 설명, 예제, 주의점, 공식 문서 링크를 보여 줍니다. ABAP 을 배우면서 자주 찾는 기본 문법과 개념·환경부터 정리했고, RAP 같은 내용은 배우면서 추가할 예정입니다. tcode 는 위의 “tcode 사전”에서 찾습니다.</p>
+        <p className="muted">왼쪽에서 항목을 고르면 설명, 예제, 주의점, 공식 문서 링크를 보여 줍니다. ABAP을 배우면서 자주 찾는 기본 문법과 개념·환경부터 정리했고, RAP 같은 내용은 배우면서 추가할 예정입니다. tcode는 위의 “tcode 사전”에서 찾습니다.</p>
         {res.doc && <div className="notice">{res.doc.provenance.note}</div>}
       </div>
     );
@@ -162,11 +162,11 @@ export function AbapDetail({ res, ab, onBack, tcodes, onTcode, compares, onCompa
       <header className="detail-head">
         <div className="eyebrow">ABAP · {e.group}</div>
         <h2 className="api-name">{e.term}</h2>
-        <div className="badges"><span className="badge b-draft">AI 초안 · 미검토 · 실행 검증 안 함</span></div>
+        <div className="badges"><span className="badge b-draft">AI 초안 · 사람 검토 안 함 · 실행 안 해 봄</span></div>
       </header>
       <section><h3>한 줄 설명</h3><p className="lead">{e.summary}</p></section>
-      <section><h3>언제 사용하나요</h3><p>{e.whenToUse}</p></section>
-      <section><h3>예제 <small className="muted">(설명용 · ABAP 시스템에서 실행해 검증하지 않음)</small></h3><Code code={e.syntax} label="ABAP" /></section>
+      <section><h3>언제 쓰나요</h3><p>{e.whenToUse}</p></section>
+      <section><h3>예제 <small className="muted">(설명용 · ABAP 시스템에서 실행해 확인하지 않음)</small></h3><Code code={e.syntax} label="ABAP" /></section>
       {e.notes.length > 0 && <section><h3>주의할 점</h3><ul className="plain">{e.notes.map((n, i) => <li key={i}>{n}</li>)}</ul></section>}
       {relTc.length > 0 && onTcode && (
         <section>
@@ -188,8 +188,8 @@ export function AbapDetail({ res, ab, onBack, tcodes, onTcode, compares, onCompa
               <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer noopener">{l.label} ↗</a> <span className="muted small">{res.doc!.sites[l.site]}</span></li>
             ))}
           </ul>
-        ) : <p className="muted small">연결할 공식 문서 주소를 확인하지 못했습니다. {e.basis}</p>}
-        <p className="muted small">이 사전의 설명은 공식 문서를 번역한 것이 아니라 AI 가 쓴 요약입니다. 정확한 내용은 공식 문서와 시스템 화면이 기준입니다.</p>
+        ) : <p className="muted small">확인된 공식 문서 링크가 없습니다. {e.basis}</p>}
+        <p className="muted small">이 사전의 설명은 공식 문서를 번역한 것이 아니라 AI가 쓴 요약입니다. 정확한 내용은 공식 문서와 시스템 화면이 기준입니다.</p>
       </section>
     </div>
   );
@@ -203,17 +203,17 @@ export function TcodeList({ res, ab, group, onPick }: { res: ReturnType<typeof u
   const explain = useMemo(() => cmdExplain(entries, q), [entries, q]);
   return (
     <div className="stack pad">
-      <div className="notice">tcode 사전 · <b>AI 초안 · 미검토 · 실행 검증 안 함</b>. 수업 정리노트를 바탕으로 한 요약이라 실제 화면과 다를 수 있습니다.</div>
+      <div className="notice">tcode 사전 · <b>AI 초안 · 사람이 검토하지 않음 · ABAP 시스템에서 실행해 보지 않음</b>. 수업 정리노트를 바탕으로 한 요약이라 실제 화면과 다를 수 있습니다.</div>
       <label className="sr-only" htmlFor="tcode-q">tcode 검색</label>
       <input id="tcode-q" type="search" className="inline-search" placeholder="예: SE11, 테이블 보기, 이관, /nse38" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" spellCheck={false} />
-      <p className="muted small">tcode 이름(se11)이나 하고 싶은 일(테이블 보기)로 찾아요. /nse38 처럼 명령까지 적어도 됩니다.</p>
+      <p className="muted small">tcode 이름(se11)이나 하고 싶은 일(테이블 보기)로 찾습니다. /nse38처럼 명령까지 적어도 됩니다.</p>
       {res.loading && <p className="muted" role="status">불러오는 중…</p>}
-      {res.error && <div className="notice warn" role="alert">tcode 자료를 불러오지 못했습니다. “항목 없음”이 아니라 조회 실패입니다.</div>}
+      {res.error && <div className="notice warn" role="alert">tcode 자료를 불러오지 못했습니다. 항목이 없는 것이 아니라 불러오기에 실패한 것입니다.</div>}
       {res.doc && <p className="muted small">{list.length} / {entries.length}개</p>}
       {explain && (
         <div className="notice cmd-explain"><code>{explain.cmd}{explain.rest}</code> = <code>{explain.cmd}</code>({explain.cmdDoes || '명령'}) + <code>{explain.rest}</code>({explain.tcodeName ?? '이 사전에 없는 tcode'})</div>
       )}
-      {res.doc && list.length === 0 && <div className="empty">“{q}” 와 맞는 tcode 가 없습니다.{group && <> “{group}” 그룹 안에서만 찾고 있어요. 위에서 “전체”를 누르면 모든 그룹에서 찾습니다.</>}</div>}
+      {res.doc && list.length === 0 && <div className="empty">“{q}” 와 맞는 tcode가 없습니다.{group && <> “{group}” 그룹 안에서만 찾고 있습니다. 위에서 “전체”를 누르면 모든 그룹에서 찾습니다.</>}</div>}
       <ul className="members">
         {list.map((e) => (
           <li key={e.id} className={`member ${ab === e.id ? 'open' : ''}`}>
@@ -235,7 +235,7 @@ export function TcodeDetail({ res, ab, onBack, onTcode, onConcept, syntax }: { r
     return (
       <div className="detail-empty stack">
         <h2>tcode 사전</h2>
-        <p className="muted">왼쪽에서 tcode 를 고르면 “무엇을 입력하면 어디가 열리는지”, “거기서 할 수 있는 일”, “이어서 쓰는 tcode” 를 보여 줍니다. tcode 는 SAP 기능 하나하나에 붙은 바로가기 코드이고, 웹으로 치면 주소창에 치는 주소와 비슷합니다.</p>
+        <p className="muted">왼쪽에서 tcode를 고르면 “입력하면 열리는 화면”, “이 화면에서 할 수 있는 일”, “이어서 쓰는 tcode” 를 보여 줍니다. tcode는 SAP 기능 하나하나에 붙은 바로가기 코드이고, 웹으로 치면 주소창에 치는 주소와 비슷합니다.</p>
         {res.doc && <div className="notice">{res.doc.provenance.note}</div>}
       </div>
     );
@@ -249,12 +249,12 @@ export function TcodeDetail({ res, ab, onBack, onTcode, onConcept, syntax }: { r
       <header className="detail-head">
         <div className="eyebrow">ABAP · tcode 사전 · {e.group}</div>
         <h2 className="api-name">{e.kind === 'command' ? e.name : `${e.code} · ${e.name}`}</h2>
-        <div className="badges"><span className="badge b-draft">AI 초안 · 미검토 · 실행 검증 안 함</span></div>
+        <div className="badges"><span className="badge b-draft">AI 초안 · 사람 검토 안 함 · 실행 안 해 봄</span></div>
       </header>
       <section><h3>한 줄 설명</h3><p className="lead">{e.summary}</p></section>
       {e.routes.length > 0 && (
         <section>
-          <h3>입력하면 어디가 열리나요</h3>
+          <h3>입력하면 열리는 화면</h3>
           <div className="hops">
             {e.routes.map((r) => (
               <div key={r.input} className="hop"><code>{r.input}</code><span className="hop-ar" aria-hidden="true">→</span><span className="hop-to">{r.opens}<span className="hop-when">{r.when}</span></span></div>
@@ -274,7 +274,7 @@ export function TcodeDetail({ res, ab, onBack, onTcode, onConcept, syntax }: { r
         </section>
       )}
       <section>
-        <h3>거기서 할 수 있는 일</h3>
+        <h3>이 화면에서 할 수 있는 일</h3>
         <ul className="plain">{e.does.map((x, i) => <li key={i}>{x}</li>)}</ul>
         {e.inClass && <p>{e.inClass}</p>}
       </section>
@@ -296,7 +296,7 @@ export function TcodeDetail({ res, ab, onBack, onTcode, onConcept, syntax }: { r
         <ul className="plain">
           {e.links.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer noopener">{l.label} ↗</a> <span className="muted small">{doc.sites[l.site]}</span></li>)}
         </ul>
-        <p className="muted small">이 사전의 설명은 공식 문서를 번역한 것이 아니라 AI 가 쓴 요약입니다. 정확한 동작은 공식 문서와 시스템 화면이 기준입니다.</p>
+        <p className="muted small">이 사전의 설명은 공식 문서를 번역한 것이 아니라 AI가 쓴 요약입니다. 정확한 동작은 공식 문서와 시스템 화면이 기준입니다.</p>
       </section>
     </div>
   );
@@ -314,13 +314,13 @@ export function CompareList({ res, ab, onPick }: { res: ReturnType<typeof useCom
   const list = useMemo(() => entries.filter((c) => matchCompare(c, q)), [entries, q]);
   return (
     <div className="stack pad">
-      <div className="notice">헷갈리는 짝 · <b>AI 초안 · 미검토 · 실행 검증 안 함</b>. 문법 사전의 내용에서 차이만 골라 나란히 놓은 것입니다.</div>
+      <div className="notice">헷갈리는 짝 · <b>AI 초안 · 사람이 검토하지 않음 · ABAP 시스템에서 실행해 보지 않음</b>. 문법 사전의 내용에서 차이만 골라 나란히 놓은 것입니다.</div>
       <label className="sr-only" htmlFor="compare-q">헷갈리는 짝 검색</label>
       <input id="compare-q" type="search" className="inline-search" placeholder="검색 (예: INTO TABLE, 헤더 라인, Domain)" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" spellCheck={false} />
       {res.loading && <p className="muted" role="status">불러오는 중…</p>}
-      {res.error && <div className="notice warn" role="alert">비교 자료를 불러오지 못했습니다. “항목 없음”이 아니라 조회 실패입니다.</div>}
+      {res.error && <div className="notice warn" role="alert">비교 자료를 불러오지 못했습니다. 항목이 없는 것이 아니라 불러오기에 실패한 것입니다.</div>}
       {res.doc && <p className="muted small">{list.length} / {entries.length}개</p>}
-      {res.doc && list.length === 0 && <div className="empty">“{q}” 와 맞는 비교가 없습니다. 비교는 아직 {entries.length}개뿐이라 “문법 사전”에서 찾아 보세요.</div>}
+      {res.doc && list.length === 0 && <div className="empty">“{q}” 와 맞는 비교가 없습니다. 비교는 아직 {entries.length}개입니다. “문법 사전”에서도 찾아보세요.</div>}
       <ul className="members cmp-list">
         {list.map((c) => (
           <li key={c.id} className={`member ${ab === c.id ? 'open' : ''}`}>
@@ -354,7 +354,7 @@ export function CompareDetail({ res, ab, onBack, onSyntax, syntax }: { res: Retu
       <header className="detail-head">
         <div className="eyebrow">ABAP · 헷갈리는 짝</div>
         <h2 className="api-name">{c.title}</h2>
-        <div className="badges"><span className="badge b-draft">AI 초안 · 미검토 · 실행 검증 안 함</span></div>
+        <div className="badges"><span className="badge b-draft">AI 초안 · 사람 검토 안 함 · 실행 안 해 봄</span></div>
       </header>
       <section><h3>한 줄 차이</h3><p className="lead">{c.diff}</p></section>
       <section>
@@ -369,7 +369,7 @@ export function CompareDetail({ res, ab, onBack, onSyntax, syntax }: { res: Retu
       <section>
         <h3>자세히 보기 <small className="muted">(문법 사전의 해당 항목)</small></h3>
         <div className="relchips">{c.related.filter(([id]) => !syntax || known.has(id)).map(([id, label]) => <button key={id} className="relchip" onClick={() => onSyntax(id)}>{label} →</button>)}</div>
-        <p className="muted small">이 비교는 공식 문서를 번역한 것이 아니라 AI 가 문법 사전의 내용에서 차이만 모은 요약입니다. 정확한 내용은 문법 사전 항목의 공식 문서 링크와 시스템 화면이 기준입니다.</p>
+        <p className="muted small">이 비교는 공식 문서를 번역한 것이 아니라 AI가 문법 사전의 내용에서 차이만 모은 요약입니다. 정확한 내용은 문법 사전 항목의 공식 문서 링크와 시스템 화면이 기준입니다.</p>
       </section>
     </div>
   );

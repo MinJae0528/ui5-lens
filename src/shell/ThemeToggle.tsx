@@ -16,11 +16,11 @@ const Moon = () => (
 export function ThemeToggle() {
   const { theme, choose, pinned, system } = useTheme();
   const label = (t: 'light' | 'dark') => {
-    const name = t === 'light' ? '라이트 모드' : '다크 모드';
-    return pinned && t === system ? `${name} (누르면 컴퓨터 설정을 따라감)` : name;
+    const name = t === 'light' ? '밝은 화면으로' : '어두운 화면으로';
+    return pinned && t === system ? `${name} (누르면 컴퓨터 설정대로 돌아감)` : name;
   };
   return (
-    <div className="theme-toggle" role="group" aria-label="화면 모드">
+    <div className="theme-toggle" role="group" aria-label="화면 밝기">
       <button type="button" className="tt-btn" id="theme-light" aria-pressed={theme === 'light'} aria-label={label('light')} title={label('light')} onClick={() => choose('light')}><Sun /></button>
       <button type="button" className="tt-btn" id="theme-dark" aria-pressed={theme === 'dark'} aria-label={label('dark')} title={label('dark')} onClick={() => choose('dark')}><Moon /></button>
     </div>

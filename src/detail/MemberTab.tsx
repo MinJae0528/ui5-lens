@@ -32,13 +32,13 @@ export function MemberTab({ spec, chain, ko, route, setRoute, ...sh }: { spec: M
     <div className="stack">
       <div className="toolbar">
         <input aria-label={`${spec.label} 안에서 검색`} type="search" className="inline-search" placeholder={`${spec.label} 이름·설명 검색 (한국어/영어)`} value={route.mq} onChange={(e) => setRoute({ mq: e.target.value })} />
-        <label className="check"><input type="checkbox" checked={inh} onChange={(e) => setRoute({ inh: e.target.checked })} /> 상속 항목 포함 <small>(+{all.length - own.length})</small></label>
-        {spec.id === 'method' && <label className="check"><input type="checkbox" checked={hideAcc} onChange={(e) => setHideAcc(e.target.checked)} /> 자동 생성 접근자 숨기기 <small>({accCount})</small></label>}
+        <label className="check"><input type="checkbox" checked={inh} onChange={(e) => setRoute({ inh: e.target.checked })} /> 상속받은 것도 보기 <small>(+{all.length - own.length})</small></label>
+        {spec.id === 'method' && <label className="check"><input type="checkbox" checked={hideAcc} onChange={(e) => setHideAcc(e.target.checked)} /> 자동으로 생기는 get/set 메서드 숨기기 <small>({accCount})</small></label>}
         <label className={`check ${depCount === 0 ? "disabled" : ""}`} title={depCount === 0 ? "이 목록에는 deprecated 항목이 없습니다" : undefined}><input type="checkbox" checked={hideDep && depCount > 0} disabled={depCount === 0} onChange={(e) => setHideDep(e.target.checked)} /> deprecated 숨기기 <small>({depCount})</small></label>
         <span className="muted small">{rows.length} / {base.length}개</span>
         <button className="btn small" onClick={() => setOpen(open.size ? new Set() : new Set(rows.slice(0, 50).map((r) => r.definedIn + r.m.name)))}>{open.size ? '모두 접기' : '모두 펼치기(50개까지)'}</button>
       </div>
-      {base.length === 0 && <div className="notice">이 클래스가 직접 선언한 {spec.label} 이(가) 없습니다.{all.length > 0 && !inh ? ' “상속 항목 포함”을 켜면 부모 클래스에서 물려받은 항목이 보입니다.' : ''}</div>}
+      {base.length === 0 && <div className="notice">이 클래스에 있는 {spec.label} 항목이 없습니다.{all.length > 0 && !inh ? ' “상속받은 것도 보기”를 켜면 부모 클래스에서 물려받은 항목이 보입니다.' : ''}</div>}
       {base.length > 0 && rows.length === 0 && <div className="notice">조건에 맞는 항목이 없습니다.</div>}
       <ul className="members">
         {rows.map((it) => {
@@ -51,11 +51,11 @@ export function MemberTab({ spec, chain, ko, route, setRoute, ...sh }: { spec: M
                 <span className="m-name">{spec.id === 'method' && (it.m as Meth).static ? <small>static </small> : null}{it.m.name}</span>
                 <span className="m-sig">{signature(spec.id, it.m)}</span>
                 <span className="m-badges">
-                  {it.inherited ? <span className="badge b-inh" title="부모 클래스에서 물려받음">상속 · {it.definedIn}</span> : <span className="badge b-own">직접 선언</span>}
+                  {it.inherited ? <span className="badge b-inh" title="부모에게 물려받음">상속 · {it.definedIn}</span> : <span className="badge b-own">이 클래스에 있음</span>}
                   <DepBadge since={it.m.deprecated ? it.m.deprecated.since ?? true : null} />
                   {it.m.since && <span className="badge">since {it.m.since}</span>}
                 </span>
-                <span className="m-sum">{k ?? (it.m.kd ? <>{it.m.kd} <span className="badge" title="AI 가 번역한 초안입니다. 첫 문장만 번역하며 미검토입니다.">자동 번역</span></> : <span className="muted">{cutWords(plain(it.m.description), 160) || '(공식 설명 없음)'} <span className="badge">영문</span></span>)}</span>
+                <span className="m-sum">{k ?? (it.m.kd ? <>{it.m.kd} <span className="badge" title="AI가 번역한 초안입니다. 첫 문장만 번역했고 사람이 검토하지 않았습니다.">AI 번역</span></> : <span className="muted">{cutWords(plain(it.m.description), 160) || '(공식 설명 없음)'} <span className="badge">영문</span></span>)}</span>
               </button>
               {isOpen && <MemberBody kind={spec.id} it={it} doc={doc} koText={k} onOpenPage={() => setRoute({ mem: `${spec.id}:${it.m.name}`, tab: 'mdesc' }, true)} {...sh} />}
             </li>
@@ -77,7 +77,7 @@ export function snippetFor(kind: MemberKind, doc: ApiDoc, m: AnyMember): string 
   return methSnippet(doc, m as Meth);
 }
 
-/** 설명 조각: 한국어·영문 원문, 사실 표(자료형·기본값·인자·반환), deprecated·experimental 안내, 공식 참고. 인라인 펼침과 멤버 상세 페이지가 함께 쓴다. */
+/** 설명 조각: 한국어·영어 원문, 사실 표(자료형·기본값·인자·반환), deprecated·experimental 안내, 공식 참고. 인라인 펼침과 멤버 상세 페이지가 함께 쓴다. */
 export function MemberDescription({ kind, it, koText, onApi, known, docBase, onRef }: { kind: MemberKind; it: Item; koText?: string } & Pick<Shared, 'onApi' | 'known' | 'docBase' | 'onRef'>) {
   const m = it.m;
   return (
@@ -86,22 +86,22 @@ export function MemberDescription({ kind, it, koText, onApi, known, docBase, onR
         <div>
           <h5>한국어</h5>
           {koText ? <p>{koText}</p> : m.kd ? <p>{m.kd}</p> : <p className="muted">한국어 설명이 아직 준비되지 않았습니다.</p>}
-          {koText && <p className="muted small">AI 번역 초안 · 미검토 (공식 영문 원문과 대조해 작성)</p>}
-          {!koText && m.kd && <p className="muted small">자동 번역 · AI 초안 · 미검토 (첫 문장만 번역, 전체는 오른쪽 영문 원문)</p>}
+          {koText && <p className="muted small">AI 초안 · 사람이 검토하지 않음 (공식 영어 원문을 보고 작성)</p>}
+          {!koText && m.kd && <p className="muted small">AI 번역(첫 문장만) · 사람이 검토하지 않음 (전체는 오른쪽 영어 원문)</p>}
         </div>
         <div>
-          <h5>영문 원문 (공식)</h5>
+          <h5>영어 원문 (공식)</h5>
           <Html html={m.description || '(공식 설명 없음)'} onApi={onApi} known={known} />
         </div>
       </div>
       <dl className="kv">
-        <dt>정의된 곳</dt><dd className="mono">{it.definedIn}{it.inherited ? ' (상속)' : ' (직접 선언)'}</dd>
+        <dt>정의된 곳</dt><dd className="mono">{it.definedIn}{it.inherited ? ' (상속)' : ' (이 클래스에 있음)'}</dd>
         {kind === 'property' && <>
           <dt>자료형</dt><dd className="mono">{(m as Prop).type}</dd>
-          <dt>기본값</dt><dd className="mono">{(m as Prop).defaultValue != null ? JSON.stringify((m as Prop).defaultValue) : '공식 자료에 지정 없음'}</dd>
+          <dt>기본값</dt><dd className="mono">{(m as Prop).defaultValue != null ? JSON.stringify((m as Prop).defaultValue) : '공식 자료에 안 적혀 있음'}</dd>
           {(m as Prop).group && <><dt>그룹</dt><dd>{(m as Prop).group}</dd></>}
           {(m as Prop).bindable && <><dt>데이터 바인딩</dt><dd>공식 자료에 바인딩 가능으로 표시됨</dd></>}
-          <dt>접근자</dt><dd className="mono">{(m as Prop).methods.join(', ') || '—'}</dd>
+          <dt>get/set 메서드</dt><dd className="mono">{(m as Prop).methods.join(', ') || '—'}</dd>
         </>}
         {(kind === 'aggregation' || kind === 'association') && <>
           <dt>허용 타입</dt><dd className="mono">{(m as Aggr).type}</dd>
@@ -112,7 +112,7 @@ export function MemberDescription({ kind, it, koText, onApi, known, docBase, onR
         {kind === 'event' && <dt>기본 동작 취소</dt>}
         {kind === 'event' && <dd>{(m as Evt).allowPreventDefault ? 'preventDefault() 로 취소 가능' : '불가/미표시'}</dd>}
         {kind === 'method' && <>
-          <dt>구분</dt><dd>{(m as Meth).static ? '정적(static) 메서드' : '인스턴스 메서드'}{(m as Meth).accessorOf ? ` · ${(m as Meth).accessorOf!.kind} “${(m as Meth).accessorOf!.name}” 의 자동 생성 접근자` : ''}</dd>
+          <dt>구분</dt><dd>{(m as Meth).static ? '정적(static) 메서드' : '인스턴스 메서드'}{(m as Meth).accessorOf ? ` · ${(m as Meth).accessorOf!.kind} “${(m as Meth).accessorOf!.name}”의 자동으로 생기는 get/set 메서드` : ''}</dd>
           {(m as Meth).returnValue && <><dt>반환값</dt><dd><span className="mono">{(m as Meth).returnValue!.type}</span> <Html html={(m as Meth).returnValue!.description} onApi={onApi} known={known} /></dd></>}
         </>}
         {m.since && <><dt>도입 버전(공식 since)</dt><dd>{m.since}</dd></>}
@@ -144,8 +144,8 @@ export function MemberUsage({ kind, it, doc }: { kind: MemberKind; it: Item; doc
   const xml = xmlMemberSnippet(kind, doc, m);
   return (
     <div className="stack">
-      <Code code={snippetFor(kind, doc, m)} label={kind === 'method' ? '호출 형태 (공식 메타데이터로 자동 생성 · 실행 검증 안 함)' : '사용 형태 (공식 메타데이터로 자동 생성 · 실행 검증 안 함)'} />
-      {xml && <Code code={xml} label="XML 뷰에서 쓰는 형태 (공식 메타데이터로 자동 생성 · 실행 검증 안 함)" />}
+      <Code code={snippetFor(kind, doc, m)} label={kind === 'method' ? '쓰는 모양: 호출 (공식 정보로 자동으로 만듦 · 실행해 확인하지 않음)' : '쓰는 모양 (공식 정보로 자동으로 만듦 · 실행해 확인하지 않음)'} />
+      {xml && <Code code={xml} label="XML 뷰에서 쓰는 모양 (공식 정보로 자동으로 만듦 · 실행해 확인하지 않음)" />}
       <OfficialExamples examples={m.examples} />
     </div>
   );
@@ -154,7 +154,7 @@ export function MemberUsage({ kind, it, doc }: { kind: MemberKind; it: Item; doc
 function MemberBody({ kind, it, doc, koText, onApi, known, g, minor, onVersion, docBase, onRef, onOpenPage }: { kind: MemberKind; it: Item; doc: ApiDoc; koText?: string; onOpenPage: () => void } & Shared) {
   return (
     <div className="member-body">
-      <p className="row"><button className="btn small primary" onClick={onOpenPage}>이 항목 상세 페이지 열기 →</button> <span className="muted small">설명·사용법·버전·쓸 수 있는 클래스를 탭으로 봅니다</span> <a className="btn small" href={officialMemberUrl(docBase, it.definedIn, kind, it.m.name)} target="_blank" rel="noreferrer noopener">공식 설명 전체 ↗</a></p>
+      <p className="row"><button className="btn small primary" onClick={onOpenPage}>자세히 보기 →</button> <span className="muted small">설명·사용법·버전·쓸 수 있는 클래스를 탭으로 봅니다</span> <a className="btn small" href={officialMemberUrl(docBase, it.definedIn, kind, it.m.name)} target="_blank" rel="noreferrer noopener">공식 설명 전체 ↗</a></p>
       <MemberDescription kind={kind} it={it} koText={koText} onApi={onApi} known={known} docBase={docBase} onRef={onRef} />
       <MemberLifeView symbol={it.definedIn} memberKey={memberKey(kind, it.m.name)} since={it.m.since} g={g} minor={minor} onVersion={onVersion} />
       <MemberUsage kind={kind} it={it} doc={doc} />
@@ -165,7 +165,7 @@ function MemberBody({ kind, it, doc, koText, onApi, known, g, minor, onVersion, 
 function ParamTable({ title, params, onApi, known }: { title: string; params: { name: string; type?: string; optional?: boolean; description?: string }[]; onApi: (n: string) => void; known: Set<string> }) {
   return (
     <div className="tbl-wrap"><h5>{title}</h5>
-      <table className="tbl"><thead><tr><th>이름</th><th>자료형</th><th>필수</th><th>설명 (공식 영문)</th></tr></thead>
+      <table className="tbl"><thead><tr><th>이름</th><th>자료형</th><th>필수</th><th>설명 (공식 영어)</th></tr></thead>
         <tbody>{params.map((q) => <tr key={q.name}><td className="mono">{q.name}</td><td className="mono">{q.type ?? '—'}</td><td>{q.optional ? '선택' : '필수'}</td><td><Html html={q.description ?? ''} onApi={onApi} known={known} /></td></tr>)}</tbody></table>
     </div>
   );

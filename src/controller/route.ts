@@ -16,7 +16,11 @@ export function useRoute(): [Route, (patch: Partial<Route>, push?: boolean) => v
     setRoute((prev) => {
       const next = { ...prev, ...patch };
       const url = serialize(next);
-      if (url !== (location.hash || '#')) (push ? history.pushState : history.replaceState).call(history, null, '', url);
+      if (url !== (location.hash || '#')) {
+        // 방문 기록에 직전 주소를 남겨 “뒤로: 이전 개념”을 보여 준다. 같은 칸을 고쳐 쓸 때는 남긴 값을 유지한다.
+        if (push) history.pushState({ from: location.hash }, '', url);
+        else history.replaceState(history.state, '', url);
+      }
       return next;
     });
   }, []);

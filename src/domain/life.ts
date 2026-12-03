@@ -39,7 +39,7 @@ export function describeLife(row: string, ctx: LifeContext): LifeNone | LifeInfo
   const newer = firstPresent > 0 ? cells[firstPresent - 1] : null;
 
   let intro: string, introExact = false;
-  if (!older) intro = `≤ ${oldest.version.replace(/\.\d+$/, '')} — 받아 둔 가장 오래된 버전부터 있어, 그 이전 도입 여부는 확인할 수 없음`;
+  if (!older) intro = `≤ ${oldest.version.replace(/\.\d+$/, '')} — 앱에 담긴 가장 오래된 버전부터 있어, 언제 생겼는지는 알 수 없음`;
   else if (adjacent(older.m, oldest.m)) { intro = `${oldest.m} 에서 도입된 것으로 확인`; introExact = true; }
   else intro = `${older.m}(없음)과 ${oldest.m}(있음) 사이에 도입 — 그 사이 마이너 버전은 서버에 없어 정확한 시점은 알 수 없음`;
 
@@ -50,7 +50,7 @@ export function describeLife(row: string, ctx: LifeContext): LifeNone | LifeInfo
   if (cells.some((c) => c.st === '2')) {
     const depIdx = cells.length - 1 - [...cells].reverse().findIndex((c) => c.st === '2'); // 가장 과거의 deprecated 칸
     const d = cells[depIdx], before = cells[depIdx + 1];
-    dep = !before || before.st === '2' ? `${d.m} 이(가) 받아 둔 버전 중 처음 deprecated 로 표시됨` : adjacent(before.m, d.m) ? `${d.m} 에서 deprecated 로 표시되기 시작` : `${before.m} 과 ${d.m} 사이에 deprecated 표시 시작`;
+    dep = !before || before.st === '2' ? `앱에 담긴 버전에서는 ${d.m}부터 deprecated 표시가 보임` : adjacent(before.m, d.m) ? `${d.m} 에서 deprecated 로 표시되기 시작` : `${before.m} 과 ${d.m} 사이에 deprecated 표시 시작`;
   }
   return { none: false, cells, oldest, newest, intro, introExact, removed, dep, presentCount: cells.filter((c) => c.st !== '0').length };
 }

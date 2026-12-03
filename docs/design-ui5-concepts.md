@@ -62,7 +62,7 @@ A4의 자료 모양: 항목에 `text`(설명, 링크는 `[[id|글자]]`)를 두�
 ```json
 {
   "title": "UI5 개념",
-  "provenance": { "generator": "AI", "review": "draft", "executed": false, "note": "AI 초안·미검토", "checkedAt": "YYYY-MM-DD" },
+  "provenance": { "generator": "AI", "review": "draft", "executed": false, "note": "AI 초안 · 사람이 검토하지 않음", "checkedAt": "YYYY-MM-DD" },
   "groups": ["구조", "데이터", "화면", "문제 해결"],
   "entries": [{
     "id": "binding",
@@ -116,9 +116,26 @@ A4의 자료 모양: 항목에 `text`(설명, 링크는 `[[id|글자]]`)를 두�
 - [x] 목업 3개와 캡처
 - [x] 주인 의견 반영: A 개선판(관계 지도, 이어지는 것)과 문구 검토표
 - [x] 주인 의견 반영: A3 겹치지 않는 지도, A4 백링크
-- [ ] **주인: A3·A4 선택(추천 A4)과 문구 추천안 승인**
-- [ ] 문구 적용과 시험 수정([ui-copy-review.md](ui-copy-review.md))
-- [ ] 코드: `types.ts`, `data.ts`(loadConcepts), `routeState.ts`(`concept`, `cp`), `ModeTabs.tsx`, `shell/Concepts.tsx`, `App.tsx`
-- [ ] `check-ui5-concepts.mjs`, `build-data.mjs` 복사
-- [ ] 내용 12항목 작성(AI 초안)과 주인 확인
-- [ ] 단위 테스트(주소, 자료 모양), E2E(검색, 상세, API 왕복, 390px), 문서 갱신
+- [x] 주인: A4 백링크 선택, 문구 추천안 전체 승인(2026-12-03)
+- [x] 문구 적용과 시험 수정([ui-copy-review.md](ui-copy-review.md))
+- [x] 코드: `types.ts`, `data.ts`(loadConcepts), `routeState.ts`(`concept`, `cp`), `route.ts`, `ModeTabs.tsx`, `domain/concepts.ts`, `shell/Concepts.tsx`, `App.tsx`
+- [x] `check-ui5-concepts.mjs`, `build-data.mjs` 점검·복사
+- [x] 내용 12항목 작성(AI 초안), 읽기 전용 보조 에이전트 1개의 사실 검토 반영
+- [x] 단위 테스트, E2E(검색, 상세, 백링크, 뒤로 가기, API 왕복, 겹침, 390px), 문서 갱신
+- [ ] **주인: 내용 12항목 읽고 확인**(아직 사람이 검토하지 않음)
+
+## 6. 구현 결과 (2026-12-03)
+
+| 항목 | 결과 |
+| --- | --- |
+| 자료 | `data/ui5/concepts.json`: 12항목, 링크 16개. 목업의 `map` 칸은 쓰지 않아 빼고 `layer`, `text`, `start`, `docVersion`, `docBase`를 둠 |
+| 겹침 | 실제 앱에서 1280·1000·901·390·360px, 12항목, 상자마다 올린 상태: 선-상자 겹침·선끼리 교차·글자 잘림 0건 (`scripts/e2e.mjs`) |
+| 사실 검토 | 보조 에이전트가 1.154 공식 자료와 문서로 대조. 어긋난 문서 링크 4곳과 설명·예제 5곳을 고침. 예제는 실행하지 않음 |
+
+A4 목업과 다르게 한 것:
+
+- 상세에 **공식 문서** 절을 더했다. 설계의 `links`를 화면에서 열 수 있어야 해서다.
+- 화면 틀(머리글, 탭, 두 칸, 900px 아래 한 칸)은 목업이 아니라 **지금 앱의 틀**을 그대로 썼다. 그래서 휴대폰 전환 폭이 760px이 아니라 900px이다.
+- 목업의 알림창 대신 "함께 보는 API"를 누르면 **실제 API 상세**가 열리고 "← 개념으로"로 돌아온다.
+- 개념 목록은 묶음 제목 없이 한 줄 목록이고 묶음은 위의 칩으로 거른다.
+- 설명 문장의 조사는 문구 원칙에 맞춰 붙여 썼다.

@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { HybridSection, MemberRecSection, RecSection } from './Ask';
+import { parse } from './controller/routeState';
 import { productOf, switchAbapZone, switchProduct, useRoute, type Product, type Route, type Ui5Mode } from './controller/route';
 import { useSearchController } from './controller/useSearchController';
 import { loadGlobal, loadVersion, type Global, type VersionData } from './data';
 import { Detail } from './detail/Detail';
 import { Browse } from './shell/Browse';
+import { ConceptDetail, ConceptList, useConcepts } from './shell/Concepts';
 import { Guide, GuidePage } from './shell/Guide';
 import { Landing } from './shell/Landing';
 import { ModeTabs } from './shell/ModeTabs';
@@ -48,20 +50,20 @@ export function App() {
   const err = gErr ?? vErr;
   if (err) return (
     <div className="center-state" role="alert">
-      <h1>공식 자료 인덱스를 불러오지 못했습니다</h1>
+      <h1>공식 자료 목록을 불러오지 못했습니다</h1>
       <p>{err}</p>
-      <p className="muted">가짜 데이터로 대신 보여 주지 않습니다. <code>npm run fetch:api && npm run build:data</code> 로 데이터를 생성했는지 확인하세요.</p>
+      <p className="muted">가짜 내용으로 대신 채우지 않습니다. 직접 실행 중이라면 <code>npm run fetch:api && npm run build:data</code>로 자료를 먼저 만드세요.</p>
       <button className="btn" onClick={() => setAttempt((a) => a + 1)}>다시 시도</button>
     </div>
   );
-  if (!g || !vd) return <div className="center-state" role="status"><div className="spinner" />{g ? `UI5 ${minor} 인덱스를 불러오는 중…` : '버전 목록을 불러오는 중…'}</div>;
+  if (!g || !vd) return <div className="center-state" role="status"><div className="spinner" />{g ? `UI5 ${minor} 자료를 불러오는 중…` : '버전 목록을 불러오는 중…'}</div>;
 
   return <Shell key={minor} g={g} vd={vd} route={route} setRoute={setRoute} onVersion={(m) => { lsSet(m); setRoute({ v: m }); }} />;
 }
 
 const PLACEHOLDER = {
-  name: '클래스·메서드 이름 (예: Table, setText, Button#setText)   ( / 로 이동 )',
-  feature: '하고 싶은 일 (예: 댓글을 다는 기능, 날짜를 고르기)   ( / 로 이동 )',
+  name: '클래스·메서드 이름 (예: Table, setText, Button#setText) · / 키로 검색창 이동',
+  feature: '하고 싶은 일 (예: 댓글 달기, 날짜 고르기) · / 키로 검색창 이동',
 };
 
 /** 화면 조립: 상태와 동작은 컨트롤러 훅이 갖고, 여기서는 모드별 배치와 그리기만 한다. */
@@ -77,6 +79,31 @@ function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionDa
   const abap = useAbap(mode === 'abap' || (mode === 'name' && !!q));
   const tcodes = useTcodes(mode === 'abap');
   const compares = useCompare(mode === 'abap');
+  const concepts = useConcepts(mode === 'concept');
+  // 알 수 없는 개념 id(직접 고친 주소)는 목록만 보인다. 자료를 받기 전에는 맞는 것으로 둔다.
+  const cpEntry = concepts.doc?.entries.find((e) => e.id === route.cp);
+  const cpOpen = mode === 'concept' && !!route.cp && (!concepts.doc || !!cpEntry);
+  // 방문 기록의 직전 주소가 개념이면 “뒤로: 그 개념”을 보여 주고, 개념에서 연 API 라면 닫을 때 기록을 되돌린다.
+  const fromHash = (history.state as { from?: string } | null)?.from;
+  const prev = fromHash ? parse(fromHash) : null;
+  const fromEntry = mode === 'concept' && prev?.m === 'concept' && !prev.api && prev.cp !== route.cp ? concepts.doc?.entries.find((e) => e.id === prev.cp) ?? null : null;
+  const closeApi = () => {
+    if (mode === 'concept' && prev?.m === 'concept' && !prev.api && prev.cp === route.cp) history.back();
+    else setRoute({ api: null, mem: '', mq: '', tab: 'overview' }, true);
+  };
+  const detailRef = useRef<HTMLElement>(null);
+  const openConcept = (cp: string) => {
+    // 지금 칸의 스크롤 위치를 방문 기록에 남겨 뒤로 갔을 때 보던 곳으로 돌아온다.
+    history.replaceState({ ...history.state, y: detailRef.current?.scrollTop ?? 0 }, '');
+    setRoute({ cp, api: null, mem: '', mq: '', tab: 'overview' }, true);
+  };
+  const openConceptApi = (name: string) => {
+    history.replaceState({ ...history.state, y: detailRef.current?.scrollTop ?? 0 }, '');
+    c.select(name);
+  };
+  useLayoutEffect(() => {
+    if (mode === 'concept' && concepts.doc && detailRef.current) detailRef.current.scrollTop = (history.state as { y?: number } | null)?.y ?? 0;
+  }, [mode, route.cp, route.api, concepts.doc]);
   const abapHits = mode === 'name' && q && abap.doc ? abapNameHits(abap.doc.entries, q) : [];
   // 상위 구분(UI5 | ABAP). 주소의 모드에서 계산하고, UI5 로 돌아올 때를 위해 직전 UI5 모드를 기억한다.
   const product = productOf(mode);
@@ -88,28 +115,28 @@ function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionDa
   const tcodeGroups = useMemo(() => tcodeGroupCounts(tcodes.doc), [tcodes.doc]);
   const zoneGroups = zone === 'tcode' ? tcodeGroups : zone === 'compare' ? [] : abapGroups; // 헷갈리는 짝은 그룹 칩이 없다
   const abapGroup = zoneGroups.some(([name]) => name === route.ag) ? route.ag : ''; // 알 수 없는 그룹 이름(직접 고친 주소)은 전체로
-  const hasDetail = !!route.api || (mode === 'guide' && !!route.tp) || (mode === 'abap' && !!route.ab);
+  const hasDetail = !!route.api || cpOpen || (mode === 'guide' && !!route.tp) || (mode === 'abap' && !!route.ab);
   const landing = <Landing vd={vd} g={g} mode={mode} onQuick={c.quick} onMode={c.setMode} onLib={(lib) => setRoute({ m: 'browse', lib, api: null }, true)} onPick={c.select} />;
 
   const status = (() => {
     if (pending) return '검색 중…';
     if (!q) return '';
     if (mode === 'name') return `UI5 ${meta.minor} · 클래스 ${c.results.length}개 · 메서드·속성·이벤트 ${c.allGroups.length}개`;
-    if (mode === 'feature') return recReady || memberRecReady || hybridReady ? '하고 싶은 일을 공식 이름·설명과 비교해 골랐습니다' : '';
+    if (mode === 'feature') return recReady || memberRecReady || hybridReady ? '적은 말을 공식 이름·설명과 비교해 골랐습니다' : '';
     return '';
   })();
 
   return (
-    <div className={`app ${hasDetail ? 'has-detail' : ''}`} data-product={product}>
+    <div className={`app ${hasDetail ? 'has-detail' : ''}`} data-product={product} data-mode={mode}>
       <header className="top">
-        <div className="brand"><span className="logo">ERP Lens</span><span className="tag">한국어 UI5 API 탐색 · ABAP 기본</span></div>
+        <div className="brand"><span className="logo">ERP Lens</span><span className="tag">UI5 API와 ABAP 기초를 한국어로</span></div>
         <ThemeToggle />
       </header>
-      <ProductTabs product={product} onProduct={onProduct} abapCount={abap.doc?.entries.length} tcodeCount={tcodes.doc?.entries.length} />
+      <ProductTabs product={product} onProduct={onProduct} />
       <section className="ctx" id="ctx" role="tabpanel" aria-labelledby={`ptab-${product}`}>
         {product === 'ui5' ? (
           <>
-            {/* 버전은 UI5 에만 있다. ABAP 에는 UI5 버전이 없어서 아래 ABAP 맥락 바에서는 보이지 않는다. */}
+            {/* 버전은 UI5 에만 있다. ABAP에는 UI5 버전이 없어서 아래 ABAP 맥락 바에서는 보이지 않는다. */}
             <div className="ctx-row">
               <div className="ver-pick">
                 <label htmlFor="ver">UI5 버전</label>
@@ -121,14 +148,14 @@ function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionDa
               </div>
               <button className="scope-chip" onClick={() => setShowScope((s) => !s)} aria-expanded={showScope}>
                 UI5 <b>{meta.version}</b>{verInfo?.lts ? ' LTS' : ''}<span className="chip-extra"> · 검색 {meta.counts.searchable.toLocaleString()}개 · 한국어 상세 <b>{meta.counts.detailedKo}</b>개</span>
-                {meta.dataKind === 'demo' ? <span className="badge b-warn">데모 데이터</span> : <span className="badge b-off">공식 api.json</span>}
+                {meta.dataKind === 'demo' ? <span className="badge b-warn">연습용 가짜 데이터</span> : <span className="badge b-off">공식 api.json</span>}
               </button>
             </div>
             <ModeTabs mode={mode} onMode={c.setMode} docBase={meta.docBase} />
           </>
         ) : (
           <>
-            <div className="ctx-row"><span className="ctx-note">버전 구분 없음 · 기본 문법</span></div>
+            <div className="ctx-row"><span className="ctx-note">ABAP 내용은 버전을 나누지 않습니다</span></div>
             <AbapZones zone={zone} onZone={(z) => setRoute(switchAbapZone(z === 'tcode' ? 'tcode' : z === 'compare' ? 'compare' : ''), true)} syntaxCount={abap.doc?.entries.length} tcodeCount={tcodes.doc?.entries.length} compareCount={compares.doc?.entries.length} />
             <AbapGroups groups={zoneGroups} total={zone === 'tcode' ? tcodes.doc?.entries.length ?? 0 : abap.doc?.entries.length ?? 0} active={abapGroup} onPick={(ag) => setRoute({ ag, ab: '' })} />
           </>
@@ -137,7 +164,7 @@ function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionDa
       {product === 'ui5' && showScope && <Scope g={g} vd={vd} onVersion={(m) => { onVersion(m); setShowScope(false); }} onPick={(n) => { c.select(n); setShowScope(false); }} />}
 
       <div className="panes">
-        <section className="pane list-pane" aria-label="검색과 후보 목록" role="tabpanel" aria-labelledby={mode === 'abap' ? 'ptab-abap' : `mode-${mode}`}>
+        <section className="pane list-pane" aria-label="검색과 결과 목록" role="tabpanel" aria-labelledby={mode === 'abap' ? 'ptab-abap' : `mode-${mode}`}>
           {c.typed && (
             <div className="search-box">
               <label htmlFor="q" className="sr-only">{mode === 'name' ? '클래스·메서드 이름 검색' : '하고 싶은 일 검색'}</label>
@@ -156,7 +183,7 @@ function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionDa
               {!q && !pending && <div className="only-narrow">{landing}</div>}
 
               {abapHits.length > 0 && !pending && (
-                <div className="notice"><b>ABAP 기본</b> 에도 있습니다: {abapHits.map((e) => <button key={e.id} className="chip" onClick={() => setRoute({ ...switchProduct('abap', lastUi5.current), ab: e.id, ag: '' }, true)}>{e.term}</button>)}</div>
+                <div className="notice"><b>ABAP 기본</b>에도 있습니다: {abapHits.map((e) => <button key={e.id} className="chip" onClick={() => setRoute({ ...switchProduct('abap', lastUi5.current), ab: e.id, ag: '' }, true)}>{e.term}</button>)}</div>
               )}
 
               {mode === 'name' && q && !pending && (
@@ -171,11 +198,11 @@ function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionDa
 
               {mode === 'feature' && q && !pending && (
                 <>
-                  {(rec.loading || c.memberLoading) && !c.recFailed && <p className="muted pad" role="status">기능 설명으로 해석하는 중…</p>}
+                  {(rec.loading || c.memberLoading) && !c.recFailed && <p className="muted pad" role="status">어울리는 API를 고르는 중…</p>}
                   {c.recFailed && (
                     <div className="notice warn" role="alert">
-                      <b>추천용 자료를 불러오지 못했습니다.</b> “추천 결과 없음”이 아니라 자료 조회 실패입니다(네트워크 또는 데이터 파일 문제). 이름·메서드 검색은 계속 쓸 수 있습니다.
-                      <div className="row"><button className="btn small" onClick={c.retryLoad}>다시 시도</button> <button className="btn small" onClick={() => c.quick(q, 'name')}>이름으로 검색</button></div>
+                      <b>추천용 자료를 불러오지 못했습니다.</b> 결과가 없는 것이 아니라 불러오기에 실패한 것입니다(네트워크 또는 자료 파일 문제). 이름으로 찾기는 계속 쓸 수 있습니다.
+                      <div className="row"><button className="btn small" onClick={c.retryLoad}>다시 시도</button> <button className="btn small" onClick={() => c.quick(q, 'name')}>이름으로 찾기</button></div>
                     </div>
                   )}
                   {c.hybrid && <HybridSection res={c.hybrid} onPick={c.select} onOpen={c.openMember} />}
@@ -183,10 +210,10 @@ function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionDa
                   {memberRecReady && <MemberRecSection res={c.memberRec!} onOpen={c.openMember} />}
                   {!rec.loading && !c.memberLoading && !c.recFailed && !recReady && !memberRecReady && !hybridReady && (
                     <div className="empty" role="status">
-                      <b>“{q}”</b> 을(를) 기능 설명으로 해석하지 못했거나, UI5 {meta.minor} 공식 자료에서 겹치는 API 를 찾지 못했습니다.
-                      <p className="muted">존재하지 않는 API 를 만들어 보여 주지 않습니다. 영어 키워드(예: <code>date picker</code>)로 다시 적거나, 이름을 안다면 <b>이름·메서드 검색</b> 모드를 쓰세요. 다른 버전에서는 있을 수 있습니다.</p>
+                      <b>“{q}”</b>에 어울리는 API를 찾지 못했습니다. UI5 {meta.minor} 공식 자료에 겹치는 낱말이 없었습니다.
+                      <p className="muted">존재하지 않는 API를 만들어 보여 주지 않습니다. 영어 낱말(예: <code>date picker</code>)로 다시 적거나, 이름을 안다면 <b>이름으로 찾기</b>를 쓰세요. 다른 버전에는 있을 수 있습니다.</p>
                       <div className="chips">{FEATURE_QUICK.slice(0, 4).map((x) => <button key={x} className="chip" onClick={() => c.quick(x, 'feature')}>{x}</button>)}</div>
-                      <button className="btn" onClick={() => c.quick(q, 'name')}>“{q}” 를 이름으로 검색</button>
+                      <button className="btn" onClick={() => c.quick(q, 'name')}>“{q}” 이름으로 찾기</button>
                     </div>
                   )}
                 </>
@@ -200,16 +227,19 @@ function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionDa
             : zone === 'compare'
             ? <CompareList res={compares} ab={route.ab} onPick={(ab) => setRoute({ ab }, true)} />
             : <AbapList res={abap} ab={route.ab} group={abapGroup} onPick={(ab) => setRoute({ ab }, true)} />}</div>}
+          {mode === 'concept' && <div className="cands"><ConceptList res={concepts} cp={route.cp} onPick={openConcept} /></div>}
           {mode === 'guide' && <div className="cands"><Guide minor={meta.minor} hasTopics={!!meta.counts.topics} tp={route.tp} onTopic={(tp) => setRoute({ tp, api: null }, true)} /></div>}
         </section>
 
-        <section className="pane detail-pane" aria-label="상세">
+        <section className="pane detail-pane" aria-label="상세" ref={detailRef}>
           {route.api ? (
             <Detail
               key={`${meta.minor}/${route.api}`} name={route.api} g={g} vd={vd} known={c.known} route={route} setRoute={setRoute} siblings={c.siblings}
-              onBack={() => setRoute({ api: null, mem: '', mq: '', tab: 'overview' }, true)}
+              onBack={closeApi} backLabel={mode === 'concept' && route.cp ? '← 개념으로' : undefined}
               onApi={c.select} onVersion={onVersion}
             />
+          ) : mode === 'concept' ? (
+            <ConceptDetail res={concepts} cp={route.cp} vd={vd} known={c.known} from={fromEntry} onPick={openConcept} onList={() => setRoute({ cp: '' }, true)} onBack={() => history.back()} onApi={openConceptApi} />
           ) : mode === 'abap' ? (
             <div className="detail-empty guide-wrap">{zone === 'tcode'
               ? <TcodeDetail res={tcodes} ab={route.ab} syntax={abap.doc} onBack={() => setRoute({ ab: '' }, true)} onTcode={(ab) => setRoute({ ab }, true)} onConcept={(ab) => setRoute({ az: '', ab, ag: '' }, true)} />

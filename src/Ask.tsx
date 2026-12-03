@@ -25,17 +25,17 @@ export function RecSection({ res, version, index, selected, onPick }: { res: Rec
   const shown = more ? res.results : res.results.slice(0, 3);
   return (
     <section className="rec-sec" aria-label="기능 설명 기반 추천">
-      <h3 className="rec-title">이런 기능이면 이 API 를 살펴보세요 <span className="badge b-off">추천 · AI 아님</span></h3>
+      <h3 className="rec-title">이 API부터 살펴보세요 <span className="badge b-off">낱말 비교 결과 · 생성형 AI 아님</span></h3>
       <p className="muted small interp">
-        {res.used.length > 0 && <>해석: {groupUsed(res.used).join(' · ')}. </>}
-        검색에 쓴 영어 용어: <code>{[...res.terms.keys()].join(' ')}</code>
+        {res.used.length > 0 && <>내 말에서 알아본 낱말: {groupUsed(res.used).join(' · ')}. </>}
+        검색에 쓴 영어 낱말: <code>{[...res.terms.keys()].join(' ')}</code>
       </p>
       <ol className="rec-list">
         {shown.map((r, i) => <RecCard key={r.c.n} rank={i + 1} r={r} entry={byName.get(r.c.n)} selected={selected === r.c.n} onPick={() => onPick(r.c.n)} />)}
       </ol>
-      {res.results.length > 3 && <button className="btn" onClick={() => setMore((m) => !m)}>{more ? '상위 3개만 보기' : `다음 후보 ${res.results.length - 3}개 더 보기`}</button>}
+      {res.results.length > 3 && <button className="btn" onClick={() => setMore((m) => !m)}>{more ? '위 3개만 보기' : `추천 ${res.results.length - 3}개 더 보기`}</button>}
       <p className="muted small rec-note">
-        UI5 {version} 공식 이름·설명과 겹치는 정도로 고른 후보이며 정답을 보증하지 않습니다. 기본 라이브러리(sap.m, sap.f 등)를 먼저 보이고 deprecated 는 순위를 낮췄습니다.
+        UI5 {version} 공식 이름·설명과 겹치는 정도로 고른 것이라 정답이 아닐 수 있습니다. 기본 라이브러리(sap.m, sap.f 등)를 먼저 보이고 deprecated는 순위를 낮췄습니다.
         {ev && <> 자체 평가: 새 질문 {ev.fresh.n}개 중 {ev.fresh.top3}개({Math.round((ev.fresh.top3 / ev.fresh.n) * 100)}%)에서 상위 3개 안에 정답이 있었습니다 — 못 찾는 표현도 많으니 이름 검색과 함께 쓰세요.</>}
       </p>
     </section>
@@ -57,9 +57,9 @@ function RecCard({ rank, r, entry, selected, onPick }: { rank: number; r: Rec; e
           {entry && <KoBadge status={entry.ko} mt={!!entry.tk} />}
         </div>
         <p className="card-sum">
-          {entry?.kz ? entry.kz : entry?.tk ? <>{entry.tk} <span className="badge" title="AI 가 번역한 초안입니다. 첫 문장만 번역하며 미검토입니다.">자동 번역</span></> : <><span className="lang">EN 원문</span> {entry?.t || r.c.t.slice(0, 200) || '(공식 설명 없음)'}</>}
+          {entry?.kz ? entry.kz : entry?.tk ? <>{entry.tk} <span className="badge" title="AI가 번역한 초안입니다. 첫 문장만 번역했고 사람이 검토하지 않았습니다.">AI 번역</span></> : <><span className="lang">영어 원문</span> {entry?.t || r.c.t.slice(0, 200) || '(공식 설명 없음)'}</>}
         </p>
-        <p className="reasons"><b>왜 추천?</b> 질문과 겹친 공식 용어 — {where.join(' · ')}</p>
+        <p className="reasons"><b>추천한 이유:</b> 공식 자료와 겹친 낱말 — {where.join(' · ')}</p>
       </button>
     </li>
   );
@@ -75,7 +75,7 @@ export function MemberRecSection({ res, onOpen }: { res: MemberRecResult; onOpen
   const shown = more ? res.results : res.results.slice(0, 5);
   return (
     <section className="rec-sec" aria-label="추천 메서드">
-      <h3 className="rec-title">이런 메서드·이벤트를 쓰게 될 거예요 <span className="badge b-off">추천 · AI 아님</span></h3>
+      <h3 className="rec-title">함께 쓸 만한 메서드·이벤트 <span className="badge b-off">낱말 비교 결과 · 생성형 AI 아님</span></h3>
       <ol className="rec-list">
         {shown.map((x, i) => {
           const where = (['name', 'desc', 'cls'] as const).filter((k) => x.why[k].length).map((k) => `${{ name: '이름', desc: '공식 설명', cls: '클래스 이름' }[k]}: ${[...new Set(x.why[k])].join(', ')}`);
@@ -83,16 +83,16 @@ export function MemberRecSection({ res, onOpen }: { res: MemberRecResult; onOpen
             <li key={`${x.r.c}#${x.r.n}`} className="card rec">
               <button className="rec-btn" onClick={() => onOpen(x.r)} aria-label={`${x.r.c} ${x.r.n} 열기`}>
                 <div className="card-head"><span className="card-name"><span className="rank">{i + 1}</span>{x.r.n}</span><span className="badge">{KIND_LABEL[x.r.k]}</span></div>
-                <div className="badges"><span className="badge mono-badge">{x.r.c}</span>{x.classes > 1 && <span className="badge">같은 이름을 {x.classes}개 클래스가 선언</span>}{x.r.f & FLAG.accessor ? <span className="badge">자동 생성 접근자</span> : null}{x.r.f & FLAG.deprecated ? <DepBadge since={true} /> : null}</div>
-                <p className="card-sum">{x.r.a ? <span className="muted">속성 “{x.r.a}” 의 자동 생성 접근자</span> : x.r.tk ? <>{x.r.tk} <span className="badge" title="AI 가 번역한 초안입니다. 첫 문장만 번역하며 미검토입니다.">자동 번역</span></> : <><span className="lang">EN 원문</span> {x.r.t || '(공식 설명 없음)'}</>}</p>
-                <p className="reasons"><b>왜 추천?</b> 질문과 겹친 공식 용어 — {where.join(' · ')}</p>
+                <div className="badges"><span className="badge mono-badge">{x.r.c}</span>{x.classes > 1 && <span className="badge">같은 이름이 {x.classes}개 클래스에 있음</span>}{x.r.f & FLAG.accessor ? <span className="badge">자동으로 생기는 get/set 메서드</span> : null}{x.r.f & FLAG.deprecated ? <DepBadge since={true} /> : null}</div>
+                <p className="card-sum">{x.r.a ? <span className="muted">속성 “{x.r.a}”의 자동으로 생기는 get/set 메서드</span> : x.r.tk ? <>{x.r.tk} <span className="badge" title="AI가 번역한 초안입니다. 첫 문장만 번역했고 사람이 검토하지 않았습니다.">AI 번역</span></> : <><span className="lang">영어 원문</span> {x.r.t || '(공식 설명 없음)'}</>}</p>
+                <p className="reasons"><b>추천한 이유:</b> 공식 자료와 겹친 낱말 — {where.join(' · ')}</p>
               </button>
             </li>
           );
         })}
       </ol>
-      {res.results.length > 5 && <button className="btn" onClick={() => setMore((m) => !m)}>{more ? '상위 5개만 보기' : `다음 후보 ${res.results.length - 5}개 더 보기`}</button>}
-      <p className="muted small">멤버 이름·공식 설명 첫 문장·소속 클래스 이름과 질문이 겹치는 정도로 고른 후보입니다. 같은 이름은 한 줄로 묶고 대표 클래스를 보여 줍니다. 자동 생성 접근자(getX/setX)도 후보에 포함합니다.</p>
+      {res.results.length > 5 && <button className="btn" onClick={() => setMore((m) => !m)}>{more ? '상위 5개만 보기' : `추천 ${res.results.length - 5}개 더 보기`}</button>}
+      <p className="muted small">멤버 이름·공식 설명 첫 문장·소속 클래스 이름과 질문이 겹치는 정도로 고른 것입니다. 같은 이름은 한 줄로 묶고 대표 클래스를 보여 줍니다. 자동으로 생기는 get/set 메서드(getX/setX)도 결과에 포함합니다.</p>
       <div className="notice warn" role="note"><b>정확도가 낮은 실험적 기능입니다.</b>{ev ? <> 자체 평가에서 새 질문 {ev.fresh2.n}개 중 상위 3개 안에 정답이 있었던 것은 {ev.fresh2.top3}개({Math.round((ev.fresh2.top3 / ev.fresh2.n) * 100)}%)입니다(UI5 {ev.minor}). 컨트롤 추천보다 훨씬 낮으니 참고만 하고, 정확한 이름을 알면 이름·메서드 검색을 쓰세요.</> : <> 컨트롤 추천보다 정확도가 낮을 수 있으니 참고만 하고, 정확한 이름을 알면 이름·메서드 검색을 쓰세요.</>}</div>
     </section>
   );
@@ -104,8 +104,8 @@ export function HybridSection({ res, onPick, onOpen }: { res: NonNullable<Hybrid
   useEffect(() => { loadHybridEval().then(setEv).catch(() => setEv(null)); }, []);
   const pct = (a: number, b: number) => Math.round((a / b) * 100);
   return (
-    <section className="rec-sec" aria-label="가장 가능성 높은 정답">
-      <h3 className="rec-title">가장 가능성 높은 정답 <span className="badge b-off">{res.source === 'name' ? '이름 일치' : '학습한 작업표 · 생성형 AI 아님'}</span></h3>
+    <section className="rec-sec" aria-label="먼저 확인할 것">
+      <h3 className="rec-title">먼저 확인할 것 <span className="badge b-off">{res.source === 'name' ? '이름 일치' : '미리 정리한 작업 목록 · 생성형 AI 아님'}</span></h3>
       <ol className="rec-list">
         {res.picks.map((p, i) => {
           const label = p.ref.n ? `${p.ref.c.split('.').pop()}#${p.ref.n}` : p.ref.c;
@@ -115,15 +115,15 @@ export function HybridSection({ res, onPick, onOpen }: { res: NonNullable<Hybrid
               <button className="rec-btn" onClick={open} aria-label={`${p.ref.c} ${p.ref.n ?? ''} 열기`}>
                 <div className="card-head"><span className="card-name"><span className="rank">{i + 1}</span>{label}</span>{p.ref.k && <span className="badge">{KIND_LABEL[KIND_CHAR_OF[p.ref.k]]}</span>}</div>
                 <div className="badges"><span className="badge mono-badge">{p.ref.c}</span></div>
-                <p className="reasons"><b>왜 추천?</b> {p.why}</p>
+                <p className="reasons"><b>추천한 이유:</b> {p.why}</p>
               </button>
             </li>
           );
         })}
       </ol>
       <p className="muted small">
-        {res.source === 'recipe' ? '작업표에 있는 흔한 작업으로 판단했습니다. ' : ''}이 목록은 선택한 버전의 공식 자료에 실제로 있는 것만 보여 줍니다.
-        {ev && <> 별도로 만든 평가 질문(UI5 {ev.minor})에서 작업표에 있는 작업은 {ev.covered.n}개 중 {ev.covered.hit}개({pct(ev.covered.hit, ev.covered.n)}%)를 맞혔지만, 그 밖의 질문은 {ev.uncovered.n}개 중 {ev.uncovered.hit}개({pct(ev.uncovered.hit, ev.uncovered.n)}%)만 맞혔습니다. 아래 일반 추천도 함께 확인하세요.</>}
+        {res.source === 'recipe' ? '작업 목록에 있는 흔한 작업으로 판단했습니다. ' : ''}이 목록은 선택한 버전의 공식 자료에 실제로 있는 것만 보여 줍니다.
+        {ev && <> 별도로 만든 평가 질문(UI5 {ev.minor})에서 작업 목록에 있는 작업은 {ev.covered.n}개 중 {ev.covered.hit}개({pct(ev.covered.hit, ev.covered.n)}%)를 맞혔지만, 그 밖의 질문은 {ev.uncovered.n}개 중 {ev.uncovered.hit}개({pct(ev.uncovered.hit, ev.uncovered.n)}%)만 맞혔습니다. 아래 일반 추천도 함께 확인하세요.</>}
       </p>
     </section>
   );

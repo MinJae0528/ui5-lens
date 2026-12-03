@@ -2,7 +2,7 @@
 import { isCore } from './recommend.ts';
 
 export type KindChar = 'p' | 'a' | 's' | 'e' | 'm';
-export const KIND_LABEL: Record<KindChar, string> = { m: '메서드', p: '속성', e: '이벤트', a: '구성 요소', s: '참조 관계' };
+export const KIND_LABEL: Record<KindChar, string> = { m: '메서드', p: '속성', e: '이벤트', a: '구성 요소(Aggregation)', s: '연결(Association)' };
 export const KIND_NAME: Record<KindChar, 'method' | 'property' | 'event' | 'aggregation' | 'association'> = { m: 'method', p: 'property', e: 'event', a: 'aggregation', s: 'association' };
 export const KIND_CHAR_OF: Record<string, KindChar> = { method: 'm', property: 'p', event: 'e', aggregation: 'a', association: 's' };
 const KIND_ORDER: Record<KindChar, number> = { m: 0, p: 1, e: 2, a: 3, s: 4 };

@@ -14,7 +14,7 @@ function hl(text: string, q: string) {
 }
 
 const PILLS: { id: KindFilter; label: string }[] = [
-  { id: 'all', label: '전체' }, { id: 'c', label: '클래스' }, { id: 'm', label: '메서드' }, { id: 'p', label: '속성' }, { id: 'e', label: '이벤트' }, { id: 'a', label: '구성 요소·참조' },
+  { id: 'all', label: '전체' }, { id: 'c', label: '클래스' }, { id: 'm', label: '메서드' }, { id: 'p', label: '속성' }, { id: 'e', label: '이벤트' }, { id: 'a', label: '구성 요소·연결' },
 ];
 
 /** 메서드(멤버) 이름 한 묶음: 같은 이름을 선언한 클래스들을 칩으로 보여 주고, 누르면 그 클래스의 멤버 상세로 간다. */
@@ -28,18 +28,18 @@ function MemberCard({ g, i, q, active, onHover, onOpen }: { g: MemberGroup; i: n
         <span className="badge b-kind">{KIND_LABEL[g.k]}</span>
       </div>
       <div className="badges">
-        <span className="badge">{g.rows.length === 1 ? g.rows[0].c : `${g.rows.length}개 클래스가 선언`}</span>
+        <span className="badge">{g.rows.length === 1 ? g.rows[0].c : `${g.rows.length}개 클래스에 있음`}</span>
         {g.allDeprecated && <DepBadge since={true} />}
         {g.rows.some((r) => r.f & FLAG.static) && <span className="badge">static</span>}
-        {g.accessor && <span className="badge">자동 생성 접근자</span>}
+        {g.accessor && <span className="badge">자동으로 생기는 get/set 메서드</span>}
         {g.rows.some((r) => r.f & FLAG.experimental) && <span className="badge b-warn">experimental</span>}
       </div>
       <p className="card-sum">
-        {g.accessor ? <span className="muted">속성 “{g.rows[0].a}” 의 자동 생성 접근자</span> : g.sampleKo ? <>{g.sampleKo} <span className="badge" title="AI 가 번역한 초안입니다. 첫 문장만 번역하며 미검토입니다.">자동 번역</span></> : g.sample ? <><span className="lang">EN 원문</span> {g.sample}</> : <span className="muted">(공식 설명 없음)</span>}
+        {g.accessor ? <span className="muted">속성 “{g.rows[0].a}”의 자동으로 생기는 get/set 메서드</span> : g.sampleKo ? <>{g.sampleKo} <span className="badge" title="AI가 번역한 초안입니다. 첫 문장만 번역했고 사람이 검토하지 않았습니다.">AI 번역</span></> : g.sample ? <><span className="lang">영어 원문</span> {g.sample}</> : <span className="muted">(공식 설명 없음)</span>}
       </p>
       {g.rows.length > 1 && (
         <div className="decl" onClick={(e) => e.stopPropagation()}>
-          <span className="muted small">선언한 클래스(눌러서 열기):</span>
+          <span className="muted small">이 이름이 있는 클래스(누르면 열림):</span>
           {rows.map((r) => <button key={r.c} className="chip mono-chip" onClick={() => onOpen(r)}>{r.c}</button>)}
           {g.rows.length > 4 && <button className="link small" onClick={() => setAll((a) => !a)}>{all ? '접기' : `+${g.rows.length - 4}개 더`}</button>}
         </div>
@@ -67,7 +67,7 @@ export function NameResults(p: Props) {
           const n = x.id === 'all' ? total : x.id === 'c' ? classCount : x.id === 'a' ? p.kindCounts.a + p.kindCounts.s : p.kindCounts[x.id];
           return <button key={x.id} className={`pill ${p.kf === x.id ? 'on' : ''}`} aria-pressed={p.kf === x.id} onClick={() => p.setKind(x.id)}>{x.label} <b>{n}</b></button>;
         })}
-        <label className="check small"><input type="checkbox" checked={p.showAcc} onChange={(e) => p.setShowAcc(e.target.checked)} /> 자동 생성 접근자도</label>
+        <label className="check small"><input type="checkbox" checked={p.showAcc} onChange={(e) => p.setShowAcc(e.target.checked)} /> 자동으로 생기는 get/set 메서드도 보기</label>
       </div>
 
       {p.memberLoading && <p className="muted pad" role="status">메서드·속성 색인을 불러오는 중…</p>}
@@ -76,31 +76,31 @@ export function NameResults(p: Props) {
       {(p.kf === 'all' || p.kf === 'c') && p.classList.length > 0 && (
         <section aria-label="클래스 결과">
           <h3 className="sec-title">클래스·네임스페이스 ({p.classList.length})</h3>
-          <ul id="cands" role="listbox" aria-label="API 후보">
+          <ul id="cands" role="listbox" aria-label="API 검색 결과">
             {p.shownClasses.map((c, i) => <Card key={c.entry.n} c={c} i={i} q={p.q} active={i === p.active} selected={p.selected === c.entry.n} onHover={() => p.setActive(i)} onPick={() => p.select(c.entry.n)} />)}
           </ul>
-          {p.classList.length > p.shownClasses.length || p.moreClasses ? <button className="btn" onClick={() => p.setMoreClasses(!p.moreClasses)}>{p.moreClasses ? '클래스 줄이기' : `클래스 ${p.classList.length - p.shownClasses.length}개 더 보기`}</button> : null}
+          {p.classList.length > p.shownClasses.length || p.moreClasses ? <button className="btn" onClick={() => p.setMoreClasses(!p.moreClasses)}>{p.moreClasses ? '클래스 접기' : `클래스 ${p.classList.length - p.shownClasses.length}개 더 보기`}</button> : null}
         </section>
       )}
 
       {p.kf !== 'c' && p.groups.length > 0 && (
         <section aria-label="메서드·속성·이벤트 결과">
           <h3 className="sec-title">메서드·속성·이벤트 ({p.groups.length}) <small className="muted">— 같은 이름은 한 묶음</small></h3>
-          <ul role="listbox" aria-label="멤버 후보" className="member-results">
+          <ul role="listbox" aria-label="멤버 검색 결과" className="member-results">
             {p.shownGroups.map((g, j) => {
               const i = p.shownClasses.length + j;
               return <MemberCard key={g.key} g={g} i={i} q={p.q} active={i === p.active} onHover={() => p.setActive(i)} onOpen={p.openMember} />;
             })}
           </ul>
-          {p.groups.length > p.shownGroups.length || p.moreMembers ? <button className="btn" onClick={() => p.setMoreMembers(!p.moreMembers)}>{p.moreMembers ? '멤버 줄이기' : `멤버 ${p.groups.length - p.shownGroups.length}개 더 보기`}</button> : null}
+          {p.groups.length > p.shownGroups.length || p.moreMembers ? <button className="btn" onClick={() => p.setMoreMembers(!p.moreMembers)}>{p.moreMembers ? '멤버 접기' : `멤버 ${p.groups.length - p.shownGroups.length}개 더 보기`}</button> : null}
         </section>
       )}
 
       {!p.memberLoading && p.items.length === 0 && (
         <div className="empty" role="status">
-          <b>“{p.q}”</b> 와 이름이 일치하는 클래스나 메서드가 UI5 지원 범위 안에 없습니다.
-          <p className="muted">존재하지 않는 API 를 만들어 보여 주지 않습니다. 메서드 이름을 정확히 모르면 <b>“기능으로 추천”</b> 모드에서 하고 싶은 일을 적어 보세요. 클래스를 지정하려면 <code>Button#setText</code> 처럼 적습니다.</p>
-          <button className="btn primary" onClick={p.toFeature}>“{p.q}” 를 기능으로 추천 받기</button>
+          <b>“{p.q}”</b>와 이름이 일치하는 클래스나 메서드는 이 앱에 담긴 UI5 자료에는 없습니다.
+          <p className="muted">존재하지 않는 API를 만들어 보여 주지 않습니다. 메서드 이름을 정확히 모르면 <b>“하고 싶은 일로 찾기”</b>에서 하고 싶은 일을 적어 보세요. 클래스를 지정하려면 <code>Button#setText</code>처럼 적습니다.</p>
+          <button className="btn primary" onClick={p.toFeature}>“{p.q}” 하고 싶은 일로 찾기</button>
         </div>
       )}
     </>

@@ -28,7 +28,7 @@ export function Browse({ index, lib, selected, onLib, onPick }: { index: IndexEn
       <div className="browse">
         <div className="search-box">
           <label htmlFor="libq" className="sr-only">라이브러리 찾기</label>
-          <input id="libq" type="search" placeholder="라이브러리 이름으로 거르기 (예: sap.m)" value={libFilter} onChange={(e) => setLibFilter(e.target.value)} autoComplete="off" spellCheck={false} />
+          <input id="libq" type="search" placeholder="라이브러리 이름 검색 (예: sap.m)" value={libFilter} onChange={(e) => setLibFilter(e.target.value)} autoComplete="off" spellCheck={false} />
           <div className="search-status">라이브러리 {libs.length}개 · 눌러서 안의 클래스를 봅니다. 기본 라이브러리(sap.m, sap.f, sap.ui.core …)가 앞에 있습니다.</div>
         </div>
         <ul className="lib-list" aria-label="라이브러리 목록">
@@ -52,8 +52,8 @@ export function Browse({ index, lib, selected, onLib, onPick }: { index: IndexEn
       <div className="search-box">
         <button className="btn small" onClick={() => onLib('')}>← 라이브러리 목록</button>
         <h3 className="lib-title mono">{lib}</h3>
-        <label htmlFor="clsq" className="sr-only">{lib} 안에서 이름으로 거르기</label>
-        <input id="clsq" type="search" placeholder={`${lib} 안에서 이름으로 거르기`} value={filter} onChange={(e) => { setFilter(e.target.value); setLimit(150); }} autoComplete="off" spellCheck={false} />
+        <label htmlFor="clsq" className="sr-only">{lib} 안에서 이름 검색</label>
+        <input id="clsq" type="search" placeholder={`${lib} 안에서 이름 검색`} value={filter} onChange={(e) => { setFilter(e.target.value); setLimit(150); }} autoComplete="off" spellCheck={false} />
         <div className="pills" role="group" aria-label="종류">
           {KIND_PILLS.map((x) => <button key={x.id} className={`pill ${pill === x.id ? 'on' : ''}`} aria-pressed={pill === x.id} onClick={() => { setPill(x.id); setLimit(150); }}>{x.label}</button>)}
         </div>
