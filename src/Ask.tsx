@@ -57,7 +57,7 @@ function RecCard({ rank, r, entry, selected, onPick }: { rank: number; r: Rec; e
           {entry && <KoBadge status={entry.ko} mt={!!entry.tk} />}
         </div>
         <p className="card-sum">
-          {entry?.kz ? entry.kz : entry?.tk ? <>{entry.tk} <span className="badge" title="AI가 번역한 초안입니다. 첫 문장만 번역했고 사람이 검토하지 않았습니다.">AI 번역</span></> : <><span className="lang">영어 원문</span> {entry?.t || r.c.t.slice(0, 200) || '(공식 설명 없음)'}</>}
+          {entry?.kz ? entry.kz : entry?.tk ? <>{entry.tk} <span className="badge" title="AI 번역 · 첫 문장만. 전체는 영어 원문">AI 번역</span></> : <><span className="lang">영어 원문</span> {entry?.t || r.c.t.slice(0, 200) || '(공식 설명 없음)'}</>}
         </p>
         <p className="reasons"><b>추천한 이유:</b> 공식 자료와 겹친 낱말 — {where.join(' · ')}</p>
       </button>
@@ -84,7 +84,7 @@ export function MemberRecSection({ res, onOpen }: { res: MemberRecResult; onOpen
               <button className="rec-btn" onClick={() => onOpen(x.r)} aria-label={`${x.r.c} ${x.r.n} 열기`}>
                 <div className="card-head"><span className="card-name"><span className="rank">{i + 1}</span>{x.r.n}</span><span className="badge">{KIND_LABEL[x.r.k]}</span></div>
                 <div className="badges"><span className="badge mono-badge">{x.r.c}</span>{x.classes > 1 && <span className="badge">같은 이름이 {x.classes}개 클래스에 있음</span>}{x.r.f & FLAG.accessor ? <span className="badge">자동으로 생기는 get/set 메서드</span> : null}{x.r.f & FLAG.deprecated ? <DepBadge since={true} /> : null}</div>
-                <p className="card-sum">{x.r.a ? <span className="muted">속성 “{x.r.a}”의 자동으로 생기는 get/set 메서드</span> : x.r.tk ? <>{x.r.tk} <span className="badge" title="AI가 번역한 초안입니다. 첫 문장만 번역했고 사람이 검토하지 않았습니다.">AI 번역</span></> : <><span className="lang">영어 원문</span> {x.r.t || '(공식 설명 없음)'}</>}</p>
+                <p className="card-sum">{x.r.a ? <span className="muted">속성 “{x.r.a}”의 자동으로 생기는 get/set 메서드</span> : x.r.tk ? <>{x.r.tk} <span className="badge" title="AI 번역 · 첫 문장만. 전체는 영어 원문">AI 번역</span></> : <><span className="lang">영어 원문</span> {x.r.t || '(공식 설명 없음)'}</>}</p>
                 <p className="reasons"><b>추천한 이유:</b> 공식 자료와 겹친 낱말 — {where.join(' · ')}</p>
               </button>
             </li>

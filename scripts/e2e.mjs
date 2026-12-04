@@ -143,8 +143,19 @@ await shot(page, '07-versions');
 await type(page, 'sap.m.Bar');
 await page.click('#cands .card >> nth=0');
 await page.waitForFunction(() => document.querySelector('.api-name')?.textContent === 'sap.m.Bar');
-// 상세 한국어가 없는 API 는 첫 문장 자동 번역(있으면)과 영문 원문을 함께 보여 준다. 번역도 없으면 "준비되지 않았습니다" 안내.
-check('상세 한국어 없는 API: 간단 번역 안내(AI 초안·첫 문장만) + 영문 원문 제공', (await page.textContent('.tab-body')).includes('AI 번역(첫 문장만) · 사람이 검토하지 않음') && (await page.textContent('.tab-body')).includes('영어 원문'));
+// 상세 한국어가 없는 API 는 첫 문장 AI 번역(있으면)과 영어 원문을 함께 보여 준다. 번역도 없으면 "준비되지 않았습니다" 안내.
+// 번역 표시는 “AI 번역”만 쓰고(사람 검토 문구 없음), 첫 문장만이라는 안내는 안내문·툴팁에 둔다.
+{
+  const note = await page.textContent('.tab-body .notice');
+  check('번역만 있는 API: 안내문에 “AI 번역 · 첫 문장만”과 영어 원문, 사람 검토 문구 없음', note.includes('AI 번역 · 첫 문장만') && note.includes('영어 원문') && !note.includes('검토'), note);
+  const badge = await page.$eval('.detail-head .badges .b-draft', (e) => ({ t: e.textContent, title: e.title }));
+  check('번역 배지: 글자는 “AI 번역”뿐, 툴팁에 첫 문장만·영어 원문', badge.t === 'AI 번역' && badge.title === 'AI 번역 · 첫 문장만. 전체는 영어 원문', JSON.stringify(badge));
+  await page.click('.detail .tabs [role=tab]:has-text("메서드")');
+  await page.waitForSelector('.m-sum .badge');
+  const small = await page.$$eval('.m-sum .badge', (e) => [...new Set(e.map((x) => `${x.textContent}|${x.title}`))]);
+  check('번역 목록 배지(멤버): “AI 번역”과 같은 툴팁', small.join() === 'AI 번역|AI 번역 · 첫 문장만. 전체는 영어 원문', small.join(' / '));
+  await page.click('.detail .tabs [role=tab]:has-text("개요")');
+}
 await shot(page, '08-ko-missing');
 check('콘솔/페이지 오류 없음(데스크톱 흐름)', page.errs.length === 0, page.errs.join('|'));
 await page.context().close();
@@ -431,7 +442,7 @@ await page.context().close();
 page = await fresh();
 await page.goto(URL_ + '#?q=Bar&api=sap.m.Bar');
 await page.waitForSelector('.api-name');
-check('한국어 파일이 없는 API(Bar): 실패 배너 없이 영문 원문 + 간단 번역 안내', (await page.$$('[role=alert]:has-text("한국어 설명 자료를")')).length === 0 && (await page.textContent('.tab-body')).includes('영어 원문') && (await page.textContent('.tab-body')).includes('AI 번역'));
+check('한국어 파일이 없는 API(Bar): 실패 배너 없이 영어 원문 + AI 번역 안내', (await page.$$('[role=alert]:has-text("한국어 설명 자료를")')).length === 0 && (await page.textContent('.tab-body')).includes('영어 원문') && (await page.textContent('.tab-body')).includes('AI 번역 · 첫 문장만'));
 await page.route('**/data/ko/sap.m.Table.json', (r) => r.abort());
 await page.goto(URL_ + '#?q=Table&api=sap.m.Table');
 await page.reload();

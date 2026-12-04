@@ -23,7 +23,7 @@ export function Overview({ chain, ko, koStatus, p, goTab }: { chain: ApiDoc[]; k
         ) : doc.kd ? (
           <>
             <p className="lead">{doc.kd}</p>
-            <div className="notice">AI 번역(첫 문장만) · 사람이 검토하지 않음. 공식 설명의 <b>첫 문장만</b> 번역했습니다. 전체 내용은 아래 영어 원문(공식)을 보세요.</div>
+            <div className="notice">AI 번역 · <b>첫 문장만</b>. 전체는 아래 영어 원문(공식)을 보세요.</div>
           </>
         ) : <div className="notice">한국어 설명이 아직 준비되지 않았습니다. 아래 영어 원문(공식)을 표시합니다.</div>}
         <details open={!ko}><summary>영어 원문 (공식 · {doc.name})</summary><Html html={firstP || '(공식 설명 없음)'} onApi={onApi} known={known} /></details>

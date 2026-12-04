@@ -55,7 +55,7 @@ export function MemberTab({ spec, chain, ko, route, setRoute, ...sh }: { spec: M
                   <DepBadge since={it.m.deprecated ? it.m.deprecated.since ?? true : null} />
                   {it.m.since && <span className="badge">since {it.m.since}</span>}
                 </span>
-                <span className="m-sum">{k ?? (it.m.kd ? <>{it.m.kd} <span className="badge" title="AI가 번역한 초안입니다. 첫 문장만 번역했고 사람이 검토하지 않았습니다.">AI 번역</span></> : <span className="muted">{cutWords(plain(it.m.description), 160) || '(공식 설명 없음)'} <span className="badge">영문</span></span>)}</span>
+                <span className="m-sum">{k ?? (it.m.kd ? <>{it.m.kd} <span className="badge" title="AI 번역 · 첫 문장만. 전체는 영어 원문">AI 번역</span></> : <span className="muted">{cutWords(plain(it.m.description), 160) || '(공식 설명 없음)'} <span className="badge">영문</span></span>)}</span>
               </button>
               {isOpen && <MemberBody kind={spec.id} it={it} doc={doc} koText={k} onOpenPage={() => setRoute({ mem: `${spec.id}:${it.m.name}`, tab: 'mdesc' }, true)} {...sh} />}
             </li>
@@ -87,7 +87,7 @@ export function MemberDescription({ kind, it, koText, onApi, known, docBase, onR
           <h5>한국어</h5>
           {koText ? <p>{koText}</p> : m.kd ? <p>{m.kd}</p> : <p className="muted">한국어 설명이 아직 준비되지 않았습니다.</p>}
           {koText && <p className="muted small">AI 초안 · 사람이 검토하지 않음 (공식 영어 원문을 보고 작성)</p>}
-          {!koText && m.kd && <p className="muted small">AI 번역(첫 문장만) · 사람이 검토하지 않음 (전체는 오른쪽 영어 원문)</p>}
+          {!koText && m.kd && <p className="muted small">AI 번역 · 첫 문장만. 전체는 오른쪽 영어 원문</p>}
         </div>
         <div>
           <h5>영어 원문 (공식)</h5>

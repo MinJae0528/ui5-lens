@@ -53,7 +53,7 @@ export function Landing({ vd, g, mode, onQuick, onMode, onLib, onPick }: { vd: V
         <ul>
           <li>공식 <code>api.json</code>을 {g.versions.versions.length}개 UI5 버전에 걸쳐 정리해, <b>“이 API를 내 버전에서 쓸 수 있나?”</b>를 한국어로 빠르게 확인하게 돕는 학습자용 도구입니다.</li>
           <li>SAP와 관계없는 학생 프로젝트이며, SAP가 보증하거나 후원하지 않습니다. UI5는 API 찾기와 개념 익히기를, ABAP은 문법·tcode 사전과 헷갈리는 짝을 제공합니다(개념 설명과 ABAP 내용은 모두 AI 초안·사람이 검토하지 않음).</li>
-          <li>공식 문서를 대체하지 않습니다. 항목마다 공식 원문 링크가 있고, 한국어는 AI 초안인지·검토됐는지를 표시합니다.</li>
+          <li>공식 문서를 대체하지 않습니다. 항목마다 공식 원문 링크가 있고, 한국어는 AI 번역인지, AI 초안인지, 사람이 검토했는지를 표시합니다.</li>
           <li>공식 Demo Kit(<a href="https://ui5.sap.com" target="_blank" rel="noreferrer noopener">ui5.sap.com</a>)도 since·deprecated 색인을 제공합니다. ERP Lens는 같은 공식 자료를 한국어 검색과 버전 간 비교로 보완합니다. 코드를 대신 써 주는 AI 도구와 달리, 근거를 보며 직접 고르는 용도입니다.</li>
           {ev && <li>“하고 싶은 일로 찾기”는 생성형 AI가 아니라, 공식 이름·설명과 낱말이 겹치는지 보고 고릅니다. 자체 평가에서 새 질문 {ev.fresh.n}개 중 {Math.round((ev.fresh.top3 / ev.fresh.n) * 100)}% 에서 상위 3개 안에 정답이 있었습니다(UI5 {ev.minor}, 컨트롤 기준). 못 찾는 표현도 많습니다.</li>}
         </ul>
