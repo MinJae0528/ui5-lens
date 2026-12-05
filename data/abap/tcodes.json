@@ -1086,7 +1086,8 @@
       ],
       "inClass": "Technical Settings 의 Log data changes 와 함께 배웠습니다.",
       "notes": [
-        "시스템 설정에서 로그 기록이 켜져 있지 않으면 이력이 남지 않습니다."
+        "시스템 설정에서 로그 기록이 켜져 있지 않으면 이력이 남지 않습니다.",
+        "SCU3 는 데이터 변경 로그입니다. 객체의 변경 이력은 Utilities → Versions → Version Management 에서 봅니다."
       ],
       "related": [
         {

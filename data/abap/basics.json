@@ -1234,6 +1234,7 @@
         "Structure 는 객체 1개, Table Type 은 같은 구조의 줄이 여러 개 모인 객체 배열에 비유할 수 있습니다.",
         "DB 테이블 이름을 타입으로 쓰면 그 테이블의 “한 줄” 구조가 됩니다(예: DATA gs_scarr TYPE scarr). 여러 줄을 담는 내부 테이블은 TYPE TABLE OF scarr 로 만듭니다.",
         "INCLUDE TYPE 은 따로 떨어진 문장이라 BEGIN OF ts_ext. 처럼 마침표로 끊어 써야 합니다. 처음에 쉼표(TYPES: BEGIN OF ts_ext,)로 이어 써서 막힌 사례가 있었습니다.",
+        "INCLUDE TYPE 을 두 번 쓸 때 두 구조에 같은 이름의 필드(예: carrid)가 있으면 이름이 겹칩니다. 이때는 필요한 필드만 직접 나열합니다.",
         "TYPES 로 선언하던 부분을 DATA 로 바꾸면 변수 선언과 동시에 구조까지 정의됩니다. 타입에는 값을 저장할 수 없고, 타입으로 만든 변수에 저장합니다.",
         "구조가 다른 두 구조체 사이에서 이름이 같은 필드끼리만 옮기려면 MOVE-CORRESPONDING 을 씁니다. 그냥 MOVE 는 필드 이름을 보지 않습니다. 구조 모양에 따라 문법 오류가 나거나, 오류 없이 값이 엉뚱한 필드에 들어갈 수 있습니다.",
         "디버거에서 구조체의 필드를 하나씩 바꿔 가며 시험할 수 있습니다. 타입 이름은 회사의 네이밍 룰(예: ts_ 접두어)을 따릅니다."
@@ -2066,7 +2067,7 @@
       "syntax": "\"Structure (SE11 > Data type > Structure)\nZST_SCARR   Component  Component Type\n            CARRID     S_CARR_ID\n            CARRNAME   S_CARRNAME\n            CITYFROM   S_FROM_CIT\n\n\"Table Type (SE11 > Data type > Table type)\nZTT_SCARR   Line Type   = ZST_SCARR\n            Access      = Standard Table\n            Primary Key = Key components -> CARRID\n\n\"프로그램에서\nDATA gt_scarr TYPE ztt_scarr.   \"내부 테이블 (CARRID 가 키인 Standard)\nDATA gs_scarr TYPE zst_scarr.   \"구조체 (한 줄)",
       "notes": [
         "Structure 의 Component Type 에 다른 Structure 나 Transparent Table 을 넣으면 그 구조가 통째로 들어간 중첩(Nested) Structure 가 됩니다. 필드를 펼쳐 같은 레벨에 넣으려면 .INCLUDE 를 쓰고, Table Type 을 넣으면 컴포넌트 하나가 내부 테이블인 깊은(Deep) Structure 가 됩니다.",
-        "Table Type 의 Line Type 에는 Structure · Data Element · Transparent Table 이 올 수 있습니다. Data Element 를 넣으면 필드 1개짜리 내부 테이블(같은 필드 값을 여러 건 담을 때)이 되지만 실제로 만들 일은 많지 않습니다. Domain 은 Data Element 에 기술 속성을 주는 오브젝트라 프로그램에서 TYPE 으로 직접 쓰는 타입이 아니므로 Line Type 이 될 수 없습니다.",
+        "Table Type 의 Line Type 에는 Structure · Data Element · Transparent Table · View 가 올 수 있습니다. Data Element 를 넣으면 필드 1개짜리 내부 테이블(같은 필드 값을 여러 건 담을 때)이 되지만 실제로 만들 일은 많지 않습니다. Domain 은 Data Element 에 기술 속성을 주는 오브젝트라 프로그램에서 TYPE 으로 직접 쓰는 타입이 아니므로 Line Type 이 될 수 없습니다.",
         "Table Type 의 Initialization and Access 탭 기본은 Standard Table, Primary Key 탭 기본은 Standard Key 이고 Key components 를 고르면 지정한 필드가 키가 됩니다.",
         "Structure 는 키를 설정하지 않습니다. 종류는 Simple(필드만) · Nested(구조 안에 구조) · Deep(구조 안에 테이블) 세 가지이고 세부는 “Nested Structure 와 .INCLUDE”, “Deep Structure” 항목을 보세요.",
         "코드 입력 중 gs_name- 다음에 Ctrl+Space 를 누르면 만든 Structure 의 Component 목록이 뜹니다.",
@@ -2423,7 +2424,11 @@
       "notes": [
         "Database View 의 조인 조건은 Relationships 버튼으로 외래키에서 가져오거나 직접 적습니다. 클라이언트 필드(MANDT)와 기준 테이블의 키를 View Fields 위쪽에 둡니다.",
         "Selection Conditions 에 적은 조건은 이 View 를 읽는 모든 프로그램에 걸립니다. 결과가 비면 먼저 확인합니다.",
-        "내 프로그램에서만 쓰는 조인은 SELECT 의 JOIN 으로 쓰는 편이 간단합니다."
+        "내 프로그램에서만 쓰는 조인은 SELECT 의 JOIN 으로 쓰는 편이 간단합니다.",
+        "조인 조건 없이 두 테이블을 합치면 모든 줄끼리 짝지어집니다(2건 × 4건 = 8건).",
+        "Projection View 는 DB 에 별도 객체가 생기지 않습니다. 프로그램에서 TYPE 으로 쓰면 구조체가 됩니다.",
+        "Database View 활성화 때 “... from join condition does not exist” 가 나오면 조인 조건의 필드 이름 오타를 확인합니다.",
+        "“Key field ... MANDT missing” 경고는 View Fields 에 MANDT 가 빠졌을 때 나옵니다. 조인 View 의 “View allows read-only access only” 는 정상적인 경고입니다."
       ],
       "links": [
         {
