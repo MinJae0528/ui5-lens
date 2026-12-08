@@ -401,37 +401,60 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "members.aggregation:beginButton": {
-   "text": "푸터 왼쪽(RTL 에서는 오른쪽)에 놓이는 버튼.",
-   "textHash": "32583cf455e3",
+   "text": "Dialog 안의 푸터 영역에서 endButton 의 왼쪽(RTL 모드에서는 오른쪽)에 렌더링되는 버튼.",
+   "textHash": "47fbd1a4215a",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "wrong",
-     "evidenceId": "api:sap.m.Dialog#aggregation:beginButton",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog",
-     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
-     "quote": "The button which is rendered to the left side (right side in RTL mode) of the endButton in the footer area inside the Dialog.",
-     "evidenceFound": true,
-     "fix": "푸터 영역에서 endButton의 왼쪽(RTL 에서는 오른쪽)에 놓이는 버튼.",
-     "ranAt": "2026-12-08T15:01:26.808Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "wrong",
-     "evidenceId": "api:sap.m.Dialog#aggregation:beginButton",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog",
-     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
-     "quote": "The button which is rendered to the left side (right side in RTL mode) of the endButton in the footer area inside the Dialog.",
-     "evidenceFound": true,
-     "fix": "푸터 영역에서 endButton의 왼쪽(RTL에서는 오른쪽)에 렌더링되는 버튼입니다.",
-     "ranAt": "2026-12-08T15:01:50.945Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "공식 원문을 AI 가 번역해 교체함 (틀림 2개 이상 + 인용 원문 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "The button which is rendered to the left side (right side in RTL mode) of the endButton in the footer area inside the Dialog.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+    "evidenceId": "api:sap.m.Dialog#aggregation:beginButton",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "위치와 RTL 모드 조건이 정확히 일치하며 API 식별자도 유지되었습니다.",
+      "ranAt": "2026-12-09",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "틀림 의견: claude, codex"
+   "replacedFrom": {
+    "text": "푸터 왼쪽(RTL 에서는 오른쪽)에 놓이는 버튼.",
+    "textHash": "32583cf455e3",
+    "status": "needs-check",
+    "statusReason": "틀림 의견: claude, codex",
+    "reviews": {
+     "claude": {
+      "verdict": "wrong",
+      "evidenceId": "api:sap.m.Dialog#aggregation:beginButton",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "quote": "The button which is rendered to the left side (right side in RTL mode) of the endButton in the footer area inside the Dialog.",
+      "evidenceFound": true,
+      "fix": "푸터 영역에서 endButton의 왼쪽(RTL 에서는 오른쪽)에 놓이는 버튼.",
+      "ranAt": "2026-12-08T15:01:26.808Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "wrong",
+      "evidenceId": "api:sap.m.Dialog#aggregation:beginButton",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "quote": "The button which is rendered to the left side (right side in RTL mode) of the endButton in the footer area inside the Dialog.",
+      "evidenceFound": true,
+      "fix": "푸터 영역에서 endButton의 왼쪽(RTL에서는 오른쪽)에 렌더링되는 버튼입니다.",
+      "ranAt": "2026-12-08T15:01:50.945Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    }
+   }
   },
   "members.aggregation:endButton": {
    "text": "푸터 오른쪽(RTL 에서는 왼쪽)에 놓이는 버튼.",

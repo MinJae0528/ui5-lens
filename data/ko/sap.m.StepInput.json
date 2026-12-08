@@ -50,7 +50,25 @@
       "text": "한 번에 늘리거나 줄이는 값."
     },
     "property:largerStep": {
-      "text": "키보드 등으로 더 크게 늘리거나 줄일 때의 값."
+      "text": "PageUp/PageDown 키를 사용할 때에만, 설정된 step 보다 큰 값으로 값을 늘리거나 줄입니다.",
+      "textOfficial": {
+        "en": "Increases/decreases the value with a larger value than the set step only when using the PageUp/PageDown keys.",
+        "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StepInput",
+        "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+        "evidenceId": "api:sap.m.StepInput#property:largerStep",
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-09",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "note": "PageUp/PageDown 키를 사용할 때에만 설정된 step보다 큰 값으로 증감한다는 의미가 동일합니다.",
+            "ranAt": "2026-12-09",
+            "model": "codex exec (ChatGPT 로그인 기본 모델)"
+          }
+        },
+        "replacedBecause": "교차 검증에서 claude·codex 가 틀림으로 판정"
+      }
     },
     "property:editable": {
       "text": "사용자가 값을 바꿀 수 있는지 여부."

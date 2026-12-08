@@ -845,7 +845,25 @@
     },
     {
      "ref": "sap.m.DatePicker#method:getValue",
-     "why": "표시 문자열로 읽습니다."
+     "why": "value 속성의 getter 입니다. valueFormat 속성에 정의된 형식의 문자열로 날짜를 반환합니다.",
+     "whyOfficial": {
+      "en": "Getter for property value. Returns a date as a string in the format defined in property valueFormat.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "evidenceId": "api:sap.m.DatePicker#method:getValue",
+      "kind": "AI 번역(공식 원문)",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+       "codex": {
+        "verdict": "same",
+        "note": "의미의 추가나 누락이 없고, 속성 이름도 그대로 유지되었습니다.",
+        "ranAt": "2026-12-09",
+        "model": "codex exec (ChatGPT 로그인 기본 모델)"
+       }
+      },
+      "replacedBecause": "교차 검증에서 claude·codex 가 틀림으로 판정"
+     }
     }
    ]
   },

@@ -1,5 +1,9 @@
 # 변경 내역
 
+## 2026-12-09
+
+- 틀린 것으로 확인된 한국어 설명 6개를 SAP 공식 문서 문장을 번역한 내용으로 바꿨습니다. 대상: Dialog 의 beginButton, StepInput 의 largerStep, Title 의 titleStyle, Controller 의 onInit·onExit, "날짜 값 읽기" 질문의 getValue 추천 이유. 번역은 AI 가 했고, 다른 AI 가 원문과 뜻이 같은지 한 번 더 확인했습니다.
+
 ## 2026-12-08
 
 - 보안 보강: 예제 실행 화면은 ERP Lens 자신이 보낸 예제만 실행합니다.

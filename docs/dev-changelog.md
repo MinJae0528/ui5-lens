@@ -1,5 +1,16 @@
 # 개발 변경 기록
 
+## 2026-12-09 · 교차 검증: 틀린 설명 6건을 공식 원문의 AI 번역으로 교체
+
+- 무엇을: 새 스크립트 `scripts/apply-official-fixes.mjs` 가 리뷰 결과(`docs/cross-check/results/**/*.review.json`)에서 조건을 모두 만족하는 문장만 골라, 공식 원문 범위를 AI 가 번역한 문장으로 바꾼다. 이번 교체: UI5 API 설명 5건(`sap.m.Dialog` beginButton, `sap.m.StepInput` largerStep, `sap.m.Title` titleStyle, `sap.ui.core.mvc.Controller` onInit·onExit), recipes 1건(`date-get` → `DatePicker#getValue`).
+- 조건: 모델 2개 이상 "틀림" + 인용이 공식 근거 원문(`cross-check-run/evidence.json`)에 문자열로 있음(merge.mjs 와 같은 정규화) + 공식 도메인 + 데이터 문장이 리뷰한 문장과 같음 + 번역 뜻 검사(Codex) "same". 한 모델만 틀림 22건(ABAP 12, UI5 5, recipes 1, 개념 2, 번역 2)은 바꾸지 않고 `results/official-fixes.json` 의 `notReplaced` 에 남겼다.
+- 번역 범위: api.json 근거는 멤버 설명 처음부터 인용이 끝나는 문장까지(첫 문장이 정의라서), 그 밖은 인용을 문장 경계까지 넓힌 범위. 번역문은 `results/official-fix-translations.json` 에 영어 범위와 함께 두고, 영어 범위가 글자 그대로 같을 때만 적용한다.
+- 데이터: 바뀐 문자열 옆에 `<필드>Official`(`textOfficial`, `whyOfficial`) 근거 필드(영어 원문, 공식 URL, api.json 원 주소, 번역 모델, Codex 검사 결과). 화면 코드는 바꾸지 않았다.
+- 해시: 리뷰 항목의 `text`·`textHash` 를 새 문장으로 갱신하고 `status: "ai-translation"`, 옛 문장·옛 판정은 `replacedFrom` 에 보관. `basedOn.officialHash` 는 공식 원문이 바뀌지 않았으므로 그대로(빌드된 1.154 해시와 4파일 모두 같음을 확인).
+- 다시 돌리기: 같은 입력이면 결과가 같다(두 번째 실행 diff 0 확인). merge.mjs 를 옛 items.json 으로 다시 돌려 리뷰 파일이 옛 문장으로 돌아가도 데이터는 그대로 두고 표시만 다시 붙인다(확인함). Codex 판정이 새로 끝나면 번역을 `official-fix-translations.json` 에 넣고 `--codex-check` 후 다시 실행한다.
+- 시험: typecheck, 단위 122, 빌드(데이터 점검 포함), E2E 221, ABAP·개념 데이터 점검, 정화기 시험 통과.
+- 실행한 SQL: 없음.
+
 ## 2026-12-08 · 보안 1차 점검 반영: 예제 실행 페이지 출처 검사, 정화기 시험 CI 자동화
 
 - 무엇을: (1) `public/example-runner.html` 이 부모 창 검사에 더해 보낸 쪽 출처(`e.origin === location.origin`)도 확인한다. (2) CI 에 개발 서버 + `scripts/test-sanitize.mjs`(공격 페이로드 30종) 단계를 추가하고, 브라우저 채널을 `BROWSER_CHANNEL` 로 바꿀 수 있게 했다(CI 는 chrome).

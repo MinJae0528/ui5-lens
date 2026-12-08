@@ -1,0 +1,384 @@
+{
+  "rule": "모델 2개 이상 틀림 + 인용이 공식 원문(evidence.json)에 문자열로 있음 + 공식 도메인 + 데이터 문장이 리뷰한 문장과 같음 + 번역 뜻 검사 통과 → 공식 원문의 AI 번역으로 교체. scripts/apply-official-fixes.mjs",
+  "fixes": [
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Dialog.json",
+      "field": "members.aggregation:beginButton",
+      "before": "푸터 왼쪽(RTL 에서는 오른쪽)에 놓이는 버튼.",
+      "after": "Dialog 안의 푸터 영역에서 endButton 의 왼쪽(RTL 모드에서는 오른쪽)에 렌더링되는 버튼.",
+      "beforeTextHash": "32583cf455e3",
+      "afterTextHash": "47fbd1a4215a",
+      "en": "The button which is rendered to the left side (right side in RTL mode) of the endButton in the footer area inside the Dialog.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude",
+        "codex"
+      ],
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "위치와 RTL 모드 조건이 정확히 일치하며 API 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)"
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.StepInput.json",
+      "field": "members.property:largerStep",
+      "before": "키보드 등으로 더 크게 늘리거나 줄일 때의 값.",
+      "after": "PageUp/PageDown 키를 사용할 때에만, 설정된 step 보다 큰 값으로 값을 늘리거나 줄입니다.",
+      "beforeTextHash": "3e8d4da8004b",
+      "afterTextHash": "dd14a9de2e5b",
+      "en": "Increases/decreases the value with a larger value than the set step only when using the PageUp/PageDown keys.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StepInput",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude",
+        "codex"
+      ],
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "PageUp/PageDown 키를 사용할 때에만 설정된 step보다 큰 값으로 증감한다는 의미가 동일합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)"
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Title.json",
+      "field": "members.property:titleStyle",
+      "before": "제목의 시각 스타일. Auto 이면 level 에 따라 정해집니다.",
+      "after": "제목의 스타일을 정의합니다. Auto 스타일을 쓰면 제목의 모양은 제목의 현재 위치(예: Toolbar 안)에 따라 달라집니다.",
+      "beforeTextHash": "e94e7d2ea852",
+      "afterTextHash": "be9ff7481cc5",
+      "en": "Defines the style of the title. When using the Auto styling, the appearance of the title depends on the current position of the title (e.g. inside a Toolbar).",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Title",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude",
+        "codex"
+      ],
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 Auto와 Toolbar도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)"
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.ui.core.mvc.Controller.json",
+      "field": "members.method:onExit",
+      "before": "컨트롤러가 없어질 때 호출되는 정리 함수.",
+      "after": "View 가 소멸될 때 호출되는 메서드입니다. 컨트롤러는 이 훅에서 내부 소멸 처리를 해야 합니다.",
+      "beforeTextHash": "cf25dd6b656a",
+      "afterTextHash": "2294420a0da3",
+      "en": "This method is called upon desctuction of the View. The controller should perform its internal destruction in this hook.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.Controller",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "wrongBy": [
+        "claude",
+        "codex"
+      ],
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "View 소멸 시 호출된다는 점과 컨트롤러가 이 훅에서 내부 소멸 처리를 해야 한다는 의미가 일치합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)"
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.ui.core.mvc.Controller.json",
+      "field": "members.method:onInit",
+      "before": "컨트롤러가 만들어질 때 한 번 호출되는 초기화 함수.",
+      "after": "View 가 초기화될 때 호출되는 메서드입니다. 컨트롤러는 이 훅에서 내부 설정을 할 수 있습니다. onBeforeRendering·onAfterRendering 훅과 달리 View 인스턴스마다 한 번만 호출됩니다.",
+      "beforeTextHash": "76aa84c9d566",
+      "afterTextHash": "d7a260de1d5e",
+      "en": "This method is called upon initialization of the View. The controller can perform its internal setup in this hook. It is only called once per View instance, unlike the onBeforeRendering and onAfterRendering hooks.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.Controller",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "wrongBy": [
+        "claude",
+        "codex"
+      ],
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가·누락·변경이 없고 API 이름도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)"
+        }
+      }
+    },
+    {
+      "cat": "recipes",
+      "target": "data/recipes.json",
+      "field": "date-get.answers[1].why",
+      "before": "표시 문자열로 읽습니다.",
+      "after": "value 속성의 getter 입니다. valueFormat 속성에 정의된 형식의 문자열로 날짜를 반환합니다.",
+      "beforeTextHash": "bbb247ea021a",
+      "afterTextHash": "fdce32b76e1a",
+      "en": "Getter for property value. Returns a date as a string in the format defined in property valueFormat.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude",
+        "codex"
+      ],
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고, 속성 이름도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)"
+        }
+      }
+    }
+  ],
+  "notReplaced": [
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "call-transaction-submit.syntax",
+      "text": "CALL TRANSACTION 'SE38'.\nSUBMIT zreport WITH p_carr = 'LH' AND RETURN.",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "data-inline.notes[0]",
+      "text": "같은 이름이 이미 있으면 선언이 아니라 다른 의미로 해석될 수 있습니다.",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "domain-data-element.notes[7]",
+      "text": "변수 타입은 웬만하면 Data Element 로 씁니다. 프로그램에서 이 타입을 쓰면 라벨·F1·길이가 따라오고, 길이를 바꿔야 할 때 Dictionary 한 곳만 고치면 됩니다.",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "read-table.notes[3]",
+      "text": "없는 줄을 읽으면(예: INDEX 8 인데 줄이 3개) 오류가 아니라 sy-subrc = 4 입니다. Hashed 테이블은 INDEX 로 읽을 수 없습니다.",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "select-into-variants.notes[4]",
+      "text": "Open SQL 은 로그인한 클라이언트(MANDT)로 자동 조회하므로 WHERE 에 mandt 를 쓰지 않습니다. 다른 클라이언트를 읽어야 할 때만 CLIENT SPECIFIED 를 쓰는데 값이 꼬일 수 있어 권장하지 않습니다.",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "select-order-distinct.notes[0]",
+      "text": "ORDER BY 는 WHERE 뒤에 씁니다. 필드를 쓴 순서가 정렬 우선순위이고, 필드마다 ASCENDING(생략 시 기본)·DESCENDING 을 줍니다. 정렬 필드는 SELECT 목록에 있어야 합니다.",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "select-order-distinct.notes[1]",
+      "text": "ORDER BY PRIMARY KEY 는 기본 키 오름차순입니다. 필드를 골라 조회하면서 이 방식을 쓸 때는 MANDT 를 포함한 모든 키 필드가 SELECT 목록에 있어야 한다고 교재가 설명합니다.",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "sort.notes[0]",
+      "text": "표준 테이블에서만 의미가 큽니다. 정렬 테이블(SORTED)은 항상 키 순서로 유지됩니다.",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "subroutine.summary",
+      "text": "FORM ~ ENDFORM 으로 코드 덩어리를 만들고 PERFORM 으로 부릅니다. 프로그램 안에서만 쓰는 로컬 모듈화입니다.",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "write.notes[4]",
+      "text": "WRITE:/10(2) 변수 는 화면의 10번째 칸부터 2자리를 써서 값을 출력합니다. WRITE 앞에 붙인 숫자는 출력 자릿수입니다.",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "abap-compare",
+      "target": "data/abap/compare.json",
+      "field": "domain-vs-data-element.rows[1]",
+      "text": "관계: Domain = 하나를 여러 Data Element 가 공유 (1) / Data Element = Domain 을 딱 하나만 가짐 (N)",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "abap-compare",
+      "target": "data/abap/compare.json",
+      "field": "domain-vs-data-element.rows[3]",
+      "text": "프로그램에서: Domain = TYPE 으로 직접 쓰지 않음 / Data Element = TYPE 으로 씀 (라벨·길이가 따라옴)",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Avatar.json",
+      "field": "members.property:initials",
+      "text": "표시할 이니셜. 1~3자의 글자여야 합니다.",
+      "wrongBy": [
+        "codex"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Dialog.json",
+      "field": "members.aggregation:endButton",
+      "text": "푸터 오른쪽(RTL 에서는 왼쪽)에 놓이는 버튼.",
+      "wrongBy": [
+        "codex"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.ResponsivePopover.json",
+      "field": "members.method:openBy",
+      "text": "지정한 컨트롤을 기준으로 엽니다.",
+      "wrongBy": [
+        "codex"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Select.json",
+      "field": "members.event:change",
+      "text": "선택 필드의 값이 바뀔 때 발생합니다.",
+      "wrongBy": [
+        "codex"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.ui.core.mvc.Controller.json",
+      "field": "members.method:onAfterRendering",
+      "text": "뷰가 렌더링될 때마다 HTML 이 만들어진 후에 호출됩니다.",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "mt-sample",
+      "target": "data/mt/ko.jsonl",
+      "field": "343637085669fe19",
+      "text": "이 알고리즘은 결정적(deterministic) 변형인 힘 기반 레이아웃 알고리즘 sap.suite.ui.commons.networkgraph.layout.ForceBasedLayout 을 사용하여 네트워크 그래프에 포함된 노드를 배치합니다.",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "mt-sample",
+      "target": "data/mt/ko.jsonl",
+      "field": "c9da77f303f30b39",
+      "text": "REST 콜백을 실행하기 전에 메시지로 표시되는 경고 텍스트입니다.",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "recipes",
+      "target": "data/recipes.json",
+      "field": "list-deselect.answers[0].why",
+      "text": "질문 \"선택 해제하기\" 에 대한 답 sap.m.ListBase#method:removeSelections: 목록의 선택을 모두 해제합니다.",
+      "wrongBy": [
+        "codex"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "concepts",
+      "target": "data/ui5/concepts.json",
+      "field": "binding-mode.code[0]",
+      "text": "Main.view.xml\n<!-- 이 속성만 모델 → 화면 한 방향 -->\n<Input value=\"{path: '/user/name', mode: 'sap.ui.model.BindingMode.OneWay'}\" />",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    },
+    {
+      "cat": "concepts",
+      "target": "data/ui5/concepts.json",
+      "field": "filter.code[1]",
+      "text": "Controller\n// Filter, FilterOperator, Sorter 는 sap/ui/model/... 에서 불러옵니다\nonSearch: function (oEvent) {\n  var sQuery = oEvent.getParameter(\"query\");\n  var aFilters = sQuery\n    ? [new Filter(\"name\", FilterOperator.Contains, sQuery)]\n    : [];\n  this.byId(\"productList\").getBinding(\"items\").filter(aFilters);\n},\nonSort: function () {\n  this.byId(\"productList\").getBinding(\"items\").sort(new Sorter(\"name\"));\n}",
+      "wrongBy": [
+        "claude"
+      ],
+      "reason": "한 모델만 틀림"
+    }
+  ],
+  "needsTranslation": []
+}

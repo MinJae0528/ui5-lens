@@ -47,10 +47,46 @@
       "text": "프래그먼트를 불러옵니다(Fragment.load 를 이용)."
     },
     "method:onInit": {
-      "text": "컨트롤러가 만들어질 때 한 번 호출되는 초기화 함수."
+      "text": "View 가 초기화될 때 호출되는 메서드입니다. 컨트롤러는 이 훅에서 내부 설정을 할 수 있습니다. onBeforeRendering·onAfterRendering 훅과 달리 View 인스턴스마다 한 번만 호출됩니다.",
+      "textOfficial": {
+        "en": "This method is called upon initialization of the View. The controller can perform its internal setup in this hook. It is only called once per View instance, unlike the onBeforeRendering and onAfterRendering hooks.",
+        "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.Controller",
+        "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+        "evidenceId": "api:sap.ui.core.mvc.Controller#method:onInit",
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-09",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "note": "의미의 추가·누락·변경이 없고 API 이름도 유지되었습니다.",
+            "ranAt": "2026-12-09",
+            "model": "codex exec (ChatGPT 로그인 기본 모델)"
+          }
+        },
+        "replacedBecause": "교차 검증에서 claude·codex 가 틀림으로 판정"
+      }
     },
     "method:onExit": {
-      "text": "컨트롤러가 없어질 때 호출되는 정리 함수."
+      "text": "View 가 소멸될 때 호출되는 메서드입니다. 컨트롤러는 이 훅에서 내부 소멸 처리를 해야 합니다.",
+      "textOfficial": {
+        "en": "This method is called upon desctuction of the View. The controller should perform its internal destruction in this hook.",
+        "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.Controller",
+        "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+        "evidenceId": "api:sap.ui.core.mvc.Controller#method:onExit",
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-09",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "note": "View 소멸 시 호출된다는 점과 컨트롤러가 이 훅에서 내부 소멸 처리를 해야 한다는 의미가 일치합니다.",
+            "ranAt": "2026-12-09",
+            "model": "codex exec (ChatGPT 로그인 기본 모델)"
+          }
+        },
+        "replacedBecause": "교차 검증에서 claude·codex 가 틀림으로 판정"
+      }
     },
     "method:onBeforeRendering": {
       "text": "뷰가 렌더링될 때마다 렌더링 전에 호출됩니다."

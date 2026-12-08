@@ -1,0 +1,89 @@
+{
+  "note": "공식 원문(en) 범위를 AI 가 한국어로 옮긴 문장. en 은 scripts/apply-official-fixes.mjs 가 근거 원문에서 잘라 낸 범위와 글자 그대로 같아야 적용된다. check 는 다른 모델이 뜻이 같은지 본 결과.",
+  "items": {
+    "data/ko/sap.m.Dialog.json#members.aggregation:beginButton": {
+      "en": "The button which is rendered to the left side (right side in RTL mode) of the endButton in the footer area inside the Dialog.",
+      "ko": "Dialog 안의 푸터 영역에서 endButton 의 왼쪽(RTL 모드에서는 오른쪽)에 렌더링되는 버튼.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "위치와 RTL 모드 조건이 정확히 일치하며 API 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)"
+        }
+      }
+    },
+    "data/ko/sap.m.StepInput.json#members.property:largerStep": {
+      "en": "Increases/decreases the value with a larger value than the set step only when using the PageUp/PageDown keys.",
+      "ko": "PageUp/PageDown 키를 사용할 때에만, 설정된 step 보다 큰 값으로 값을 늘리거나 줄입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "PageUp/PageDown 키를 사용할 때에만 설정된 step보다 큰 값으로 증감한다는 의미가 동일합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)"
+        }
+      }
+    },
+    "data/ko/sap.m.Title.json#members.property:titleStyle": {
+      "en": "Defines the style of the title. When using the Auto styling, the appearance of the title depends on the current position of the title (e.g. inside a Toolbar ).",
+      "ko": "제목의 스타일을 정의합니다. Auto 스타일을 쓰면 제목의 모양은 제목의 현재 위치(예: Toolbar 안)에 따라 달라집니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 Auto와 Toolbar도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)"
+        }
+      }
+    },
+    "data/ko/sap.ui.core.mvc.Controller.json#members.method:onExit": {
+      "en": "This method is called upon desctuction of the View. The controller should perform its internal destruction in this hook.",
+      "ko": "View 가 소멸될 때 호출되는 메서드입니다. 컨트롤러는 이 훅에서 내부 소멸 처리를 해야 합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "View 소멸 시 호출된다는 점과 컨트롤러가 이 훅에서 내부 소멸 처리를 해야 한다는 의미가 일치합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)"
+        }
+      }
+    },
+    "data/ko/sap.ui.core.mvc.Controller.json#members.method:onInit": {
+      "en": "This method is called upon initialization of the View. The controller can perform its internal setup in this hook. It is only called once per View instance, unlike the onBeforeRendering and onAfterRendering hooks.",
+      "ko": "View 가 초기화될 때 호출되는 메서드입니다. 컨트롤러는 이 훅에서 내부 설정을 할 수 있습니다. onBeforeRendering·onAfterRendering 훅과 달리 View 인스턴스마다 한 번만 호출됩니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가·누락·변경이 없고 API 이름도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)"
+        }
+      }
+    },
+    "data/recipes.json#date-get.answers[1].why": {
+      "en": "Getter for property value . Returns a date as a string in the format defined in property valueFormat .",
+      "ko": "value 속성의 getter 입니다. valueFormat 속성에 정의된 형식의 문자열로 날짜를 반환합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고, 속성 이름도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)"
+        }
+      }
+    }
+  }
+}

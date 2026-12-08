@@ -72,7 +72,25 @@
       "text": "대화상자 안의 내용."
     },
     "aggregation:beginButton": {
-      "text": "푸터 왼쪽(RTL 에서는 오른쪽)에 놓이는 버튼."
+      "text": "Dialog 안의 푸터 영역에서 endButton 의 왼쪽(RTL 모드에서는 오른쪽)에 렌더링되는 버튼.",
+      "textOfficial": {
+        "en": "The button which is rendered to the left side (right side in RTL mode) of the endButton in the footer area inside the Dialog.",
+        "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog",
+        "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+        "evidenceId": "api:sap.m.Dialog#aggregation:beginButton",
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-09",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "note": "위치와 RTL 모드 조건이 정확히 일치하며 API 식별자도 유지되었습니다.",
+            "ranAt": "2026-12-09",
+            "model": "codex exec (ChatGPT 로그인 기본 모델)"
+          }
+        },
+        "replacedBecause": "교차 검증에서 claude·codex 가 틀림으로 판정"
+      }
     },
     "aggregation:endButton": {
       "text": "푸터 오른쪽(RTL 에서는 왼쪽)에 놓이는 버튼."

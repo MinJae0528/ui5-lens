@@ -137,3 +137,11 @@ node merge.mjs               # 결과 파일·stats.json 다시 만듦
 - `ko/<API>.review.json` (96개): 문장별 `text`, `textHash`(문장 sha1 앞 12자), `reviews.<모델>`, `status`, `statusReason`. 파일에 `officialHash`(data/ko 의 basedOn 값).
 - `abap-basics/`, `abap-tcodes/`, `abap-compare/`, `concepts/`, `recipes/`, `mt-sample/`: 파일 하나에 항목 id 별.
 - [stats.json](stats.json): 이 문서 숫자의 원자료. [wrong-list.json](wrong-list.json): 틀림 의견 28건 전부.
+
+## 9. 틀린 문장을 공식 원문 번역으로 교체 (2026-12-09, 사용자 승인)
+
+- **교체 6건** (UI5 API 설명 5, recipes 1): 위 3-1 표의 6건. 두 모델이 모두 틀림이라 했고 두 인용이 모두 공식 원문에서 문자열로 찾아진 문장만이다. 목록·전후 문장은 [official-fixes.json](official-fixes.json).
+- **새 문장**: 공식 원문(api.json 멤버 설명 처음 ~ 인용이 끝나는 문장)을 Claude 가 번역하고, Codex 가 원문과 뜻이 같은지 검사해 6건 모두 "same". 번역과 검사 기록은 [official-fix-translations.json](official-fix-translations.json).
+- **상태**: 바뀐 문장의 리뷰 항목은 `ai-translation`(공식 원문을 AI 가 번역) 이다. 새 문장 자체는 아직 교차 검증 전이다. 옛 문장과 옛 판정은 `replacedFrom` 에 남겼다.
+- **교체하지 않은 확인 필요 22건**: 한 모델만 틀림이라 한 문장(3-2, 3-3). `official-fixes.json` 의 `notReplaced`.
+- **다시 돌리기**: `node scripts/apply-official-fixes.mjs` (조건 맞는 항목 선택, 번역이 준비된 것만 교체, 다시 돌려도 같은 결과). 새 번역을 넣은 뒤 `--codex-check` 로 뜻 검사를 기록한다.
