@@ -62,7 +62,7 @@ ul { margin: 0; padding: 0; } ul.plain { padding-left: 1.1em; } ul.plain li { ma
 .badge { display: inline-block; font-size: .72rem; padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); white-space: nowrap; }
 .b-ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; } .b-draft { background: var(--accent-bg); color: var(--accent); border-color: transparent; }
 .b-warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; } .b-dep { background: var(--dep-bg); color: var(--dep); border-color: transparent; }
-.b-none { background: var(--bg); color: var(--muted); } .b-sel { background: var(--accent); color: #fff; border-color: transparent; }
+.b-none { background: var(--bg); color: var(--muted); } .b-sel { background: var(--accent); color: var(--on-accent); border-color: transparent; }
 .b-off { background: var(--ok-bg); color: var(--ok); border-color: transparent; } .b-svc { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
 .b-inh { background: var(--accent-bg); color: var(--accent); border-color: transparent; } .b-own { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
 
@@ -84,7 +84,14 @@ ul { margin: 0; padding: 0; } ul.plain { padding-left: 1.1em; } ul.plain li { ma
 .center-state { display: grid; place-items: center; gap: 8px; min-height: 40vh; }
 .spinner { width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.tabs { display: flex; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin: 10px 0 14px; position: sticky; top: 0; background: var(--bg); z-index: 5; padding-top: 4px; }
+/* 상세 탭 줄: 줄 바꿈 없이 가로로 넘기고, 넘치면 오른쪽(넘긴 뒤에는 왼쪽도) 끝을 흐리게 + "더 보기" 버튼(DetailTabs.tsx, 교차 검증 권고 4) */
+.tabs-wrap { position: sticky; top: 0; z-index: 5; margin: 10px 0 14px; padding-top: 4px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tabs { display: flex; gap: 2px; }
+.tabs-wrap.more-r .tabs { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 96px), transparent calc(100% - 24px)); mask-image: linear-gradient(to right, #000 calc(100% - 96px), transparent calc(100% - 24px)); }
+.tabs-wrap.more-l .tabs { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px); mask-image: linear-gradient(to right, transparent, #000 40px); }
+.tabs-wrap.more-l.more-r .tabs { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 96px), transparent calc(100% - 24px)); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 96px), transparent calc(100% - 24px)); }
+.tabs-more { position: absolute; right: 0; top: 50%; transform: translateY(-50%); border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 6px; padding: 3px 8px; font: inherit; font-size: .8rem; cursor: pointer; white-space: nowrap; }
+.tabs-more:hover { border-color: var(--accent); }
 /* 선택 탭은 색 막대 없이 색으로만 구분한다: 강조색 글자 + 연한 강조 배경(라이트·다크 모두 글자 대비 4.5:1 이상) */
 .tab { border: 0; border-radius: 6px; background: none; color: var(--muted); padding: 7px 12px; margin-bottom: 4px; cursor: pointer; font: inherit; }
 .tab small { font-size: .7rem; opacity: .85; } .tab.on { color: var(--accent); background: var(--accent-bg); font-weight: 600; } .tab:hover { color: var(--ink); } .tab.on:hover { color: var(--accent); }
@@ -147,7 +154,7 @@ tr.cur td { background: var(--accent-bg); }
 .card.rec { padding: 0; }
 .rec-btn { all: unset; display: block; box-sizing: border-box; width: 100%; padding: 10px 12px; cursor: pointer; }
 .rec-btn:focus-visible { outline: 2px solid var(--accent); border-radius: 10px; }
-.rank { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 .8rem var(--sans, inherit); }
+.rank { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 .8rem var(--sans, inherit); }
 .interp { margin: 4px 0 8px; } .pad { padding: 12px 0; }
 [hidden] { display: none !important; }
 
@@ -170,7 +177,7 @@ tr.cur td { background: var(--accent-bg); }
 .card.rec { padding: 0; }
 .rec-btn { all: unset; display: block; box-sizing: border-box; width: 100%; padding: 10px 12px; cursor: pointer; }
 .rec-btn:focus-visible { outline: 2px solid var(--accent); border-radius: 10px; }
-.rank { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 .8rem inherit; }
+.rank { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 .8rem inherit; }
 .interp { margin: 4px 0 8px; } .pad { padding: 12px 0; }
 
 .glance { margin: 10px 0 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }

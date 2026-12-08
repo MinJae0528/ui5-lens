@@ -9,6 +9,7 @@ import { Code, CopyButton, DepBadge } from '../ui';
 import { MemberGlance, MemberLifeView } from './Life';
 import { MemberDescription, MemberUsage } from './MemberTab';
 import type { DetailProps } from './props';
+import { DetailTabs } from './DetailTabs';
 
 const TABS = [
   { id: 'mdesc', label: '설명' },
@@ -87,9 +88,7 @@ export function MemberPage({ p, chain, ko, kind, name, back }: { p: DetailProps;
         <MemberGlance symbol={it.definedIn} memberKey={memberKey(kind, name)} since={m.since} g={g} current={vd.meta.minor} onVersion={p.onVersion} onMore={() => goTab('mver')} />
       </header>
 
-      <div className="tabs" role="tablist" aria-label="항목 정보 종류">
-        {TABS.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className={`tab ${tab === t.id ? 'on' : ''}`} onClick={() => goTab(t.id)}>{t.label}</button>)}
-      </div>
+      <DetailTabs label="항목 정보 종류" cur={tab} onTab={goTab} tabs={TABS} />
 
       <div className="tab-body" role="tabpanel">
         {tab === 'mdesc' && (
