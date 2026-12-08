@@ -1,0 +1,371 @@
+{
+ "target": "data/ko/sap.m.Panel.json",
+ "officialHash": "bc677543ccd6",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.458Z",
+ "items": {
+  "overview.summary": {
+   "text": "머리글과 내용이 있는 컨테이너. 관련 정보를 묶어 보여 주며 접고 펼칠 수 있습니다.",
+   "textHash": "f1302e6ee72e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A container control which has a header and content. Overview The panel is a container for grouping and displaying information. It can be collapsed to save space on the screen.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:43.250Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A container control which has a header and content. Overview The panel is a container for grouping and displaying information. It can be collapsed to save space on the screen.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:40.506Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "관련 있는 컨트롤을 제목과 함께 묶고, 필요하면 접고 펼치게 할 때.",
+   "textHash": "6f74266ce71c",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "You need to group or display information and want to give users the option of hiding this information.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:43.250Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "You need to group or display information and want to give users the option of hiding this information.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:40.506Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:headerText": {
+   "text": "패널 머리글에 표시할 글자.",
+   "textHash": "9f89d15c7e3b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#property:headerText",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This property is used to set the header text of the Panel.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:43.250Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#property:headerText",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This property is used to set the header text of the Panel.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:40.506Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:expandable": {
+   "text": "패널을 접고 펼칠 수 있게 할지 정합니다.",
+   "textHash": "ea4a0b0a5531",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#property:expandable",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Specifies whether the control is expandable.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:43.250Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#property:expandable",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Specifies whether the control is expandable. This allows for collapsing or expanding the infoToolbar (if available) and content of the Panel.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:40.506Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:expanded": {
+   "text": "패널이 펼쳐져 있는지 여부.",
+   "textHash": "9ce42a6ab640",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#property:expanded",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates whether the Panel is expanded or not.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:43.250Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#property:expanded",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates whether the Panel is expanded or not.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:40.506Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:width": {
+   "text": "패널 너비.",
+   "textHash": "3ca04499f935",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#property:width",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the Panel width.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:43.250Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#property:width",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the Panel width.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:40.506Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:height": {
+   "text": "패널 높이.",
+   "textHash": "3259837bb818",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#property:height",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the Panel height.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:43.250Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#property:height",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the Panel height.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:40.506Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:backgroundDesign": {
+   "text": "패널의 배경 스타일.",
+   "textHash": "ca1102884295",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#property:backgroundDesign",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This property is used to set the background color of the Panel.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:43.250Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#property:backgroundDesign",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This property is used to set the background color of the Panel. Depending on the theme you can change the state of the background from \"Solid\" over \"Translucent\" to \"Transparent\" or \"Contrast\".",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:40.506Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:content": {
+   "text": "패널의 내용. 펼쳐져 있을 때만 보입니다.",
+   "textHash": "a37a641a01b9",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#aggregation:content",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the content of the Panel. The content will be visible only when the Panel is expanded.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:43.250Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#aggregation:content",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the content of the Panel. The content will be visible only when the Panel is expanded.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:40.506Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:headerToolbar": {
+   "text": "머리글을 대신하는 사용자 정의 Toolbar.",
+   "textHash": "5e3b26172902",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#aggregation:headerToolbar",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This aggregation allows the use of a custom Toolbar as header for the Panel.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:43.250Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#aggregation:headerToolbar",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This aggregation allows the use of a custom Toolbar as header for the Panel.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:40.506Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:expand": {
+   "text": "패널이 펼쳐지거나 접힐 때 발생합니다.",
+   "textHash": "31f764bd7f41",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#event:expand",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates that the panel will expand or collapse.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:43.250Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Panel#event:expand",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Panel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates that the panel will expand or collapse.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:40.506Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

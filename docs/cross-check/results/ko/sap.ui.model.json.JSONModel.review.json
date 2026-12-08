@@ -1,0 +1,239 @@
+{
+ "target": "data/ko/sap.ui.model.json.JSONModel.json",
+ "officialHash": "8be20375a16b",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.470Z",
+ "items": {
+  "overview.summary": {
+   "text": "JSON 형식 데이터를 위한 모델. 브라우저 안의 데이터를 화면 컨트롤에 바인딩할 때 씁니다.",
+   "textHash": "d9f59e19872b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.json.JSONModel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "class sap.ui.model.json.JSONModel extends sap.ui.model.ClientModel. Model implementation for the JSON format.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "서버 없이 앱 안의 데이터나 JSON 파일 내용을 화면에 연결(바인딩)할 때.",
+   "textHash": "001e3955ed43",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.method:loadData": {
+   "text": "서버에서 JSON 데이터를 불러와 모델에 저장합니다.",
+   "textHash": "00a070e16a26",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.json.JSONModel#method:loadData",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Loads JSON-encoded data from the server and stores the resulting JSON data in the model.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.json.JSONModel#method:loadData",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Loads JSON-encoded data from the server and stores the resulting JSON data in the model.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:setData": {
+   "text": "모델의 JSON 데이터를 통째로 지정합니다.",
+   "textHash": "22b5eafc027c",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.json.JSONModel#method:setData",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Sets the data, passed as a JS object tree, to the model.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.json.JSONModel#method:setData",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Sets the data, passed as a JS object tree, to the model.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:getProperty": {
+   "text": "지정한 경로의 값을 읽습니다.",
+   "textHash": "ef669b3bc5c4",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.json.JSONModel#method:getProperty",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Returns the value for the given sPath and oContext",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.json.JSONModel#method:getProperty",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Returns the value for the given sPath and oContext .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:setProperty": {
+   "text": "지정한 경로의 값을 바꿉니다.",
+   "textHash": "04a0e1446bd2",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.json.JSONModel#method:setProperty",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Sets oValue as new value for the property defined by the given sPath and oContext",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.json.JSONModel#method:setProperty",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Sets oValue as new value for the property defined by the given sPath and oContext .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:dataLoaded": {
+   "text": "현재 데이터 로딩 상태를 나타내는 Promise 를 돌려줍니다.",
+   "textHash": "7b8f0e86ea87",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.json.JSONModel#method:dataLoaded",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Returns a Promise of the current data-loading state.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.json.JSONModel#method:dataLoaded",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Returns a Promise of the current data-loading state.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

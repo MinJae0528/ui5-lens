@@ -1,0 +1,272 @@
+{
+ "target": "data/ko/sap.m.BusyIndicator.json",
+ "officialHash": "cb3f37dbcc2c",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.451Z",
+ "items": {
+  "overview.summary": {
+   "text": "진행 중인 작업이 있음을 알리는 로딩 표시. 한 컨트롤 안에서 작업이 진행될 때 씁니다.",
+   "textHash": "80c07172ead9",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyIndicator",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Informs the user about an ongoing operation. Overview The busy indicator implies that an action is taking place within a single control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyIndicator",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Informs the user about an ongoing operation. Overview The busy indicator implies that an action is taking place within a single control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "데이터를 불러오는 동안 로딩 표시를 보여 줄 때.",
+   "textHash": "e4f39876528a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.property:text": {
+   "text": "로딩 표시 아래에 보여 줄 글자.",
+   "textHash": "286533b8dab7",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyIndicator#property:text",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines text to be displayed below the busy indicator.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyIndicator#property:text",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines text to be displayed below the busy indicator.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:size": {
+   "text": "로딩 표시의 크기.",
+   "textHash": "fb1f5489bc00",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyIndicator#property:size",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the size of the busy indicator.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyIndicator#property:size",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the size of the busy indicator.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:customIcon": {
+   "text": "로딩 표시로 쓸 아이콘 주소.",
+   "textHash": "c99363986154",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyIndicator#property:customIcon",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Icon URL if an icon is used as the busy indicator.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyIndicator#property:customIcon",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Icon URL if an icon is used as the busy indicator.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:customIconRotationSpeed": {
+   "text": "사용자 지정 아이콘의 회전 속도.",
+   "textHash": "83429db440e1",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyIndicator#property:customIconRotationSpeed",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the rotation speed of the given image.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyIndicator#property:customIconRotationSpeed",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the rotation speed of the given image.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:customIconWidth": {
+   "text": "사용자 지정 아이콘의 너비(기본 44px).",
+   "textHash": "69055ca186c2",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyIndicator#property:customIconWidth",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Width of the provided icon. By default 44px are used.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyIndicator#property:customIconWidth",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Width of the provided icon. By default 44px are used.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:customIconHeight": {
+   "text": "사용자 지정 아이콘의 높이(기본 44px).",
+   "textHash": "3ada58b3cb22",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyIndicator#property:customIconHeight",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Height of the provided icon. By default 44px are used.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyIndicator#property:customIconHeight",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Height of the provided icon. By default 44px are used.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

@@ -1,0 +1,239 @@
+{
+ "target": "data/ko/sap.uxap.ObjectPageLayout.json",
+ "officialHash": "5fa0439a30e0",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.473Z",
+ "items": {
+  "overview.summary": {
+   "text": "업무 객체 하나의 상세 정보를 머리글과 섹션으로 나눠 보여 주는 상세 페이지 레이아웃.",
+   "textHash": "6952854fa093",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "The ObjectPageLayout layout is composed of a header (title and content), an optional anchor bar and block content wrapped in sections and subsections that structure the information.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:53.028Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "The ObjectPageLayout layout is composed of a header (title and content), an optional anchor bar and block content wrapped in sections and subsections that structure the information.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:58.956Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "상세 화면의 정보가 많아 섹션과 앵커 메뉴로 나누고 싶을 때.",
+   "textHash": "8d8339959374",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "Users need to get an overview of an object and interact with different parts of the object.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:53.028Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "The Anchor Bar is an automatically generated internal menu that shows the titles of the sections and subsections and allows the user to scroll to the respective section and subsection content.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:58.956Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:sections": {
+   "text": "본문을 이루는 섹션들.",
+   "textHash": "8f49fba4a852",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout#aggregation:sections",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "The sections that make up the Object page content area.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:53.028Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout#aggregation:sections",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "The sections that make up the Object page content area.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:58.956Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:headerTitle": {
+   "text": "항상 보이는 위쪽 제목 영역.",
+   "textHash": "7f3b5dc464f9",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout#aggregation:headerTitle",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "Object page header title - the upper, always static, part of the Object page header.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:53.028Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "Header Title is displayed at the top of the header and always remains visible above the scrollable content of the page.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:58.956Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:headerContent": {
+   "text": "접히는 머리글 내용.",
+   "textHash": "fae0df7fd46f",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "The Header Content scrolls along with the content of the page until it disappears (collapsed header).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:53.028Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "The Header Content scrolls along with the content of the page until it disappears (collapsed header).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:58.956Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:useIconTabBar": {
+   "text": "섹션 이동을 탭 방식으로 할지 정합니다.",
+   "textHash": "96244cc79bfe",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout#property:useIconTabBar",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "Determines whether the navigation mode is tab-based instead of the default anchor bar.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:53.028Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout#property:useIconTabBar",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "Determines whether the navigation mode is tab-based instead of the default anchor bar.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:58.956Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showFooter": {
+   "text": "바닥글을 보일지 정합니다.",
+   "textHash": "224414cf4d35",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout#property:showFooter",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "Determines whether the footer is visible.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:53.028Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout#property:showFooter",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "Determines whether the footer is visible.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:58.956Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

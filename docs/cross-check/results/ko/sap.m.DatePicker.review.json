@@ -1,0 +1,272 @@
+{
+ "target": "data/ko/sap.m.DatePicker.json",
+ "officialHash": "c4f1c801d3d0",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.453Z",
+ "items": {
+  "overview.summary": {
+   "text": "달력 팝업이나 직접 입력으로 날짜 하나를 고르는 컨트롤. 0001-01-01 부터 9999-12-31 사이의 지역화된 날짜를 다룹니다.",
+   "textHash": "29f7d402a0ec",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enables the users to select a localized date between 0001-01-01 and 9999-12-31.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enables the users to select a localized date between 0001-01-01 and 9999-12-31. Overview The DatePicker lets the users select a localized date using touch, mouse, or keyboard input.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "날짜 하나를 입력받을 때(생일, 마감일 등).",
+   "textHash": "6db7a37cf993",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The DatePicker lets the users select a localized date using touch, mouse, or keyboard input.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The user can enter a date by: Using the calendar that opens in a popup Typing it directly in the input field",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:minDate": {
+   "text": "선택할 수 있는 가장 이른 날짜.",
+   "textHash": "02ffb7189ce8",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker#property:minDate",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Minimum date that can be shown and selected in the DatePicker",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker#property:minDate",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Minimum date that can be shown and selected in the DatePicker .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:maxDate": {
+   "text": "선택할 수 있는 가장 늦은 날짜.",
+   "textHash": "1ae801576645",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker#property:maxDate",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Maximum date that can be shown and selected in the DatePicker",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker#property:maxDate",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Maximum date that can be shown and selected in the DatePicker .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:specialDates": {
+   "text": "달력에서 특별한 날을 구분해 보여 줄 날짜 범위들.",
+   "textHash": "28db65d876f1",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker#aggregation:specialDates",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Date Range with type to visualize special days in the Calendar.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker#aggregation:specialDates",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Date Range with type to visualize special days in the Calendar.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showCurrentDateButton": {
+   "text": "오늘로 이동하는 버튼을 보여 줄지 정합니다.",
+   "textHash": "85eb5ca876c3",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker#property:showCurrentDateButton",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines whether there is a shortcut navigation to Today.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker#property:showCurrentDateButton",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines whether there is a shortcut navigation to Today.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:change": {
+   "text": "입력이 끝나고 값이 바뀌었을 때 발생합니다.",
+   "textHash": "e0d7f4d14b7a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when the input operation has finished and the value has changed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when the input operation has finished and the value has changed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:navigate": {
+   "text": "달력 팝업에서 이동할 때 발생합니다.",
+   "textHash": "cba536b2288d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker#event:navigate",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when navigating in Calendar popup.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DatePicker#event:navigate",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when navigating in Calendar popup.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

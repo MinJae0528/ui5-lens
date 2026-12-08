@@ -1,0 +1,305 @@
+{
+ "target": "data/ko/sap.ui.table.TreeTable.json",
+ "officialHash": "bf8149c87a78",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.472Z",
+ "items": {
+  "overview.summary": {
+   "text": "계층(트리) 데이터를 표 형태로 보여 주는 컨트롤. sap.ui.table.Table 을 확장했습니다.",
+   "textHash": "6a89c6268eac",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "class sap.ui.table.TreeTable extends sap.ui.table.Table. The TreeTable control provides a comprehensive set of features to display hierarchical data.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "class sap.ui.table.TreeTable extends sap.ui.table.Table. The TreeTable control provides a comprehensive set of features to display hierarchical data.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "폴더·조직도처럼 상하위 구조의 데이터를 여러 열의 표로 보여 줄 때.",
+   "textHash": "9ad399074a60",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.property:useGroupMode": {
+   "text": "그룹 모드를 켜면 하위 항목이 있는 노드가 그룹 헤더처럼 표시됩니다.",
+   "textHash": "b9739e18c2e9",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable#property:useGroupMode",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "If group mode is enabled nodes with subitems are rendered as if they were group headers.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable#property:useGroupMode",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "If group mode is enabled nodes with subitems are rendered as if they were group headers.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:groupHeaderProperty": {
+   "text": "그룹 헤더로 표시할 행 데이터의 속성 이름.",
+   "textHash": "1d2323733040",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable#property:groupHeaderProperty",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "The property name of the rows data which will be displayed as a group header if the group mode is enabled",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable#property:groupHeaderProperty",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "The property name of the rows data which will be displayed as a group header if the group mode is enabled",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:toggleOpenState": {
+   "text": "사용자가 행을 펼치거나 접을 때 발생합니다.",
+   "textHash": "583420ba7ce0",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable#event:toggleOpenState",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Fired when a row has been expanded or collapsed by user interaction.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable#event:toggleOpenState",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Fired when a row has been expanded or collapsed by user interaction.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:expand": {
+   "text": "행 하나 이상을 펼칩니다.",
+   "textHash": "ae8535b3b55a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable#method:expand",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Expands one or more rows. Parameters: vRowIndex (int|int[])",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable#method:expand",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Expands one or more rows.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:collapse": {
+   "text": "행 하나 이상을 접습니다.",
+   "textHash": "9372a33930c3",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable#method:collapse",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Collapses one or more rows. Parameters: vRowIndex (int|int[])",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable#method:collapse",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Collapses one or more rows.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:expandToLevel": {
+   "text": "루트에서 지정한 깊이까지 모든 노드를 펼칩니다.",
+   "textHash": "59700d5dbe5a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable#method:expandToLevel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Expands all nodes starting from the root level to the given level 'iLevel'.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable#method:expandToLevel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Expands all nodes starting from the root level to the given level 'iLevel'.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:isExpanded": {
+   "text": "행이 펼쳐져 있는지 확인합니다.",
+   "textHash": "91023470554f",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable#method:isExpanded",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Checks whether the row is expanded or collapsed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.TreeTable#method:isExpanded",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.TreeTable",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Checks whether the row is expanded or collapsed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

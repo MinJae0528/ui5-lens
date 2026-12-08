@@ -1,0 +1,272 @@
+{
+ "target": "data/ko/sap.m.StandardListItem.json",
+ "officialHash": "773f5cd32e4b",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.460Z",
+ "items": {
+  "overview.summary": {
+   "text": "이미지·제목·설명처럼 가장 흔한 구성의 목록 항목.",
+   "textHash": "f1135259f96d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "sap.m.StandardListItem is a list item providing the most common use cases, e.g. image, title and description.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:58.605Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "sap.m.StandardListItem is a list item providing the most common use cases, e.g. image, title and description.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:10.695Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "목록 항목에 제목·설명·아이콘을 간단히 넣을 때.",
+   "textHash": "58718916d5b3",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "sap.m.StandardListItem is a list item providing the most common use cases, e.g. image, title and description.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:58.605Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "sap.m.StandardListItem is a list item providing the most common use cases, e.g. image, title and description.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:10.695Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:title": {
+   "text": "목록 항목의 제목.",
+   "textHash": "47fb8d5144ee",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem#property:title",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the title of the list item.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:58.605Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem#property:title",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the title of the list item.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:10.695Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:description": {
+   "text": "제목에 덧붙이는 부가 정보.",
+   "textHash": "a0f2e9bb04da",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem#property:description",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the additional information for the title.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:58.605Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem#property:description",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the additional information for the title.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:10.695Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:icon": {
+   "text": "목록 항목의 아이콘.",
+   "textHash": "9a569654e2af",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem#property:icon",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the list item icon. Note: The icon is decorative.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:58.605Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem#property:icon",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the list item icon.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:10.695Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:info": {
+   "text": "추가 정보 글자.",
+   "textHash": "b2f93a0c6430",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem#property:info",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines an additional information text.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:58.605Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem#property:info",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines an additional information text.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:10.695Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:infoState": {
+   "text": "추가 정보 글자의 상태(Error, Warning, Success 등).",
+   "textHash": "930b3f87b80a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem#property:infoState",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the state of the information text, e.g. Error , Warning , Success .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:58.605Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem#property:infoState",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the state of the information text, e.g. Error , Warning , Success .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:10.695Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:avatar": {
+   "text": "설정하면 아이콘 대신 쓰이는 sap.m.Avatar.",
+   "textHash": "f07a6d1371be",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem#aggregation:avatar",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A sap.m.Avatar control instance that, if set, is used instead of an icon or image.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:58.605Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.StandardListItem#aggregation:avatar",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StandardListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A sap.m.Avatar control instance that, if set, is used instead of an icon or image.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:10.695Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

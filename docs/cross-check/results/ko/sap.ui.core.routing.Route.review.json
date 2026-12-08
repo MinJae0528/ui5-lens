@@ -1,0 +1,107 @@
+{
+ "target": "data/ko/sap.ui.core.routing.Route.json",
+ "officialHash": "d66f7c7bfaa1",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.467Z",
+ "items": {
+  "overview.summary": {
+   "text": "라우터의 경로 하나. 그 경로와 주소가 맞을 때의 처리를 연결합니다.",
+   "textHash": "3d822efcb579",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Route"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:34.920Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:17.516Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "상세 화면이 주소의 값(예: 선택한 번호)을 받아 데이터를 연결할 때.",
+   "textHash": "6724999f58b5",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Route"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:34.920Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:17.516Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.method:attachPatternMatched": {
+   "text": "주소가 이 경로와 맞았을 때 실행할 함수를 붙입니다.",
+   "textHash": "3ffc59259ac3",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Route"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.routing.Route#method:attachPatternMatched",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Route",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Attaches event handler fnFunction to the patternMatched event of this sap.ui.core.routing.Route",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:34.920Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:17.516Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+  }
+ }
+}

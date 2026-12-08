@@ -1,0 +1,437 @@
+{
+ "target": "data/ko/sap.m.Page.json",
+ "officialHash": "6b12f29a9079",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.457Z",
+ "items": {
+  "overview.summary": {
+   "text": "앱의 화면 하나를 담는 컨테이너. 머리글 바, 내용, 푸터로 구성됩니다.",
+   "textHash": "a7f987471915",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Page"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The page has three distinct areas that can hold content - a header, content area and a footer.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:41.664Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The sap.m.Page is a container control that holds one whole screen of an application. The page has three distinct areas that can hold content - a header, content area and a footer.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:32.889Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "앱의 한 화면(제목 바 + 내용 + 아래 버튼 영역)을 구성할 때.",
+   "textHash": "11538c753344",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Page"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A container control that holds one whole screen of an application.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:41.664Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:32.889Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+  },
+  "members.property:title": {
+   "text": "페이지 머리글 바에 표시할 제목.",
+   "textHash": "9776ccc18412",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Page"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#property:title",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The title text appearing in the page header bar.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:41.664Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#property:title",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The title text appearing in the page header bar.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:32.889Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showNavButton": {
+   "text": "true 이면 머리글 왼쪽에 뒤로 가기 버튼이 표시됩니다.",
+   "textHash": "4c6ed3d91d5d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Page"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#property:showNavButton",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A nav button will be rendered on the left area of header bar if this property is set to true.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:41.664Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:32.889Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+  },
+  "members.property:showHeader": {
+   "text": "페이지에 머리글을 둘지 정합니다.",
+   "textHash": "8c94330a8d2d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Page"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#property:showHeader",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Whether this page shall have a header.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:41.664Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#property:showHeader",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Whether this page shall have a header.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:32.889Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showFooter": {
+   "text": "페이지에 푸터를 둘지 정합니다.",
+   "textHash": "297bc28a8316",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Page"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#property:showFooter",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Whether this page shall have a footer Type: boolean.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:41.664Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#property:showFooter",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Whether this page shall have a footer",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:32.889Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:enableScrolling": {
+   "text": "내용을 세로로 스크롤할 수 있게 합니다. 머리글과 푸터는 고정됩니다.",
+   "textHash": "b31934fc66ed",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Page"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#property:enableScrolling",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enable vertical scrolling of page contents. Page headers and footers are fixed and do not scroll.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:41.664Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#property:enableScrolling",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enable vertical scrolling of page contents. Page headers and footers are fixed and do not scroll.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:32.889Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:content": {
+   "text": "페이지의 내용.",
+   "textHash": "9cbf1268f4d8",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Page"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#aggregation:content",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The content of this page Type: sap.ui.core.Control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:41.664Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#aggregation:content",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The content of this page",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:32.889Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:footer": {
+   "text": "항상 맨 아래에 있는 선택 푸터.",
+   "textHash": "039654d6c322",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Page"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#aggregation:footer",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The (optional) footer of this page. It is always located at the bottom of the page",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:41.664Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#aggregation:footer",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The (optional) footer of this page. It is always located at the bottom of the page",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:32.889Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:subHeader": {
+   "text": "머리글 바로 아래에 렌더링되는 영역.",
+   "textHash": "b81f7c4a85da",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Page"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#aggregation:subHeader",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "a subHeader will be rendered directly under the header",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:41.664Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#aggregation:subHeader",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "a subHeader will be rendered directly under the header",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:32.889Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:customHeader": {
+   "text": "직접 만든 머리글. 이것을 쓰면 title 등은 무시됩니다.",
+   "textHash": "ed21448969b1",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Page"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#aggregation:customHeader",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "If this aggregation is set, the simple properties \"title\", \"showNavButton\", \"navButtonText\" and \"icon\" are not used.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:41.664Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#aggregation:customHeader",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "If this aggregation is set, the simple properties \"title\", \"showNavButton\", \"navButtonText\" and \"icon\" are not used.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:32.889Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:navButtonPress": {
+   "text": "뒤로 가기 버튼을 누르면 발생합니다.",
+   "textHash": "b7931a015ce0",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Page"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#event:navButtonPress",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "this event is fired when Nav Button is pressed",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:41.664Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:32.889Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+  },
+  "members.method:scrollTo": {
+   "text": "지정한 위치로 스크롤합니다(enableScrolling 이 켜져 있을 때).",
+   "textHash": "6f051710a46e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Page"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#method:scrollTo",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Scrolls to the given position. Only available if enableScrolling is set to \"true\".",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:41.664Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Page#method:scrollTo",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Scrolls to the given position. Only available if enableScrolling is set to \"true\".",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:32.889Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

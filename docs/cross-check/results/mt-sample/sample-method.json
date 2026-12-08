@@ -1,0 +1,8 @@
+{
+ "population": 25246,
+ "sampleSize": 1000,
+ "seed": 20261208,
+ "prng": "mulberry32",
+ "order": "keys sorted ascending then Fisher-Yates shuffle, first 1000",
+ "unitRule": "scripts/mt-unit.mjs mtUnit/mtKey over class+member descriptions of every symbol in cache 1.154 api.json, kept if key exists in data/mt/ko.jsonl"
+}

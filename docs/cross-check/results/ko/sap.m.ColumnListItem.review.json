@@ -1,0 +1,140 @@
+{
+ "target": "data/ko/sap.m.ColumnListItem.json",
+ "officialHash": "ae3735304a34",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.452Z",
+ "items": {
+  "overview.summary": {
+   "text": "sap.m.Table 의 행을 만드는 목록 항목. cells 에 컨트롤을 넣어 한 행을 구성합니다.",
+   "textHash": "289db99a3484",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ColumnListItem"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ColumnListItem",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ColumnListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "sap.m.ColumnListItem can be used with the cells aggregation to create rows for the sap.m.Table control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:04.994Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ColumnListItem",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ColumnListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "sap.m.ColumnListItem can be used with the cells aggregation to create rows for the sap.m.Table control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:23.024Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "sap.m.Table 에 행 템플릿을 정의할 때.",
+   "textHash": "20d5870a7f72",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ColumnListItem"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ColumnListItem",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ColumnListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "sap.m.ColumnListItem can be used with the cells aggregation to create rows for the sap.m.Table control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:04.994Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:23.024Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+  },
+  "members.aggregation:cells": {
+   "text": "cells 안의 컨트롤 하나가 행의 셀 하나가 됩니다.",
+   "textHash": "08235ffe019a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ColumnListItem"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ColumnListItem#aggregation:cells",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ColumnListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Every control inside the cells aggregation defines one cell of the row.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:04.994Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ColumnListItem#aggregation:cells",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ColumnListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Every control inside the cells aggregation defines one cell of the row.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:23.024Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:vAlign": {
+   "text": "행 안 모든 셀의 세로 정렬.",
+   "textHash": "a02875d7290a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ColumnListItem"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ColumnListItem#property:vAlign",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ColumnListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Sets the vertical alignment of all the cells within the table row (including selection and navigation).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:04.994Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ColumnListItem#property:vAlign",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ColumnListItem",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Sets the vertical alignment of all the cells within the table row (including selection and navigation).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:23.024Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

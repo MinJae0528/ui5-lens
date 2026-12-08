@@ -1,0 +1,272 @@
+{
+ "target": "data/ko/sap.m.CheckBox.json",
+ "officialHash": "54a6459e2f70",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.452Z",
+ "items": {
+  "overview.summary": {
+   "text": "참/거짓 같은 두 가지 값을 체크 표시로 입력받는 컨트롤. 옆에 설명 글자를 함께 둡니다.",
+   "textHash": "02791124665b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The CheckBox control consists of a box and a label that describes its purpose.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:04.994Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Allows the user to set a binary value, such as true/false or yes/no for an item. Overview The CheckBox control consists of a box and a label that describes its purpose.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:23.024Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "동의 여부처럼 항목별 예/아니오를 받을 때.",
+   "textHash": "c0af33650d93",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Allows the user to set a binary value, such as true/false or yes/no for an item.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:04.994Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Allows the user to set a binary value, such as true/false or yes/no for an item.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:23.024Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:selected": {
+   "text": "체크되어 있는지 여부.",
+   "textHash": "458c5d5c069d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox#property:selected",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines whether the CheckBox is selected (checked).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:04.994Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox#property:selected",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines whether the CheckBox is selected (checked).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:23.024Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:partiallySelected": {
+   "text": "부분 선택 상태로 표시할지 여부.",
+   "textHash": "81c41a432ed6",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox#property:partiallySelected",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines whether the CheckBox is displayed as partially selected.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:04.994Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox#property:partiallySelected",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines whether the CheckBox is displayed as partially selected.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:23.024Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:text": {
+   "text": "체크박스 옆에 표시할 글자.",
+   "textHash": "9bb80ff74e98",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox#property:text",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the text displayed next to the checkbox",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:04.994Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox#property:text",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the text displayed next to the checkbox",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:23.024Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:enabled": {
+   "text": "사용할 수 있는지 여부. 꺼지면 상호작용할 수 없습니다.",
+   "textHash": "1d729edff414",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox#property:enabled",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Disabled CheckBox is not interactive and is rendered differently according to the theme.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:04.994Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox#property:enabled",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Whether the CheckBox is enabled. Note: Disabled CheckBox is not interactive and is rendered differently according to the theme.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:23.024Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:editable": {
+   "text": "사용자가 상태를 바꿀 수 있는지 여부.",
+   "textHash": "9d515973ecbc",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox#property:editable",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Specifies whether the user shall be allowed to edit the state of the checkbox",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:04.994Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox#property:editable",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Specifies whether the user shall be allowed to edit the state of the checkbox",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:23.024Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:select": {
+   "text": "사용자가 체크 상태를 바꿀 때 발생합니다.",
+   "textHash": "649e43606b8f",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox#event:select",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Event is triggered when the control status is changed by the user by selecting or deselecting the checkbox.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:04.994Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.CheckBox#event:select",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.CheckBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Event is triggered when the control status is changed by the user by selecting or deselecting the checkbox.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:23.024Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "target": "data/ko/sap.uxap.ObjectPageSection.json",
+ "officialHash": "76cdd7f128ed",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.473Z",
+ "items": {
+  "overview.summary": {
+   "text": "ObjectPageLayout 의 큰 구역. 하위 구역(SubSection)을 묶습니다.",
+   "textHash": "b6bf846eca4e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageSection"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageSection",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageSection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "Top-level information container of an sap.uxap.ObjectPageLayout. The ObjectPageSection 's purpose is to aggregate subsections.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:53.028Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageSection",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageSection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "Top-level information container of an sap.uxap.ObjectPageLayout. The ObjectPageSection 's purpose is to aggregate subsections.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:58.956Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "객체 상세 화면을 구역으로 나눌 때.",
+   "textHash": "5b4fa86e7349",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageSection"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageSection",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageSection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "Top-level information container of an sap.uxap.ObjectPageLayout.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:53.028Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "The content of the page that appears bellow the header is composed of blocks structured into sections and subsections.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:58.956Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:subSections": {
+   "text": "하위 구역 목록.",
+   "textHash": "ea5cd1e1dfc3",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageSection"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageSection#aggregation:subSections",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageSection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "The list of Subsections. Note: If you use multiple subsections, set a title for each subsection",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:53.028Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.uxap.ObjectPageSection#aggregation:subSections",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.uxap.ObjectPageSection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/uxap/designtime/api.json",
+     "quote": "The list of Subsections.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:58.956Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

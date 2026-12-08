@@ -1,0 +1,74 @@
+{
+ "target": "data/ko/sap.ui.model.Sorter.json",
+ "officialHash": "53e507fe4692",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.470Z",
+ "items": {
+  "overview.summary": {
+   "text": "목록 바인딩에 쓰는 정렬 조건. 항목을 어떤 순서로 보여 줄지 정의합니다.",
+   "textHash": "b77d00e5b434",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Sorter"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.Sorter",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Sorter",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Instances of this class define the sort order for a list binding.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.Sorter",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Sorter",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Sorter for list bindings. Instances of this class define the sort order for a list binding.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "목록이나 표를 특정 값 기준으로 오름차순·내림차순 정렬할 때.",
+   "textHash": "89f2e517a018",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Sorter"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  }
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "target": "data/ko/sap.ui.layout.form.ColumnLayout.json",
+ "officialHash": "905072845e4c",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.469Z",
+ "items": {
+  "overview.summary": {
+   "text": "화면 크기에 따라 Form 을 여러 열로 나누는 레이아웃.",
+   "textHash": "9ade2f420868",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.ColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.ColumnLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.ColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Depending on its size, the Form control is divided into one or more columns.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:38.450Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.ColumnLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.ColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "The ColumnLayout control renders a Form control in a column-based responsive way. Depending on its size, the Form control is divided into one or more columns.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:35.176Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "넓은 화면에서 폼을 2열 이상으로 보이고 싶을 때.",
+   "textHash": "2f376019aabb",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.ColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:38.450Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:35.176Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.property:columnsM": {
+   "text": "중간 크기 화면의 열 수.",
+   "textHash": "db86dd5b2623",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.ColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.ColumnLayout#property:columnsM",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.ColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Number of columns for medium size. Type: sap.ui.layout.form.ColumnsM.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:38.450Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.ColumnLayout#property:columnsM",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.ColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Number of columns for medium size.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:35.176Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:columnsL": {
+   "text": "큰 화면의 열 수.",
+   "textHash": "31187d419d55",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.ColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.ColumnLayout#property:columnsL",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.ColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Number of columns for large size. The number of columns for large size must not be smaller than the number of columns for medium size.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:38.450Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.ColumnLayout#property:columnsL",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.ColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Number of columns for large size.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:35.176Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:columnsXL": {
+   "text": "아주 큰 화면의 열 수.",
+   "textHash": "0aa513ef88a0",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.ColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.ColumnLayout#property:columnsXL",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.ColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Number of columns for extra-large size. The number of columns for extra-large size must not be smaller than the number of columns for large size.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:38.450Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.ColumnLayout#property:columnsXL",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.ColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Number of columns for extra-large size.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:35.176Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

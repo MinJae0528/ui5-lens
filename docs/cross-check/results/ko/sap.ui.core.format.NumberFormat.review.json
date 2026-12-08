@@ -1,0 +1,239 @@
+{
+ "target": "data/ko/sap.ui.core.format.NumberFormat.json",
+ "officialHash": "67f8dbfa6d00",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.466Z",
+ "items": {
+  "overview.summary": {
+   "text": "숫자 값을 형식 옵션에 맞춰 글자로 바꾸거나(format) 글자에서 읽어(parse) 오는 정적 클래스.",
+   "textHash": "c0b4db9b6fc9",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.NumberFormat",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The NumberFormat is a static class for formatting and parsing numeric values according to a set of format options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:27.779Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.NumberFormat",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The NumberFormat is a static class for formatting and parsing numeric values according to a set of format options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:12.195Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "금액·소수를 천 단위 구분이나 소수 자릿수에 맞춰 보여 줄 때.",
+   "textHash": "c08e2862f81f",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:27.779Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.NumberFormat#method:getFloatInstance",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "oFormat.format(1234.56); // \"1.234,56\"",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:12.195Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
+  },
+  "members.method:getFloatInstance": {
+   "text": "소수 숫자 형식기를 만듭니다.",
+   "textHash": "f9524a44045e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.NumberFormat#method:getFloatInstance",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Get a float instance of the NumberFormat, which can be used for formatting.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:27.779Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.NumberFormat#method:getFloatInstance",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Get a float instance of the NumberFormat, which can be used for formatting.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:12.195Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:getIntegerInstance": {
+   "text": "정수 형식기를 만듭니다.",
+   "textHash": "89ff17c68227",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.NumberFormat#method:getIntegerInstance",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Get an integer instance of the NumberFormat, which can be used for formatting.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:27.779Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.NumberFormat#method:getIntegerInstance",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Get an integer instance of the NumberFormat, which can be used for formatting.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:12.195Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:getCurrencyInstance": {
+   "text": "통화 형식기를 만듭니다.",
+   "textHash": "f3cb2a5d9a17",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.NumberFormat#method:getCurrencyInstance",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Get a currency instance of the NumberFormat, which can be used for formatting.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:27.779Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.NumberFormat#method:getCurrencyInstance",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Get a currency instance of the NumberFormat, which can be used for formatting.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:12.195Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:format": {
+   "text": "형식 옵션에 따라 숫자를 글자로 바꿉니다.",
+   "textHash": "db58ac1cd579",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.NumberFormat#method:format",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Format a number according to the given format options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:27.779Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.NumberFormat#method:format",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Format a number according to the given format options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:12.195Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:parse": {
+   "text": "형식 옵션에 맞는 글자를 숫자로 읽습니다.",
+   "textHash": "7ef2f429e544",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.NumberFormat#method:parse",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Parse a string which is formatted according to the given format options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:27.779Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.NumberFormat#method:parse",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Parse a string which is formatted according to the given format options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:12.195Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

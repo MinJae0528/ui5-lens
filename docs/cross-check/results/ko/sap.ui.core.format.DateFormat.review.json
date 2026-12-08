@@ -1,0 +1,206 @@
+{
+ "target": "data/ko/sap.ui.core.format.DateFormat.json",
+ "officialHash": "7bb747227957",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.466Z",
+ "items": {
+  "overview.summary": {
+   "text": "날짜·시간 값을 형식 옵션에 맞춰 글자로 바꾸거나(format) 글자에서 읽어(parse) 오는 정적 클래스.",
+   "textHash": "b03a4181e29a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.DateFormat",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The DateFormat is a static class for formatting and parsing single date and time values or date and time intervals according to a set of format options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:27.779Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.DateFormat",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The DateFormat is a static class for formatting and parsing single date and time values or date and time intervals according to a set of format options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:12.195Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "날짜를 “2026-11-09”나 지역 형식 글자로 보여 주거나, 입력 글자를 날짜로 해석할 때.",
+   "textHash": "b89708e8579f",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:27.779Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.DateFormat",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Supported format options are pattern based on Unicode LDML Date Format notation. Please note that only a subset of the LDML date symbols is supported. If no pattern is specified a default pattern according to the locale settings is used.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:12.195Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
+  },
+  "members.method:getDateInstance": {
+   "text": "날짜 형식기를 만듭니다.",
+   "textHash": "a7491e418795",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.DateFormat#method:getDateInstance",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Get a date instance of the DateFormat, which can be used for formatting.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:27.779Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.DateFormat#method:getDateInstance",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Get a date instance of the DateFormat, which can be used for formatting.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:12.195Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:getDateTimeInstance": {
+   "text": "날짜와 시간 형식기를 만듭니다.",
+   "textHash": "628cd1371486",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.DateFormat#method:getDateTimeInstance",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Get a datetime instance of the DateFormat, which can be used for formatting.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:27.779Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.DateFormat#method:getDateTimeInstance",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Get a datetime instance of the DateFormat, which can be used for formatting.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:12.195Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:format": {
+   "text": "형식 옵션에 따라 날짜를 글자로 바꿉니다.",
+   "textHash": "29e32a7fcfaa",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.DateFormat#method:format",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Format a date according to the given format options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:27.779Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.DateFormat#method:format",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Format a date according to the given format options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:12.195Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:parse": {
+   "text": "형식 옵션에 맞는 글자를 날짜로 읽습니다.",
+   "textHash": "d9215df5641b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.DateFormat#method:parse",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Parse a string which is formatted according to the given format options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:27.779Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.format.DateFormat#method:parse",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Parse a string which is formatted according to the given format options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:12.195Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

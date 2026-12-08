@@ -1,0 +1,140 @@
+{
+ "target": "data/ko/sap.ui.layout.HorizontalLayout.json",
+ "officialHash": "790131e4050b",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.468Z",
+ "items": {
+  "overview.summary": {
+   "text": "안의 컨트롤을 가로로 나란히 놓는 레이아웃.",
+   "textHash": "dc622c360ede",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.HorizontalLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "A layout that provides support for horizontal alignment of controls",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.HorizontalLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "A layout that provides support for horizontal alignment of controls",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "컨트롤 몇 개를 단순히 옆으로 놓을 때.",
+   "textHash": "1a6c2e7eb555",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.HorizontalLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "A layout that provides support for horizontal alignment of controls",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
+  },
+  "members.property:allowWrapping": {
+   "text": "공간이 모자라면 줄바꿈할지 정합니다.",
+   "textHash": "8530a9597d89",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.HorizontalLayout#property:allowWrapping",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Specifies whether the content inside the Layout shall be line-wrapped in the case that there is less horizontal space available than required.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.HorizontalLayout#property:allowWrapping",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Specifies whether the content inside the Layout shall be line-wrapped in the case that there is less horizontal space available than required.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:content": {
+   "text": "배치할 컨트롤.",
+   "textHash": "68a75b2f4d45",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.HorizontalLayout#aggregation:content",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "The controls inside this layout Type: sap.ui.core.Control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.HorizontalLayout#aggregation:content",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "The controls inside this layout",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

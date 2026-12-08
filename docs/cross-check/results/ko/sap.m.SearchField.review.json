@@ -1,0 +1,206 @@
+{
+ "target": "data/ko/sap.m.SearchField.json",
+ "officialHash": "f3437a1b7ee3",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.459Z",
+ "items": {
+  "overview.summary": {
+   "text": "목록에서 찾을 낱말을 입력하는 검색칸.",
+   "textHash": "2038d34bd56e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.SearchField",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "An input field to search for a specific item.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.SearchField",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "An input field to search for a specific item.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "표나 목록을 검색어로 거를 때.",
+   "textHash": "483cb3ec4350",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.SearchField",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The search field is also the control of choice for filtering down a given amount of information.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.SearchField",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The search field is also the control of choice for filtering down a given amount of information.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:value": {
+   "text": "입력한 값.",
+   "textHash": "e294b6e15fb1",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.SearchField#property:value",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "property \"value\" of sap.m.SearchField. Input Value.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.SearchField#property:value",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Input Value.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:placeholder": {
+   "text": "비었을 때 보이는 안내 글.",
+   "textHash": "b32e2e21709f",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.SearchField#property:placeholder",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Text shown when no value available.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.SearchField#property:placeholder",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Text shown when no value available.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:search": {
+   "text": "검색을 실행하면 발생합니다.",
+   "textHash": "9a46a78d50e7",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.SearchField#event:search",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Event which is fired when the user triggers a search.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.SearchField#event:search",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Event which is fired when the user triggers a search.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:liveChange": {
+   "text": "글자를 칠 때마다 발생합니다.",
+   "textHash": "985a728a7e5c",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.SearchField#event:liveChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired each time when the value of the search field is changed by the user - e.g. at each key press.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.SearchField#event:liveChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SearchField",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired each time when the value of the search field is changed by the user - e.g. at each key press.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

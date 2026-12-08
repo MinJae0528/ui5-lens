@@ -1,0 +1,107 @@
+{
+ "target": "data/ko/sap.m.ToolbarSpacer.json",
+ "officialHash": "5406983eb259",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.463Z",
+ "items": {
+  "overview.summary": {
+   "text": "툴바 안의 컨트롤 사이에 가로 여백을 넣는 컨트롤.",
+   "textHash": "0ed804adadbf",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ToolbarSpacer"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ToolbarSpacer",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ToolbarSpacer",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Adds horizontal space between the items used within a sap.m.Toolbar.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:11.019Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ToolbarSpacer",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ToolbarSpacer",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Adds horizontal space between the items used within a sap.m.Toolbar.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:42.681Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "제목은 왼쪽, 버튼은 오른쪽 끝에 두고 싶을 때.",
+   "textHash": "522f788c8a7e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ToolbarSpacer"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ToolbarSpacer#property:width",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ToolbarSpacer",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This feature can be used to push next item to the edge of the toolbar.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:11.019Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ToolbarSpacer#property:width",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ToolbarSpacer",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Empty(\"\") value makes the space flexible which means it covers the remaining space between toolbar items. This feature can be used to push next item to the edge of the toolbar.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:42.681Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:width": {
+   "text": "여백의 너비. 비워 두면 남는 공간을 채웁니다.",
+   "textHash": "128b88bed4e5",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ToolbarSpacer"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ToolbarSpacer#property:width",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ToolbarSpacer",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Note: Empty(\"\") value makes the space flexible which means it covers the remaining space between toolbar items.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:11.019Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ToolbarSpacer#property:width",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ToolbarSpacer",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the width of the horizontal space. Note: Empty(\"\") value makes the space flexible which means it covers the remaining space between toolbar items.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:42.681Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

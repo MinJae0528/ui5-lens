@@ -1,0 +1,206 @@
+{
+ "target": "data/ko/sap.ui.core.BusyIndicator.json",
+ "officialHash": "6f319866021e",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.464Z",
+ "items": {
+  "overview.summary": {
+   "text": "페이지 전체를 덮는 대기 애니메이션을 보이거나 숨기고, 그동안 사용자 입력을 막는 전역 로딩 표시.",
+   "textHash": "6c6a5b502dc6",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.BusyIndicator",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Provides methods to show or hide a waiting animation covering the whole page and blocking user interaction.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.BusyIndicator",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Provides methods to show or hide a waiting animation covering the whole page and blocking user interaction.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "앱 전체를 잠깐 막고 로딩 중임을 알릴 때.",
+   "textHash": "49ea46e6f5ee",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.method:show": {
+   "text": "로딩 표시를 보이고 모든 사용자 입력을 막기 시작합니다.",
+   "textHash": "5bcdbe10f5d5",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.BusyIndicator#method:show",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Displays the BusyIndicator and starts blocking all user input.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.BusyIndicator#method:show",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Displays the BusyIndicator and starts blocking all user input.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:hide": {
+   "text": "로딩 표시를 화면에서 없앱니다.",
+   "textHash": "ce1bfff5382b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.BusyIndicator#method:hide",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Removes the BusyIndicator from the screen.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.BusyIndicator#method:hide",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Removes the BusyIndicator from the screen.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:Open": {
+   "text": "로딩 표시가 열린 뒤에 발생합니다.",
+   "textHash": "7d52bfd7bc46",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.BusyIndicator#event:Open",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The Open event is fired, after the BusyIndicator has opened.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.BusyIndicator#event:Open",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The Open event is fired, after the BusyIndicator has opened.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:Close": {
+   "text": "로딩 표시가 닫히기 전에 발생합니다.",
+   "textHash": "96b4f1572d70",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.BusyIndicator#event:Close",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The Close event is fired, before the BusyIndicator has closed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.BusyIndicator#event:Close",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The Close event is fired, before the BusyIndicator has closed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

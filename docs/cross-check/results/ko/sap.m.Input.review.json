@@ -1,0 +1,437 @@
+{
+ "target": "data/ko/sap.m.Input.json",
+ "officialHash": "a450c559fa75",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.455Z",
+ "items": {
+  "overview.summary": {
+   "text": "한 줄 텍스트·숫자를 입력받는 기본 입력창. 제안(자동완성) 목록과 값 도움말 아이콘을 붙일 수 있습니다.",
+   "textHash": "28f57093b691",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Input"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Allows the user to enter and edit text or numeric values in one line. Overview You can enable the autocomplete suggestion feature and the value help option to easily enter a valid value.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Allows the user to enter and edit text or numeric values in one line. Overview You can enable the autocomplete suggestion feature and the value help option to easily enter a valid value.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "한 줄짜리 텍스트나 숫자를 입력받을 때.",
+   "textHash": "3453efab0ed7",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Input"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Allows the user to enter and edit text or numeric values in one line.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Allows the user to enter and edit text or numeric values in one line.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[1].text": {
+   "text": "입력 중 제안 목록(자동완성)이나 값 도움말 대화상자를 연결하고 싶을 때.",
+   "textHash": "92b02873606d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Input"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "To aid the user during input, you can enable value help ( showValueHelp ) or autocomplete ( showSuggestion ).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "To aid the user during input, you can enable value help ( showValueHelp ) or autocomplete ( showSuggestion ). Value help will open a new dialog where you can refine your input.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:type": {
+   "text": "내부 input 태그의 HTML 형식을 정합니다(Text, Number, Email, Phone 등).",
+   "textHash": "ad02622c150d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Input"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#property:type",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "HTML type of the internal input tag (e.g. Text, Number, Email, Phone)",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#property:type",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "HTML type of the internal input tag (e.g. Text, Number, Email, Phone).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:maxLength": {
+   "text": "입력할 수 있는 최대 글자 수. 0이면 제한하지 않습니다.",
+   "textHash": "c3fe07c81d82",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Input"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#property:maxLength",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Maximum number of characters. Value '0' means the feature is switched off.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#property:maxLength",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Maximum number of characters. Value '0' means the feature is switched off.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showSuggestion": {
+   "text": "true 이면 사용자가 입력할 때 suggest 이벤트가 발생해 제안 목록을 보여 줄 수 있습니다.",
+   "textHash": "18eec5ea3100",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Input"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#property:showSuggestion",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "If this is set to true, suggest event is fired when user types in the input.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#property:showSuggestion",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "If this is set to true, suggest event is fired when user types in the input. Changing the suggestItems aggregation in suggest event listener will show suggestions within a popup.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showValueHelp": {
+   "text": "true 이면 입력창 안에 값 도움말 아이콘이 보이고, 누르면 valueHelpRequest 이벤트가 발생합니다.",
+   "textHash": "69fc55081a32",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Input"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#property:showValueHelp",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "If set to true, a value help indicator will be displayed inside the control. When clicked the event \"valueHelpRequest\" will be fired.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#property:showValueHelp",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "If set to true, a value help indicator will be displayed inside the control. When clicked the event \"valueHelpRequest\" will be fired.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showClearIcon": {
+   "text": "true 이면 지우기 아이콘이 보이고, 누르면 입력값을 지웁니다.",
+   "textHash": "5689d5751330",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Input"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#property:showClearIcon",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Specifies whether clear icon is shown. Pressing the icon will clear input's value and fire the liveChange event.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#property:showClearIcon",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Specifies whether clear icon is shown. Pressing the icon will clear input's value and fire the liveChange event.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:suggestionItems": {
+   "text": "제안 팝업에 보여 줄 항목들.",
+   "textHash": "ae3cbb6a90c0",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Input"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#aggregation:suggestionItems",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the items displayed in the suggestion popup.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#aggregation:suggestionItems",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the items displayed in the suggestion popup.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:liveChange": {
+   "text": "사용자가 입력창을 바꿀 때마다(타이핑·삭제·붙여넣기) 발생합니다.",
+   "textHash": "99e23abffc2b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Input"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#event:liveChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when the value of the input is changed by user interaction - each keystroke, delete, paste, etc.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#event:liveChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when the value of the input is changed by user interaction - each keystroke, delete, paste, etc.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:submit": {
+   "text": "입력창에서 Enter 키를 누르면 발생합니다.",
+   "textHash": "6701a23fea88",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Input"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#event:submit",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired when user presses the Enter key on the input.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#event:submit",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired when user presses the Enter key on the input.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:suggest": {
+   "text": "showSuggestion 이 true 일 때 사용자가 입력하면 발생합니다. 이 때 제안 항목을 바꾸면 팝업에 제안이 표시됩니다.",
+   "textHash": "59f205662545",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Input"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#event:suggest",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired when user types in the input and showSuggestion is set to true. Changing the suggestItems aggregation will show the suggestions within a popup.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#event:suggest",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired when user types in the input and showSuggestion is set to true. Changing the suggestItems aggregation will show the suggestions within a popup.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:valueHelpRequest": {
+   "text": "값 도움말 아이콘을 누르면 발생합니다.",
+   "textHash": "2b6718e899f9",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Input"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#event:valueHelpRequest",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "When the value help indicator is clicked, this event will be fired.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Input#event:valueHelpRequest",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "When the value help indicator is clicked, this event will be fired.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

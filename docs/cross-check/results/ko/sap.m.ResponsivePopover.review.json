@@ -1,0 +1,371 @@
+{
+ "target": "data/ko/sap.m.ResponsivePopover.json",
+ "officialHash": "35bf5a973e30",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.459Z",
+ "items": {
+  "overview.summary": {
+   "text": "데스크톱·태블릿에서는 Popover 로, 폰에서는 전체 화면 Dialog 로 동작하는 반응형 팝업.",
+   "textHash": "a752adad1373",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The responsive popover acts as a popover on desktop and tablet, while on phone it acts as a dialog with stretch set to true.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The responsive popover acts as a popover on desktop and tablet, while on phone it acts as a dialog with stretch set to true.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "한 팝업을 기기 크기에 맞게 자동으로 바꿔 보여 주고 싶을 때.",
+   "textHash": "87d9096636ed",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "When you want to make sure that all content is visible on any device.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The responsive popover acts as a popover on desktop and tablet, while on phone it acts as a dialog with stretch set to true.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:openBy": {
+   "text": "지정한 컨트롤을 기준으로 엽니다.",
+   "textHash": "21dd7d5e26c9",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#method:openBy",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "the ResponsivePopover is positioned relative to this UI5 control or DOM element",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "wrong",
+     "evidenceId": "api:sap.m.ResponsivePopover#method:openBy",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The ResponsivePopover is positioned relatively to the control parameter on tablet or desktop and is full screen on phone.",
+     "evidenceFound": true,
+     "fix": "데스크톱·태블릿에서는 지정한 컨트롤을 기준으로 열고, 폰에서는 해당 매개변수를 무시하고 전체 화면으로 엽니다.",
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "틀림 의견: codex"
+  },
+  "members.method:close": {
+   "text": "닫습니다.",
+   "textHash": "8bc908a4300d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#method:close",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Closes the ResponsivePopover.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#method:close",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Closes the ResponsivePopover.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:isOpen": {
+   "text": "현재 열려 있는지 확인합니다.",
+   "textHash": "8bf226054dca",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#method:isOpen",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Checks whether the ResponsivePopover is currently open.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#method:isOpen",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Checks whether the ResponsivePopover is currently open.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:title": {
+   "text": "두 형태 모두에서 쓰이는 제목.",
+   "textHash": "0b3822d709a4",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#property:title",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This property is supported by both variants.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#property:title",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "property \"title\" of sap.m.ResponsivePopover. This property is supported by both variants.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:placement": {
+   "text": "데스크톱·태블릿에서만 적용되는 놓일 위치.",
+   "textHash": "c3eb2ada13e0",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#property:placement",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This property only takes effect on desktop or tablet.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#property:placement",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "property \"placement\" of sap.m.ResponsivePopover. This property only takes effect on desktop or tablet.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showCloseButton": {
+   "text": "대화상자 머리글에 닫기 버튼을 넣을지 정합니다.",
+   "textHash": "36de7aa01e44",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#property:showCloseButton",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines if a close button should be inserted into the dialog's header dynamically to close the dialog.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#property:showCloseButton",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines if a close button should be inserted into the dialog's header dynamically to close the dialog.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:content": {
+   "text": "두 형태 모두에서 쓰이는 내용.",
+   "textHash": "5658142aba62",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#aggregation:content",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Content is supported by both variants.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#aggregation:content",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Content is supported by both variants.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:afterOpen": {
+   "text": "팝오버나 대화상자가 열린 뒤에 발생합니다.",
+   "textHash": "881ded007dd9",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#event:afterOpen",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Event is fired after popover or dialog is open.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#event:afterOpen",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Event is fired after popover or dialog is open.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:afterClose": {
+   "text": "팝오버나 대화상자가 닫힌 뒤에 발생합니다.",
+   "textHash": "20a3b8bc2997",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#event:afterClose",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Event is fired after popover or dialog is closed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ResponsivePopover#event:afterClose",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Event is fired after popover or dialog is closed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

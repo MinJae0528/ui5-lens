@@ -1,0 +1,107 @@
+{
+ "target": "data/ko/sap.m.VBox.json",
+ "officialHash": "1e9049182f7f",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.463Z",
+ "items": {
+  "overview.summary": {
+   "text": "자식들을 세로로 늘어놓는 유연한 박스 레이아웃 컨테이너. FlexBox 의 세로 방향 전용 버전입니다.",
+   "textHash": "21a1bbebcb05",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.VBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.VBox",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.VBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The VBox control builds the container for a vertical flexible box layout. VBox is a convenience control, as it is just a specialized FlexBox control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.VBox",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.VBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The VBox control builds the container for a vertical flexible box layout. VBox is a convenience control, as it is just a specialized FlexBox control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "컨트롤들을 위에서 아래로 쌓고 싶을 때.",
+   "textHash": "9dfb2e5e9b2b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.VBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.VBox#property:direction",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.VBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Flex items are laid out along the direction of the block axis (usually top to bottom).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.VBox#property:direction",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.VBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Column (Flex items are laid out along the direction of the block axis (usually top to bottom).)",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:direction": {
+   "text": "자식 요소를 배치하는 방향.",
+   "textHash": "293731b67402",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.VBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.VBox#property:direction",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.VBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the direction of the layout of child elements.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.VBox#property:direction",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.VBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the direction of the layout of child elements.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

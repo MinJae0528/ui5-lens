@@ -1,0 +1,206 @@
+{
+ "target": "data/ko/sap.m.MultiInput.json",
+ "officialHash": "23363d593ba8",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.456Z",
+ "items": {
+  "overview.summary": {
+   "text": "여러 값을 토큰(작은 태그) 형태로 입력받는 컨트롤. Input 을 확장했으므로 제안·값 도움말도 쓸 수 있습니다.",
+   "textHash": "47e0e91c6696",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MultiInput",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A multi-input field allows the user to enter multiple values, which are displayed as tokens. You can enable auto-complete suggestions or value help",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MultiInput",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "class sap.m.MultiInput extends sap.m.Input. Overview A multi-input field allows the user to enter multiple values, which are displayed as tokens. You can enable auto-complete suggestions or value help to help the user choose the correct entry.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "이메일 수신자·태그처럼 값을 여러 개 입력받아 각각 지우고 싶을 때.",
+   "textHash": "87e28de32646",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.aggregation:tokens": {
+   "text": "현재 표시되는 토큰들.",
+   "textHash": "c530f57aac2c",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MultiInput#aggregation:tokens",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "of sap.m.MultiInput. The currently displayed tokens",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MultiInput#aggregation:tokens",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The currently displayed tokens",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:maxTokens": {
+   "text": "허용하는 토큰의 최대 개수.",
+   "textHash": "f79fc2661c5d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MultiInput#property:maxTokens",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The max number of tokens that is allowed in MultiInput.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MultiInput#property:maxTokens",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The max number of tokens that is allowed in MultiInput.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:tokenUpdate": {
+   "text": "사용자 동작으로 토큰이 추가·삭제될 때 발생합니다.",
+   "textHash": "2d8c3d317102",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MultiInput#event:tokenUpdate",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when the tokens aggregation changed due to a user interaction (add / remove token)",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MultiInput#event:tokenUpdate",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when the tokens aggregation changed due to a user interaction (add / remove token)",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:tokenChange": {
+   "text": "tokens 가 바뀔 때 발생합니다. deprecated 이므로 tokenUpdate 를 쓰세요.",
+   "textHash": "4d496047a69c",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MultiInput#event:tokenChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when the tokens aggregation changed (add / remove token) Deprecated since 1.46: Please use the new event tokenUpdate.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MultiInput#event:tokenChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MultiInput",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when the tokens aggregation changed (add / remove token) Deprecated since 1.46: Please use the new event tokenUpdate.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

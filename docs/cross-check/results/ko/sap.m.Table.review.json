@@ -1,0 +1,570 @@
+{
+ "target": "data/ko/sap.m.Table.json",
+ "officialHash": "e3f929428398",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.461Z",
+ "items": {
+  "overview.summary": {
+   "text": "모바일·태블릿·데스크톱 화면 폭에 맞춰 열을 접어 보여 주는 반응형 테이블 컨트롤.",
+   "textHash": "2c58cc60fe88",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The sap.m.Table control provides a set of sophisticated and easy-to-use functions for responsive table design.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:contextualWidth",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "By default, sap.m.Table renders in pop-in behavior only depending on the window size or device.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "화면 폭이 달라지는 환경(모바일 포함)에서 목록형 데이터를 표로 보여 줄 때.",
+   "textHash": "3165572f1f1b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The sap.m.Table control provides a set of sophisticated and easy-to-use functions for responsive table design.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
+  },
+  "overview.whenToUse[1].text": {
+   "text": "열이 많을 때 중요도(importance)에 따라 열을 pop-in(행 아래로 접기)하거나 숨기고 싶을 때.",
+   "textHash": "a4d45ad1fac0",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:hiddenInPopin",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines which columns should be hidden instead of moved into the pop-in area depending on their importance.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:hiddenInPopin",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines which columns should be hidden instead of moved into the pop-in area depending on their importance.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[2].text": {
+   "text": "행이 많아지면 growing(점진 로딩)을 켜서 초기 렌더링을 줄일 때.",
+   "textHash": "b96098335f15",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "To improve initial rendering of large tables, use the growing feature.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "To improve initial rendering of large tables, use the growing feature.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.compare[0].text": {
+   "text": "sap.m.Table은 ‘반응형 테이블’이고, sap.ui.table.Table은 ‘대량 데이터를 보여 주는 테이블(데스크톱·태블릿 지원)’입니다. sap.m.Table은 모바일 기준 권장 100행(4열)이 명시돼 있고, sap.ui.table.Table은 행의 DOM 요소를 재사용해 많은 데이터를 다룹니다.",
+   "textHash": "07ae4a23b1a0",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "For mobile devices, the recommended limit of table rows is 100 (based on 4 columns) to assure proper performance.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.Table",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "In order to keep the document DOM as lean as possible, the Table control reuses its DOM elements of the rows. When the user scrolls, only the row contexts are changed but the rendered controls remain the same. This allows the Table control to handle huge amounts of data.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:backgroundDesign": {
+   "text": "테이블 배경 스타일. 테마에 따라 Solid, Translucent, Transparent 로 바꿀 수 있습니다.",
+   "textHash": "aaf3de7bf6ee",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:backgroundDesign",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Depending on the theme, you can change the state of the background from Solid to Translucent or to Transparent",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:backgroundDesign",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Sets the background style of the table. Depending on the theme, you can change the state of the background from Solid to Translucent or to Transparent .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:fixedLayout": {
+   "text": "셀·행·열의 배치 알고리즘. true(기본)는 고정 레이아웃으로, 가로 배치가 테이블 너비와 열 너비에만 의존해 브라우저가 첫 행만 보고도 빠르게 그립니다. false 는 셀 내용에 따라 너비가 정해지는 자동 레이아웃이라 렌더링이 느려질 수 있습니다. Strict 는 모든 열에 width 가 지정됐을 때 남는 너비를 채우는 자리 표시 열을 렌더링해 열 너비 설정을 엄격하게 적용합니다(pop-in 영역에 열이 없을 때만). 주의: sap.m.Table 은 자체 스크롤바가 없어 false 로 두면 넘칠 수 있으므로, 넓은 화면에서 열이 적거나 가로 스크롤 컨테이너(예: sap.m.Dialog) 안일 때 쓰길 권장합니다.",
+   "textHash": "4f02865d92c5",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:fixedLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Since sap.m.Table does not have its own scrollbars, setting fixedLayout to false can force the table to overflow, which may cause visual problems.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:fixedLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "If this property is set to Strict and the width property is defined for all columns (and not the expected \"auto\" value), then the sap.m.Table control renders a placeholder column which occupies the remaining width of the control to ensure the column width setting is strictly applied.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showOverlay": {
+   "text": "true 로 설정하면 테이블 내용 위에 오버레이를 덮어 사용자 조작을 막습니다.",
+   "textHash": "1e5e9851bd2f",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:showOverlay",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Setting this property to true will show an overlay on top of the table content and prevents the user interaction with it.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:showOverlay",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Setting this property to true will show an overlay on top of the table content and prevents the user interaction with it.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:alternateRowColors": {
+   "text": "행 배경색을 번갈아 표시합니다.",
+   "textHash": "3aa9ac86a65a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:alternateRowColors",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enables alternating table row colors.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:alternateRowColors",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enables alternating table row colors.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:popinLayout": {
+   "text": "pop-in(접힌) 행이 그려지는 레이아웃. 주의: sap.m.Column 의 demandPopin, minScreenWidth 속성이 적절히 설정돼 있어야 합니다.",
+   "textHash": "c7bbaf41fe09",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:popinLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the layout in which the table pop-in rows are rendered. Note: The demandPopin and minScreenWidth properties of the Column control must be configured appropriately.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:popinLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the layout in which the table pop-in rows are rendered. Note: The demandPopin and minScreenWidth properties of the Column control must be configured appropriately.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:contextualWidth": {
+   "text": "테이블의 ‘맥락 너비’. 기본적으로 pop-in 은 창 크기·기기에만 의존하는데, 이 값을 주면 테이블이 놓인 컨테이너 너비 기준으로 pop-in 합니다(예: 600px 또는 Tablet). Auto 면 ResizeHandler 가 관리합니다. 적용 가능한 값은 Inherit, Auto, 픽셀 CSS 크기뿐이며, 렌더링 비용 때문에 Auto 외의 값을 권장합니다.",
+   "textHash": "6561f8942bed",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:contextualWidth",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Due to the rendering cost, we recommend to use the valid value mentioned before except for \"Auto\".",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:contextualWidth",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Only \"Inherit\", \"Auto\", and pixel-based CSS sizes (for example, 200, 200px) can be applied to the contextualWidth property. Due to the rendering cost, we recommend to use the valid value mentioned before except for \"Auto\".",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:autoPopinMode": {
+   "text": "자동 pop-in 을 켭니다. true 면 sap.m.Column 의 demandPopin, minScreenWidth 를 테이블이 덮어쓰고, Column 의 importance 에 따라 Low → Medium/None → High 순으로 pop-in 됩니다. 주의: true 에서 false 로 되돌려도 예전 값이 복원되지 않으므로 Column 설정을 직접 다시 해야 합니다.",
+   "textHash": "f92e278eb9fc",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:autoPopinMode",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "If this property is set to true , the table control overwrites the demandPopin and the minScreenWidth properties of the sap.m.Column control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:autoPopinMode",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Columns configured with this property are moved to the pop-in area in the following order: With importance High : moved last With importance Medium or None : moved second With importance Low : moved first",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:hiddenInPopin": {
+   "text": "중요도(importance)에 따라 pop-in 영역으로 옮기지 않고 아예 숨길 열의 중요도 목록. 주의: 사용하려면 Column 의 demandPopin=\"true\" 또는 Table 의 autoPopinMode=\"true\" 가 필수입니다.",
+   "textHash": "bfea93415095",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:hiddenInPopin",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "To hide columns based on their importance, it's mandatory to set demandPopin=\"true\" for the sap.m.Column control or set autoPopinMode=\"true\" for the sap.m.Table control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#property:hiddenInPopin",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "To hide columns based on their importance, it's mandatory to set demandPopin=\"true\" for the sap.m.Column control or set autoPopinMode=\"true\" for the sap.m.Table control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:columns": {
+   "text": "테이블의 열(sap.m.Column) 목록. 공식 설명상 보이는 열이 최소 1개 필요하며, 모든 열이 pop-in 되도록 설정하면 안 됩니다(충돌 시 테이블이 한 열은 pop-in 하지 않게 막습니다). columns 의 순서는 sap.m.ColumnListItem 의 cells 순서와 같아야 합니다.",
+   "textHash": "50032a23ab02",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The sap.m.Table control requires at least one visible sap.m.Column in the columns aggregation, therefore applications must avoid configuring all columns to be shown in the pop-in.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The sap.m.Table control requires at least one visible sap.m.Column in the columns aggregation, therefore applications must avoid configuring all columns to be shown in the pop-in. If such a conflict is detected, then the table prevents one column from moving to the pop-in.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:beforeOpenContextMenu": {
+   "text": "컨텍스트 메뉴가 열릴 때 발생합니다. 열리는 동안 항목의 바인딩 컨텍스트가 contextMenu 에 설정됩니다. 리스너에서 preventDefault 를 호출하면 기본 동작을 막을 수 있습니다.",
+   "textHash": "fe9d5fc03646",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.event:paste": {
+   "text": "사용자가 클립보드 내용을 테이블에 붙여 넣을 때 발생합니다(컨텍스트 메뉴 또는 포커스가 테이블 안일 때의 표준 붙여넣기 단축키). preventDefault 로 기본 동작을 막을 수 있습니다.",
+   "textHash": "781275ee7bf4",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.event:popinChanged": {
+   "text": "테이블의 pop-in 상태가 바뀌었을 때 발생합니다.",
+   "textHash": "49402cf6aaa4",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#event:popinChanged",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when the table pop-in has changed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Table#event:popinChanged",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when the table pop-in has changed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

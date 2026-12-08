@@ -1,0 +1,173 @@
+{
+ "target": "data/ko/sap.m.DateRangeSelection.json",
+ "officialHash": "cf2eebc64868",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.453Z",
+ "items": {
+  "overview.summary": {
+   "text": "시작일과 종료일을 한 입력창에서 고르는 컨트롤. DatePicker 를 확장했습니다.",
+   "textHash": "7bb09060c06d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DateRangeSelection",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "class sap.m.DateRangeSelection extends sap.m.DatePicker. A single-field input control that enables the users to enter a localized date range",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DateRangeSelection",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "class sap.m.DateRangeSelection extends sap.m.DatePicker. A single-field input control that enables the users to enter a localized date range (between 0001-01-01 and 9999-12-31).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "기간(시작일~종료일)을 입력받을 때.",
+   "textHash": "f008c815bfb2",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DateRangeSelection",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The DateRangeSelection enables the users to enter a localized date range using touch, mouse, keyboard input, or by selecting a date range in the calendar.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DateRangeSelection",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The DateRangeSelection enables the users to enter a localized date range using touch, mouse, keyboard input, or by selecting a date range in the calendar.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:secondDateValue": {
+   "text": "범위의 끝 날짜(UI5Date 또는 JavaScript Date).",
+   "textHash": "b53ff582166a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DateRangeSelection#property:secondDateValue",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The end date of the range as UI5Date or JavaScript Date object.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DateRangeSelection#property:secondDateValue",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The end date of the range as UI5Date or JavaScript Date object.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:delimiter": {
+   "text": "시작일과 종료일 사이의 구분 문자. 기본은 “-”.",
+   "textHash": "8bcad9344644",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DateRangeSelection#property:delimiter",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Delimiter between start and end date. Default value is \"-\".",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DateRangeSelection#property:delimiter",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Delimiter between start and end date. Default value is \"-\".",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:change": {
+   "text": "날짜 범위가 바뀔 때 발생합니다.",
+   "textHash": "00b5013ac8b4",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DateRangeSelection#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "event \"change\" of sap.m.DateRangeSelection. On change of date range event.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.DateRangeSelection#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DateRangeSelection",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "On change of date range event.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

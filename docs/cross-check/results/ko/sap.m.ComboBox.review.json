@@ -1,0 +1,239 @@
+{
+ "target": "data/ko/sap.m.ComboBox.json",
+ "officialHash": "1ed4b83380dc",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.453Z",
+ "items": {
+  "overview.summary": {
+   "text": "입력창과 드롭다운 목록이 합쳐진 컨트롤. 목록에서 고르거나 글자를 입력해 항목을 좁힐 수 있습니다.",
+   "textHash": "a1abd1adf1a7",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ComboBox",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The control represents a drop-down menu with a list of the available options and a text input field to narrow down the options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ComboBox",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The control represents a drop-down menu with a list of the available options and a text input field to narrow down the options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "항목이 많아 입력으로 후보를 좁히면서 하나를 고르게 할 때.",
+   "textHash": "a49ee5b724a2",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ComboBox",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "You need to select only one item in a long list of options (between 13 and 200) or your custom user input.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ComboBox",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Users can type to narrow down the list or enter their own value.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:selectedKey": {
+   "text": "선택된 항목의 키. 키가 중복되면 처음 일치하는 항목이 선택됩니다.",
+   "textHash": "c90b2249e7d1",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ComboBox#property:selectedKey",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Key of the selected item. Note: If duplicate keys exist, the first item matching the key is used.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ComboBox#property:selectedKey",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Key of the selected item. Note: If duplicate keys exist, the first item matching the key is used.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:selectedItemId": {
+   "text": "선택된 항목의 ID.",
+   "textHash": "9187d7c4a3bd",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ComboBox#property:selectedItemId",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "ID of the selected item. Type: string.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ComboBox#property:selectedItemId",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "ID of the selected item.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:filterSecondaryValues": {
+   "text": "목록을 걸러 낼 때 text 와 추가 텍스트(additionalText) 둘 다 검사할지 정합니다.",
+   "textHash": "520e451cc69f",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ComboBox#property:filterSecondaryValues",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates whether the filter should check in both the text and the additionalText property of the sap.ui.core.ListItem for the suggestion.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ComboBox#property:filterSecondaryValues",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates whether the filter should check in both the text and the additionalText property of the sap.ui.core.ListItem for the suggestion.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:change": {
+   "text": "입력창의 값이 바뀐 뒤 확정될 때 발생합니다.",
+   "textHash": "b510bd59c987",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ComboBox#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired when the value in the text input field is changed in combination with one of the following actions",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ComboBox#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired when the value in the text input field is changed in combination with one of the following actions: The focus leaves the text input field The Enter key is pressed An item in the list is selected",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:selectionChange": {
+   "text": "입력한 내용이 항목과 일치하거나 사용자가 선택을 바꿀 때 발생합니다.",
+   "textHash": "22cff1e3679b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ComboBox#event:selectionChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired when the user types something that matches with an item in the list; it is also fired when the user presses on a list item, or when navigating via keyboard.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:18.443Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ComboBox#event:selectionChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ComboBox",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired when the user types something that matches with an item in the list; it is also fired when the user presses on a list item, or when navigating via keyboard.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:53.904Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

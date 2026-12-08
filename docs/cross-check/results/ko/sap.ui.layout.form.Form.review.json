@@ -1,0 +1,206 @@
+{
+ "target": "data/ko/sap.ui.layout.form.Form.json",
+ "officialHash": "afe54d08e534",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.469Z",
+ "items": {
+  "overview.summary": {
+   "text": "라벨과 입력칸을 묶음(FormContainer)과 줄(FormElement)로 나눠 배치하는 폼.",
+   "textHash": "ce7d60ba409a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.Form",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "A Form control arranges labels and fields (like input fields) into groups and rows.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:38.450Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.Form",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "A Form is structured into FormContainers . Each FormContainer consists of FormElements . The FormElement consists of a label and the form fields.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:35.176Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "SimpleForm 보다 구조를 단계별로 직접 정하고 싶을 때.",
+   "textHash": "574982be1bc3",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:38.450Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:35.176Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.aggregation:formContainers": {
+   "text": "폼의 묶음들.",
+   "textHash": "6798d569a47b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.Form#aggregation:formContainers",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Containers with the content of the form. A FormContainer represents a group inside the Form .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:38.450Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.Form#aggregation:formContainers",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Containers with the content of the form. A FormContainer represents a group inside the Form .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:35.176Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:title": {
+   "text": "폼 제목.",
+   "textHash": "3cf5ad3bee12",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.Form#aggregation:title",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Title of the Form . Can either be a Title element or a string.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:38.450Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.Form#aggregation:title",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Title of the Form .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:35.176Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:layout": {
+   "text": "폼을 그리는 레이아웃. 지정해야 합니다.",
+   "textHash": "477d21147706",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.Form",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "A Form doesn't render its content on its own. The rendering is done by the assigned FormLayout.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:38.450Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.Form",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "A Form doesn't render its content on its own. The rendering is done by the assigned FormLayout.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:35.176Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:editable": {
+   "text": "편집 폼인지에 따라 줄 높이를 맞춥니다.",
+   "textHash": "69833fa69d6a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.Form#property:editable",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Applies a device-specific and theme-specific line height and label alignment to the form rows if the form has editable content.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:38.450Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.Form#property:editable",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Applies a device-specific and theme-specific line height and label alignment to the form rows if the form has editable content.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:35.176Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

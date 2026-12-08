@@ -1,0 +1,338 @@
+{
+ "target": "data/ko/sap.m.Select.json",
+ "officialHash": "a3de1b0192d0",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.460Z",
+ "items": {
+  "overview.summary": {
+   "text": "목록에서 항목 하나를 고르는 드롭다운 컨트롤. 직접 글자를 입력하지는 않습니다.",
+   "textHash": "e2022d25b632",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Select"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The sap.m.Select control provides a list of items that allows users to select an item.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "정해진 항목 중 하나만 고르게 할 때(직접 입력은 필요 없을 때).",
+   "textHash": "d3f3eae2b978",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Select"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The sap.m.Select control provides a list of items that allows users to select an item.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+  },
+  "members.aggregation:items": {
+   "text": "선택지로 쓸 항목들(sap.ui.core.Item).",
+   "textHash": "65903cb0dbe5",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Select"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#aggregation:items",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Type: sap.ui.core.Item. Cardinality: 0..n.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#aggregation:items",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "aggregation \"items\" of sap.m.Select. Defines the items contained within this control. Note: For items with icons you can use sap.ui.core.ListItem. Example: <ListItem text=\"Paper plane\" icon=\"sap-icon://paper-plane\"></ListItem> Type: sap.ui.core.Item. Cardinality: 0..n.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:selectedKey": {
+   "text": "선택된 항목의 키. 키가 중복되면 처음 일치하는 항목이 선택됩니다.",
+   "textHash": "c90b2249e7d1",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Select"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#property:selectedKey",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "If duplicate keys exist, the first item matching the key is used.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#property:selectedKey",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Key of the selected item. Notes: If duplicate keys exist, the first item matching the key is used.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:forceSelection": {
+   "text": "true 이면 선택을 목록의 항목 중 하나로 제한합니다.",
+   "textHash": "da4ddd3ec9d1",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Select"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#property:forceSelection",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates whether the selection is restricted to one of the items in the list.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#property:forceSelection",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates whether the selection is restricted to one of the items in the list.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:type": {
+   "text": "Select 의 형태(Default, IconOnly).",
+   "textHash": "aecbe77b6087",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Select"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#property:type",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Type of a select. Possible values Default , IconOnly .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#property:type",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Type of a select. Possible values Default , IconOnly .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showSecondaryValues": {
+   "text": "항목의 additionalText 도 함께 보여 줄지 정합니다.",
+   "textHash": "f0405f9c52f7",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Select"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#property:showSecondaryValues",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates whether the text values of the additionalText property of a sap.ui.core.ListItem are shown.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#property:showSecondaryValues",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates whether the text values of the additionalText property of a sap.ui.core.ListItem are shown.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:change": {
+   "text": "선택 필드의 값이 바뀔 때 발생합니다.",
+   "textHash": "93ec2edbe62e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Select"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired when the value in the selection field is changed in combination with one of the following actions",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "wrong",
+     "evidenceId": "api:sap.m.Select#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired when the value in the selection field is changed in combination with one of the following actions: The focus leaves the selection field The Enter key is pressed The item is pressed",
+     "evidenceFound": true,
+     "fix": "선택 필드의 값이 바뀌면서 포커스가 필드를 벗어나거나, Enter 키를 누르거나, 항목을 누르면 발생합니다.",
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "틀림 의견: codex"
+  },
+  "members.event:liveChange": {
+   "text": "사용자가 항목 사이를 이동할 때 발생합니다.",
+   "textHash": "cce77a5c0de6",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Select"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#event:liveChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fires when the user navigates through the Select items.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#event:liveChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fires when the user navigates through the Select items.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:beforeOpen": {
+   "text": "선택 목록이 열리기 직전에 발생합니다.",
+   "textHash": "7d4598172387",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Select"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#event:beforeOpen",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is triggered prior to the opening of the sap.m.SelectList .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:57.253Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Select#event:beforeOpen",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is triggered prior to the opening of the sap.m.SelectList .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:09.133Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

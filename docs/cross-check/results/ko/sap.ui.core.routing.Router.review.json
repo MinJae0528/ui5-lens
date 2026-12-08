@@ -1,0 +1,272 @@
+{
+ "target": "data/ko/sap.ui.core.routing.Router.json",
+ "officialHash": "dba93146ebc9",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.468Z",
+ "items": {
+  "overview.summary": {
+   "text": "URL 해시와 화면(뷰)을 연결해 주는 라우터. 주소가 바뀌면 알맞은 화면으로 이동시킵니다.",
+   "textHash": "a34c386339a7",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "화면마다 주소(URL 해시)를 부여하고 주소로 화면을 이동하게 할 때.",
+   "textHash": "ae6ff3544266",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.method:navTo": {
+   "text": "이름이 정해진 경로(route)로 파라미터와 함께 이동합니다.",
+   "textHash": "17e9f54be576",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.routing.Router#method:navTo",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Navigates to a specific route defining a set of parameters.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.routing.Router#method:navTo",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Navigates to a specific route defining a set of parameters.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:initialize": {
+   "text": "라우터를 해시 변경 감지에 연결합니다.",
+   "textHash": "bec505e1c860",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.routing.Router#method:initialize",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Attaches the router to the hash changer.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.routing.Router#method:initialize",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Attaches the router to the hash changer.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:getRoute": {
+   "text": "이름으로 경로(Route) 객체를 가져옵니다.",
+   "textHash": "9017698b2681",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.routing.Router#method:getRoute",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Returns the route with the given name or undefined if no route is found.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.routing.Router#method:getRoute",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Returns the route with the given name or undefined if no route is found.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:routeMatched": {
+   "text": "현재 URL 해시가 경로와 맞을 때 발생합니다.",
+   "textHash": "c9f6588a4738",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.routing.Router#event:routeMatched",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The routeMatched event is fired, when the current URL hash matches: a. the pattern of a route in this router.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.routing.Router#event:routeMatched",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The routeMatched event is fired, when the current URL hash matches: a. the pattern of a route in this router. b. the pattern of its sub-route. c. the pattern of its nested route.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:routePatternMatched": {
+   "text": "현재 URL 해시가 경로의 패턴과 맞을 때만 발생합니다.",
+   "textHash": "5667a45ff922",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.routing.Router#event:routePatternMatched",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The routePatternMatched event is fired, only when the current URL hash matches the pattern of a route in this router.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.routing.Router#event:routePatternMatched",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The routePatternMatched event is fired, only when the current URL hash matches the pattern of a route in this router.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:bypassed": {
+   "text": "현재 해시와 맞는 경로가 하나도 없을 때 발생합니다.",
+   "textHash": "f3f177ee47dc",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.routing.Router#event:bypassed",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The bypassed event is fired, when no route of the router matches the changed URL hash.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.routing.Router#event:bypassed",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The bypassed event is fired, when no route of the router matches the changed URL hash.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

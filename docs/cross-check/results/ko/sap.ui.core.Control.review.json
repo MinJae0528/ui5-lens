@@ -1,0 +1,371 @@
+{
+ "target": "data/ko/sap.ui.core.Control.json",
+ "officialHash": "b354c2088d15",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.464Z",
+ "items": {
+  "overview.summary": {
+   "text": "모든 화면 컨트롤의 기반 클래스. 보이기/숨기기, 바쁨 표시, 다시 그리기 같은 공통 기능을 제공합니다.",
+   "textHash": "8f3484feb7f1",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Base Class for Controls. Controls provide the following features: Rendering",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Base Class for Controls. Controls provide the following features: Rendering : the RenderManager only expects instances of class Control in its renderControl method.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "버튼·입력창 등 모든 컨트롤이 공통으로 가진 기능(visible, busy, 스타일 클래스)을 쓰려고 할 때.",
+   "textHash": "c1add6702d1b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.property:visible": {
+   "text": "컨트롤을 화면에 보이게 할지 정합니다. false 이면 보이지 않습니다.",
+   "textHash": "6fb72c47c273",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#property:visible",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Whether the control should be visible on the screen.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#property:visible",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Whether the control should be visible on the screen. If set to false, a placeholder will be rendered to mark the location of the invisible control in the DOM of the current page.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:busy": {
+   "text": "컨트롤이 바쁜(로딩) 상태인지 여부.",
+   "textHash": "3c963c24a412",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#property:busy",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Whether the control is currently in busy state.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#property:busy",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Whether the control is currently in busy state.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:busyIndicatorDelay": {
+   "text": "바쁨 표시가 나타나기까지 기다릴 시간(밀리초).",
+   "textHash": "68067d730563",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#property:busyIndicatorDelay",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The delay in milliseconds, after which the busy indicator will show up for this control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#property:busyIndicatorDelay",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The delay in milliseconds, after which the busy indicator will show up for this control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:busyIndicatorSize": {
+   "text": "바쁨 표시의 크기.",
+   "textHash": "3fa753978423",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#property:busyIndicatorSize",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The size of the BusyIndicator. For controls with a width smaller 3rem",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#property:busyIndicatorSize",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The size of the BusyIndicator.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:addStyleClass": {
+   "text": "컨트롤에 CSS 스타일 클래스를 추가합니다.",
+   "textHash": "909dc028bb0d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#method:addStyleClass",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "will be added to the \"class\" attribute of this control's root HTML element.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#method:addStyleClass",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The string given as \"sStyleClass\" will be added to the \"class\" attribute of this control's root HTML element.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:removeStyleClass": {
+   "text": "컨트롤에서 CSS 스타일 클래스를 제거합니다.",
+   "textHash": "9d1b0753376f",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#method:removeStyleClass",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Removes the given string from the list of custom style classes that have been set previously.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#method:removeStyleClass",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Removes the given string from the list of custom style classes that have been set previously.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:hasStyleClass": {
+   "text": "지정한 스타일 클래스가 있는지 확인합니다.",
+   "textHash": "f7e10459f62e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#method:hasStyleClass",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Returns true if the given style class or all multiple style classes which are generated by splitting the given string with space are already set on the control",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#method:hasStyleClass",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Returns true if the given style class or all multiple style classes which are generated by splitting the given string with space are already set on the control via previous call(s) to addStyleClass().",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:invalidate": {
+   "text": "컨트롤을 다시 렌더링하도록 표시합니다.",
+   "textHash": "19a34a373624",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#method:invalidate",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Marks this control and its children for a re-rendering",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#method:invalidate",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Marks this control and its children for a re-rendering, usually because its state has changed and now differs from the rendered DOM.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:isBusy": {
+   "text": "컨트롤이 바쁜 상태인지 확인합니다.",
+   "textHash": "9d949c0e8328",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#method:isBusy",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Check if the control is currently in busy state.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.379Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Control#method:isBusy",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Check if the control is currently in busy state.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:01.384Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

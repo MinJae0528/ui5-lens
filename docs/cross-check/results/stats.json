@@ -1,0 +1,185 @@
+{
+ "stats": {
+  "ko": {
+   "items": 729,
+   "cross-checked": 620,
+   "needs-check": 109,
+   "draft": 0,
+   "wrongAny": 10,
+   "wrongVerified": 10,
+   "wrongBoth": 5,
+   "noEvidenceData": 0
+  },
+  "abap-basics": {
+   "items": 757,
+   "cross-checked": 0,
+   "needs-check": 78,
+   "draft": 679,
+   "wrongAny": 10,
+   "wrongVerified": 10,
+   "wrongBoth": 0,
+   "noEvidenceData": 68
+  },
+  "abap-tcodes": {
+   "items": 161,
+   "cross-checked": 0,
+   "needs-check": 7,
+   "draft": 154,
+   "wrongAny": 0,
+   "wrongVerified": 0,
+   "wrongBoth": 0,
+   "noEvidenceData": 7
+  },
+  "abap-compare": {
+   "items": 66,
+   "cross-checked": 0,
+   "needs-check": 2,
+   "draft": 64,
+   "wrongAny": 2,
+   "wrongVerified": 2,
+   "wrongBoth": 0,
+   "noEvidenceData": 0
+  },
+  "concepts": {
+   "items": 91,
+   "cross-checked": 0,
+   "needs-check": 2,
+   "draft": 89,
+   "wrongAny": 2,
+   "wrongVerified": 2,
+   "wrongBoth": 0,
+   "noEvidenceData": 0
+  },
+  "recipes": {
+   "items": 181,
+   "cross-checked": 163,
+   "needs-check": 18,
+   "draft": 0,
+   "wrongAny": 2,
+   "wrongVerified": 2,
+   "wrongBoth": 1,
+   "noEvidenceData": 0
+  },
+  "mt-sample": {
+   "items": 1000,
+   "cross-checked": 0,
+   "needs-check": 2,
+   "draft": 998,
+   "wrongAny": 2,
+   "wrongVerified": 2,
+   "wrongBoth": 0,
+   "noEvidenceData": 0
+  }
+ },
+ "matrix": {
+  "ko": {
+   "correct|correct": 620,
+   "correct|no_evidence": 26,
+   "no_evidence|correct": 9,
+   "correct|wrong": 4,
+   "no_evidence|no_evidence": 64,
+   "wrong|wrong": 5,
+   "wrong|correct": 1
+  },
+  "recipes": {
+   "correct|correct": 162,
+   "correct|no_evidence": 9,
+   "no_evidence|no_evidence": 8,
+   "correct|wrong": 1,
+   "wrong|wrong": 1
+  }
+ },
+ "usage": {
+  "claude": {
+   "calls": 120,
+   "ok": 120,
+   "failed": 0,
+   "totalMs": 1861705,
+   "items": 2910,
+   "inputTokens": 1835046,
+   "cachedInput": 348200,
+   "outputTokens": 301520,
+   "costUsd": 10.583732300000001,
+   "byCat": {
+    "recipes": {
+     "batches": 5,
+     "items": 181,
+     "ms": 136287
+    },
+    "ko": {
+     "batches": 31,
+     "items": 729,
+     "ms": 482932
+    },
+    "abap-basics": {
+     "batches": 38,
+     "items": 689,
+     "ms": 599708
+    },
+    "abap-tcodes": {
+     "batches": 4,
+     "items": 154,
+     "ms": 58204
+    },
+    "abap-compare": {
+     "batches": 14,
+     "items": 66,
+     "ms": 87703
+    },
+    "mt-sample": {
+     "batches": 25,
+     "items": 1000,
+     "ms": 422742
+    },
+    "concepts": {
+     "batches": 3,
+     "items": 91,
+     "ms": 74129
+    }
+   }
+  },
+  "codex": {
+   "calls": 43,
+   "ok": 36,
+   "failed": 7,
+   "totalMs": 1231011,
+   "items": 910,
+   "inputTokens": 931130,
+   "cachedInput": 442112,
+   "outputTokens": 48442,
+   "costUsd": 0,
+   "byCat": {
+    "recipes": {
+     "batches": 5,
+     "items": 181,
+     "ms": 208075
+    },
+    "ko": {
+     "batches": 31,
+     "items": 729,
+     "ms": 1022936
+    }
+   }
+  },
+  "gemini": {
+   "calls": 10,
+   "ok": 1,
+   "failed": 9,
+   "totalMs": 127234,
+   "items": 40,
+   "inputTokens": 22486,
+   "cachedInput": 12159,
+   "outputTokens": 30254,
+   "costUsd": 0,
+   "byCat": {
+    "recipes": {
+     "batches": 1,
+     "items": 40,
+     "ms": 127234
+    }
+   }
+  }
+ },
+ "files": 102,
+ "wrongCount": 28
+}
