@@ -659,6 +659,85 @@ await page.context().close();
   await ctx.close();
 }
 
+// ---- 19b-4. 교차 검증 권고 3: 강조색 면 위 글자(선택됨 배지 .b-sel, 추천 순위 .rank)는 라이트·다크 모두 대비 4.5:1 이상
+{
+  const p = await fresh();
+  await p.goto(URL_ + '#?m=feature&q=' + encodeURIComponent('댓글을 다는 기능을 추가하고 싶어'));
+  await p.waitForSelector('.rec-list .rec');
+  await p.click('.rec-list .rec >> nth=0');
+  await p.waitForSelector('.rec .b-sel');
+  const ratios = () => p.evaluate(() => {
+    const lum = (c) => { const [r, g, b] = c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    return ['.rec .b-sel', '.rec .rank'].map((sel) => {
+      const e = document.querySelector(sel); if (!e) return { sel, ratio: 0 };
+      const s = getComputedStyle(e), a = lum(s.color), b = lum(s.backgroundColor);
+      return { sel, ratio: Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 10) / 10 };
+    });
+  });
+  for (const scheme of ['light', 'dark']) {
+    await p.emulateMedia({ colorScheme: scheme });
+    await p.waitForFunction((t) => document.documentElement.dataset.theme === t, scheme, { timeout: 3000 });
+    const r = await ratios();
+    check(`대비(${scheme}): 선택됨 배지·추천 순위 글자 대비 4.5:1 이상`, r.length === 2 && r.every((x) => x.ratio >= 4.5), JSON.stringify(r));
+  }
+  // API 상세 머리의 현재 버전 배지(.b-sel)
+  await p.goto(URL_ + '#?q=Table&api=sap.m.Table');
+  await p.waitForSelector('.detail-head .b-sel');
+  for (const scheme of ['light', 'dark']) {
+    await p.emulateMedia({ colorScheme: scheme });
+    await p.waitForFunction((t) => document.documentElement.dataset.theme === t, scheme, { timeout: 3000 });
+    const r = await p.$eval('.detail-head .b-sel', (e) => {
+      const lum = (c) => { const [r, g, b] = c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const s = getComputedStyle(e), a = lum(s.color), b = lum(s.backgroundColor);
+      return Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 10) / 10;
+    });
+    check(`대비(${scheme}): API 상세 머리의 버전 배지 글자 대비 4.5:1 이상`, r >= 4.5, String(r));
+  }
+  await p.context().close();
+}
+
+// ---- 19b-5. 교차 검증 권고 4: 상세 탭 줄이 넘치면 흐림 + "더 보기", 탭은 Tab 한 번으로 들어오고 ← → Home End 로 이동
+{
+  for (const w of [1400, 390]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 800 } });
+    const p = await ctx.newPage();
+    await p.goto(URL_ + '#?q=Table&api=sap.m.Table');
+    await p.waitForSelector('.detail [role=tablist] [role=tab]');
+    await p.waitForTimeout(300);
+    const st = () => p.evaluate(() => {
+      const wrap = document.querySelector('.tabs-wrap'), list = wrap.querySelector('[role=tablist]'), more = wrap.querySelector('.tabs-more');
+      const tabs = [...list.querySelectorAll('[role=tab]')];
+      return {
+        over: list.scrollWidth > list.clientWidth + 1, right: wrap.classList.contains('more-r'), moreShown: !!more && getComputedStyle(more).display !== 'none',
+        tabIdx: tabs.map((t) => t.tabIndex).join(''), sel: tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'), n: tabs.length,
+        focus: tabs.indexOf(document.activeElement), scroll: list.scrollLeft,
+        lastIn: (() => { const r = tabs.at(-1).getBoundingClientRect(), L = list.getBoundingClientRect(); return r.right <= L.right + 1; })(),
+      };
+    });
+    let s = await st();
+    check(`상세 탭(${w}px): 넘치면 오른쪽 흐림·"더 보기" 표시`, s.over && s.right && s.moreShown, JSON.stringify(s));
+    check(`상세 탭(${w}px): 선택 탭만 Tab 키 순서(tabIndex 0), 나머지 -1`, s.tabIdx === '0' + '-1'.repeat(s.n - 1), s.tabIdx);
+    await p.click('.tabs-more');
+    await p.waitForTimeout(500);
+    check(`상세 탭(${w}px): "더 보기" 누르면 오른쪽으로 넘김`, (await st()).scroll > 0, String((await st()).scroll));
+    await p.focus('.detail [role=tab][aria-selected=true]');
+    await p.keyboard.press('ArrowRight');
+    s = await st();
+    check(`상세 탭(${w}px): → 키로 다음 탭 선택·초점 이동`, s.sel === 1 && s.focus === 1 && /tab=ctor/.test(await p.evaluate(() => location.hash)), JSON.stringify(s));
+    await p.keyboard.press('End');
+    await p.waitForTimeout(500);
+    s = await st();
+    check(`상세 탭(${w}px): End 키로 마지막 탭, 화면 안으로 넘겨지고 "더 보기" 사라짐`, s.sel === s.n - 1 && s.focus === s.n - 1 && s.lastIn && !s.right && !s.moreShown, JSON.stringify(s));
+    await p.keyboard.press('ArrowRight');
+    check(`상세 탭(${w}px): 마지막에서 → 는 처음으로`, (await st()).sel === 0);
+    await p.keyboard.press('ArrowLeft');
+    await p.keyboard.press('Home');
+    s = await st();
+    check(`상세 탭(${w}px): Home 키로 첫 탭`, s.sel === 0 && s.focus === 0, JSON.stringify(s));
+    await ctx.close();
+  }
+}
+
 // ---- 19c. ABAP 구역(문법 사전 | tcode 사전)
 {
   let p = await fresh();

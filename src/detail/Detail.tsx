@@ -5,6 +5,7 @@ import { mergeMembers, MEMBER_SPECS, type MemberSpec } from '../domain/members';
 import type { MemberKind } from '../types';
 import { CopyButton, DepBadge, KoBadge } from '../ui';
 import { Constructor } from './Constructor';
+import { DetailTabs } from './DetailTabs';
 import { Examples } from './Examples';
 import { Inheritance } from './Inheritance';
 import { VersionGlance } from './Life';
@@ -98,18 +99,18 @@ export function Detail(p: DetailProps) {
       {koError && <div className="notice warn" role="alert">한국어 설명 자료를 <b>불러오지 못했습니다</b>({koError}). 이 화면의 “한국어 설명 없음” 표시는 자료가 없어서가 아니라 불러오기에 실패했기 때문일 수 있습니다. <button className="btn small" onClick={() => setAttempt((a) => a + 1)}>다시 시도</button></div>}
       {chainErrors.length > 0 && <div className="notice warn" role="alert">상속 부모 자료 일부를 불러오지 못해 상속 항목이 불완전할 수 있습니다: {chainErrors.join('; ')}</div>}
 
-      <div className="tabs" role="tablist" aria-label="API 정보 종류">
-        <TabBtn id="overview" cur={tab} onClick={goTab}>개요</TabBtn>
-        {hasCtor && <TabBtn id="ctor" cur={tab} onClick={goTab}>생성자 <small><span className="en">Constructor</span></small></TabBtn>}
-        {MEMBER_SPECS.map((k) => {
+      <DetailTabs label="API 정보 종류" cur={tab} onTab={goTab} tabs={[
+        { id: 'overview', label: '개요' },
+        ...(hasCtor ? [{ id: 'ctor', label: <>생성자 <small><span className="en">Constructor</span></small></> }] : []),
+        ...MEMBER_SPECS.map((k) => {
           const c = counts(k);
-          return <TabBtn key={k.id} id={k.id} cur={tab} onClick={goTab}>{k.label} <small>{!k.label.includes('(') && <span className="en">{k.en} · </span>}{c.own}{c.merged > c.own ? `+${c.merged - c.own}` : ''}</small></TabBtn>;
-        })}
-        <TabBtn id="inheritance" cur={tab} onClick={goTab}>상속</TabBtn>
-        <TabBtn id="usage" cur={tab} onClick={goTab}>쓰기 전 확인</TabBtn>
-        <TabBtn id="examples" cur={tab} onClick={goTab}>예제</TabBtn>
-        <TabBtn id="versions" cur={tab} onClick={goTab}>버전·deprecated</TabBtn>
-      </div>
+          return { id: k.id, label: <>{k.label} <small>{!k.label.includes('(') && <span className="en">{k.en} · </span>}{c.own}{c.merged > c.own ? `+${c.merged - c.own}` : ''}</small></> };
+        }),
+        { id: 'inheritance', label: '상속' },
+        { id: 'usage', label: '쓰기 전 확인' },
+        { id: 'examples', label: '예제' },
+        { id: 'versions', label: '버전·deprecated' },
+      ]} />
 
       <div className="tab-body" role="tabpanel">
         {tab === 'overview' && <Overview chain={chain} ko={ko} koStatus={koStatus} p={p} goTab={goTab} />}
@@ -126,6 +127,3 @@ export function Detail(p: DetailProps) {
   );
 }
 
-function TabBtn({ id, cur, onClick, children }: { id: string; cur: string; onClick: (t: string) => void; children: React.ReactNode }) {
-  return <button role="tab" aria-selected={cur === id} className={`tab ${cur === id ? 'on' : ''}`} onClick={() => onClick(id)}>{children}</button>;
-}
