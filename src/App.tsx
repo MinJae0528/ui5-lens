@@ -128,16 +128,14 @@ function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionDa
 
   return (
     <div className={`app ${hasDetail ? 'has-detail' : ''}`} data-product={product} data-mode={mode}>
+      {/* 머리 한 줄: 브랜드 · 제품(UI5|ABAP) · 전역 설정(UI5 버전·범위, 화면 밝기). 설정은 이 자리 한 곳에만 둔다(근접성). */}
       <header className="top">
         <div className="brand"><span className="logo">ERP Lens</span><span className="tag">UI5 API와 ABAP 기초를 한국어로</span></div>
-        <ThemeToggle />
-      </header>
-      <ProductTabs product={product} onProduct={onProduct} />
-      <section className="ctx" id="ctx" role="tabpanel" aria-labelledby={`ptab-${product}`}>
-        {product === 'ui5' ? (
-          <>
-            {/* 버전은 UI5 에만 있다. ABAP에는 UI5 버전이 없어서 아래 ABAP 맥락 바에서는 보이지 않는다. */}
-            <div className="ctx-row">
+        <ProductTabs product={product} onProduct={onProduct} />
+        <div className="global">
+          {/* 버전은 UI5 에만 있다. ABAP 에는 UI5 버전이 없어 이 자리를 비운다. */}
+          {product === 'ui5' && (
+            <>
               <div className="ver-pick">
                 <label htmlFor="ver">UI5 버전</label>
                 <select id="ver" value={meta.minor} onChange={(e) => onVersion(e.target.value)} aria-label="UI5 버전 선택">
@@ -147,15 +145,20 @@ function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionDa
                 </select>
               </div>
               <button className="scope-chip" onClick={() => setShowScope((s) => !s)} aria-expanded={showScope}>
-                UI5 <b>{meta.version}</b>{verInfo?.lts ? ' LTS' : ''}<span className="chip-extra"> · 검색 {meta.counts.searchable.toLocaleString()}개 · 한국어 상세 <b>{meta.counts.detailedKo}</b>개</span>
-                {meta.dataKind === 'demo' ? <span className="badge b-warn">연습용 가짜 데이터</span> : <span className="badge b-off">공식 api.json</span>}
+                UI5 <b>{meta.version}</b>{verInfo?.lts ? ' LTS' : ''}<span className="chip-extra"> · 검색 {meta.counts.searchable.toLocaleString()}개 · 한국어 상세 <b>{meta.counts.detailedKo}</b>개{meta.dataKind === 'demo' ? '' : ' · 공식 api.json'}</span>
+                {/* 가짜 데이터 경고는 좁은 화면에서도 숨기지 않는다 */}
+                {meta.dataKind === 'demo' && <span className="warn-text"> · 연습용 가짜 데이터</span>}
               </button>
-            </div>
-            <ModeTabs mode={mode} onMode={c.setMode} docBase={meta.docBase} />
-          </>
+            </>
+          )}
+          <ThemeToggle />
+        </div>
+      </header>
+      <section className="ctx" id="ctx" role="tabpanel" aria-labelledby={`ptab-${product}`}>
+        {product === 'ui5' ? (
+          <ModeTabs mode={mode} onMode={c.setMode} docBase={meta.docBase} />
         ) : (
           <>
-            <div className="ctx-row"><span className="ctx-note">ABAP 내용은 버전을 나누지 않습니다</span></div>
             <AbapZones zone={zone} onZone={(z) => setRoute(switchAbapZone(z === 'tcode' ? 'tcode' : z === 'compare' ? 'compare' : ''), true)} syntaxCount={abap.doc?.entries.length} tcodeCount={tcodes.doc?.entries.length} compareCount={compares.doc?.entries.length} />
             <AbapGroups groups={zoneGroups} total={zone === 'tcode' ? tcodes.doc?.entries.length ?? 0 : abap.doc?.entries.length ?? 0} active={abapGroup} onPick={(ag) => setRoute({ ag, ab: '' })} />
           </>

@@ -97,7 +97,7 @@ export function GuidePage({ minor, hasTopics, docBase, tp, onTopic, onBack }: { 
       <div className="detail-bar"><button className="btn back" onClick={onBack}>← 목차</button></div>
       <div className="eyebrow">{t.path.length ? t.path.join(' › ') : '공식 문서 목차'}</div>
       <h2 className="api-name">{t.text}</h2>
-      <p><a className="btn primary" href={topicUrl(docBase, t.key)} target="_blank" rel="noreferrer noopener">공식 문서 열기(영어) ↗</a></p>
+      <p><a className="btn primary" href={topicUrl(docBase, t.key)} target="_blank" rel="noreferrer noopener">공식 문서 열기(영어 · 새 탭)</a></p>
       <p className="muted small">이 화면은 목차만 보여 줍니다. 본문(영어)은 공식 사이트가 열립니다. 문서 ID: <code>{t.key}</code></p>
       {kids.length > 0 && (
         <section><h3>하위 문서 ({kids.length})</h3>

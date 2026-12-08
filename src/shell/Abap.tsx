@@ -84,8 +84,8 @@ export function AbapZones({ zone, onZone, syntaxCount, tcodeCount, compareCount 
   return (
     <div className="azones" role="tablist" aria-label="ABAP 구역">
       {items.map((t, i) => (
-        <button key={t.id} id={`az-${t.id}`} role="tab" aria-selected={zone === t.id} tabIndex={zone === t.id ? 0 : -1} className="azone" onClick={() => onZone(t.id)} onKeyDown={(e) => onKey(e, i)}>
-          <span className="az-label">{t.label}</span><small>{t.sub}{t.n != null ? ` · ${t.n}개` : ''}</small>
+        <button key={t.id} id={`az-${t.id}`} role="tab" aria-selected={zone === t.id} tabIndex={zone === t.id ? 0 : -1} className="azone" title={t.sub} onClick={() => onZone(t.id)} onKeyDown={(e) => onKey(e, i)}>
+          <span className="az-label">{t.label}</span>{t.n != null && <small className="az-n">{t.n}</small>}<span className="sr-only"> · {t.sub}</span>
         </button>
       ))}
     </div>
@@ -181,11 +181,11 @@ export function AbapDetail({ res, ab, onBack, tcodes, onTcode, compares, onCompa
         </section>
       )}
       <section>
-        <h3>공식 문서 <small className="muted">(SAP Help Portal)</small></h3>
+        <h3>공식 문서 ↗ <small className="muted">(SAP Help Portal · 새 탭)</small></h3>
         {e.links.length > 0 ? (
           <ul className="plain">
             {e.links.map((l) => (
-              <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer noopener">{l.label} ↗</a> <span className="muted small">{res.doc!.sites[l.site]}</span></li>
+              <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer noopener">{l.label}</a> <span className="muted small">{res.doc!.sites[l.site]}</span></li>
             ))}
           </ul>
         ) : <p className="muted small">확인된 공식 문서 링크가 없습니다. {e.basis}</p>}
@@ -292,9 +292,9 @@ export function TcodeDetail({ res, ab, onBack, onTcode, onConcept, syntax }: { r
         </section>
       )}
       <section>
-        <h3>공식 문서 <small className="muted">(SAP Help Portal)</small></h3>
+        <h3>공식 문서 ↗ <small className="muted">(SAP Help Portal · 새 탭)</small></h3>
         <ul className="plain">
-          {e.links.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer noopener">{l.label} ↗</a> <span className="muted small">{doc.sites[l.site]}</span></li>)}
+          {e.links.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer noopener">{l.label}</a> <span className="muted small">{doc.sites[l.site]}</span></li>)}
         </ul>
         <p className="muted small">이 사전의 설명은 공식 문서를 번역한 것이 아니라 AI가 쓴 요약입니다. 정확한 동작은 공식 문서와 시스템 화면이 기준입니다.</p>
       </section>

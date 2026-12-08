@@ -10,9 +10,9 @@ export function RefList({ refs, docBase, known, onRef }: { refs: Ref[] | undefin
   return (
     <ul className="plain refs">
       {refs.map((r, i) => {
-        if (r.kind === 'topic' && r.key && /^[0-9a-f]{32}$/.test(r.key)) return <li key={i}><span className="badge">문서 가이드</span> <a href={topicUrl(docBase, r.key)} target="_blank" rel="noreferrer noopener">{r.text} ↗</a></li>;
-        if (r.kind === 'fiori' && isHttp(r.url)) return <li key={i}><span className="badge">Fiori 디자인 가이드</span> <a href={r.url} target="_blank" rel="noreferrer noopener">{r.text} ↗</a></li>;
-        if (r.kind === 'url' && isHttp(r.url)) return <li key={i}><span className="badge">외부 링크</span> <a href={r.url} target="_blank" rel="noreferrer noopener">{r.text} ↗</a></li>;
+        if (r.kind === 'topic' && r.key && /^[0-9a-f]{32}$/.test(r.key)) return <li key={i}><span className="badge">문서 가이드</span> <a href={topicUrl(docBase, r.key)} target="_blank" rel="noreferrer noopener" title="새 탭에서 열림">{r.text}</a></li>;
+        if (r.kind === 'fiori' && isHttp(r.url)) return <li key={i}><span className="badge">Fiori 디자인 가이드</span> <a href={r.url} target="_blank" rel="noreferrer noopener" title="새 탭에서 열림">{r.text}</a></li>;
+        if (r.kind === 'url' && isHttp(r.url)) return <li key={i}><span className="badge">외부 링크</span> <a href={r.url} target="_blank" rel="noreferrer noopener" title="새 탭에서 열림">{r.text}</a></li>;
         if (r.kind === 'api' && r.api) {
           const label = r.member ? `${r.api}#${r.member}` : r.api;
           return <li key={i}><span className="badge">다른 API</span> {known.has(r.api) ? <button className="link mono" onClick={() => onRef(r.api as string, r.member ?? null)}>{label}</button> : <code>{label}</code>}</li>;

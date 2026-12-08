@@ -93,7 +93,7 @@ check('항목 펼침: 한국어·영문 원문·자료형·기본값·예제 표
 await shot(page, '04-ui-table-property');
 
 // 다른 후보로 이동 (상세 헤더 chip)
-await page.click('.siblings .chip:has-text("sap.m.Table")');
+await page.click('.siblings button:has-text("sap.m.Table")');
 await page.waitForFunction(() => document.querySelector('.api-name')?.textContent === 'sap.m.Table');
 await page.click('role=tab[name=/^메서드/]');
 await inl(page, 'bindRows');
@@ -181,7 +181,7 @@ check('상세 로딩 상태 표시', await page.waitForSelector('text=상세 정
 await page.waitForSelector('.api-name');
 await page.unroute('**/data/v/1.154/lib/sap.m.json.gz');
 await page.route('**/data/v/1.154/lib/sap.ui.table.json.gz', (r) => r.abort());
-await page.click('.siblings .chip:has-text("sap.ui.table.Table")');
+await page.click('.siblings button:has-text("sap.ui.table.Table")');
 await page.waitForSelector('[role=alert]:has-text("공식 자료를 불러오지 못했습니다")');
 check('조회 실패 상태: 오류 안내 + 가짜 데이터 대체 안 함', (await page.textContent('[role=alert]')).includes('불러오지 못한 내용은 지어내지 않습니다'));
 await shot(page, '09-error');
@@ -512,7 +512,8 @@ await page.context().close();
   const tabsH = await mp.$eval('.tabs', (e) => e.getBoundingClientRect().height);
   const topH = await mp.$eval('.top', (e) => e.getBoundingClientRect().height);
   check('모바일: 탭이 한 줄(높이 70px 이하)', tabsH <= 70, `${tabsH}`);
-  check('모바일: 머리글이 낮음(높이 70px 이하)', topH <= 70, `${topH}`);
+  // 머리 줄이 제품 탭(UI5|ABAP)과 버전 선택까지 품으므로 두 줄까지 허용한다(예전에는 세 줄로 나뉘어 있었음).
+  check('모바일: 머리글이 낮음(제품 탭·버전 포함, 높이 110px 이하)', topH <= 110, `${topH}`);
   const noScroll = await mp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   check('모바일: 가로 스크롤 없음', noScroll);
   await ctx.close();
@@ -527,7 +528,7 @@ await page.context().close();
   await p.click('#mode-feature');
   await p.click('#ptab-abap');
   await p.waitForSelector('.gchips');
-  check('ABAP: 버전 선택이 없고 "버전을 나누지 않습니다" 안내', (await p.$('#ver')) === null && (await p.textContent('.ctx-note')).includes('ABAP 내용은 버전을 나누지 않습니다'));
+  check('ABAP: 버전 선택·범위 표시가 없고, 자리 채우기 안내 알약도 없음', (await p.$('#ver')) === null && (await p.$('.scope-chip')) === null && (await p.$('.ctx-note')) === null);
   check('ABAP: 그룹 칩(전체+10: 개념·환경·모듈화·ABAP Dictionary 포함)과 주소 m=abap', (await p.$$('.gchip')).length === 11 && /m=abap/.test(await hash()));
   await p.click('#ptab-ui5');
   await p.waitForSelector('#ver');
@@ -573,13 +574,38 @@ await page.context().close();
   await ctx.close();
 }
 
+// ---- 19b-2. 반복 장식 정리(A안, docs/ui-gestalt/plan.md): 색 막대는 가장 아래 탭 줄 하나, 설정은 머리 한 곳, ↗ 는 묶음 이름에만
+{
+  const p = await fresh();
+  // 선택 표시용 색 막대: 2px 이상 테두리·안쪽 그림자를 가진 탭 요소
+  const bars = () => p.evaluate(() => [...document.querySelectorAll('[role=tab]')].filter((e) => {
+    const s = getComputedStyle(e);
+    const side = ['Top', 'Bottom', 'Left', 'Right'].some((k) => parseFloat(s[`border${k}Width`]) >= 2 && s[`border${k}Style`] !== 'none' && !/rgba\(0, 0, 0, 0\)|transparent/.test(s[`border${k}Color`]));
+    return side || /inset/.test(s.boxShadow);
+  }).map((e) => e.className));
+  check('장식: 검색 화면에는 탭 색 막대가 없음(제품·찾는 방법 탭은 굵은 글자·면으로 표시)', (await bars()).length === 0, (await bars()).join(','));
+  check('장식: 버전 선택은 머리 줄 안 한 곳', (await p.$$('#ver')).length === 1 && (await p.$('.top #ver')) !== null && (await p.$('.ctx #ver')) === null);
+  const arrows = () => p.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.includes('↗'))).map((e) => e.className || e.tagName));
+  check('장식: 공식 사이트 링크 3개에 ↗ 는 묶음 이름에 한 번', JSON.stringify(await arrows()) === '["ext-label"]' && (await p.$$('.mode-links a[target=_blank]')).length === 3, JSON.stringify(await arrows()));
+  await type(p, 'Table');
+  await p.click('#cands .card:has-text("sap.m.Table") >> nth=0');
+  await p.waitForSelector('.detail-head .head-actions');
+  check('장식: 상세 화면의 탭 색 막대는 가장 아래 탭 줄(API 정보 종류)의 선택 탭 하나', JSON.stringify(await bars()) === '["tab on"]', (await bars()).join(','));
+  check('장식: 상세 머리의 공식 링크 2개(문서·예제)는 묶음 하나, 각 링크에 ↗ 없음', (await p.$$eval('.head-actions .ext-group a', (a) => a.map((x) => x.textContent).join('|'))) === '문서(영어)|예제' && (await p.$$eval('.head-actions .ext-group a', (a) => a.every((x) => x.target === '_blank' && /noopener/.test(x.rel)))));
+  check('장식: 모양=기능 — 다른 검색 결과는 글자 링크, 필터는 붙은 분할 버튼, 상태 배지는 각진 표', await p.evaluate(() => {
+    const sib = document.querySelector('.siblings button'), pill = document.querySelector('.pills .pill'), badge = document.querySelector('.detail-head .badge');
+    return !!sib && sib.classList.contains('link') && getComputedStyle(pill).borderTopRightRadius === '0px' && parseFloat(getComputedStyle(badge).borderTopLeftRadius) <= 4;
+  }));
+  await p.context().close();
+}
+
 // ---- 19c. ABAP 구역(문법 사전 | tcode 사전)
 {
   let p = await fresh();
   const hash = () => p.evaluate(() => decodeURIComponent(location.hash));
   await p.goto(URL_ + '#?m=abap'); await p.waitForSelector('.azones');
   check('ABAP 구역 탭 3개, 기본은 문법 사전', (await p.$$eval('.azones [role=tab]', (e) => e.map((x) => `${x.querySelector('.az-label').textContent}:${x.getAttribute('aria-selected')}`).join('|'))) === '문법 사전:true|tcode 사전:false|헷갈리는 짝:false');
-  check('ABAP 탭 이름 아래에 문법·tcode 개수 표시', /tcode/.test(await p.textContent('#ptab-abap')));
+  check('ABAP 탭 안내(문법·tcode·비교)는 마우스 안내와 화면 낭독기로 제공', /tcode/.test(await p.getAttribute('#ptab-abap', 'title')) && /tcode/.test(await p.textContent('#ptab-abap')));
   await p.click('.gchip:has-text("개념·환경")');
   check('문법 사전: 개념·환경 그룹 11개', (await p.$$('.member-head')).length === 11);
   await p.click('.member-head:has-text("TSTC 테이블")');

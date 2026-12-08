@@ -45,7 +45,7 @@ export function Detail(p: DetailProps) {
         <p><code>{name}</code> · {state.msg}</p>
         <p className="muted">불러오지 못한 내용은 지어내지 않습니다.</p>
         <div className="row"><button className="btn" onClick={() => setAttempt((a) => a + 1)}>다시 시도</button>
-          <a className="btn" href={`${p.vd.meta.docBase}/#/api/${encodeURIComponent(name)}`} target="_blank" rel="noreferrer noopener">공식 사이트에서 열기 ↗</a></div>
+          <a className="btn" href={`${p.vd.meta.docBase}/#/api/${encodeURIComponent(name)}`} target="_blank" rel="noreferrer noopener">공식 사이트에서 열기(새 탭)</a></div>
       </div></div>
   );
 
@@ -74,18 +74,24 @@ export function Detail(p: DetailProps) {
           <span className="badge b-sel">UI5 {p.vd.meta.version}</span>
           <DepBadge long since={doc.deprecated ? doc.deprecated.since ?? true : null} />
           <KoBadge status={koStatus} mt={!!doc.kd} />
-          <CopyButton text={doc.name} label="이름 복사" />
           {doc.abstract && <span className="badge" title="직접 만들 수 없고 상속해서 쓰는 클래스">abstract</span>}
           {doc.final && <span className="badge">final</span>}
           {doc.experimental && <span className="badge b-warn" title="공식 자료에 실험적 기능으로 표시됨">experimental</span>}
-          <a className="btn small" href={doc.sourceUrl} target="_blank" rel="noreferrer noopener">공식 문서(영어) ↗</a>
-          <a className="btn small" href={`${p.vd.meta.docBase}/#/entity/${encodeURIComponent(doc.name)}`} target="_blank" rel="noreferrer noopener" title="ui5.sap.com의 이 컨트롤 예제 목록">공식 예제 ↗</a>
+        </div>
+        {/* 동작(버튼)과 외부 링크 묶음을 상태 표시(배지)와 다른 줄에 둔다. 새 탭 표시 ↗ 는 묶음 이름에 한 번만. */}
+        <div className="head-actions">
+          <CopyButton text={doc.name} label="이름 복사" />
+          <span className="ext-group" role="group" aria-label="공식 사이트(새 탭)">
+            <span className="ext-label">공식 사이트 ↗</span>
+            <a href={doc.sourceUrl} target="_blank" rel="noreferrer noopener">문서(영어)</a>
+            <a href={`${p.vd.meta.docBase}/#/entity/${encodeURIComponent(doc.name)}`} target="_blank" rel="noreferrer noopener" title="ui5.sap.com의 이 컨트롤 예제 목록">예제</a>
+          </span>
         </div>
         <VersionGlance name={doc.name} g={p.g} current={p.vd.meta.minor} deprecated={doc.deprecated} since={doc.since} onVersion={p.onVersion} onMore={() => goTab('versions')} />
         {others.length > 0 && (
           <div className="siblings" aria-label="같은 검색어의 다른 검색 결과">
             <span className="muted small">다른 검색 결과:</span>
-            {others.map((c) => <button key={c.entry.n} className="chip" onClick={() => p.onApi(c.entry.n)}>{c.entry.n}</button>)}
+            {others.map((c) => <button key={c.entry.n} className="link mono" onClick={() => p.onApi(c.entry.n)}>{c.entry.n}</button>)}
           </div>
         )}
       </header>

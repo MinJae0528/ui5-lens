@@ -24,16 +24,17 @@ export function ModeTabs({ mode, onMode, docBase }: { mode: Mode; onMode: (m: Mo
     <nav ref={nav} className="mode-nav" aria-label="찾는 방법">
       <div className="mode-tabs" role="tablist" aria-label="찾는 방법">
         {TABS.map((t) => (
-          <button key={t.id} role="tab" id={`mode-${t.id}`} aria-selected={mode === t.id} className={`mode-tab ${mode === t.id ? 'on' : ''}`} onClick={() => onMode(t.id)}>
-            <span className="mt-label">{t.label}</span><span className="mt-hint">{t.hint}</span>
+          <button key={t.id} role="tab" id={`mode-${t.id}`} aria-selected={mode === t.id} className={`mode-tab ${mode === t.id ? 'on' : ''}`} title={t.hint} onClick={() => onMode(t.id)}>
+            <span className="mt-label">{t.label}</span><span className="sr-only"> · {t.hint}</span>
           </button>
         ))}
       </div>
-      <div className="mode-links">
-        <span className="muted small">공식 사이트</span>
-        <a href={`${docBase}/#/api`} target="_blank" rel="noreferrer noopener">API Reference ↗</a>
-        <a href={`${docBase}/#/controls`} target="_blank" rel="noreferrer noopener">Samples ↗</a>
-        <a href={`${docBase}/#/topic`} target="_blank" rel="noreferrer noopener">Documentation ↗</a>
+      {/* 외부 링크 묶음: 새 탭 표시(↗)는 묶음 이름에 한 번만 붙인다. */}
+      <div className="mode-links ext-group" role="group" aria-label="공식 사이트(새 탭)">
+        <span className="ext-label">공식 사이트 ↗</span>
+        <a href={`${docBase}/#/api`} target="_blank" rel="noreferrer noopener">API Reference</a>
+        <a href={`${docBase}/#/controls`} target="_blank" rel="noreferrer noopener">Samples</a>
+        <a href={`${docBase}/#/topic`} target="_blank" rel="noreferrer noopener">Documentation</a>
       </div>
     </nav>
   );

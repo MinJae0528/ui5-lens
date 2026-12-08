@@ -1,13 +1,16 @@
 // 현재 앱 화면을 캡처하고, 반복 장식(강조바·↗·선택 상자·배지 등)을 화면별로 센다. 개발 서버(5173)가 떠 있어야 한다.
-// 사용: node docs/ui-gestalt/capture-current.mjs   → docs/ui-gestalt/current/*.png, current/counts.json
+// 사용: node docs/ui-gestalt/capture-current.mjs [폴더] [light|dark] [폭]
+//   예: node docs/ui-gestalt/capture-current.mjs docs/ui-gestalt/after-dark dark 1280  → 폴더/*.png, 폴더/counts.json
 import { chromium } from 'playwright-core';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
-const OUT = 'docs/ui-gestalt/current';
+const OUT = process.argv[2] ?? 'docs/ui-gestalt/current';
+const SCHEME = process.argv[3] ?? 'light';
+const WIDTH = Number(process.argv[4] ?? 1280);
 mkdirSync(OUT, { recursive: true });
 const U = 'http://localhost:5173/';
 const b = await chromium.launch({ channel: 'msedge', headless: true });
-const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
+const ctx = await b.newContext({ viewport: { width: WIDTH, height: WIDTH < 600 ? 844 : 800 }, colorScheme: SCHEME });
 const p = await ctx.newPage();
 
 // 화면에 보이는 요소만 센다(display:none·크기 0 제외).
@@ -17,8 +20,8 @@ const count = () => p.evaluate(() => {
   const bars = [];
   for (const e of all) {
     const s = getComputedStyle(e);
-    const sides = ['Top', 'Bottom', 'Left', 'Right'].filter((k) => parseFloat(s[`border${k}Width`]) >= 3 && s[`border${k}Style`] !== 'none' && !/rgba\(0, 0, 0, 0\)|transparent/.test(s[`border${k}Color`]));
-    const inset = /inset/.test(s.boxShadow) && /0px 3px|3px 0px/.test(s.boxShadow);
+    const sides = ['Top', 'Bottom', 'Left', 'Right'].filter((k) => parseFloat(s[`border${k}Width`]) >= 2 && s[`border${k}Style`] !== 'none' && !/rgba\(0, 0, 0, 0\)|transparent/.test(s[`border${k}Color`]));
+    const inset = /inset/.test(s.boxShadow) && /0px [23]px|[23]px 0px/.test(s.boxShadow);
     if (sides.length || inset) bars.push(`${e.tagName.toLowerCase()}.${[...e.classList].join('.')}`);
   }
   const arrows = all.filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.includes('↗')));

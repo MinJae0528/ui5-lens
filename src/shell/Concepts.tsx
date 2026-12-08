@@ -166,8 +166,8 @@ export function ConceptDetail({ res, cp, vd, known, from, onPick, onList, onBack
           {e.apis.map((a) => <button key={a.name} className="cp-api" data-api={a.name} onClick={() => onApi(a.name)}><b>{a.name}</b><small>{a.why}{!known.has(a.name) && ' · 이 버전 자료에는 없음'}</small></button>)}
         </div>
       </section>
-      <section><h3>공식 문서 <small className="muted">(영어)</small></h3>
-        <ul className="plain">{e.links.map((l) => <li key={l.topic}><a href={`${doc.docBase}/#/topic/${l.topic}`} target="_blank" rel="noreferrer noopener">{l.label} ↗</a></li>)}</ul>
+      <section><h3>공식 문서 ↗ <small className="muted">(영어 · 새 탭)</small></h3>
+        <ul className="plain">{e.links.map((l) => <li key={l.topic}><a href={`${doc.docBase}/#/topic/${l.topic}`} target="_blank" rel="noreferrer noopener">{l.label}</a></li>)}</ul>
         <p className="muted small">링크는 UI5 {doc.docVersion} 문서 목차 기준입니다. 설명은 공식 문서의 번역이 아니라 AI가 쓴 요약입니다.</p>
       </section>
     </article>
