@@ -47,7 +47,7 @@ export function Versions({ chain, ko, koStatus, p }: { chain: ApiDoc[]; ko: KoDo
             <dt>한국어 작성 기준 원문</dt><dd>UI5 {ko.baseMinor} · 해시 <code>{ko.basedOn.officialHash}</code> · 대조일 {ko.basedOn.stampedAt ?? ko.provenance.checkedAt} · {ko.provenance.generator}</dd>
             <dt>이 버전과의 일치</dt><dd>{koStatus === 'stale' ? <>⚠ 이 버전({meta.version})의 원문 해시 <code>{ko.hashes[meta.minor] ?? '—'}</code>가 달라 다시 확인 필요</> : '일치 (한국어가 이 버전 원문 기준)'}</dd>
           </>}
-          <dt>공식 원문 링크 ↗</dt><dd><a href={doc.sourceUrl} target="_blank" rel="noreferrer noopener" title="새 탭에서 열림">{doc.sourceUrl}</a></dd>
+          <dt>공식 원문 링크</dt><dd><a href={doc.sourceUrl} target="_blank" rel="noreferrer noopener" title="새 탭에서 열림">{doc.sourceUrl}</a></dd>
         </dl>
         <p className="muted small">원문 갱신(공식 자료를 다시 받아 오는 것)과 한국어 갱신(사람이 대조해 확인하는 것)은 별개입니다. 원문 해시가 달라지면 이 화면에 재검토 필요가 표시됩니다.</p>
       </section>

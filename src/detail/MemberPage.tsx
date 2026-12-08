@@ -80,7 +80,7 @@ export function MemberPage({ p, chain, ko, kind, name, back }: { p: DetailProps;
         <div className="head-actions">
           <CopyButton text={name} label="이름 복사" />
           <span className="ext-group" role="group" aria-label="공식 사이트(새 탭)">
-            <span className="ext-label">공식 사이트 ↗</span>
+            <span className="ext-label">공식 사이트<span className="sr-only"> (새 탭에서 열림)</span></span>
             <a href={officialUrl} target="_blank" rel="noreferrer noopener">문서(영어)</a>
           </span>
         </div>

@@ -88,7 +88,7 @@ ul { margin: 0; padding: 0; } ul.plain { padding-left: 1.1em; } ul.plain li { ma
 /* 선택 탭은 색 막대 없이 색으로만 구분한다: 강조색 글자 + 연한 강조 배경(라이트·다크 모두 글자 대비 4.5:1 이상) */
 .tab { border: 0; border-radius: 6px; background: none; color: var(--muted); padding: 7px 12px; margin-bottom: 4px; cursor: pointer; font: inherit; }
 .tab small { font-size: .7rem; opacity: .85; } .tab.on { color: var(--accent); background: var(--accent-bg); font-weight: 600; } .tab:hover { color: var(--ink); } .tab.on:hover { color: var(--accent); }
-.stack { display: grid; gap: 20px; }
+.stack { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); } /* 열 폭을 칸에 맞춘다(긴 코드 예제가 열을 넓혀 휴대폰에서 본문이 잘리던 문제) */
 .lead { font-size: 1.1rem; margin: .2em 0; }
 .notice { background: var(--accent-bg); border-radius: 8px; padding: 9px 12px; font-size: .88rem; }
 .notice.warn { background: var(--warn-bg); color: var(--warn); }
@@ -281,7 +281,7 @@ tr.cur td { background: var(--accent-bg); }
 .gchip:hover, .pill:hover { color: var(--ink); }
 .gchip[aria-pressed="true"], .pill.on { background: var(--accent-bg); color: var(--ink); font-weight: 600; position: relative; z-index: 1; border-color: var(--accent); }
 .pills { gap: 0; }
-/* 외부 링크 묶음: ↗ 는 묶음 이름에 한 번 */
+/* 외부 링크 묶음: 보이는 ↗ 없이 묶음 이름만(새 탭 안내는 화면 낭독기용 숨김 글자) */
 /* 탭 안의 화면 낭독기용 숨김 설명(.sr-only, position:absolute)이 탭 밖 문서 폭을 늘리지 않게 기준을 탭에 둔다 */
 .ptab, .mode-tab, .azone { position: relative; }
 .ext-group { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: .85rem; }

@@ -43,11 +43,8 @@
   "url": "http://localhost:5173/#?q=Table&api=sap.m.Table",
   "accentBars": 0,
   "accentBarEls": [],
-  "externalArrow": 2,
-  "externalArrowTexts": [
-   "공식 사이트 ↗",
-   "공식 원문 ↗"
-  ],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
   "selects": 1,
   "comboboxRole": 0,
   "tablists": [
@@ -65,11 +62,8 @@
   "url": "http://localhost:5173/#?q=Table&api=sap.m.Table&tab=method",
   "accentBars": 0,
   "accentBarEls": [],
-  "externalArrow": 2,
-  "externalArrowTexts": [
-   "공식 사이트 ↗",
-   "공식 설명 전체 ↗"
-  ],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
   "selects": 1,
   "comboboxRole": 0,
   "tablists": [
@@ -151,10 +145,8 @@
    "button.cp-node",
    "div.cp-node.none"
   ],
-  "externalArrow": 1,
-  "externalArrowTexts": [
-   "공식 문서 ↗ (영어 · 새 탭)"
-  ],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
   "selects": 1,
   "comboboxRole": 0,
   "tablists": [
@@ -171,10 +163,8 @@
   "url": "http://localhost:5173/#?m=abap&ab=data",
   "accentBars": 0,
   "accentBarEls": [],
-  "externalArrow": 1,
-  "externalArrowTexts": [
-   "공식 문서 ↗ (SAP Help Portal · 새 탭)"
-  ],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
   "selects": 0,
   "comboboxRole": 0,
   "tablists": [
@@ -191,10 +181,8 @@
   "url": "http://localhost:5173/#?m=abap&az=tcode&ab=se80",
   "accentBars": 0,
   "accentBarEls": [],
-  "externalArrow": 1,
-  "externalArrowTexts": [
-   "공식 문서 ↗ (SAP Help Portal · 새 탭)"
-  ],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
   "selects": 0,
   "comboboxRole": 0,
   "tablists": [

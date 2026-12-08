@@ -574,7 +574,7 @@ await page.context().close();
   await ctx.close();
 }
 
-// ---- 19b-2. 반복 장식 정리(A안, docs/ui-gestalt/plan.md): 탭 색 막대 없음(선택은 색으로), 설정은 머리 한 곳, ↗ 는 묶음 이름에만
+// ---- 19b-2. 반복 장식 정리(A안, docs/ui-gestalt/plan.md): 탭 색 막대 없음(선택은 색으로), 설정은 머리 한 곳, 눈에 보이는 ↗ 없음
 {
   const p = await fresh();
   // 선택 표시용 색 막대: 2px 이상 테두리·안쪽 그림자를 가진 탭 요소
@@ -585,8 +585,9 @@ await page.context().close();
   }).map((e) => e.className));
   check('장식: 검색 화면에는 탭 색 막대가 없음(선택 탭은 색으로 구분)', (await bars()).length === 0, (await bars()).join(','));
   check('장식: 버전 선택은 머리 줄 안 한 곳', (await p.$$('#ver')).length === 1 && (await p.$('.top #ver')) !== null && (await p.$('.ctx #ver')) === null);
-  const arrows = () => p.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.includes('↗'))).map((e) => e.className || e.tagName));
-  check('장식: 공식 사이트 링크 3개에 ↗ 는 묶음 이름에 한 번', JSON.stringify(await arrows()) === '["ext-label"]' && (await p.$$('.mode-links a[target=_blank]')).length === 3, JSON.stringify(await arrows()));
+  // 화면에 보이는 글자 전체(innerText)에서 ↗ 를 센다. 새 탭 안내는 화면 낭독기용 숨김 글자(.sr-only)로만 남긴다.
+  const arrows = () => p.evaluate(() => (document.body.innerText.match(/↗/g) ?? []).length);
+  check('장식: 공식 사이트 링크 3개, 눈에 보이는 ↗ 0개, 새 탭 안내는 숨김 글자로', (await arrows()) === 0 && (await p.$$('.mode-links a[target=_blank]')).length === 3 && (await p.textContent('.mode-links .ext-label .sr-only')).includes('새 탭'), String(await arrows()));
   await type(p, 'Table');
   await p.click('#cands .card:has-text("sap.m.Table") >> nth=0');
   await p.waitForSelector('.detail-head .head-actions');
@@ -609,12 +610,33 @@ await page.context().close();
     check(`장식(${scheme}): 선택 탭은 글자색·배경으로 구분, 대비 4.5:1 이상`, r.every((x) => x.differs && x.ratio >= 4.5), JSON.stringify(r));
   }
   await p.emulateMedia({ colorScheme: 'light' });
+  check('장식: 상세 화면에도 눈에 보이는 ↗ 0개', (await arrows()) === 0, String(await arrows()));
   check('장식: 상세 머리의 공식 링크 2개(문서·예제)는 묶음 하나, 각 링크에 ↗ 없음', (await p.$$eval('.head-actions .ext-group a', (a) => a.map((x) => x.textContent).join('|'))) === '문서(영어)|예제' && (await p.$$eval('.head-actions .ext-group a', (a) => a.every((x) => x.target === '_blank' && /noopener/.test(x.rel)))));
   check('장식: 모양=기능 — 다른 검색 결과는 글자 링크, 필터는 붙은 분할 버튼, 상태 배지는 각진 표', await p.evaluate(() => {
     const sib = document.querySelector('.siblings button'), pill = document.querySelector('.pills .pill'), badge = document.querySelector('.detail-head .badge');
     return !!sib && sib.classList.contains('link') && getComputedStyle(pill).borderTopRightRadius === '0px' && parseFloat(getComputedStyle(badge).borderTopLeftRadius) <= 4;
   }));
   await p.context().close();
+}
+
+// ---- 19b-3. 휴대폰 폭(390px): 주요 화면 모두 가로 넘침 0 (문서 전체와 목록·상세 칸, 보이는 ↗ 0개)
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const mp = await ctx.newPage();
+  const screens = ['#?q=Table', '#?q=Table&api=sap.m.Table', '#?q=Table&api=sap.m.Table&tab=method', '#?q=Table&api=sap.m.Table&tab=versions',
+    '#?q=setText&api=sap.m.Button&mem=method:setText', '#?q=setText&api=sap.m.Button&mem=method:setText&tab=musage', '#?m=browse&lib=sap.m', '#?m=guide', '#?m=concept&cp=binding',
+    '#?m=abap&ab=data', '#?m=abap&az=tcode&ab=se38', '#?m=abap&az=compare&ab=into-vs-appending'];
+  const bad = [];
+  for (const h of screens) {
+    await mp.goto(URL_ + h); await mp.reload();
+    // 화면마다 그리는 요소가 달라 공통으로 칸(.pane)이 생긴 뒤 자료가 그려질 때까지 잠시 기다린다
+    await mp.waitForSelector('.pane', { state: 'attached' }); await mp.waitForTimeout(1800);
+    if (!(await mp.$('.pane .api-name, .pane .card, .pane .member-head, .pane .class-row, .pane .lib-row, .pane .tree, .pane .cp-list, .pane .cp-detail'))) bad.push(`${h} 내용 없음`);
+    const r = await mp.evaluate(() => ({ doc: document.documentElement.scrollWidth - window.innerWidth, pane: Math.max(0, ...[...document.querySelectorAll('.pane')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => e.scrollWidth - e.clientWidth)), arrows: (document.body.innerText.match(/↗/g) ?? []).length }));
+    if (r.doc > 1 || r.pane > 1 || r.arrows > 0) bad.push(`${h} ${JSON.stringify(r)}`);
+  }
+  check(`모바일(390px): ${screens.length}개 화면 가로 넘침 0, 보이는 ↗ 0`, bad.length === 0, bad.join(' | '));
+  await ctx.close();
 }
 
 // ---- 19c. ABAP 구역(문법 사전 | tcode 사전)

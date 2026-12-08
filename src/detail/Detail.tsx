@@ -45,7 +45,7 @@ export function Detail(p: DetailProps) {
         <p><code>{name}</code> · {state.msg}</p>
         <p className="muted">불러오지 못한 내용은 지어내지 않습니다.</p>
         <div className="row"><button className="btn" onClick={() => setAttempt((a) => a + 1)}>다시 시도</button>
-          <a className="btn" href={`${p.vd.meta.docBase}/#/api/${encodeURIComponent(name)}`} target="_blank" rel="noreferrer noopener">공식 사이트에서 열기(새 탭)</a></div>
+          <a className="btn" href={`${p.vd.meta.docBase}/#/api/${encodeURIComponent(name)}`} target="_blank" rel="noreferrer noopener">공식 사이트에서 열기<span className="sr-only"> (새 탭에서 열림)</span></a></div>
       </div></div>
   );
 
@@ -78,11 +78,11 @@ export function Detail(p: DetailProps) {
           {doc.final && <span className="badge">final</span>}
           {doc.experimental && <span className="badge b-warn" title="공식 자료에 실험적 기능으로 표시됨">experimental</span>}
         </div>
-        {/* 동작(버튼)과 외부 링크 묶음을 상태 표시(배지)와 다른 줄에 둔다. 새 탭 표시 ↗ 는 묶음 이름에 한 번만. */}
+        {/* 동작(버튼)과 외부 링크 묶음을 상태 표시(배지)와 다른 줄에 둔다. 새 탭 안내는 화면 낭독기용 숨김 글자로만(보이는 ↗ 없음). */}
         <div className="head-actions">
           <CopyButton text={doc.name} label="이름 복사" />
           <span className="ext-group" role="group" aria-label="공식 사이트(새 탭)">
-            <span className="ext-label">공식 사이트 ↗</span>
+            <span className="ext-label">공식 사이트<span className="sr-only"> (새 탭에서 열림)</span></span>
             <a href={doc.sourceUrl} target="_blank" rel="noreferrer noopener">문서(영어)</a>
             <a href={`${p.vd.meta.docBase}/#/entity/${encodeURIComponent(doc.name)}`} target="_blank" rel="noreferrer noopener" title="ui5.sap.com의 이 컨트롤 예제 목록">예제</a>
           </span>

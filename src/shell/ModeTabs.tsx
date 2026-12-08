@@ -29,9 +29,9 @@ export function ModeTabs({ mode, onMode, docBase }: { mode: Mode; onMode: (m: Mo
           </button>
         ))}
       </div>
-      {/* 외부 링크 묶음: 새 탭 표시(↗)는 묶음 이름에 한 번만 붙인다. */}
+      {/* 외부 링크 묶음: 눈에 보이는 ↗ 표시는 쓰지 않는다. 새 탭으로 열린다는 안내는 화면 낭독기용 숨김 글자와 묶음 이름(aria-label)로만 전한다. */}
       <div className="mode-links ext-group" role="group" aria-label="공식 사이트(새 탭)">
-        <span className="ext-label">공식 사이트 ↗</span>
+        <span className="ext-label">공식 사이트<span className="sr-only"> (새 탭에서 열림)</span></span>
         <a href={`${docBase}/#/api`} target="_blank" rel="noreferrer noopener">API Reference</a>
         <a href={`${docBase}/#/controls`} target="_blank" rel="noreferrer noopener">Samples</a>
         <a href={`${docBase}/#/topic`} target="_blank" rel="noreferrer noopener">Documentation</a>

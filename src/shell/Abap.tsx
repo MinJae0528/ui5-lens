@@ -181,7 +181,7 @@ export function AbapDetail({ res, ab, onBack, tcodes, onTcode, compares, onCompa
         </section>
       )}
       <section>
-        <h3>공식 문서 ↗ <small className="muted">(SAP Help Portal · 새 탭)</small></h3>
+        <h3>공식 문서 <small className="muted">(SAP Help Portal)</small><span className="sr-only"> (링크는 새 탭에서 열림)</span></h3>
         {e.links.length > 0 ? (
           <ul className="plain">
             {e.links.map((l) => (
@@ -292,7 +292,7 @@ export function TcodeDetail({ res, ab, onBack, onTcode, onConcept, syntax }: { r
         </section>
       )}
       <section>
-        <h3>공식 문서 ↗ <small className="muted">(SAP Help Portal · 새 탭)</small></h3>
+        <h3>공식 문서 <small className="muted">(SAP Help Portal)</small><span className="sr-only"> (링크는 새 탭에서 열림)</span></h3>
         <ul className="plain">
           {e.links.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer noopener">{l.label}</a> <span className="muted small">{doc.sites[l.site]}</span></li>)}
         </ul>
