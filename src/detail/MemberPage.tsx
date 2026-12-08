@@ -76,8 +76,13 @@ export function MemberPage({ p, chain, ko, kind, name, back }: { p: DetailProps;
           {it.inherited ? <span className="badge b-inh">상속 · {it.definedIn}</span> : <span className="badge b-own">이 클래스에 있음</span>}
           <DepBadge long since={m.deprecated ? m.deprecated.since ?? true : null} />
           {m.experimental && <span className="badge b-warn">experimental</span>}
+        </div>
+        <div className="head-actions">
           <CopyButton text={name} label="이름 복사" />
-          <a className="btn small" href={officialUrl} target="_blank" rel="noreferrer noopener">공식 문서(영어) ↗</a>
+          <span className="ext-group" role="group" aria-label="공식 사이트(새 탭)">
+            <span className="ext-label">공식 사이트<span className="sr-only"> (새 탭에서 열림)</span></span>
+            <a href={officialUrl} target="_blank" rel="noreferrer noopener">문서(영어)</a>
+          </span>
         </div>
         <MemberGlance symbol={it.definedIn} memberKey={memberKey(kind, name)} since={m.since} g={g} current={vd.meta.minor} onVersion={p.onVersion} onMore={() => goTab('mver')} />
       </header>

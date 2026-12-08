@@ -1,0 +1,221 @@
+{
+ "01-ui5-name-empty": {
+  "url": "http://localhost:5173/",
+  "accentBars": 1,
+  "accentBarEls": [
+   "input."
+  ],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
+  "selects": 1,
+  "comboboxRole": 1,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법"
+  ],
+  "badges": 0,
+  "chips": 77,
+  "hints": 66,
+  "btns": 0,
+  "boxedPanels": 2
+ },
+ "02-ui5-name-results": {
+  "url": "http://localhost:5173/#?q=Table",
+  "accentBars": 1,
+  "accentBarEls": [
+   "input."
+  ],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
+  "selects": 1,
+  "comboboxRole": 1,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법"
+  ],
+  "badges": 122,
+  "chips": 129,
+  "hints": 67,
+  "btns": 2,
+  "boxedPanels": 51
+ },
+ "03-ui5-detail-overview": {
+  "url": "http://localhost:5173/#?q=Table&api=sap.m.Table",
+  "accentBars": 1,
+  "accentBarEls": [
+   "input."
+  ],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
+  "selects": 1,
+  "comboboxRole": 1,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법",
+   "API 정보 종류"
+  ],
+  "badges": 129,
+  "chips": 53,
+  "hints": 8,
+  "btns": 5,
+  "boxedPanels": 60
+ },
+ "04-ui5-detail-member": {
+  "url": "http://localhost:5173/#?q=Table&api=sap.m.Table&tab=method",
+  "accentBars": 1,
+  "accentBarEls": [
+   "input."
+  ],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
+  "selects": 1,
+  "comboboxRole": 1,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법",
+   "API 정보 종류"
+  ],
+  "badges": 131,
+  "chips": 53,
+  "hints": 13,
+  "btns": 7,
+  "boxedPanels": 86
+ },
+ "05-ui5-feature": {
+  "url": "http://localhost:5173/#m=feature&q=%ED%91%9C%EC%97%90%20%ED%96%89%20%EC%B6%94%EA%B0%80",
+  "accentBars": 1,
+  "accentBarEls": [
+   "input."
+  ],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
+  "selects": 1,
+  "comboboxRole": 1,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법"
+  ],
+  "badges": 28,
+  "chips": 71,
+  "hints": 65,
+  "btns": 2,
+  "boxedPanels": 12
+ },
+ "06-ui5-browse": {
+  "url": "http://localhost:5173/#m=browse&lib=sap.m",
+  "accentBars": 1,
+  "accentBarEls": [
+   "input."
+  ],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
+  "selects": 1,
+  "comboboxRole": 0,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법"
+  ],
+  "badges": 203,
+  "chips": 79,
+  "hints": 73,
+  "btns": 2,
+  "boxedPanels": 152
+ },
+ "07-ui5-guide": {
+  "url": "http://localhost:5173/#m=guide",
+  "accentBars": 1,
+  "accentBarEls": [
+   "input."
+  ],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
+  "selects": 1,
+  "comboboxRole": 0,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법"
+  ],
+  "badges": 0,
+  "chips": 1,
+  "hints": 0,
+  "btns": 0,
+  "boxedPanels": 2
+ },
+ "08-ui5-concept": {
+  "url": "http://localhost:5173/#?m=concept&cp=mvc",
+  "accentBars": 6,
+  "accentBarEls": [
+   "input.cp-search",
+   "div.cp-node.now",
+   "button.cp-node",
+   "div.cp-node.none"
+  ],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
+  "selects": 1,
+  "comboboxRole": 0,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법"
+  ],
+  "badges": 2,
+  "chips": 6,
+  "hints": 20,
+  "btns": 2,
+  "boxedPanels": 24
+ },
+ "09-abap-syntax": {
+  "url": "http://localhost:5173/#?m=abap&ab=data",
+  "accentBars": 0,
+  "accentBarEls": [],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
+  "selects": 0,
+  "comboboxRole": 0,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "ABAP 구역"
+  ],
+  "badges": 1,
+  "chips": 11,
+  "hints": 5,
+  "btns": 1,
+  "boxedPanels": 101
+ },
+ "10-abap-tcode": {
+  "url": "http://localhost:5173/#?m=abap&az=tcode&ab=se80",
+  "accentBars": 0,
+  "accentBarEls": [],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
+  "selects": 0,
+  "comboboxRole": 0,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "ABAP 구역"
+  ],
+  "badges": 1,
+  "chips": 4,
+  "hints": 9,
+  "btns": 0,
+  "boxedPanels": 24
+ },
+ "11-abap-compare": {
+  "url": "http://localhost:5173/#?m=abap&az=compare&ab=into-vs-appending",
+  "accentBars": 0,
+  "accentBarEls": [],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
+  "selects": 0,
+  "comboboxRole": 0,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "ABAP 구역"
+  ],
+  "badges": 1,
+  "chips": 0,
+  "hints": 4,
+  "btns": 0,
+  "boxedPanels": 16
+ }
+}

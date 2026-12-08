@@ -93,7 +93,7 @@ export function Overview({ chain, ko, koStatus, p, goTab }: { chain: ApiDoc[]; k
           <dt>대상 UI5 버전</dt><dd>{p.vd.meta.version}</dd>
           <dt>도입 버전</dt><dd>{doc.since ?? '공식 자료에 표시 없음 (미확인)'}</dd>
           <dt>부모 클래스</dt><dd>{doc.extends ? <button className="link mono" onClick={() => onApi(doc.extends!)}>{doc.extends}</button> : '없음'}</dd>
-          <dt>공식 원문</dt><dd><a href={doc.sourceUrl} target="_blank" rel="noreferrer noopener">{doc.sourceUrl} ↗</a></dd>
+          <dt>공식 원문</dt><dd><a href={doc.sourceUrl} target="_blank" rel="noreferrer noopener" title="새 탭에서 열림">{doc.sourceUrl}</a></dd>
         </dl>
         {ko && ko.overview.related.length > 0 && (
           <><h4>관련 API</h4><ul className="plain">{ko.overview.related.map((r) => <li key={r.api}>{known.has(r.api) ? <button className="link mono" onClick={() => onApi(r.api)}>{r.api}</button> : <code>{r.api}</code>} — {r.role}</li>)}</ul></>

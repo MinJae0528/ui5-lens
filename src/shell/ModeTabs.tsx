@@ -24,16 +24,17 @@ export function ModeTabs({ mode, onMode, docBase }: { mode: Mode; onMode: (m: Mo
     <nav ref={nav} className="mode-nav" aria-label="찾는 방법">
       <div className="mode-tabs" role="tablist" aria-label="찾는 방법">
         {TABS.map((t) => (
-          <button key={t.id} role="tab" id={`mode-${t.id}`} aria-selected={mode === t.id} className={`mode-tab ${mode === t.id ? 'on' : ''}`} onClick={() => onMode(t.id)}>
-            <span className="mt-label">{t.label}</span><span className="mt-hint">{t.hint}</span>
+          <button key={t.id} role="tab" id={`mode-${t.id}`} aria-selected={mode === t.id} className={`mode-tab ${mode === t.id ? 'on' : ''}`} title={t.hint} onClick={() => onMode(t.id)}>
+            <span className="mt-label">{t.label}</span><span className="sr-only"> · {t.hint}</span>
           </button>
         ))}
       </div>
-      <div className="mode-links">
-        <span className="muted small">공식 사이트</span>
-        <a href={`${docBase}/#/api`} target="_blank" rel="noreferrer noopener">API Reference ↗</a>
-        <a href={`${docBase}/#/controls`} target="_blank" rel="noreferrer noopener">Samples ↗</a>
-        <a href={`${docBase}/#/topic`} target="_blank" rel="noreferrer noopener">Documentation ↗</a>
+      {/* 외부 링크 묶음: 눈에 보이는 ↗ 표시는 쓰지 않는다. 새 탭으로 열린다는 안내는 화면 낭독기용 숨김 글자와 묶음 이름(aria-label)로만 전한다. */}
+      <div className="mode-links ext-group" role="group" aria-label="공식 사이트(새 탭)">
+        <span className="ext-label">공식 사이트<span className="sr-only"> (새 탭에서 열림)</span></span>
+        <a href={`${docBase}/#/api`} target="_blank" rel="noreferrer noopener">API Reference</a>
+        <a href={`${docBase}/#/controls`} target="_blank" rel="noreferrer noopener">Samples</a>
+        <a href={`${docBase}/#/topic`} target="_blank" rel="noreferrer noopener">Documentation</a>
       </div>
     </nav>
   );

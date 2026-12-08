@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B안 왼쪽 메뉴</title>
+<style>
+:root { --bg:#f6f7f9; --panel:#fff; --ink:#1d2433; --muted:#5f6b7e; --line:#dde1e8; --accent:#0a62c9; --accent-bg:#e8f1fd; --chrome:#eef1f5; --abap:#0b7a75; --abap-bg:#e1f4f2; --mono: Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #c9ced6; font: 15px/1.55 "Segoe UI", "Malgun Gothic", sans-serif; color: var(--ink); padding: 24px; }
+.screen { width: 1280px; background: var(--bg); margin: 0 auto 32px; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+.screen.abap { --accent: var(--abap); --accent-bg: var(--abap-bg); }
+.cap { width: 1280px; margin: 0 auto 8px; font-weight: 700; }
+a { color: var(--accent); }
+.top { display: flex; align-items: center; gap: 10px; padding: 10px 18px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.logo { font-weight: 800; font-size: 1.15rem; } .tag { color: var(--muted); font-size: .85rem; }
+.theme { margin-left: auto; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: .85rem; color: var(--muted); }
+.body { display: grid; grid-template-columns: 220px 360px 1fr; min-height: 600px; }
+/* 왼쪽 메뉴: 제품 = 묶음(공통 영역), 찾는 방법 = 묶음 안 항목(근접성). 선택은 면 색 하나 */
+.side { background: var(--chrome); padding: 14px 10px; border-right: 1px solid var(--line); font-size: .92rem; }
+.grp { margin-bottom: 18px; }
+.grp h4 { margin: 0 8px 6px; font-size: .78rem; letter-spacing: .04em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+.grp.ui5 h4 b { color: #0a62c9; font-size: .95rem; } .grp.abap h4 b { color: #0b7a75; font-size: .95rem; }
+.grp select { width: calc(100% - 16px); margin: 0 8px 8px; font: inherit; font-size: .82rem; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.item { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 7px; color: var(--ink); }
+.item.on { background: var(--panel); font-weight: 700; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.item small { color: var(--muted); font-weight: 400; }
+.offi { border-top: 1px solid var(--line); padding: 12px 8px 0; font-size: .85rem; }
+.offi h4 { margin: 0 0 4px; font-size: .78rem; color: var(--muted); }
+.offi a { display: block; padding: 2px 0; text-decoration: none; }
+.list { padding: 14px; border-right: 1px solid var(--line); }
+.detail { padding: 18px 24px; background: var(--panel); }
+input.q { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+.meta { font-size: .8rem; color: var(--muted); margin: 6px 2px 10px; }
+/* 필터: 글자 탭(선택 = 굵게 + 밑줄 없음), 개수는 흐리게 */
+.filt { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: .86rem; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.filt span.on { color: var(--ink); font-weight: 700; }
+.filt small { opacity: .7; }
+.sec-h { font-size: .8rem; color: var(--muted); margin: 14px 2px 6px; font-weight: 600; }
+/* 목록은 카드 대신 행(근접성 + 얇은 구분선) */
+.row { padding: 8px 10px; border-radius: 8px; }
+.row.sel { background: var(--accent-bg); }
+.row .n { font-family: var(--mono); font-weight: 700; } .row p { margin: 2px 0 0; font-size: .86rem; color: var(--muted); }
+.crumb { font-size: .8rem; color: var(--muted); }
+h1 { font-family: var(--mono); font-size: 1.45rem; margin: 2px 0 4px; }
+.status { font-size: .82rem; color: var(--muted); }
+.actions { display: flex; gap: 10px; align-items: center; margin: 10px 0; font-size: .86rem; }
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 4px 12px; font: inherit; font-size: .85rem; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 14px 0 12px; }
+.tabs span { padding: 7px 11px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs span.on { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.tabs small { font-size: .72rem; opacity: .8; }
+h3 { font-size: 1rem; margin: 14px 0 4px; }
+.note { background: var(--bg); border-radius: 8px; padding: 8px 12px; font-size: .86rem; color: var(--muted); }
+.refs { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px; font-size: .88rem; }
+.refs h4 { margin: 0 0 4px; font-size: .82rem; color: var(--muted); }
+pre { background: #121722; color: #e8ecf3; border-radius: 10px; padding: 14px; font-size: .85rem; }
+.pin { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #d9480f; color: #fff; font: 700 .72rem sans-serif; margin: 0 4px; vertical-align: middle; }
+.legend { padding: 10px 18px 14px; background: #fff7e6; border-top: 2px dashed #d9480f; font-size: .85rem; margin: 0; }
+.legend { list-style: none; } .legend li { margin: 2px 0; }
+</style>
+</head>
+<body>
+
+<div class="cap">B안 왼쪽 메뉴 · 화면 1: UI5 이름으로 찾기 → sap.m.Table 상세</div>
+<section class="screen" id="s1">
+  <header class="top"><span class="logo">ERP Lens</span><span class="tag">UI5 API와 ABAP 기초를 한국어로</span><span class="theme">☀ / ☾</span></header>
+  <div class="body">
+    <aside class="side">
+      <div class="grp ui5"><h4><b>UI5</b><span class="pin">1</span></h4>
+        <select><option>버전 1.154 (1.154.0) · Cloud only</option></select>
+        <div class="item on">이름으로 찾기</div><div class="item">하고 싶은 일로 찾기</div><div class="item">라이브러리별 보기</div><div class="item">공식 문서 목차</div><div class="item">개념 익히기</div>
+      </div>
+      <div class="grp abap"><h4><b>ABAP</b></h4>
+        <div class="item">문법 사전 <small>100</small></div><div class="item">tcode 사전 <small>20</small></div><div class="item">헷갈리는 짝 <small>15</small></div>
+      </div>
+      <div class="offi"><h4>공식 사이트 ↗ <span class="pin">3</span></h4><a href="#">API Reference</a><a href="#">Samples</a><a href="#">Documentation</a></div>
+    </aside>
+    <div class="list">
+      <input class="q" value="Table">
+      <div class="meta">UI5 1.154 · 클래스 153개 · 메서드·속성·이벤트 74개</div>
+      <div class="filt"><span class="on">전체 <small>227</small></span><span>클래스 <small>153</small></span><span>메서드 <small>31</small></span><span>속성 <small>31</small></span><span>이벤트 <small>5</small></span><span>구성 요소·연결 <small>7</small></span><span class="pin">4</span></div>
+      <div class="sec-h">클래스·네임스페이스 (153)</div>
+      <div class="row sel"><div class="n">sap.m.Table</div><p>모바일·태블릿·데스크톱 화면 폭에 맞춰 열을 접어 보여 주는 반응형 테이블 컨트롤.</p></div>
+      <div class="row"><div class="n">sap.ui.table.Table</div><p>많은 양의 데이터를 보여 주고 다루는 그리드형 테이블.</p></div>
+      <div class="row"><div class="n">sap.ui.mdc.Table</div><p>sap.ui.mdc · class</p></div>
+      <div class="row"><div class="n">sap.fe.macros.Table</div><p>sap.fe.macros · class</p></div>
+    </div>
+    <div class="detail">
+      <div class="crumb">UI5 › 이름으로 찾기 › sap.m · class</div><span class="pin">2</span>
+      <h1>sap.m.Table</h1>
+      <div class="status">AI 초안 · 사람이 검토하지 않음 · UI5 1.154.0 · 도입 ≤ 1.38</div>
+      <div class="actions"><button class="btn">이름 복사</button></div>
+      <div class="tabs"><span class="on">개요</span><span>생성자</span><span>속성 <small>8+31</small></span><span>구성 요소 <small>1+11</small></span><span>연결 <small>0+2</small></span><span>이벤트</span></div>
+      <h3>한 줄 설명</h3>
+      <div style="font-size:1.08rem">모바일·태블릿·데스크톱 화면 폭에 맞춰 열을 접어 보여 주는 반응형 테이블 컨트롤.</div>
+      <div class="note">근거: 공식 클래스 설명 "set of sophisticated and easy-to-use functions for responsive table design"</div>
+      <div class="refs"><h4>공식 사이트 ↗ <span class="pin">3</span></h4><a href="#">sap.m.Table 문서(영어)</a> · <a href="#">예제</a> &nbsp;&nbsp; <span class="status">다른 검색 결과:</span> <a href="#">sap.ui.table.Table</a> · <a href="#">sap.ui.mdc.Table</a></div>
+    </div>
+  </div>
+  <ol class="legend">
+    <li><b>1 공통 영역</b>: 제품 탭 + 찾는 방법 탭(2단)을 왼쪽 메뉴 하나로. 버전 선택은 UI5 묶음 안에만 있어 "UI5 설정"으로 읽힘.</li>
+    <li><b>2 연속성</b>: 위치는 가로 탭 대신 경로 한 줄(UI5 › 이름으로 찾기)로. 선택 표시는 면 색 하나.</li>
+    <li><b>3 유사성 줄이기</b>: 외부 링크는 "공식 사이트 ↗" 묶음에만, 제목에 ↗ 한 번.</li>
+    <li><b>4 단순성</b>: 필터는 알약 대신 글자 탭. 목록 카드는 행으로(테두리 대신 간격).</li>
+  </ol>
+</section>
+
+<div class="cap">B안 왼쪽 메뉴 · 화면 2: ABAP 문법 사전 → DATA</div>
+<section class="screen abap" id="s2">
+  <header class="top"><span class="logo">ERP Lens</span><span class="tag">UI5 API와 ABAP 기초를 한국어로</span><span class="theme">☀ / ☾</span></header>
+  <div class="body">
+    <aside class="side">
+      <div class="grp ui5"><h4><b>UI5</b></h4>
+        <div class="item">이름으로 찾기</div><div class="item">하고 싶은 일로 찾기</div><div class="item">라이브러리별 보기</div><div class="item">공식 문서 목차</div><div class="item">개념 익히기</div>
+      </div>
+      <div class="grp abap"><h4><b>ABAP</b><span class="pin">1</span></h4>
+        <div class="item on">문법 사전 <small>100</small></div><div class="item">tcode 사전 <small>20</small></div><div class="item">헷갈리는 짝 <small>15</small></div>
+      </div>
+    </aside>
+    <div class="list">
+      <div class="note" style="margin-bottom:10px">AI 초안 · 사람이 검토하지 않음 · ABAP 시스템에서 실행해 보지 않음.</div>
+      <input class="q" placeholder="키워드 검색 (예: SELECT, 반복, 내부 테이블)">
+      <div class="filt" style="margin-top:10px"><span class="on">전체 <small>100</small></span><span>선언·데이터 <small>17</small></span><span>제어문 <small>8</small></span><span>내부 테이블 <small>12</small></span><span>데이터베이스 <small>12</small></span><span>예외 처리 <small>2</small></span><span>문자열 <small>2</small></span><span>화면·프로그램 실행 <small>10</small></span><span>개념·환경 <small>11</small></span><span>모듈화 <small>7</small></span><span>ABAP Dictionary <small>19</small></span><span class="pin">4</span></div>
+      <div class="sec-h">선언·데이터</div>
+      <div class="row sel"><div class="n">DATA</div><p>프로그램에서 쓸 변수(데이터 객체)를 선언합니다.</p></div>
+      <div class="row"><div class="n">DATA( ) 인라인 선언</div><p>값을 처음 넣는 자리에서 변수를 동시에 선언합니다.</p></div>
+      <div class="row"><div class="n">TYPES</div><p>변수를 만들기 전에 '자료형' 자체를 이름 붙여 정의합니다.</p></div>
+    </div>
+    <div class="detail">
+      <div class="crumb">ABAP › 문법 사전 › 선언·데이터</div>
+      <h1>DATA</h1>
+      <div class="status">AI 초안 · 사람 검토 안 함 · 실행 안 해 봄</div>
+      <h3>한 줄 설명</h3><div>프로그램에서 쓸 변수(데이터 객체)를 선언합니다.</div>
+      <h3>언제 쓰나요</h3><div>값을 담아 둘 변수, 구조, 내부 테이블이 필요할 때 가장 먼저 씁니다.</div>
+      <h3>예제 <small style="color:var(--muted);font-weight:400">(설명용 · 실행해 확인하지 않음)</small></h3>
+<pre>DATA lv_count TYPE i.
+DATA lv_name  TYPE string VALUE 'Kim'.
+DATA lt_flights TYPE STANDARD TABLE OF sflight WITH EMPTY KEY.</pre>
+      <div class="refs"><h4>공식 사이트 ↗</h4><a href="#">DATA</a> <span class="status">ABAP Keyword Documentation (ABAP Cloud)</span></div>
+    </div>
+  </div>
+  <ol class="legend">
+    <li><b>1 공통 영역</b>: ABAP 은 버전 선택이 없으니 묶음에 아무것도 안 붙임("버전 나누지 않음" 알약 삭제).</li>
+    <li><b>4 단순성</b>: 그룹 칩 11개 → 글자 필터 한 줄.</li>
+    <li><b>주의</b>: 탭 구조가 세로 메뉴로 바뀌어 좁은 화면(휴대폰) 설계와 e2e 테스트를 다시 짜야 한다.</li>
+  </ol>
+</section>
+</body>
+</html>

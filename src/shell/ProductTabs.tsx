@@ -7,7 +7,8 @@ const TABS: { id: Product; label: string; sub: string }[] = [
 ];
 
 /**
- * 맨 위 상위 탭: 먼저 UI5 인지 ABAP 인지 고른다. 선택한 탭은 아래 맥락 바와 이어져 보인다.
+ * 머리 줄 안의 상위 탭: 먼저 UI5 인지 ABAP 인지 고른다. 한 덩어리 분할 버튼이고, 선택은 흰 면 하나로만 표시한다(색 막대 없음).
+ * 짧은 설명(sub)은 보이지 않게 두고 마우스 안내(title)와 화면 낭독기로만 전한다.
  * 탭은 "제품 전환"이라 닫기 버튼이 없고, 좌우 화살표·Home·End 로 옮길 수 있다.
  */
 export function ProductTabs({ product, onProduct }: { product: Product; onProduct: (p: Product) => void }) {
@@ -30,9 +31,9 @@ export function ProductTabs({ product, onProduct }: { product: Product; onProduc
           <button
             key={t.id} ref={(el) => { refs.current[t.id] = el; }} role="tab" id={`ptab-${t.id}`} data-id={t.id}
             aria-selected={product === t.id} aria-controls="ctx" tabIndex={product === t.id ? 0 : -1}
-            className={`ptab ${product === t.id ? 'on' : ''}`} onClick={() => onProduct(t.id)} onKeyDown={(e) => onKey(e, i)}
+            className={`ptab ${product === t.id ? 'on' : ''}`} title={t.sub} onClick={() => onProduct(t.id)} onKeyDown={(e) => onKey(e, i)}
           >
-            <b>{t.label}</b><small>{t.sub}</small>
+            <b>{t.label}</b><span className="sr-only"> {t.sub}</span>
           </button>
         ))}
       </div>

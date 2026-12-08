@@ -35,7 +35,7 @@ mark { background: #ffe58a; color: #222; border-radius: 2px; padding: 0 1px; }
 .top { display: flex; align-items: center; gap: 16px; padding: 10px 18px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .brand { display: flex; align-items: baseline; gap: 10px; }
 .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em; } .tag { color: var(--muted); font-size: .85rem; }
-.scope-chip { margin-left: auto; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: .85rem; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.scope-chip { cursor: pointer; font: inherit; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .scope { background: var(--panel); border-bottom: 1px solid var(--line); padding: 12px 18px; max-height: 45vh; overflow: auto; }
 .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 
@@ -59,7 +59,7 @@ ul { margin: 0; padding: 0; } ul.plain { padding-left: 1.1em; } ul.plain li { ma
 .reasons { margin: .3em 0 0; font-size: .75rem; color: var(--muted); }
 .lang { font-size: .7rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; color: var(--muted); }
 .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
-.badge { display: inline-block; font-size: .72rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); white-space: nowrap; }
+.badge { display: inline-block; font-size: .72rem; padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); white-space: nowrap; }
 .b-ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; } .b-draft { background: var(--accent-bg); color: var(--accent); border-color: transparent; }
 .b-warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; } .b-dep { background: var(--dep-bg); color: var(--dep); border-color: transparent; }
 .b-none { background: var(--bg); color: var(--muted); } .b-sel { background: var(--accent); color: #fff; border-color: transparent; }
@@ -71,7 +71,7 @@ ul { margin: 0; padding: 0; } ul.plain { padding-left: 1.1em; } ul.plain li { ma
 .chip { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 4px 11px; cursor: pointer; font: inherit; font-size: .85rem; }
 .chip:hover { border-color: var(--accent); }
 .btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 7px 12px; cursor: pointer; font: inherit; text-decoration: none; display: inline-block; }
-.btn:hover { border-color: var(--accent); } .btn.small { padding: 2px 9px; font-size: .78rem; border-radius: 999px; }
+.btn:hover { border-color: var(--accent); } .btn.small { padding: 2px 9px; font-size: .78rem; border-radius: 6px; }
 .link { background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; font: inherit; text-decoration: underline; text-align: left; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 
@@ -85,9 +85,10 @@ ul { margin: 0; padding: 0; } ul.plain { padding-left: 1.1em; } ul.plain li { ma
 .spinner { width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .tabs { display: flex; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin: 10px 0 14px; position: sticky; top: 0; background: var(--bg); z-index: 5; padding-top: 4px; }
-.tab { border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); padding: 8px 12px; cursor: pointer; font: inherit; }
-.tab small { font-size: .7rem; opacity: .85; } .tab.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; } .tab:hover { color: var(--ink); }
-.stack { display: grid; gap: 20px; }
+/* 선택 탭은 색 막대 없이 색으로만 구분한다: 강조색 글자 + 연한 강조 배경(라이트·다크 모두 글자 대비 4.5:1 이상) */
+.tab { border: 0; border-radius: 6px; background: none; color: var(--muted); padding: 7px 12px; margin-bottom: 4px; cursor: pointer; font: inherit; }
+.tab small { font-size: .7rem; opacity: .85; } .tab.on { color: var(--accent); background: var(--accent-bg); font-weight: 600; } .tab:hover { color: var(--ink); } .tab.on:hover { color: var(--accent); }
+.stack { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); } /* 열 폭을 칸에 맞춘다(긴 코드 예제가 열을 넓혀 휴대폰에서 본문이 잘리던 문제) */
 .lead { font-size: 1.1rem; margin: .2em 0; }
 .notice { background: var(--accent-bg); border-radius: 8px; padding: 9px 12px; font-size: .88rem; }
 .notice.warn { background: var(--warn-bg); color: var(--warn); }
@@ -187,23 +188,22 @@ tr.cur td { background: var(--accent-bg); }
   .top { padding: 8px 12px; gap: 8px; }
   .brand .tag, .ver-pick label, .chip-extra { display: none; }
   .ver-pick { flex: 1; min-width: 0; } .ver-pick select { max-width: none; width: 100%; }
-  .scope-chip { margin-left: 0; padding: 6px 10px; } .scope-chip .badge { display: none; }
   .tab .en { display: none; } .tab { padding: 10px 12px; }
   .landing h2 { font-size: 1.35rem; }
 }
 
 /* ---- 모드 탭(ui5.sap.com 상단 탭처럼), 필터 알약, 멤버 카드, 탐색 트리, 문서 가이드, 멤버 상세 ---- */
-.mode-nav { display: flex; align-items: flex-end; gap: 12px; padding: 0 14px; background: var(--panel); border-bottom: 1px solid var(--line); overflow-x: auto; }
+.mode-nav { display: flex; align-items: center; gap: 12px; padding: 0 14px; background: var(--panel); border-bottom: 1px solid var(--line); overflow-x: auto; }
 .mode-tabs { display: flex; gap: 2px; flex: 0 0 auto; }
-.mode-tab { display: grid; text-align: left; gap: 1px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); padding: 9px 14px 8px; cursor: pointer; font: inherit; white-space: nowrap; }
-.mode-tab .mt-label { font-weight: 600; font-size: .95rem; } .mode-tab .mt-hint { font-size: .72rem; opacity: .85; }
-.mode-tab:hover { color: var(--ink); } .mode-tab.on { color: var(--ink); border-bottom-color: var(--accent); background: var(--accent-bg); }
+.mode-tab { display: block; text-align: left; border: 0; border-radius: 6px; background: none; color: var(--muted); padding: 7px 12px; margin: 5px 0; cursor: pointer; font: inherit; white-space: nowrap; }
+.mode-tab .mt-label { font-size: .95rem; }
+.mode-tab:hover { color: var(--ink); } .mode-tab.on, .mode-tab.on:hover { color: var(--accent); background: var(--accent-bg); font-weight: 700; }
 .mode-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.mode-links { margin-left: auto; display: flex; gap: 12px; align-items: center; padding: 0 0 9px; white-space: nowrap; font-size: .82rem; }
+.mode-links { margin-left: auto; white-space: nowrap; }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 4px; }
 .pill { font: inherit; font-size: .82rem; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--muted); cursor: pointer; }
 .pill b { color: var(--ink); } .pill.on { background: var(--accent-bg); border-color: var(--accent); color: var(--ink); font-weight: 600; }
-.pills .check { margin-left: auto; }
+.pills .check { margin-left: auto; padding-left: 12px; }
 .member-card { cursor: pointer; } .member-card .decl { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 6px; }
 .mono-chip, .mono-badge { font-family: var(--mono); font-size: .78rem; }
 .b-kind { background: var(--accent-bg); color: var(--ink); }
@@ -227,7 +227,7 @@ tr.cur td { background: var(--accent-bg); }
 .refs li { margin: 3px 0; }
 @media (max-width: 900px) {
   .mode-nav { padding: 0 6px; gap: 6px; } .mode-links { display: none; }
-  .mode-tab { padding: 8px 10px 7px; } .mode-tab .mt-hint { display: none; } .mode-tab .mt-label { font-size: .88rem; }
+  .mode-tab { padding: 6px 10px; } .mode-tab .mt-label { font-size: .88rem; }
   .guide-wrap { padding: 12px; } .pills .check { margin-left: 0; }
 }
 
@@ -237,44 +237,65 @@ tr.cur td { background: var(--accent-bg); }
 .card { overflow-wrap: anywhere; }
 .decl .chip, .mono-chip { max-width: 100%; white-space: normal; text-align: left; }
 
-/* ---- 상위 탭(UI5 | ABAP)과 맥락 바 ----
-   먼저 UI5 인지 ABAP 인지 고르고, 그 아래 줄이 그 제품의 설정(UI5: 버전+찾는 방법, ABAP: 문법 그룹)으로 바뀐다.
+/* ---- 머리 줄(브랜드 · UI5|ABAP · 전역 설정)과 맥락 바 ----
+   게슈탈트 정리(A안, docs/ui-gestalt/plan.md):
+   - 선택 표시는 탭 단마다 다른 색 막대를 쓰지 않는다. 상위 두 단(제품·찾는 방법/ABAP 구역)은 굵은 글자와 면 색으로만,
+     색 막대는 가장 아래 단(API 상세 탭)에만 하나 둔다.
+   - 모양은 기능마다 하나: 필터 = 붙은 분할 버튼, 동작 = 버튼, 상태 = 각진 작은 표, 이동·외부 = 글자 링크, 바로 가기 제안 = 둥근 알약(.chip).
    ABAP 에서는 강조색(--accent)을 청록으로 바꿔 지금 어느 쪽인지 색으로도 알 수 있게 한다. */
 .app[data-product="abap"] { --accent: var(--abap); --accent-bg: var(--abap-bg); }
-.top { background: var(--chrome); border-bottom: 0; padding-bottom: 4px; }
-.ptabs { background: var(--chrome); padding: 0 14px; }
-.ptab-list { display: flex; gap: 4px; align-items: flex-end; }
-.ptab { display: grid; gap: 1px; text-align: left; min-width: 168px; padding: 9px 22px 8px; border: 1px solid transparent; border-bottom: 0; border-radius: 12px 12px 0 0; background: none; color: var(--muted); font: inherit; cursor: pointer; line-height: 1.25; }
-.ptab b { font-size: 1rem; color: var(--ink); } .ptab small { font-size: .78rem; }
+.top { background: var(--chrome); border-bottom: 1px solid var(--line); gap: 12px 20px; }
+/* 상위 탭: 한 덩어리 분할 버튼(공통 영역). 선택 = 흰 면 + 제품색 글자 */
+.ptabs { display: flex; }
+.ptab-list { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.ptab { border: 0; border-radius: 8px; background: none; color: var(--muted); font: inherit; cursor: pointer; padding: 5px 18px; line-height: 1.3; }
+.ptab b { font-size: .95rem; color: inherit; }
 .ptab[data-id="ui5"] { --tab-color: var(--ui5); } .ptab[data-id="abap"] { --tab-color: var(--abap); }
-.ptab:hover { background: color-mix(in srgb, var(--panel) 55%, transparent); }
-.ptab.on { background: var(--panel); border-color: var(--line); box-shadow: inset 0 3px 0 var(--tab-color); margin-bottom: -1px; position: relative; z-index: 1; color: var(--ink); }
-.ptab.on b { color: var(--tab-color); }
-.ptab:focus-visible { outline: 2px solid var(--tab-color); outline-offset: -2px; }
-.ctx { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.ctx-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px 0; }
-.ctx-row .scope-chip { margin-left: 0; }
+.ptab:hover { color: var(--ink); }
+.ptab.on { background: var(--panel); color: var(--tab-color); box-shadow: 0 1px 2px rgba(0, 0, 0, .14); }
+.ptab:focus-visible { outline: 2px solid var(--tab-color); outline-offset: 1px; }
+/* 전역 설정 자리: 버전·범위·화면 밝기를 머리 오른쪽 한 곳에 모은다(근접성) */
+.global { margin-left: auto; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; min-width: 0; }
+.global .theme-toggle { margin-left: 0; }
+/* 범위 표시는 상태라 테두리 없는 글자 버튼(누르면 범위 패널이 열린다) */
+.scope-chip { margin-left: 0; border: 0; background: none; padding: 4px 2px; border-radius: 4px; color: var(--muted); font-size: .82rem; }
+.scope-chip b { color: var(--ink); }
+.scope-chip:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.warn-text { color: var(--warn); font-weight: 600; }
+.ctx { background: var(--panel); border-bottom: 1px solid var(--line); }
 .ctx .mode-nav { border-bottom: 0; }
-.ctx-note { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: .82rem; color: var(--muted); }
-/* ABAP 구역 탭(문법 사전 | tcode 사전) */
-.azones { display: flex; gap: 2px; padding: 4px 14px 0; overflow-x: auto; }
-.azone { appearance: none; background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 7px 16px 6px; cursor: pointer; color: var(--muted); text-align: left; line-height: 1.25; white-space: nowrap; font: inherit; }
-.azone small { display: block; font-size: .75rem; }
+/* ABAP 구역 탭: 찾는 방법 탭과 같은 선택 표시(굵은 글자), 막대 없음 */
+.azones { display: flex; gap: 2px; padding: 0 14px; overflow-x: auto; }
+.azone { appearance: none; background: transparent; border: 0; border-radius: 6px; padding: 7px 12px; margin: 5px 0; cursor: pointer; color: var(--muted); text-align: left; line-height: 1.25; white-space: nowrap; font: inherit; }
+.azone .az-label { font-size: .95rem; }
+.azone .az-n { margin-left: 5px; font-size: .75rem; opacity: .8; }
 .azone:hover { color: var(--ink); }
-.azone[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--abap); font-weight: 600; }
+.azone[aria-selected="true"] { color: var(--accent); background: var(--accent-bg); font-weight: 700; }
 .azone:focus-visible { outline: 2px solid var(--abap); outline-offset: -2px; }
-.gchips { border-top: 1px solid var(--line); margin-top: 4px; }
-.gchips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 12px; }
-.gchip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: .88rem; cursor: pointer; }
-.gchip span { margin-left: 4px; font-size: .8rem; opacity: .7; }
-.gchip:hover { border-color: var(--accent); }
-.gchip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+/* 필터(ABAP 그룹, 결과 종류, 개념 묶음): 붙은 분할 버튼 한 덩어리 */
+.gchips { display: flex; flex-wrap: wrap; padding: 10px 14px 12px; border-top: 1px solid var(--line); }
+.gchip, .pill { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 0; margin: 0 0 -1px -1px; padding: 4px 11px; font: inherit; font-size: .85rem; cursor: pointer; }
+.gchip:first-child, .pill:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.gchip:last-child, .pill:last-of-type { border-radius: 0 8px 8px 0; }
+.gchip span { margin-left: 4px; font-size: .78rem; opacity: .75; }
+.gchip:hover, .pill:hover { color: var(--ink); }
+.gchip[aria-pressed="true"], .pill.on { background: var(--accent-bg); color: var(--ink); font-weight: 600; position: relative; z-index: 1; border-color: var(--accent); }
+.pills { gap: 0; }
+/* 외부 링크 묶음: 보이는 ↗ 없이 묶음 이름만(새 탭 안내는 화면 낭독기용 숨김 글자) */
+/* 탭 안의 화면 낭독기용 숨김 설명(.sr-only, position:absolute)이 탭 밖 문서 폭을 늘리지 않게 기준을 탭에 둔다 */
+.ptab, .mode-tab, .azone { position: relative; }
+.ext-group { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: .85rem; }
+.ext-label { color: var(--muted); font-weight: 600; font-size: .8rem; }
+.head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 8px 0 4px; }
+/* 머리 줄이 한 줄에 들어가도록, 넓지 않은 화면에서는 브랜드 설명을 숨긴다 */
+@media (max-width: 1360px) { .brand .tag { display: none; } }
 @media (max-width: 900px) {
-  .ptabs { padding: 0 8px; }
-  .ptab { flex: 1; min-width: 0; padding: 9px 12px 8px; }
-  .ptab-list { display: flex; }
-  .ptab small { font-size: .7rem; }
-  .ctx-row { padding: 8px 12px 0; } .gchips { padding: 8px 12px 10px; }
+  .top { gap: 8px 10px; }
+  .ptab { padding: 5px 14px; }
+  .global { flex: 1 1 100%; margin-left: 0; }
+  .global .theme-toggle { margin-left: auto; }
+  .gchips { padding: 8px 12px 10px; }
+  .ctx .mode-links { display: none; } /* 좁은 화면에서는 공식 사이트 링크 묶음을 숨긴다(상세의 링크 묶음은 남음) */
   /* 하위 탭이 더 있다는 표시: 오른쪽 끝을 흐리게 */
   .ctx .mode-nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
   .mode-tabs { padding-right: 24px; }
