@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교차 검증 C</title><link rel="stylesheet" href="_base.css"><script src="_data.js"></script></head>
+<body><div class="frame" id="shot">
+<div class="mock-label">목업 C · 검토자 칩 · sap.m.Button 상세 일부 · 판정은 가상 예시</div>
+<div class="detail"><h2>sap.m.Button</h2><p class="muted small">sap.m · 컨트롤</p>
+<div class="notice">AI 교차 검증 · <b>AI 모델(Claude·Codex·Gemini)이 서로의 답을 보지 않고 각자 공식 문서와 대조</b> · 사람이 검토한 것은 아님 · Gemini 결과 대기 중</div>
+<h3>요약</h3><p id="sum"></p>
+<h3>이럴 때 씁니다</h3><p id="wtu"></p>
+<h3>주요 항목</h3><ul class="members" id="mem"></ul>
+<p class="legend"><span class="chip y">✓</span> 공식 문서와 맞음 · <span class="chip q">?</span> 공식 근거 없음 · <span class="chip w">✗</span> 틀림 · <span class="chip">…</span> 아직 안 돌림</p>
+</div></div>
+<script>
+const sym = { y: ['y', '✓'], q: ['q', '?'], w: ['w', '✗'], '-': ['', '…'] };
+const chips = (v) => v.map((x, i) => `<span class="chip ${sym[x][0]}" title="${MOCK.reviewers[i]}">${MOCK.reviewers[i]} ${sym[x][1]}</span>`).join('');
+sum.innerHTML = esc(MOCK.summary.text) + '<br><span class="m-badges">' + chips(MOCK.summary.v) + '</span>';
+wtu.innerHTML = esc(MOCK.whenToUse.text) + '<br><span class="m-badges">' + chips(MOCK.whenToUse.v) + '</span>';
+mem.innerHTML = MOCK.members.map((m) => `<li><span class="m-name">${m.n}</span><span class="m-sum">${esc(m.text)}</span><span class="m-badges">${chips(m.v)}</span>${m.fix ? `<span class="fixhint">${esc(m.fix)}</span>` : ''}</li>`).join('');
+</script></body></html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교차 검증 B</title><link rel="stylesheet" href="_base.css"><script src="_data.js"></script></head>
+<body><div class="frame" id="shot">
+<div class="mock-label">목업 B · 요약 한 줄 · sap.m.Button 상세 일부 · 판정은 가상 예시</div>
+<div class="detail"><h2>sap.m.Button</h2><p class="muted small">sap.m · 컨트롤</p>
+<div class="notice" id="headline"></div>
+<h3>요약</h3><p id="sum"></p>
+<h3>이럴 때 씁니다</h3><p id="wtu"></p>
+<h3>주요 항목</h3><ul class="members" id="mem"></ul>
+<p class="legend">배지가 없는 문장은 교차 검증된 문장입니다. 표시는 AI 모델끼리 공식 문서와 대조한 결과이며 사람이 검토한 것은 아닙니다.</p>
+</div></div>
+<script>
+const all = [MOCK.summary, MOCK.whenToUse, ...MOCK.members];
+const c = (s) => all.filter((x) => x.s === s).length;
+headline.innerHTML = `AI 교차 검증 · ${all.length}문장 중 <b>${c('ok')}개 교차 검증됨</b> · <b>${c('warn')}개 확인 필요</b> · ${c('draft')}개 AI 초안 <span class="small muted">(Claude·Codex, 공식 문서 대조 · 사람 검토 아님)</span>`;
+const b = (s) => s === 'ok' ? '' : ` <span class="badge ${STATUS[s].cls}" title="${STATUS[s].tip}">${STATUS[s].label}</span>`;
+sum.innerHTML = esc(MOCK.summary.text) + b(MOCK.summary.s);
+wtu.innerHTML = esc(MOCK.whenToUse.text) + b(MOCK.whenToUse.s);
+mem.innerHTML = MOCK.members.map((m) => `<li><span class="m-name">${m.n}</span><span class="m-sum">${esc(m.text)}${b(m.s)}</span>${m.fix ? `<span class="fixhint">${esc(m.fix)}</span>` : ''}</li>`).join('');
+</script></body></html>
