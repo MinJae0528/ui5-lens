@@ -1,0 +1,58 @@
+{
+  "api": "sap.uxap.ObjectPageLayout",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "5fa0439a30e0",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "업무 객체 하나의 상세 정보를 머리글과 섹션으로 나눠 보여 주는 상세 페이지 레이아웃.",
+    "summaryBasis": "공식 클래스 설명: “allows apps to easily display information related to a business object.”",
+    "whenToUse": [
+      {
+        "text": "상세 화면의 정보가 많아 섹션과 앵커 메뉴로 나누고 싶을 때.",
+        "kind": "service",
+        "basis": "공식 설명: 업무 객체 관련 정보를 표시하는 레이아웃."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.f.DynamicPage",
+        "role": "머리글이 접히는 단순한 페이지"
+      }
+    ]
+  },
+  "members": {
+    "aggregation:sections": {
+      "text": "본문을 이루는 섹션들."
+    },
+    "aggregation:headerTitle": {
+      "text": "항상 보이는 위쪽 제목 영역."
+    },
+    "aggregation:headerContent": {
+      "text": "접히는 머리글 내용."
+    },
+    "property:useIconTabBar": {
+      "text": "섹션 이동을 탭 방식으로 할지 정합니다."
+    },
+    "property:showFooter": {
+      "text": "바닥글을 보일지 정합니다."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

@@ -1,0 +1,56 @@
+{
+  "api": "sap.ui.core.Item",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "9663f7265bc4",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "Select·ComboBox 같은 목록형 컨트롤의 선택지 하나(key 와 text).",
+    "summaryBasis": "공식 속성 설명: key 는 “Can be used as input for subsequent actions.”, text 는 “The text to be displayed for the item.”",
+    "whenToUse": [
+      {
+        "text": "드롭다운의 선택지를 XML 에 직접 쓰거나 items 바인딩의 템플릿으로 쓸 때.",
+        "kind": "service",
+        "basis": "공식 설명: 항목의 표시 글자와 key 를 가진 기본 타입."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.ui.core.ListItem",
+        "role": "보조 글·아이콘이 더 있는 항목"
+      },
+      {
+        "api": "sap.m.Select",
+        "role": "이 항목을 쓰는 드롭다운"
+      }
+    ]
+  },
+  "members": {
+    "property:key": {
+      "text": "이후 처리에서 값으로 쓰는 식별자."
+    },
+    "property:text": {
+      "text": "화면에 보이는 글자."
+    },
+    "property:enabled": {
+      "text": "선택할 수 있는 항목인지 정합니다."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

@@ -48,6 +48,13 @@ export interface Tcode {
 export interface CompareEntry { id: string; title: string; tagline: string; diff: string; heads: string[]; rows: string[][]; related: [string, string][] }
 export interface CompareDoc { category: string; title: string; provenance: { generator: string; review: string; executed: boolean; note: string; checkedAt: string }; entries: CompareEntry[] }
 export interface TcodeDoc { category: string; title: string; provenance: AbapDoc['provenance']; sites: Record<string, string>; groups: string[]; entries: Tcode[] }
+/** UI5 개념(버전과 무관). text 의 [[id|글자]] 가 개념 사이의 링크이고, 백링크는 화면이 계산한다 */
+export interface ConceptEntry {
+  id: string; group: string; term: string; layer: string; summary: string; text: string; next: { id: string; label: string }[];
+  whenToUse: string; code: { label: string; text: string }[]; notes: string[]; apis: { name: string; why: string }[];
+  links: { label: string; topic: string }[]; /** 공식 문서 링크가 없는 항목의 근거 문구 */ basis?: string;
+}
+export interface ConceptDoc { title: string; provenance: { generator: string; review: string; executed: boolean; note: string; checkedAt: string }; docVersion: string; docBase: string; groups: string[]; start: string; entries: ConceptEntry[] }
 /** 문서 가이드 목차: [key, 제목, 하위 목록 | 0] */
 export type TopicNode = [string, string, TopicNode[] | 0];
 export interface Tagged { text: string; kind?: 'official' | 'service'; basis?: string }

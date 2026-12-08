@@ -319,6 +319,12 @@ if (existsSync('data/intents.json') && existsSync(`${OUT}/v/${BASE_MINOR}/intent
 }
 
 // ---------- ABAP 기본 문법 사전: 링크·필수 칸을 점검한 뒤 화면 데이터로 복사 ----------
+if (existsSync('data/ui5/concepts.json')) {
+  const { runConceptCheck } = await import('./check-ui5-concepts.mjs');
+  runConceptCheck(OUT);
+  mkdirSync(`${OUT}/ui5`, { recursive: true });
+  writeFileSync(`${OUT}/ui5/concepts.json`, readFileSync('data/ui5/concepts.json'));
+}
 if (existsSync('data/abap/basics.json')) {
   await import('./check-abap.mjs');
   mkdirSync(`${OUT}/abap`, { recursive: true });

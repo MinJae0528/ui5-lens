@@ -36,7 +36,7 @@ async function inl(page, text) {
 
 // ---- 1. 검색 전 상태
 let page = await fresh();
-check('검색 전: 안내와 한국어 지원 범위 표시', (await page.textContent('.detail-empty .landing')).includes('한국어 설명(AI 초안·미검토)이 있고') && (await page.textContent('.detail-empty .landing')).includes('영문 원문과 공식 링크'));
+check('검색 전: 안내와 한국어 지원 범위 표시', (await page.textContent('.detail-empty .landing')).includes('한국어 설명(AI 초안)이 있습니다. 사람이 검토했는지는 각 설명에 표시합니다') && (await page.textContent('.detail-empty .landing')).includes('영어 원문과 공식 링크'));
 check('범위 칩에 버전·개수 표시', /1\.154/.test(await page.textContent('.scope-chip')));
 check('버전 선택: 호스팅된 31개 버전', (await page.$$eval('#ver option', (o) => o.length)) === 31);
 await shot(page, '01-initial');
@@ -48,7 +48,7 @@ check('Table: sap.m.Table 과 sap.ui.table.Table 이 각각 후보로 표시', l
 check('Table: 이름이 정확히 일치하는 두 후보가 상단 2개', new Set(list.slice(0, 2)).has('sap.m.Table') && new Set(list.slice(0, 2)).has('sap.ui.table.Table'));
 check('후보 중복 없음', new Set(list).size === list.length);
 const card0 = await page.textContent('#cands .card');
-check('후보 카드: 라이브러리·종류·한국어 상태·용도 표시', /sap\.(m|ui\.table)/.test(card0) && card0.includes('class') && card0.includes('주로 사용하는 상황') && /AI 초안/.test(card0));
+check('후보 카드: 라이브러리·종류·한국어 상태·용도 표시', /sap\.(m|ui\.table)/.test(card0) && card0.includes('class') && card0.includes('이럴 때 씁니다') && /AI 초안/.test(card0));
 await shot(page, '02-table-candidates');
 
 // ---- 3. 전체 이름/대소문자/별칭
@@ -70,7 +70,7 @@ check('짧은 이름 Dialog → sap.m.Dialog 상단', list.slice(0, 3).includes(
 
 // ---- 4. 없는 API
 await type(page, 'ZzzNotAnApi');
-check('결과 없음 상태: 안내 표시, 후보 0개', (await page.textContent('.empty')).includes('지원 범위 안에 없습니다') && (await names(page)).length === 0);
+check('결과 없음 상태: 안내 표시, 후보 0개', (await page.textContent('.empty')).includes('이 앱에 담긴 UI5 자료에는 없습니다') && (await names(page)).length === 0);
 await shot(page, '03-empty');
 
 // ---- 5. 상세: 섞임 없음
@@ -89,7 +89,7 @@ check('ui.table.Table 속성에 sap.m.Table 의 autoPopinMode 없음', (await pa
 await inl(page, 'fixedColumnCount');
 check('ui.table.Table 속성에 fixedColumnCount 있음', (await page.$$('.member')).length === 1);
 await page.click('.member-head');
-check('항목 펼침: 한국어·영문 원문·자료형·기본값·예제 표시', await page.$eval('.member-body', (b) => ['한국어', '영문 원문', '자료형', '기본값', '복사'].every((t) => b.textContent.includes(t))));
+check('항목 펼침: 한국어·영문 원문·자료형·기본값·예제 표시', await page.$eval('.member-body', (b) => ['한국어', '영어 원문', '자료형', '기본값', '복사'].every((t) => b.textContent.includes(t))));
 await shot(page, '04-ui-table-property');
 
 // 다른 후보로 이동 (상세 헤더 chip)
@@ -107,8 +107,8 @@ check('sap.m.Table 속성에 ui.table 의 fixedColumnCount 없음', (await page.
 // ---- 6. 직접/상속
 await inl(page, '');
 const ownCount = (await page.$$('.member')).length;
-check('직접 선언 기본: 모든 항목에 “직접 선언” 배지', (await page.$$eval('.member .b-inh', (e) => e.length)) === 0 && ownCount > 0, `직접 ${ownCount}개`);
-await page.check('text=상속 항목 포함');
+check('이 클래스 항목 기본: 상속 배지 없음', (await page.$$eval('.member .b-inh', (e) => e.length)) === 0 && ownCount > 0, `직접 ${ownCount}개`);
+await page.check('text=상속받은 것도 보기');
 const withInh = (await page.$$('.member')).length;
 const inhBadge = await page.$eval('.member .b-inh', (e) => e.textContent);
 check('상속 포함: 항목 증가 및 정의된 클래스 표시', withInh > ownCount && inhBadge.startsWith('상속 · sap.'), `${ownCount} → ${withInh}, 예: ${inhBadge}`);
@@ -122,29 +122,40 @@ await page.click('role=tab[name=/^이벤트/]');
 check('이벤트 탭에 popinChanged', (await page.textContent('.members')).includes('popinChanged'));
 await page.click('role=tab[name=/^구성 요소/]');
 check('구성 요소 탭에 columns', (await page.textContent('.members')).includes('columns'));
-await page.click('role=tab[name=/^참조 관계/]');
-check('참조 관계 탭 표시(직접 선언 없으면 안내)', (await page.textContent('.tab-body')).length > 0);
+await page.click('role=tab[name=/^연결/]');
+check('연결(Association) 탭 표시(항목이 없으면 안내)', (await page.textContent('.tab-body')).length > 0);
 
 // ---- 8. 사용 조건·예제·버전
-await page.click('role=tab[name=/^사용 조건/]');
+await page.click('role=tab[name=/^쓰기 전 확인/]');
 const usage = await page.textContent('.tab-body');
-check('사용 조건: 필수 선행 조건 / 대표 예제의 순서 / 권장 사용 방식 구분', ['필수 선행 조건', '대표 예제의 순서', '권장 사용 방식'].every((t) => usage.includes(t)));
-check('사용 조건: 공식 명시와 서비스 작성 구분 배지', usage.includes('공식 문서에 명시') && usage.includes('서비스 작성'));
+check('쓰기 전 확인: 먼저 갖춰야 할 것 / 대표 예제의 순서 / 이렇게 쓰기를 권합니다 구분', ['먼저 갖춰야 할 것', '대표 예제의 순서', '이렇게 쓰기를 권합니다'].every((t) => usage.includes(t)));
+check('쓰기 전 확인: 공식 명시와 ERP Lens가 쓴 것 구분 배지', usage.includes('공식 문서에 명시') && usage.includes('ERP Lens가 씀 (공식 아님)'));
 await page.click('role=tab[name=/^예제/]');
 const ex = await page.textContent('.tab-body');
-check('예제: 지원 버전에서 실행 확인 배지(검증 기록 연동)', /UI5 1\.154\.\d+ 에서 실행 확인/.test(ex));
+check('예제: 지원 버전에서 실행 확인 배지(검증 기록 연동)', /UI5 1\.154\.\d+에서 실행 확인/.test(ex));
 await shot(page, '06-examples');
 await page.click('role=tab[name=/^버전/]');
 const ver = await page.textContent('.tab-body');
-check('버전 탭: 대상 버전·출처·deprecated/제거됨/disabled 구분', ver.includes('1.154') && ver.includes('원문 해시') && ver.includes('제거됨') && ver.includes('disabled'));
+check('버전 탭: 대상 버전·출처·deprecated/제거됨/disabled 구분', ver.includes('1.154') && ver.includes('원문 확인값(해시)') && ver.includes('제거됨') && ver.includes('disabled'));
 await shot(page, '07-versions');
 
 // ---- 9. 한국어 미준비 상태
 await type(page, 'sap.m.Bar');
 await page.click('#cands .card >> nth=0');
 await page.waitForFunction(() => document.querySelector('.api-name')?.textContent === 'sap.m.Bar');
-// 상세 한국어가 없는 API 는 첫 문장 자동 번역(있으면)과 영문 원문을 함께 보여 준다. 번역도 없으면 "준비되지 않았습니다" 안내.
-check('상세 한국어 없는 API: 간단 번역 안내(AI 초안·첫 문장만) + 영문 원문 제공', (await page.textContent('.tab-body')).includes('자동 번역 · AI 초안 · 미검토') && (await page.textContent('.tab-body')).includes('영문 원문'));
+// 상세 한국어가 없는 API 는 첫 문장 AI 번역(있으면)과 영어 원문을 함께 보여 준다. 번역도 없으면 "준비되지 않았습니다" 안내.
+// 번역 표시는 “AI 번역”만 쓰고(사람 검토 문구 없음), 첫 문장만이라는 안내는 안내문·툴팁에 둔다.
+{
+  const note = await page.textContent('.tab-body .notice');
+  check('번역만 있는 API: 안내문에 “AI 번역 · 첫 문장만”과 영어 원문, 사람 검토 문구 없음', note.includes('AI 번역 · 첫 문장만') && note.includes('영어 원문') && !note.includes('검토'), note);
+  const badge = await page.$eval('.detail-head .badges .b-draft', (e) => ({ t: e.textContent, title: e.title }));
+  check('번역 배지: 글자는 “AI 번역”뿐, 툴팁에 첫 문장만·영어 원문', badge.t === 'AI 번역' && badge.title === 'AI 번역 · 첫 문장만. 전체는 영어 원문', JSON.stringify(badge));
+  await page.click('.detail .tabs [role=tab]:has-text("메서드")');
+  await page.waitForSelector('.m-sum .badge');
+  const small = await page.$$eval('.m-sum .badge', (e) => [...new Set(e.map((x) => `${x.textContent}|${x.title}`))]);
+  check('번역 목록 배지(멤버): “AI 번역”과 같은 툴팁', small.join() === 'AI 번역|AI 번역 · 첫 문장만. 전체는 영어 원문', small.join(' / '));
+  await page.click('.detail .tabs [role=tab]:has-text("개요")');
+}
 await shot(page, '08-ko-missing');
 check('콘솔/페이지 오류 없음(데스크톱 흐름)', page.errs.length === 0, page.errs.join('|'));
 await page.context().close();
@@ -171,8 +182,8 @@ await page.waitForSelector('.api-name');
 await page.unroute('**/data/v/1.154/lib/sap.m.json.gz');
 await page.route('**/data/v/1.154/lib/sap.ui.table.json.gz', (r) => r.abort());
 await page.click('.siblings .chip:has-text("sap.ui.table.Table")');
-await page.waitForSelector('[role=alert]:has-text("공식 자료를 조회하지 못했습니다")');
-check('조회 실패 상태: 오류 안내 + 가짜 데이터 대체 안 함', (await page.textContent('[role=alert]')).includes('대신 채우지 않습니다'));
+await page.waitForSelector('[role=alert]:has-text("공식 자료를 불러오지 못했습니다")');
+check('조회 실패 상태: 오류 안내 + 가짜 데이터 대체 안 함', (await page.textContent('[role=alert]')).includes('불러오지 못한 내용은 지어내지 않습니다'));
 await shot(page, '09-error');
 await page.unroute('**/data/v/1.154/lib/sap.ui.table.json.gz');
 await page.click('text=다시 시도');
@@ -192,7 +203,7 @@ await page.evaluate(() => { const li = [...document.querySelectorAll('#cands .ca
 await page.waitForSelector('.api-name');
 check('작은 화면: 상세 열면 목록 숨김, 내용 잘림 없음(가로 스크롤 없음)', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
 await shot(page, '10-mobile-detail');
-await page.click('text=← 후보 목록');
+await page.click('text=← 검색 결과');
 await page.waitForSelector('#cands .card');
 const after = await page.$eval('.cands', (el) => el.scrollTop);
 check('목록 복귀: 검색어 유지', (await page.inputValue('#q')) === 'a');
@@ -205,7 +216,7 @@ await page.context().close();
 page = await fresh();
 await page.goto(URL_ + '#?q=Table&api=sap.ui.table.Table&tab=method&inh=1');
 await page.waitForSelector('.api-name');
-check('URL 해시로 상태 복원(검색어·API·탭·상속 포함)', (await page.inputValue('#q')) === 'Table' && (await page.textContent('.api-name')) === 'sap.ui.table.Table' && (await page.isChecked('text=상속 항목 포함')));
+check('URL 해시로 상태 복원(검색어·API·탭·상속 포함)', (await page.inputValue('#q')) === 'Table' && (await page.textContent('.api-name')) === 'sap.ui.table.Table' && (await page.isChecked('text=상속받은 것도 보기')));
 await page.context().close();
 
 
@@ -221,7 +232,7 @@ await page.click('#cands .card:has-text("sap.m.Table") >> nth=0');
 await page.waitForSelector('.api-name');
 check('1.71 상세: 대상 버전 1.71.x 표시', /UI5 1\.71\./.test(await page.textContent('.detail-head')));
 const note71 = await page.textContent('.tab-body');
-check('1.71: 한국어(1.154 기준)가 이 버전 원문과 달라 재검토 필요 경고', note71.includes('달라서 재검토가 필요') && note71.includes('1.154'));
+check('1.71: 한국어(1.154 기준)가 이 버전 원문과 달라 재검토 필요 경고', note71.includes('내용이 달라 다시 확인이 필요') && note71.includes('1.154'));
 await page.click('role=tab[name=/^버전/]');
 check('버전 탭: 버전별 존재 여부 매트릭스(31칸)', (await page.$$('.avail .av')).length === 31);
 await page.reload();
@@ -265,7 +276,7 @@ await page.waitForFunction(() => document.querySelector('.scope-chip')?.textCont
 await type(page, 'Button');
 check('1.38 에서 sap.m.Button 검색 가능', (await names(page)).includes('sap.m.Button'));
 await page.click('.scope-chip');
-check('범위 패널: 받아 둔 버전 31개와 미호스팅 안내', (await page.textContent('.scope')).includes('31개') && (await page.textContent('.scope')).includes('호스팅'));
+check('범위 패널: 앱에 담긴 버전 31개와 미호스팅 안내', (await page.textContent('.scope')).includes('31개') && (await page.textContent('.scope')).includes('호스팅'));
 await shot(page, '13-scope');
 await page.context().close();
 
@@ -278,7 +289,7 @@ await page.click('.member-head >> nth=0');
 await page.waitForSelector('.life .avail .av');
 const life120 = await page.textContent('.life');
 check('멤버 판정: 1.120 에서 autoPopinMode 사용 가능', life120.includes('사용 가능'), life120.slice(0, 120));
-check('멤버 판정: 받아 둔 31개 버전 칸', (await page.$$('.life .avail .av')).length === 31);
+check('멤버 판정: 앱에 담긴 31개 버전 칸', (await page.$$('.life .avail .av')).length === 31);
 const c71 = await page.$eval('.life .av:has(.av-v:text-is("1.71"))', (e) => e.className);
 const c154 = await page.$eval('.life .av:has(.av-v:text-is("1.154"))', (e) => e.className);
 check('멤버 판정: autoPopinMode 1.71 없음 / 1.154 있음', c71.includes('av-0') && c154.includes('av-1'), `${c71} / ${c154}`);
@@ -308,22 +319,22 @@ page = await fresh();
 check('기본 선택 버전이 1.154', (await page.inputValue('#ver')) === '1.154');
 await page.goto(URL_ + '#?v=1.154&q=Table&api=sap.m.Table&tab=overview');
 await page.waitForSelector('.api-name');
-check('1.154 에서는 한국어 “재검토 필요” 경고가 없음', !(await page.textContent('.tab-body')).includes('달라서 재검토가 필요'));
+check('1.154 에서는 한국어 “재검토 필요” 경고가 없음', !(await page.textContent('.tab-body')).includes('내용이 달라 다시 확인이 필요'));
 await page.goto(URL_ + '#?v=1.120&q=Table&api=sap.m.Table&tab=overview');
 await page.waitForFunction(() => document.querySelector('.scope-chip')?.textContent.includes('1.120.'));
-check('1.120 에서는 기준(1.154)과 달라 경고', (await page.textContent('.tab-body')).includes('달라서 재검토가 필요'));
+check('1.120 에서는 기준(1.154)과 달라 경고', (await page.textContent('.tab-body')).includes('내용이 달라 다시 확인이 필요'));
 await page.context().close();
 
 // ---- 17. 4개 모드: 이름·메서드 검색 / 기능 추천 / API 탐색 / 문서 가이드
 page = await fresh();
 {
   const tabs = await page.$$eval('.mode-tabs [role=tab]', (e) => e.map((x) => ({ t: x.querySelector('.mt-label').textContent, on: x.getAttribute('aria-selected') })));
-  check('모드 탭 4개(이름·메서드, 기능 추천, API 탐색, 문서 가이드), 기본은 이름·메서드', tabs.map((x) => x.t).join('|') === '이름·메서드 검색|기능으로 추천|API 탐색|문서 가이드' && tabs[0].on === 'true', JSON.stringify(tabs));
+  check('찾는 방법 탭 5개(이름, 하고 싶은 일, 라이브러리별, 공식 문서 목차, 개념 익히기), 기본은 이름', tabs.map((x) => x.t).join('|') === '이름으로 찾기|하고 싶은 일로 찾기|라이브러리별 보기|공식 문서 목차|개념 익히기' && tabs[0].on === 'true', JSON.stringify(tabs));
 }
 // 17a. 메서드 이름 검색 → 묶음 → 클래스 선택 → 멤버 상세(4탭)
 await type(page, 'setText');
 await page.waitForSelector('.member-card');
-check('메서드 이름 검색: 같은 이름은 한 묶음(“N개 클래스가 선언”)', /\d+개 클래스가 선언/.test(await page.textContent('.member-card')));
+check('메서드 이름 검색: 같은 이름은 한 묶음(“N개 클래스에 있음”)', /\d+개 클래스에 있음/.test(await page.textContent('.member-card')));
 check('종류 필터 알약에 개수 표시(메서드·속성…)', (await page.$$('.pills .pill')).length === 6);
 await page.click('.member-card .decl button.link');
 await page.click('.member-card .decl .chip:text-is("sap.m.Button")');
@@ -359,7 +370,7 @@ await page.context().close();
 page = await fresh();
 await type(page, '댓글을 다는 기능을 추가하고 싶어');
 await page.waitForSelector('.empty');
-check('이름 모드에서 문장 입력: 추천을 몰래 섞지 않고 “기능으로 추천” 안내', (await page.$$('.rec-sec')).length === 0 && (await page.textContent('.empty')).includes('기능으로 추천'));
+check('이름 모드에서 문장 입력: 추천을 몰래 섞지 않고 “하고 싶은 일로 찾기” 안내', (await page.$$('.rec-sec')).length === 0 && (await page.textContent('.empty')).includes('하고 싶은 일로 찾기'));
 await page.click('.empty .btn.primary');
 await page.waitForSelector('.rec-list .rec');
 check('안내 버튼 → 기능 추천 모드로 전환(같은 질문 유지)', (await page.evaluate(() => location.hash)).includes('m=feature') && (await page.inputValue('#q')).includes('댓글'));
@@ -371,7 +382,7 @@ await page.goto(URL_ + '#?m=feature&q=' + encodeURIComponent('댓글을 다는 �
 await page.waitForSelector('.rec-list .rec');
 const featRecs = await page.$$eval('.rec-sec:first-of-type .rec-list .rec .card-name', (e) => e.map((x) => x.textContent.replace(/^\d+/, '')));
 check('기능 추천: 컨트롤 기본 3개, FeedInput 이 먼저', featRecs.length === 3 && featRecs[0] === 'sap.m.FeedInput', featRecs.join(', '));
-check('기능 추천: “왜 추천?” 근거·AI 아님·정확도 고지', await (async () => { const t = await page.textContent('.rec-sec'); return t.includes('왜 추천') && t.includes('AI 아님') && /\d+%/.test(t); })());
+check('하고 싶은 일로 찾기: 추천한 이유·생성형 AI 아님·정확도 고지', await (async () => { const t = await page.textContent('.rec-sec'); return t.includes('추천한 이유') && t.includes('생성형 AI 아님') && /\d+%/.test(t); })());
 await page.waitForSelector('section[aria-label="추천 메서드"] .rec');
 check('기능 추천: 추천 메서드·이벤트도 함께(클래스 이름과 함께 표시)', (await page.$$('section[aria-label="추천 메서드"] .rec')).length >= 1);
 check('추천 메서드: 정확도가 낮은 실험적 기능이라는 고지와 자체 평가 수치를 함께 표시', await (async () => { const t = await page.textContent('section[aria-label="추천 메서드"]'); return t.includes('정확도가 낮은 실험적') && /\d+%/.test(t); })());
@@ -385,7 +396,7 @@ page = await fresh();
 await page.route('**/data/v/1.154/intent.json.gz', (r) => r.abort());
 await page.goto(URL_ + '#?m=feature&q=' + encodeURIComponent('댓글을 다는 기능'));
 await page.waitForSelector('[role=alert]:has-text("추천용 자료를 불러오지 못했습니다")');
-check('추천 자료 실패: “조회 실패”로 알리고 “해석하지 못했습니다(결과 없음)” 문구는 쓰지 않음', (await page.$$('.empty')).length === 0 && (await page.textContent('[role=alert]')).includes('조회 실패'));
+check('추천 자료 실패: “불러오기에 실패”로 알리고 “찾지 못했습니다(결과 없음)” 문구는 쓰지 않음', (await page.$$('.empty')).length === 0 && (await page.textContent('[role=alert]')).includes('불러오기에 실패한 것입니다'));
 await page.unroute('**/data/v/1.154/intent.json.gz');
 await page.click('[role=alert] >> text=다시 시도');
 await page.waitForSelector('.rec-list .rec', { timeout: 15000 });
@@ -404,7 +415,8 @@ await page.waitForSelector('.class-row:has(.cname:text-is("Button"))');
 await page.click('.class-row:has(.cname:text-is("Button"))');
 await page.waitForSelector('.api-name');
 check('API 탐색 → 클래스 선택 → 상세', (await page.textContent('.api-name')) === 'sap.m.Button');
-check('클래스 탭 순서가 ui5.sap.com 과 같음(개요·생성자·속성·구성 요소·참조·이벤트·메서드)', await (async () => { const t = await page.$$eval('.detail .tabs [role=tab]', (e) => e.map((x) => x.textContent.replace(/[A-Za-z· 0-9+]+$/, '').trim() || x.textContent)); const want = ['개요·구조', '생성자', '속성', '구성 요소', '참조 관계', '이벤트', '메서드']; return want.every((w, i) => t[i] && t[i].startsWith(w)); })());
+check('개요: 제목 “언제 쓰나요”와 합친 탭 이름', await (async () => { await page.click('.detail .tabs [role=tab]:has-text("개요")'); const body = await page.textContent('.tab-body'); return body.includes('언제 쓰나요') &&body.includes('구성 한눈에 보기'); })());
+check('클래스 탭 순서가 ui5.sap.com 과 같음(개요·생성자·속성·구성 요소·연결·이벤트·메서드)', await (async () => { const t = await page.$$eval('.detail .tabs [role=tab]', (e) => e.map((x) => x.textContent.replace(/[A-Za-z· 0-9+]+$/, '').trim() || x.textContent)); const want = ['개요', '생성자', '속성', '구성 요소(Aggregation)', '연결(Association)', '이벤트', '메서드']; return want.every((w, i) => t[i] && t[i].startsWith(w)); })());
 await page.click('.detail .tabs [role=tab]:has-text("생성자")');
 await page.waitForSelector('text=만드는 형태');
 check('생성자 탭: 인자 표와 new 호출 형태', (await page.textContent('.tab-body')).includes('mSettings') && (await page.textContent('.tab-body')).includes('new sap.m.Button('));
@@ -423,14 +435,14 @@ const guideHref = await page.$eval('.guide-page a.btn.primary', (a) => a.href);
 check('문서 가이드: 공식 문서로 가는 링크(ui5.sap.com/#/topic/<키>), 본문은 복사하지 않음', /^https:\/\/ui5\.sap\.com\/[^/]+\/#\/topic\/[0-9a-f]{32}$/.test(guideHref) && (await page.textContent('.guide-page')).includes('목차만'), guideHref);
 await page.goto(URL_ + '#?v=1.38&m=guide');
 await page.waitForSelector('.notice');
-check('목차가 없는 버전(1.38): 없음 안내(조회 실패와 구분)', (await page.textContent('.guide, .cands')).includes('받아 둔 문서 목차가 없습니다'));
+check('목차가 없는 버전(1.38): 없음 안내(불러오기 실패와 구분)', (await page.textContent('.guide, .cands')).includes('문서 목차는 앱에 담겨 있지 않습니다'));
 await page.context().close();
 
 // 17h. 한국어 자료: “준비 안 됨(404)” 과 “조회 실패” 를 구분
 page = await fresh();
 await page.goto(URL_ + '#?q=Bar&api=sap.m.Bar');
 await page.waitForSelector('.api-name');
-check('한국어 파일이 없는 API(Bar): 실패 배너 없이 영문 원문 + 간단 번역 안내', (await page.$$('[role=alert]:has-text("한국어 설명 자료를")')).length === 0 && (await page.textContent('.tab-body')).includes('영문 원문') && (await page.textContent('.tab-body')).includes('자동 번역'));
+check('한국어 파일이 없는 API(Bar): 실패 배너 없이 영어 원문 + AI 번역 안내', (await page.$$('[role=alert]:has-text("한국어 설명 자료를")')).length === 0 && (await page.textContent('.tab-body')).includes('영어 원문') && (await page.textContent('.tab-body')).includes('AI 번역 · 첫 문장만'));
 await page.route('**/data/ko/sap.m.Table.json', (r) => r.abort());
 await page.goto(URL_ + '#?q=Table&api=sap.m.Table');
 await page.reload();
@@ -461,14 +473,14 @@ check('기능 추천 첫 화면 예시 클릭 → 바로 추천 결과', (await 
 await page.goto(URL_ + '#?v=1.154&q=Table&api=sap.m.Table');
 await page.waitForSelector('.glance');
 const gl = await page.textContent('.glance');
-check('상세 맨 위 한눈에 보기: “1.154 에서 사용 가능”과 31개 점', gl.includes('1.154 에서 사용 가능') && (await page.$$('.glance .dot')).length === 31);
+check('상세 맨 위 한눈에 보기: “1.154 에서 사용 가능”과 31개 점', gl.includes('1.154에서 사용 가능') && (await page.$$('.glance .dot')).length === 31);
 await page.click('.glance .dot >> nth=3');
 await page.waitForFunction(() => !document.querySelector('.scope-chip')?.textContent.includes('1.154.'));
 check('점을 누르면 그 버전으로 전환', !(await page.textContent('.scope-chip')).includes('1.154.'));
 await page.goto(URL_ + '#?v=1.154&q=Table&api=sap.m.Table&tab=versions');
 await page.waitForSelector('.life-list');
 const vt = await page.textContent('.tab-body');
-check('클래스 버전 탭: 도입 표기(≤ 또는 정확한 도입)와 계산값 고지', (vt.includes('≤') || vt.includes('에서 도입') || vt.includes('사이에 도입')) && vt.includes('Lens 가 버전끼리 비교해 계산'));
+check('클래스 버전 탭: 도입 표기(≤ 또는 정확한 도입)와 계산값 고지', (vt.includes('≤') || vt.includes('에서 도입') || vt.includes('사이에 도입')) && vt.includes('ERP Lens가 공식 api.json을 버전끼리 비교해 계산'));
 await page.goto(URL_ + '#?v=1.154&q=Table&api=sap.m.Table&tab=property&mq=autoPopinMode');
 await page.waitForSelector('.member-head');
 await page.click('.member-head >> nth=0');
@@ -511,15 +523,15 @@ await page.context().close();
   let p = await fresh();
   const hash = () => p.evaluate(() => decodeURIComponent(location.hash));
   check('상위 탭 2개(UI5, ABAP), 기본은 UI5', (await p.$$eval('.ptab-list [role=tab]', (e) => e.map((x) => `${x.querySelector('b').textContent}:${x.getAttribute('aria-selected')}`).join('|'))) === 'UI5:true|ABAP:false');
-  check('UI5: 버전 선택과 찾는 방법 탭 4개가 보임', (await p.isVisible('#ver')) && (await p.$$('.mode-tabs [role=tab]')).length === 4);
+  check('UI5: 버전 선택과 찾는 방법 탭 5개가 보임', (await p.isVisible('#ver')) && (await p.$$('.mode-tabs [role=tab]')).length === 5);
   await p.click('#mode-feature');
   await p.click('#ptab-abap');
   await p.waitForSelector('.gchips');
-  check('ABAP: 버전 선택이 없고 "버전 구분 없음" 안내', (await p.$('#ver')) === null && (await p.textContent('.ctx-note')).includes('버전 구분 없음'));
+  check('ABAP: 버전 선택이 없고 "버전을 나누지 않습니다" 안내', (await p.$('#ver')) === null && (await p.textContent('.ctx-note')).includes('ABAP 내용은 버전을 나누지 않습니다'));
   check('ABAP: 그룹 칩(전체+10: 개념·환경·모듈화·ABAP Dictionary 포함)과 주소 m=abap', (await p.$$('.gchip')).length === 11 && /m=abap/.test(await hash()));
   await p.click('#ptab-ui5');
   await p.waitForSelector('#ver');
-  check('UI5 로 돌아오면 직전에 쓰던 모드(기능으로 추천)가 열림', (await p.getAttribute('#mode-feature', 'aria-selected')) === 'true');
+  check('UI5 로 돌아오면 직전에 쓰던 방법(하고 싶은 일로 찾기)이 열림', (await p.getAttribute('#mode-feature', 'aria-selected')) === 'true');
   await p.click('#ptab-abap');
   await p.waitForSelector('.gchips');
   await p.click('.gchip:has-text("데이터베이스")');
@@ -576,7 +588,7 @@ await page.context().close();
   await p.click('.detail-pane .relchip:has-text("SE93")');
   await p.waitForSelector('.hops');
   check('관련 tcode 칩 → tcode 사전의 SE93 상세, 주소에 az=tcode&ab=se93', (await p.textContent('.detail-pane .api-name')).startsWith('SE93') && /az=tcode/.test(await hash()) && /ab=se93/.test(await hash()));
-  check('tcode 사전: 그룹 칩(전체+3)과 목록 15개', (await p.$$('.gchip')).length === 4 && (await p.$$('.member-head')).length === 15);
+  check('tcode 사전: 그룹 칩(전체+3)과 목록 20개', (await p.$$('.gchip')).length === 4 && (await p.$$('.member-head')).length === 20);
   // 검색: 이름·하고 싶은 일·명령
   await p.fill('#tcode-q', '테이블 보기');
   check('"테이블 보기" → SE11·SE16·SE84', (await p.$$eval('.member-head .m-name', (e) => e.map((x) => x.textContent).sort().join(','))) === 'SE11,SE16,SE84');
@@ -586,12 +598,12 @@ await page.context().close();
   check('"se11" → SE11 이 맨 위', (await p.textContent('.member-head .m-name >> nth=0')) === 'SE11');
   await p.fill('#tcode-q', '');
   await p.click('.gchip:has-text("이관·설정")');
-  check('그룹 "이관·설정": 목록 4개', (await p.$$('.member-head')).length === 4);
+  check('그룹 "이관·설정": 목록 5개', (await p.$$('.member-head')).length === 5);
   await p.click('.gchip:has-text("전체")');
   await p.click('.member-head:has-text("SE38")');
   await p.waitForSelector('.hop');
   const hop = await p.textContent('.hops');
-  check('SE38 상세: 입력(/nse38) → 열리는 곳, 할 수 있는 일', hop.includes('/nse38') && hop.includes('ABAP Editor') && (await p.textContent('.detail-pane')).includes('거기서 할 수 있는 일'));
+  check('SE38 상세: 입력(/nse38) → 열리는 곳, 할 수 있는 일', hop.includes('/nse38') && hop.includes('ABAP Editor') && (await p.textContent('.detail-pane')).includes('이 화면에서 할 수 있는 일'));
   check('tcode 상세: 공식 문서 링크가 새 탭·noopener', (await p.$$eval('.detail-pane a[href^="https://"]', (a) => a.length > 0 && a.every((x) => x.target === '_blank' && /noopener/.test(x.rel)))));
   await p.click('.detail-pane .relchip.concept');
   await p.waitForSelector('.detail-pane .api-name');
@@ -635,7 +647,7 @@ await page.context().close();
   const hash = () => p.evaluate(() => decodeURIComponent(location.hash));
   await p.goto(URL_ + '#?m=abap'); await p.waitForSelector('.azones');
   await p.click('#az-compare'); await p.waitForSelector('#compare-q');
-  check('헷갈리는 짝: 목록 10개, 그룹 칩 없음, 주소 az=compare', (await p.$$('.member-head')).length === 10 && (await p.$$('.gchip')).length === 0 && /az=compare/.test(await hash()));
+  check('헷갈리는 짝: 목록 15개, 그룹 칩 없음, 주소 az=compare', (await p.$$('.member-head')).length === 15 && (await p.$$('.gchip')).length === 0 && /az=compare/.test(await hash()));
   await p.click('.member-head:has-text("INTO TABLE vs APPENDING TABLE")'); await p.waitForSelector('.cmp-tbl');
   check('비교 상세: 한 줄 차이와 표(머리 2칸+항목 3행)', (await p.textContent('.detail-pane .lead')).includes('APPENDING') && (await p.$$('.cmp-tbl tbody tr')).length === 3 && (await p.$$('.cmp-tbl thead th')).length === 3);
   await p.click('.detail-pane .relchip:has-text("PACKAGE SIZE")'); await p.waitForSelector('.detail-pane .api-name:has-text("PACKAGE SIZE")');
@@ -650,7 +662,7 @@ await page.context().close();
   await p.fill('#compare-q', 'xyzxyz');
   check('검색 결과 없음 안내', (await p.textContent('.empty')).includes('맞는 비교가 없습니다'));
   await p.fill('#compare-q', 'Domain');
-  check('"Domain" 검색 → Domain vs Data Element 하나', (await p.$$('.member-head')).length === 1);
+  check('"Domain" 검색 → Domain vs Data Element · Value Table vs Check Table', (await p.$$('.member-head')).length === 2);
   await p.goto(URL_ + '#?m=abap&ab=select'); await p.waitForSelector('.detail-pane .api-name');
   check('옛 주소(#?m=abap&ab=select)는 그대로 문법 사전의 SELECT', (await p.textContent('.detail-pane .api-name')) === 'SELECT');
   await p.focus('#az-tcode'); await p.keyboard.press('ArrowRight'); await p.waitForSelector('#compare-q');
@@ -679,7 +691,7 @@ await page.context().close();
   let p = await mk('dark');
   check('테마: 시스템이 다크면 첫 방문은 다크, 달 버튼이 눌림', (await th(p)) === 'dark' && (await pressed(p)) === 'false,true', `${await th(p)} ${await pressed(p)}`);
   const darkBg = await bg(p);
-  check('테마: 버튼 2개(라이트·다크)에 이름과 안내 글자가 있음', (await p.$$eval('.theme-toggle .tt-btn', (b) => b.map((x) => `${x.getAttribute('aria-label')}/${x.title}`).join('|'))) === '라이트 모드/라이트 모드|다크 모드/다크 모드');
+  check('테마: 버튼 2개(라이트·다크)에 이름과 안내 글자가 있음', (await p.$$eval('.theme-toggle .tt-btn', (b) => b.map((x) => `${x.getAttribute('aria-label')}/${x.title}`).join('|'))) === '밝은 화면으로/밝은 화면으로|어두운 화면으로/어두운 화면으로');
   await p.click('#theme-light');
   check('테마: 다크 시스템에서 라이트 버튼 → 라이트로 바뀌고 배경색이 달라짐', (await th(p)) === 'light' && (await pressed(p)) === 'true,false' && (await bg(p)) !== darkBg);
   await p.reload(); await p.waitForSelector('#q');
@@ -687,9 +699,9 @@ await page.context().close();
   await p.emulateMedia({ colorScheme: 'light' }); await p.emulateMedia({ colorScheme: 'dark' });
   check('테마: 고른 뒤에는 시스템 설정이 바뀌어도 고른 값이 우선', (await th(p)) === 'light');
   await p.hover('#theme-dark');
-  check('테마: 직접 고른 상태에서는 시스템과 같은 모드 버튼에 되돌림 안내가 붙음', (await p.getAttribute('#theme-dark', 'aria-label')) === '다크 모드 (누르면 컴퓨터 설정을 따라감)' && (await p.getAttribute('#theme-light', 'aria-label')) === '라이트 모드');
+  check('테마: 직접 고른 상태에서는 시스템과 같은 모드 버튼에 되돌림 안내가 붙음', (await p.getAttribute('#theme-dark', 'aria-label')) === '어두운 화면으로 (누르면 컴퓨터 설정대로 돌아감)' && (await p.getAttribute('#theme-light', 'aria-label')) === '밝은 화면으로');
   await p.click('#theme-dark');
-  check('테마: 시스템과 같은 모드(다크) 버튼 → 저장이 지워지고 시스템 설정 따르기로 복귀', (await th(p)) === 'dark' && (await p.evaluate(() => localStorage.getItem('ui5lens.theme'))) === null && (await p.getAttribute('#theme-dark', 'aria-label')) === '다크 모드');
+  check('테마: 시스템과 같은 모드(다크) 버튼 → 저장이 지워지고 시스템 설정 따르기로 복귀', (await th(p)) === 'dark' && (await p.evaluate(() => localStorage.getItem('ui5lens.theme'))) === null && (await p.getAttribute('#theme-dark', 'aria-label')) === '어두운 화면으로');
   await p.emulateMedia({ colorScheme: 'light' });
   await p.waitForFunction(() => document.documentElement.dataset.theme === 'light', null, { timeout: 3000 });
   check('테마: 복귀한 뒤에는 시스템 설정 변화를 다시 따라감', (await th(p)) === 'light');
@@ -723,6 +735,132 @@ await page.context().close();
   const tb = await mp.$eval('.theme-toggle', (e) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right }; });
   check('테마(모바일): 버튼이 화면 안에 보이고 가로 스크롤 없음', tb.l >= 0 && tb.r <= 391 && await mp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `${tb.l}~${tb.r}`);
   await ctxM.close();
+}
+
+// ---- 19e. UI5 개념 익히기: 목록·검색·상세·백링크·뒤로 가기·API 왕복·선과 상자 겹침
+{
+  const ids = ['mvc', 'view-controller', 'define', 'jsonmodel', 'binding', 'binding-mode', 'i18n', 'fragment', 'routing', 'formatter', 'filter', 'errors'];
+  // 선의 좌표(d)를 선분으로 풀어 화면의 상자 영역과 비교한다. 연결 대상이 아닌 상자를 지나거나, 선끼리 겹치거나, 상자 글자가 잘리면 문제다.
+  const geometry = () => {
+    const g = document.querySelector('.cp-graph'), o = g.querySelector('svg').getBoundingClientRect();
+    const boxes = [...g.querySelectorAll('.cp-node')].map((n) => { const r = n.getBoundingClientRect(); return { id: n.dataset.id || 'empty', l: r.left - o.left, t: r.top - o.top, r: r.right - o.left, b: r.bottom - o.top, clip: n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1 }; });
+    const bad = boxes.filter((x) => x.clip).map((x) => `clip ${x.id}`);
+    const hit = (q, x, m) => Math.max(q[0], q[2]) > x.l - m && Math.min(q[0], q[2]) < x.r + m && Math.max(q[1], q[3]) > x.t - m && Math.min(q[1], q[3]) < x.b + m;
+    const segs = [];
+    const paths = [...g.querySelectorAll('path.cp-edge')];
+    for (const p of paths) {
+      const tk = p.getAttribute('d').match(/[MHV]|-?[\d.]+/g); let c = '', x = 0, y = 0, len = 0; const mine = [];
+      for (let i = 0; i < tk.length; i++) {
+        if (/[MHV]/.test(tk[i])) { c = tk[i]; continue; }
+        if (c === 'M') { x = +tk[i]; y = +tk[++i]; continue; }
+        const nx = c === 'H' ? +tk[i] : x, ny = c === 'V' ? +tk[i] : y; mine.push([x, y, nx, ny]); len += Math.abs(nx - x) + Math.abs(ny - y); x = nx; y = ny;
+      }
+      if (Math.abs(len - p.getTotalLength()) > 0.5) bad.push('length');
+      const a = p.dataset.a, z = p.dataset.b, A = boxes.find((q) => q.id === a), Z = boxes.find((q) => q.id === z);
+      const on = (px, py, q) => !!q && px >= q.l - 1 && px <= q.r + 1 && py >= q.t - 1 && py <= q.b + 1;
+      if (!mine.length || !on(mine[0][0], mine[0][1], A) || !on(x, y, Z)) bad.push(`end ${a}>${z}`);
+      for (const q of boxes) { const end = q.id === a || q.id === z; for (const m of mine) if (hit(m, q, end ? -1.5 : 2)) bad.push(`${a}>${z} through ${q.id}`); }
+      for (const m of mine) segs.push({ m, k: `${a}>${z}` });
+    }
+    for (let i = 0; i < segs.length; i++) for (let j = i + 1; j < segs.length; j++) {
+      const P = segs[i], Q = segs[j]; if (P.k === Q.k) continue;
+      const [a, c, d, e] = P.m, [f, h, k, l] = Q.m;
+      if (Math.max(a, d) >= Math.min(f, k) - 1.5 && Math.min(a, d) <= Math.max(f, k) + 1.5 && Math.max(c, e) >= Math.min(h, l) - 1.5 && Math.min(c, e) <= Math.max(h, l) + 1.5) bad.push(`${P.k} x ${Q.k}`);
+    }
+    return { bad, edges: paths.length };
+  };
+  const at = async (p, id) => { await p.evaluate((i) => { location.hash = `#?m=concept&cp=${i}`; }, id); await p.waitForSelector(`.cp-detail[data-cp="${id}"] .cp-graph`); };
+
+  let p = await fresh();
+  const hash = () => p.evaluate(() => location.hash);
+  await p.click('#mode-concept');
+  await p.waitForSelector('.cp-list .cp-row');
+  check('개념: 목록 12개, AI 초안·사람이 검토하지 않음과 비제휴 고지', (await p.$$('.list-pane .cp-row')).length === 12 && /AI 초안 · 사람이 검토하지 않음/.test(await p.textContent('.list-pane')) && (await p.textContent('.list-pane')).includes('SAP가 보증하거나 후원하지 않습니다'));
+  check('개념: 처음 화면에 시작 항목과 백링크 순 목록', (await p.textContent('.cp-home')).includes('처음이라면') && (await p.$$('.cp-home .cp-row')).length === 12);
+  await p.fill('.cp-search', '팝업');
+  check('개념 검색 “팝업” → Fragment 항목', (await p.$$eval('.list-pane .cp-row', (e) => e.map((x) => x.dataset.id))).includes('fragment'));
+  await p.fill('.cp-search', 'zzzz');
+  check('개념 검색 결과 없음 안내', (await p.textContent('.list-pane .empty')).includes('맞는 개념이 없습니다'));
+  await p.fill('.cp-search', '');
+  await p.click('.list-pane .pill:has-text("데이터")');
+  check('개념 묶음 “데이터” → 4개', (await p.$$('.list-pane .cp-row')).length === 4);
+  await p.click('.list-pane .pill:has-text("전체")');
+  await p.click('.list-pane .cp-row[data-id="binding"]');
+  await p.waitForSelector('.cp-detail[data-cp="binding"]');
+  check('개념 상세: 주소 cp, AI 초안 표시, 읽기용 예제, 실행 버튼 없음', (await hash()).includes('cp=binding') && (await p.textContent('.cp-detail .badges')).includes('AI 초안 · 사람이 검토하지 않음') && (await p.textContent('.cp-detail')).includes('실행해 확인하지 않음') && (await p.$('.cp-detail iframe')) === null && !(await p.textContent('.cp-detail')).includes('실행해 보기'));
+  check('개념 상세: 가는 링크 6, 백링크 1(JSONModel 설명의 문장)', (await p.$$('.cp-out .cp-link')).length === 6 && (await p.$$('.cp-back .cp-link')).length === 1 && (await p.textContent('.cp-back .cp-quote')).includes('컨트롤의 속성과 이어 줍니다'));
+  check('개념 상세: 공식 문서 링크는 UI5 1.154 문서 주제 주소', (await p.$$eval('.cp-detail a[href]', (e) => e.every((a) => /^https:\/\/ui5\.sap\.com\/1\.154\.0\/#\/topic\/[0-9a-f]{32}$/.test(a.href)) && e.length > 0)));
+  await shot(p, 'concept-binding');
+  await p.click('.cp-text .cp-wl[data-id="formatter"]');
+  await p.waitForSelector('.cp-detail[data-cp="formatter"]');
+  check('본문 링크 → 이동, “뒤로: 바인딩 종류” 표시', (await p.textContent('.cp-trail')).includes('뒤로: 바인딩 종류'));
+  await p.$eval('.cp-back .cp-link[data-id="define"]', (e) => e.scrollIntoView({ block: 'center' }));
+  const y = await p.$eval('.detail-pane', (e) => e.scrollTop);
+  await p.click('.cp-back .cp-link[data-id="define"] em');
+  await p.waitForSelector('.cp-detail[data-cp="define"]');
+  check('백링크 → 이동, 새 개념은 맨 위에서 시작', (await p.$eval('.detail-pane', (e) => e.scrollTop)) === 0);
+  await p.click('.cp-trail');
+  await p.waitForSelector('.cp-detail[data-cp="formatter"]');
+  await p.waitForTimeout(100);
+  const back = await p.$eval('.detail-pane', (e) => e.scrollTop);
+  check('“뒤로” → 이전 개념, 보던 위치 복원', y > 0 && Math.abs(back - y) < 4, `${y} → ${back}`);
+  await p.goBack(); await p.waitForSelector('.cp-detail[data-cp="binding"]');
+  await p.goForward(); await p.waitForSelector('.cp-detail[data-cp="formatter"]');
+  check('브라우저 뒤로·앞으로가 개념 사이를 오감', (await hash()).includes('cp=formatter'));
+  await p.click('.cp-graph button.cp-node[data-id="binding"]');
+  await p.waitForSelector('.cp-detail[data-cp="binding"]');
+  check('작은 그림의 이웃 상자 → 이동', (await hash()).includes('cp=binding'));
+  await p.click('.cp-api[data-api="sap.m.List"]');
+  await p.waitForFunction(() => document.querySelector('.api-name')?.textContent === 'sap.m.List');
+  check('함께 보는 API → API 상세, 주소에 개념 유지', /m=concept/.test(await hash()) && /cp=binding/.test(await hash()) && /api=sap\.m\.List/.test(await hash()));
+  await p.reload(); await p.waitForSelector('.api-name');
+  check('새로고침해도 API 상세와 개념 유지', (await p.textContent('.api-name')) === 'sap.m.List' && (await p.textContent('.detail .btn.back')) === '← 개념으로');
+  await p.click('text=← 개념으로');
+  await p.waitForSelector('.cp-detail[data-cp="binding"]');
+  check('“개념으로” → api 만 지우고 개념 복귀', !/api=/.test(await hash()) && /cp=binding/.test(await hash()));
+  await p.click('.cp-tolist');
+  await p.waitForSelector('.cp-home');
+  check('“개념 목록” → cp 를 지우고 처음 화면', !/cp=/.test(await hash()));
+  await p.evaluate(() => { location.hash = '#?m=concept&cp=no-such'; });
+  await p.waitForTimeout(150);
+  check('없는 개념 id → 목록과 처음 화면', (await p.$$('.cp-home')).length === 1 && (await p.$$('.list-pane .cp-row')).length === 12);
+  await p.click('#ptab-abap'); await p.waitForSelector('.gchips');
+  await p.click('#ptab-ui5'); await p.waitForSelector('.cp-list');
+  check('ABAP 에 다녀오면 개념 익히기로 돌아옴', (await p.getAttribute('#mode-concept', 'aria-selected')) === 'true');
+  check('개념 화면 페이지 오류 없음', p.errs.length === 0, p.errs.join(' | '));
+  await p.context().close();
+
+  for (const [w, h] of [[1280, 900], [1000, 800], [901, 800], [390, 844], [360, 780]]) {
+    p = await fresh({ width: w, height: h });
+    const problems = []; let edges = 0, hovers = 0, wide = 0;
+    for (const id of ids) {
+      await at(p, id); await p.mouse.move(0, 0); await p.waitForTimeout(30);
+      const r = await p.evaluate(geometry); edges += r.edges; problems.push(...r.bad.map((x) => `${id}: ${x}`));
+      const links = (await p.$$('.cp-out .cp-link')).length + (await p.$$('.cp-back .cp-link')).length;
+      if (r.edges !== links || links === 0) problems.push(`${id}: edges ${r.edges} links ${links}`);
+      if (await p.evaluate(() => { const d = document.querySelector('.detail-pane'); return document.documentElement.scrollWidth > window.innerWidth + 1 || d.scrollWidth > d.clientWidth + 1; })) wide++;
+      for (const n of await p.$$('.cp-graph button.cp-node')) {
+        await n.hover(); hovers++;
+        const hr = await p.evaluate(geometry); problems.push(...hr.bad.map((x) => `${id} hover: ${x}`));
+        if (!(await p.$('.cp-edge.hot'))) problems.push(`${id}: hover 강조 없음`);
+      }
+    }
+    check(`개념 그림 ${w}px: 12항목에서 선-상자 겹침·선끼리 교차·글자 잘림 0건`, problems.length === 0 && edges === 32, `선 ${edges}, 올림 ${hovers}, 문제 ${problems.length} ${problems.slice(0, 3).join(' | ')}`);
+    check(`개념 상세 ${w}px: 가로 스크롤 없음`, wide === 0, `${wide}`);
+    if (w === 390) {
+      await p.click('.cp-tolist');
+      await p.waitForSelector('.list-pane .cp-row');
+      check('모바일: 고른 찾는 방법 탭(개념 익히기)이 화면 안에 보임', await p.$eval('#mode-concept', (e) => { const r = e.getBoundingClientRect(); return r.left >= -1 && r.right <= window.innerWidth + 1; }));
+      check('모바일 개념: 목록에서는 상세가 숨고, 항목을 누르면 목록이 숨음', !(await p.isVisible('.detail-pane')) && await (async () => { await p.click('.list-pane .cp-row[data-id="mvc"]'); await p.waitForSelector('.cp-detail[data-cp="mvc"]'); return !(await p.isVisible('.list-pane')); })());
+    }
+    await p.context().close();
+  }
+  // 점검기 자체 확인: 일부러 상자를 지나는 선으로 바꾸면 잡혀야 한다.
+  p = await fresh();
+  await at(p, 'binding');
+  await p.evaluate(() => { const e = document.querySelector('.cp-graph path.cp-edge'); const n = document.querySelector('.cp-graph'); e.setAttribute('d', `M0,24 H${n.clientWidth} V${n.clientHeight - 20}`); });
+  check('겹침 점검기: 일부러 잘못 그은 선을 잡음', (await p.evaluate(geometry)).bad.length > 0);
+  await p.context().close();
 }
 
 // ---- 20. 보안: CSP 가 적용된 빌드(preview)에서 위반이 없어야 한다

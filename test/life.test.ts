@@ -35,7 +35,7 @@ test('제거: 연속이면 정확히, 아니면 "사이에 사라짐"', () => {
 
 test('deprecated 시작 시점', () => {
   assert.match(info('221111').dep!, /1\.153 에서 deprecated 로 표시되기 시작/);
-  assert.match(info('222222').dep!, /받아 둔 버전 중 처음 deprecated/);
+  assert.match(info('222222').dep!, /앱에 담긴 버전에서는 1.38부터 deprecated/);
   assert.match(info('221111').dep!, /1\.153/); // 가장 과거의 deprecated 칸을 기준으로 한다
 });
 

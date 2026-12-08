@@ -46,24 +46,25 @@ export function Code({ code, label }: { code: string; label?: string }) {
 
 /** mt: 손으로 쓴 한국어 문서는 없지만 자동 번역(첫 문장)이 있을 때 */
 export function KoBadge({ status, mt }: { status: KoStatus; mt?: boolean }) {
-  if (status === 'none' && mt) return <span className="badge b-draft" title="공식 설명의 첫 문장을 AI 로 번역했습니다">자동 번역 · AI 초안 · 미검토</span>;
+  if (status === 'none' && mt) return <span className="badge b-draft" title="AI 번역 · 첫 문장만. 전체는 영어 원문">AI 번역</span>;
   const map: Record<KoStatus, [string, string]> = {
-    none: ['한국어 설명 준비 안 됨', 'b-none'],
-    draft: ['한국어 · AI 초안 · 미검토', 'b-draft'],
-    reviewed: ['한국어 · 검토 완료', 'b-ok'],
-    stale: ['원문 변경됨 · 재검토 필요', 'b-warn'],
+    none: ['한국어 설명 없음', 'b-none'],
+    draft: ['한국어 · AI 초안 · 사람이 검토하지 않음', 'b-draft'],
+    reviewed: ['한국어 · 사람 검토 완료', 'b-ok'],
+    stale: ['공식 원문이 바뀜 · 다시 확인 필요', 'b-warn'],
   };
   const [t, c] = map[status];
   return <span className={`badge ${c}`}>{t}</span>;
 }
 
-export function DepBadge({ since }: { since: string | true | null | undefined }) {
+/** long: 칸이 넓은 상세 화면에서는 뜻까지 보이고, 좁은 목록에서는 뜻을 title 에 둔다. */
+export function DepBadge({ since, long }: { since: string | true | null | undefined; long?: boolean }) {
   if (!since) return null;
-  return <span className="badge b-dep" title="공식 자료에 deprecated 로 표시됨">deprecated{since === true ? '' : ` ${since}`}</span>;
+  return <span className="badge b-dep" title="공식 자료에 deprecated(사용 권장 안 함)로 표시됨">deprecated{long ? '(사용 권장 안 함)' : ''}{since === true ? '' : ` ${since}`}</span>;
 }
 
 export function Origin({ kind }: { kind?: string }) {
   if (kind === 'official') return <span className="badge b-off">공식 문서에 명시</span>;
-  return <span className="badge b-svc">서비스 작성 (공식 아님)</span>;
+  return <span className="badge b-svc">ERP Lens가 씀 (공식 아님)</span>;
 }
 

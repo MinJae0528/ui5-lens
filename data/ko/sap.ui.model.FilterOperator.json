@@ -1,0 +1,42 @@
+{
+  "api": "sap.ui.model.FilterOperator",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "61b853bbf469",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "Filter 의 비교 방식(같음, 포함, 범위 등)을 고르는 값 목록.",
+    "summaryBasis": "공식 설명: “Operators for the Filter.”",
+    "whenToUse": [
+      {
+        "text": "new Filter 에 어떤 비교를 할지 지정할 때.",
+        "kind": "service",
+        "basis": "공식 설명: Filter 에 쓰는 연산자."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.ui.model.Filter",
+        "role": "이 값을 쓰는 필터"
+      }
+    ]
+  },
+  "members": {},
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

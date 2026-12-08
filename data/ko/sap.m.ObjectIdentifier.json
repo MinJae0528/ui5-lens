@@ -1,0 +1,55 @@
+{
+  "api": "sap.m.ObjectIdentifier",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "f0eb1173490f",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "제목과 보조 글로 객체 하나를 알아보게 하는 표시용 컨트롤.",
+    "summaryBasis": "공식 클래스 설명: “a display control that enables the user to easily identify a specific object.”",
+    "whenToUse": [
+      {
+        "text": "표의 첫 열에 이름(제목)과 코드(보조 글)를 함께 보일 때.",
+        "kind": "service",
+        "basis": "공식 설명: 특정 객체를 쉽게 식별하게 하는 표시 컨트롤."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.m.ObjectNumber",
+        "role": "객체의 숫자 값"
+      }
+    ]
+  },
+  "members": {
+    "property:title": {
+      "text": "객체의 제목."
+    },
+    "property:text": {
+      "text": "보조 설명 글."
+    },
+    "property:titleActive": {
+      "text": "제목을 누를 수 있게 할지 정합니다."
+    },
+    "event:titlePress": {
+      "text": "누를 수 있는 제목을 누르면 발생합니다."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

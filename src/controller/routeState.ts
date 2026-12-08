@@ -1,16 +1,16 @@
 // URL 해시 상태(순수 함수). 해시는 사용자가 직접 고칠 수 있는 입력이므로, 모든 값을 알려진 형식으로만 받아들인다.
 // 예: #?v=1.154&m=name&q=setText&api=sap.m.Button&mem=method:setText&tab=musage
 
-export const MODES = ['name', 'feature', 'browse', 'guide', 'abap'] as const;
+export const MODES = ['name', 'feature', 'browse', 'guide', 'concept', 'abap'] as const;
 export type Mode = (typeof MODES)[number];
 export const KIND_FILTERS = ['all', 'c', 'm', 'p', 'e', 'a'] as const;
 export type KindFilter = (typeof KIND_FILTERS)[number];
 
-// 상위 구분(화면 맨 위 탭): UI5 안에서만 버전과 찾는 방법 4가지를 고르고, ABAP 은 문법 사전 하나다.
+// 상위 구분(화면 맨 위 탭): UI5 안에서만 버전과 찾는 방법·개념을 고르고, ABAP 은 문법 사전 하나다.
 // 주소에 새 변수를 만들지 않고 모드(m)에서 계산하므로, 예전 주소(#?m=abap&ab=select 등)가 그대로 열린다.
 export const PRODUCTS = ['ui5', 'abap'] as const;
 export type Product = (typeof PRODUCTS)[number];
-export const UI5_MODES = ['name', 'feature', 'browse', 'guide'] as const;
+export const UI5_MODES = ['name', 'feature', 'browse', 'guide', 'concept'] as const;
 export type Ui5Mode = (typeof UI5_MODES)[number];
 export const productOf = (m: Mode): Product => (m === 'abap' ? 'abap' : 'ui5');
 
@@ -25,7 +25,7 @@ export type AbapZone = (typeof ABAP_ZONES)[number];
 
 export interface Route {
   v: string; q: string; api: string | null; tab: string; inh: boolean; mq: string;
-  /** 찾는 방법: name 이름·메서드 / feature 기능 추천 / browse API 탐색 / guide 문서 가이드 / abap ABAP 기본 문법 */
+  /** 찾는 방법: name 이름·메서드 / feature 기능 추천 / browse 라이브러리별 보기 / guide 공식 문서 목차 / concept 개념 익히기 / abap ABAP 기본 문법 */
   m: Mode;
   /** 이름 검색 결과의 종류 필터 */
   kf: KindFilter;
@@ -41,8 +41,10 @@ export interface Route {
   ag: string;
   /** ABAP 안의 구역: '' 문법 사전 / 'tcode' tcode 사전 / 'compare' 헷갈리는 짝. 항목(ab)·그룹(ag)은 두 구역이 같은 변수를 쓴다 */
   az: AbapZone;
+  /** 개념 익히기에서 연 항목 id. API 상세(api)를 열어도 유지해 돌아올 수 있게 한다 */
+  cp: string;
 }
-export const DEFAULT_ROUTE: Route = { v: '', q: '', api: null, tab: 'overview', inh: false, mq: '', m: 'name', kf: 'all', lib: '', mem: '', tp: '', ab: '', ag: '', az: '' };
+export const DEFAULT_ROUTE: Route = { v: '', q: '', api: null, tab: 'overview', inh: false, mq: '', m: 'name', kf: 'all', lib: '', mem: '', tp: '', ab: '', ag: '', az: '', cp: '' };
 
 /**
  * 상위 탭(UI5/ABAP)을 바꿀 때 주소에 적용할 변경. 열려 있던 항목은 닫고 목록으로 돌아간다.
@@ -50,7 +52,7 @@ export const DEFAULT_ROUTE: Route = { v: '', q: '', api: null, tab: 'overview', 
  * 일부러 넘길 때만 keepQuery 로 유지한다.
  */
 export function switchProduct(p: Product, lastUi5: string | null | undefined, opts: { keepQuery?: boolean } = {}): Partial<Route> {
-  const patch: Partial<Route> = { m: modeForProduct(p, lastUi5), api: null, mem: '', mq: '', tab: 'overview', ab: '', az: '' };
+  const patch: Partial<Route> = { m: modeForProduct(p, lastUi5), api: null, mem: '', mq: '', tab: 'overview', ab: '', az: '', cp: '' };
   if (!opts.keepQuery) patch.q = '';
   else patch.ag = ''; // 검색어를 넘길 때는 그룹 필터 때문에 결과가 가려지지 않게 전체 그룹에서 찾는다
   return patch;
@@ -81,11 +83,12 @@ export function parse(hash: string): Route {
   const tp = p.get('tp') ?? '';
   const ab = p.get('ab') ?? '';
   const ag = p.get('ag') ?? '';
+  const cp = p.get('cp') ?? '';
   return {
     v: p.get('v') ?? '', q: p.get('q') ?? '', api: api && isSafeApiName(api) ? api : null, tab: p.get('tab') ?? 'overview',
     inh: p.get('inh') === '1', mq: p.get('mq') ?? '',
     m: oneOf(MODES, p.get('m'), 'name'), kf: oneOf(KIND_FILTERS, p.get('kf'), 'all'),
-    lib: LIB_RE.test(lib) ? lib : '', mem: MEM_RE.test(mem) ? mem : '', tp: TOPIC_RE.test(tp) ? tp : '', ab: ABAP_RE.test(ab) ? ab : '', ag: AG_RE.test(ag) ? ag : '', az: oneOf(ABAP_ZONES, p.get('az'), ''),
+    lib: LIB_RE.test(lib) ? lib : '', mem: MEM_RE.test(mem) ? mem : '', tp: TOPIC_RE.test(tp) ? tp : '', ab: ABAP_RE.test(ab) ? ab : '', ag: AG_RE.test(ag) ? ag : '', az: oneOf(ABAP_ZONES, p.get('az'), ''), cp: ABAP_RE.test(cp) ? cp : '',
   };
 }
 
@@ -97,6 +100,7 @@ export function serialize(r: Route): string {
   if (r.m === 'name' && r.kf !== 'all') p.set('kf', r.kf);
   if (r.m === 'browse' && r.lib) p.set('lib', r.lib);
   if (r.m === 'guide' && r.tp) p.set('tp', r.tp);
+  if (r.m === 'concept' && r.cp) p.set('cp', r.cp);
   if (r.m === 'abap' && r.az) p.set('az', r.az);
   if (r.m === 'abap' && r.ab) p.set('ab', r.ab);
   if (r.m === 'abap' && r.ag) p.set('ag', r.ag);

@@ -23,14 +23,14 @@ export function Overview({ chain, ko, koStatus, p, goTab }: { chain: ApiDoc[]; k
         ) : doc.kd ? (
           <>
             <p className="lead">{doc.kd}</p>
-            <div className="notice">자동 번역 · AI 초안 · 미검토 — 공식 설명의 <b>첫 문장만</b> 번역했습니다. 전체 내용은 아래 영문 원문(공식)을 보세요.</div>
+            <div className="notice">AI 번역 · <b>첫 문장만</b>. 전체는 아래 영어 원문(공식)을 보세요.</div>
           </>
-        ) : <div className="notice">한국어 설명이 아직 준비되지 않았습니다. 아래 영문 원문(공식)을 표시합니다.</div>}
-        <details open={!ko}><summary>영문 원문 (공식 · {doc.name})</summary><Html html={firstP || '(공식 설명 없음)'} onApi={onApi} known={known} /></details>
+        ) : <div className="notice">한국어 설명이 아직 준비되지 않았습니다. 아래 영어 원문(공식)을 표시합니다.</div>}
+        <details open={!ko}><summary>영어 원문 (공식 · {doc.name})</summary><Html html={firstP || '(공식 설명 없음)'} onApi={onApi} known={known} /></details>
       </section>
 
       {ko && ko.overview.whenToUse.length > 0 && (
-        <section><h3>언제 사용하나요</h3>
+        <section><h3>언제 쓰나요</h3>
           <ul className="tagged">{ko.overview.whenToUse.map((w, i) => <li key={i}><Origin kind={w.kind} /> {w.text}{w.basis && <div className="muted small">근거: {w.basis}</div>}</li>)}</ul>
         </section>
       )}
@@ -48,19 +48,19 @@ export function Overview({ chain, ko, koStatus, p, goTab }: { chain: ApiDoc[]; k
       {!ko && <section><h3>비슷한 컴포넌트와 선택 기준</h3><p className="muted">공식 자료로 확인된 비교 정보가 아직 정리되지 않았습니다. (추측하지 않습니다)</p></section>}
 
       <section>
-        <h3>전체 구조 한눈에</h3>
+        <h3>구성 한눈에 보기</h3>
         <div className="struct">
           {MEMBER_SPECS.map((k) => {
             const own = doc[k.plural].length, all = mergeMembers(chain, k.plural).length;
             return (
               <button key={k.id} className="struct-card" onClick={() => goTab(k.id)}>
-                <span className="n">{own}</span><span className="l">{k.label}</span><span className="e">{k.en}</span>
+                <span className="n">{own}</span><span className="l">{k.label}</span>{!k.label.includes('(') && <span className="e">{k.en}</span>}
                 <span className="inh">{all > own ? `상속 포함 ${all}` : '상속 없음'}</span>
               </button>
             );
           })}
         </div>
-        <p className="muted small">숫자는 이 클래스가 직접 선언한 항목 수입니다. 부모 클래스에서 물려받은 항목은 각 탭의 “상속 항목 포함”으로 볼 수 있습니다.</p>
+        <p className="muted small">숫자는 이 클래스에 있는 항목 수입니다. 부모 클래스에서 물려받은 항목은 각 탭의 “상속받은 것도 보기”로 볼 수 있습니다.</p>
         {doc.kind === 'enum' && doc.enumValues.length > 0 && (
           <div><h4>열거 값</h4><ul className="plain">{doc.enumValues.map((v) => <li key={v.name}><code>{v.name}</code> <span className="muted small">{plain(v.description)}</span></li>)}</ul></div>
         )}
@@ -108,9 +108,9 @@ function ProvenanceNote({ ko, status, minor, version }: { ko: KoDoc; status: KoS
   return (
     <div className={`notice ${stale ? 'warn' : ''}`}>
       {stale
-        ? <>⚠ 이 한국어 설명은 UI5 <b>{ko.baseMinor}</b> 원문을 기준으로 작성·대조했는데, 지금 보는 <b>{version}</b> 의 공식 원문과 <b>달라서 재검토가 필요</b>합니다. 한국어 문장이 이 버전과 맞지 않을 수 있으니 영문 원문과 공식 항목 목록을 기준으로 보세요. {minor === ko.baseMinor ? '(같은 버전인데 원문이 갱신됨)' : ''}</>
-        : <>이 API 의 한국어 설명은 <b>{ko.provenance.generator}</b> 입니다 · 검토 상태: <b>{ko.provenance.review === 'reviewed' ? '검토 완료' : '미검토(초안)'}</b> · 공식 원문 대조: {ko.basedOn.stampedAt ?? ko.provenance.checkedAt} (UI5 {ko.baseMinor})</>}
-      {ko.provenance.depth === 'brief' && !stale && <div className="small"><b>간단 설명</b> — 요약·언제 쓰는가·핵심 항목만 있고, 검증된 예제와 사용 순서는 아직 없습니다. 자세한 내용은 아래 공식 영문 구조와 원문 링크를 보세요.</div>}
+        ? <>⚠ 이 한국어 설명은 UI5 <b>{ko.baseMinor}</b> 원문을 기준으로 작성·대조했는데, 지금 보는 <b>{version}</b>의 공식 원문과 <b>내용이 달라 다시 확인이 필요</b>합니다. 한국어 문장이 이 버전과 맞지 않을 수 있으니 영어 원문과 공식 항목 목록을 기준으로 보세요. {minor === ko.baseMinor ? '(같은 버전인데 원문이 갱신됨)' : ''}</>
+        : <>이 API의 한국어 설명은 <b>{ko.provenance.generator}</b> 입니다 · 검토 상태: <b>{ko.provenance.review === 'reviewed' ? '검토 완료' : '사람이 검토하지 않음(초안)'}</b> · 공식 원문 대조: {ko.basedOn.stampedAt ?? ko.provenance.checkedAt} (UI5 {ko.baseMinor})</>}
+      {ko.provenance.depth === 'brief' && !stale && <div className="small"><b>간단 설명</b> — 요약·언제 쓰는가·핵심 항목만 있고, 실행해 확인한 예제와 사용 순서는 아직 없습니다. 자세한 내용은 아래 공식 영어 구조와 원문 링크를 보세요.</div>}
     </div>
   );
 }
@@ -120,7 +120,7 @@ function Howto({ doc }: { doc: ApiDoc }) {
   const def = defineSnippet(doc), xml = xmlSnippet(doc), ctor = newSnippet(doc);
   if (!def && !xml && !ctor) return null;
   return (
-    <section><h3>사용 시작하기 <small className="muted">(공식 메타데이터로 자동 생성 · 실행 검증 안 함)</small></h3>
+    <section><h3>써 보기 <small className="muted">(공식 정보로 자동으로 만듦 · 실행해 확인하지 않음)</small></h3>
       {doc.module && <p className="muted small">공식 모듈 경로: <code>{doc.module}</code></p>}
       {def && <Code code={def} label="JavaScript — sap.ui.define 으로 불러오기" />}
       {ctor && !def && <Code code={ctor} label="JavaScript — 생성자" />}

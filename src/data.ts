@@ -5,7 +5,7 @@ import type { HybridCtx } from './domain/hybrid';
 import type { Recipe } from './domain/recipes';
 import type { LifeContext } from './domain/life';
 import { expandMembers, KIND_NAME, type MemberRow, type RawMembers } from './domain/memberIndex';
-import type { AbapDoc, CompareDoc, Alias, ApiDoc, Availability, IndexEntry, KoDoc, Meta, TcodeDoc, TopicNode, VersionList } from './types';
+import type { AbapDoc, CompareDoc, ConceptDoc, Alias, ApiDoc, Availability, IndexEntry, KoDoc, Meta, TcodeDoc, TopicNode, VersionList } from './types';
 
 const BASE = `${import.meta.env.BASE_URL}data`;
 async function getJson<T>(url: string, allow404 = false): Promise<T | null> {
@@ -64,9 +64,9 @@ function loadLib(minor: string, lib: string): Promise<Map<string, ApiDoc>> {
 export class NotInVersion extends Error {}
 export async function loadApi(v: VersionData, name: string): Promise<ApiDoc> {
   const lib = v.libOf.get(name);
-  if (!lib) throw new NotInVersion(`${name} 은(는) UI5 ${v.meta.version} 의 공식 자료에 없습니다.`);
+  if (!lib) throw new NotInVersion(`${name}은(는) UI5 ${v.meta.version}의 공식 자료에 없습니다.`);
   const doc = (await loadLib(v.meta.minor, lib)).get(name);
-  if (!doc) throw new Error(`${name}: ${lib} 번들에 없음`);
+  if (!doc) throw new Error(`${name}: ${lib} 자료가 앱에 담겨 있지 않음`);
   return doc;
 }
 export async function loadKo(name: string): Promise<KoDoc | null> {
@@ -162,6 +162,13 @@ let abapP: Promise<AbapDoc> | null = null;
 export function loadAbap(): Promise<AbapDoc> {
   if (!abapP) { const p = getJson<AbapDoc>(`${BASE}/abap/basics.json`).then((d) => d as AbapDoc); p.catch(() => { abapP = null; }); abapP = p; }
   return abapP;
+}
+
+let conceptP: Promise<ConceptDoc> | null = null;
+/** UI5 개념(버전과 무관) */
+export function loadConcepts(): Promise<ConceptDoc> {
+  if (!conceptP) { const p = getJson<ConceptDoc>(`${BASE}/ui5/concepts.json`).then((d) => d as ConceptDoc); p.catch(() => { conceptP = null; }); conceptP = p; }
+  return conceptP;
 }
 
 let compareP: Promise<CompareDoc> | null = null;

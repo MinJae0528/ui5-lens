@@ -31,7 +31,7 @@ export function Detail(p: DetailProps) {
     return () => { alive = false; };
   }, [name, attempt]);
 
-  const back = <button className="btn back" onClick={p.onBack}>← 후보 목록</button>;
+  const back = <button className="btn back" onClick={p.onBack}>{p.backLabel ?? '← 검색 결과'}</button>;
 
   if (state.status === 'loading') return (
     <div className="detail"><div className="detail-bar">{back}</div>
@@ -41,9 +41,9 @@ export function Detail(p: DetailProps) {
   if (state.status === 'error') return (
     <div className="detail"><div className="detail-bar">{back}</div>
       <div className="center-state" role="alert">
-        <h2>공식 자료를 조회하지 못했습니다</h2>
+        <h2>공식 자료를 불러오지 못했습니다</h2>
         <p><code>{name}</code> · {state.msg}</p>
-        <p className="muted">조회에 실패해도 임의의 내용으로 대신 채우지 않습니다.</p>
+        <p className="muted">불러오지 못한 내용은 지어내지 않습니다.</p>
         <div className="row"><button className="btn" onClick={() => setAttempt((a) => a + 1)}>다시 시도</button>
           <a className="btn" href={`${p.vd.meta.docBase}/#/api/${encodeURIComponent(name)}`} target="_blank" rel="noreferrer noopener">공식 사이트에서 열기 ↗</a></div>
       </div></div>
@@ -72,35 +72,35 @@ export function Detail(p: DetailProps) {
         <h2 className="api-name">{doc.name}</h2>
         <div className="badges">
           <span className="badge b-sel">UI5 {p.vd.meta.version}</span>
-          <DepBadge since={doc.deprecated ? doc.deprecated.since ?? true : null} />
+          <DepBadge long since={doc.deprecated ? doc.deprecated.since ?? true : null} />
           <KoBadge status={koStatus} mt={!!doc.kd} />
           <CopyButton text={doc.name} label="이름 복사" />
           {doc.abstract && <span className="badge" title="직접 만들 수 없고 상속해서 쓰는 클래스">abstract</span>}
           {doc.final && <span className="badge">final</span>}
           {doc.experimental && <span className="badge b-warn" title="공식 자료에 실험적 기능으로 표시됨">experimental</span>}
-          <a className="btn small" href={doc.sourceUrl} target="_blank" rel="noreferrer noopener">공식 원문 ↗</a>
-          <a className="btn small" href={`${p.vd.meta.docBase}/#/entity/${encodeURIComponent(doc.name)}`} target="_blank" rel="noreferrer noopener" title="ui5.sap.com 의 이 컨트롤 샘플 목록">공식 샘플 ↗</a>
+          <a className="btn small" href={doc.sourceUrl} target="_blank" rel="noreferrer noopener">공식 문서(영어) ↗</a>
+          <a className="btn small" href={`${p.vd.meta.docBase}/#/entity/${encodeURIComponent(doc.name)}`} target="_blank" rel="noreferrer noopener" title="ui5.sap.com의 이 컨트롤 예제 목록">공식 예제 ↗</a>
         </div>
         <VersionGlance name={doc.name} g={p.g} current={p.vd.meta.minor} deprecated={doc.deprecated} since={doc.since} onVersion={p.onVersion} onMore={() => goTab('versions')} />
         {others.length > 0 && (
-          <div className="siblings" aria-label="같은 검색어의 다른 후보">
-            <span className="muted small">다른 후보:</span>
+          <div className="siblings" aria-label="같은 검색어의 다른 검색 결과">
+            <span className="muted small">다른 검색 결과:</span>
             {others.map((c) => <button key={c.entry.n} className="chip" onClick={() => p.onApi(c.entry.n)}>{c.entry.n}</button>)}
           </div>
         )}
       </header>
-      {koError && <div className="notice warn" role="alert">한국어 설명 자료를 <b>불러오지 못했습니다</b>({koError}). 이 화면의 “한국어 설명 준비 안 됨” 표시는 자료가 없어서가 아니라 조회 실패 때문일 수 있습니다. <button className="btn small" onClick={() => setAttempt((a) => a + 1)}>다시 시도</button></div>}
+      {koError && <div className="notice warn" role="alert">한국어 설명 자료를 <b>불러오지 못했습니다</b>({koError}). 이 화면의 “한국어 설명 없음” 표시는 자료가 없어서가 아니라 불러오기에 실패했기 때문일 수 있습니다. <button className="btn small" onClick={() => setAttempt((a) => a + 1)}>다시 시도</button></div>}
       {chainErrors.length > 0 && <div className="notice warn" role="alert">상속 부모 자료 일부를 불러오지 못해 상속 항목이 불완전할 수 있습니다: {chainErrors.join('; ')}</div>}
 
       <div className="tabs" role="tablist" aria-label="API 정보 종류">
-        <TabBtn id="overview" cur={tab} onClick={goTab}>개요·구조</TabBtn>
+        <TabBtn id="overview" cur={tab} onClick={goTab}>개요</TabBtn>
         {hasCtor && <TabBtn id="ctor" cur={tab} onClick={goTab}>생성자 <small><span className="en">Constructor</span></small></TabBtn>}
         {MEMBER_SPECS.map((k) => {
           const c = counts(k);
-          return <TabBtn key={k.id} id={k.id} cur={tab} onClick={goTab}>{k.label} <small><span className="en">{k.en} · </span>{c.own}{c.merged > c.own ? `+${c.merged - c.own}` : ''}</small></TabBtn>;
+          return <TabBtn key={k.id} id={k.id} cur={tab} onClick={goTab}>{k.label} <small>{!k.label.includes('(') && <span className="en">{k.en} · </span>}{c.own}{c.merged > c.own ? `+${c.merged - c.own}` : ''}</small></TabBtn>;
         })}
         <TabBtn id="inheritance" cur={tab} onClick={goTab}>상속</TabBtn>
-        <TabBtn id="usage" cur={tab} onClick={goTab}>사용 조건·흐름</TabBtn>
+        <TabBtn id="usage" cur={tab} onClick={goTab}>쓰기 전 확인</TabBtn>
         <TabBtn id="examples" cur={tab} onClick={goTab}>예제</TabBtn>
         <TabBtn id="versions" cur={tab} onClick={goTab}>버전·deprecated</TabBtn>
       </div>

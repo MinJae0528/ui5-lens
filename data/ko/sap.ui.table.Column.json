@@ -1,0 +1,62 @@
+{
+  "api": "sap.ui.table.Column",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "cdf4e0897ba2",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "sap.ui.table.Table 의 열 하나. 제목, 칸을 그리는 틀(template), 정렬·필터 대상을 정합니다.",
+    "summaryBasis": "공식 클래스 설명: “The column allows you to define column specific properties that will be applied when rendering the table.”",
+    "whenToUse": [
+      {
+        "text": "sap.ui.table.Table 의 열 제목과 칸 내용을 정할 때.",
+        "kind": "service",
+        "basis": "공식 설명: 표를 그릴 때 적용할 열 단위 속성을 정의."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.ui.table.Table",
+        "role": "열을 담는 표"
+      },
+      {
+        "api": "sap.m.Column",
+        "role": "sap.m.Table 의 열"
+      }
+    ]
+  },
+  "members": {
+    "aggregation:label": {
+      "text": "열 제목."
+    },
+    "aggregation:template": {
+      "text": "각 줄의 칸을 그리는 틀 컨트롤."
+    },
+    "property:sortProperty": {
+      "text": "이 열로 정렬할 때 쓰는 바인딩 속성."
+    },
+    "property:filterProperty": {
+      "text": "이 열로 거를 때 쓰는 바인딩 속성."
+    },
+    "property:width": {
+      "text": "열 너비."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

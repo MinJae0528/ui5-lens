@@ -1,0 +1,53 @@
+{
+  "api": "sap.ui.layout.form.FormContainer",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "40dad828ba66",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "Form 안의 한 묶음. 제목과 여러 FormElement 를 가집니다.",
+    "summaryBasis": "공식 클래스 설명: “A FormContainer represents a group inside a Form.”",
+    "whenToUse": [
+      {
+        "text": "입력 항목을 주제별 묶음으로 나눌 때.",
+        "kind": "service",
+        "basis": "공식 설명: Form 안의 그룹."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.ui.layout.form.Form",
+        "role": "묶음들을 담는 폼"
+      },
+      {
+        "api": "sap.ui.layout.form.FormElement",
+        "role": "묶음 안의 한 줄"
+      }
+    ]
+  },
+  "members": {
+    "aggregation:formElements": {
+      "text": "이 묶음의 줄들."
+    },
+    "aggregation:title": {
+      "text": "묶음 제목."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

@@ -1,0 +1,62 @@
+{
+  "api": "sap.m.ObjectNumber",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "b49c6bfce424",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "숫자와 단위를 강조해 보여 주는 표시용 컨트롤.",
+    "summaryBasis": "공식 클래스 설명: “displays number and number unit properties for an object.”",
+    "whenToUse": [
+      {
+        "text": "금액·수량처럼 단위가 붙는 값을 표의 칸이나 머리글에 보일 때.",
+        "kind": "service",
+        "basis": "공식 설명: 객체의 숫자와 단위를 표시."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.m.ObjectIdentifier",
+        "role": "객체의 이름 표시"
+      },
+      {
+        "api": "sap.m.ObjectStatus",
+        "role": "객체의 상태 표시"
+      }
+    ]
+  },
+  "members": {
+    "property:number": {
+      "text": "보여 줄 숫자."
+    },
+    "property:unit": {
+      "text": "단위 글자."
+    },
+    "property:state": {
+      "text": "상태 색(성공·경고·오류 등)."
+    },
+    "property:emphasized": {
+      "text": "숫자를 강조할지 정합니다."
+    },
+    "event:press": {
+      "text": "active 일 때 누르면 발생합니다."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

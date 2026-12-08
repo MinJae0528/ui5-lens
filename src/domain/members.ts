@@ -9,8 +9,8 @@ export interface Item<T = AnyMember> { m: T; definedIn: string; inherited: boole
 // ui5.sap.com API Reference 의 탭 순서(Properties → Aggregations → Associations → Events → Methods)
 export const MEMBER_SPECS: MemberSpec[] = [
   { id: 'property', label: '속성', en: 'Properties', plural: 'properties' },
-  { id: 'aggregation', label: '구성 요소', en: 'Aggregations', plural: 'aggregations' },
-  { id: 'association', label: '참조 관계', en: 'Associations', plural: 'associations' },
+  { id: 'aggregation', label: '구성 요소(Aggregation)', en: 'Aggregations', plural: 'aggregations' },
+  { id: 'association', label: '연결(Association)', en: 'Associations', plural: 'associations' },
   { id: 'event', label: '이벤트', en: 'Events', plural: 'events' },
   { id: 'method', label: '메서드', en: 'Methods', plural: 'methods' },
 ];
@@ -21,7 +21,7 @@ const OFFICIAL_SECTION: Record<MemberKind, string> = { method: 'methods', proper
 /** ui5.sap.com API Reference 의 해당 항목 주소 (정의된 클래스 기준) */
 export const officialMemberUrl = (docBase: string, definedIn: string, kind: MemberKind, name: string): string => `${docBase}/#/api/${encodeURIComponent(definedIn)}%23${OFFICIAL_SECTION[kind]}/${encodeURIComponent(name)}`;
 export const memberKey = (kind: MemberKind, name: string): string => `${KEY_CHAR[kind]}:${name}`;
-export const KEY_LABEL: Record<string, string> = { p: '속성', a: '구성 요소', s: '참조', e: '이벤트', m: '메서드' };
+export const KEY_LABEL: Record<string, string> = { p: '속성', a: '구성 요소(Aggregation)', s: '연결(Association)', e: '이벤트', m: '메서드' };
 
 /** 상속 체인(자기 자신 → 부모 → …)을 합친다. 하위 클래스가 같은 이름을 다시 정의하면 하위 쪽이 우선한다. */
 export function mergeMembers(chain: ApiDoc[], plural: Plural): Item[] {

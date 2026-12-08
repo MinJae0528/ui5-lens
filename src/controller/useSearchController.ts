@@ -84,7 +84,7 @@ export function useSearchController({ g, vd, route, setRoute }: { g: Global; vd:
 
   const select = (name: string) => setRoute({ api: name, tab: 'overview', mem: '', mq: '', inh: route.inh }, true);
   const openMember = (r: Pick<MemberRow, 'c' | 'k' | 'n'>) => setRoute({ api: r.c, mem: `${KIND_NAME[r.k]}:${r.n}`, tab: 'mdesc', mq: '' }, true);
-  const setMode = (m: Mode) => setRoute({ m, api: null, mem: '', mq: '', tab: 'overview' }, true);
+  const setMode = (m: Mode) => setRoute({ m, api: null, mem: '', mq: '', tab: 'overview', cp: '' }, true);
   const setKind = (k: KindFilter) => { setActive(0); setRoute({ kf: k }); };
   const quick = (s: string, m?: Mode) => { setDraft(s); setRoute({ q: s, ...(m ? { m } : {}) }); inputRef.current?.focus(); };
   const openItem = (it: Item) => (it.type === 'class' ? select(it.c.entry.n) : openMember(it.g.rows[0]));

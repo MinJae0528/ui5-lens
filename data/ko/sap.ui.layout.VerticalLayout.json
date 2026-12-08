@@ -1,0 +1,56 @@
+{
+  "api": "sap.ui.layout.VerticalLayout",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "310df1f50396",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "안의 컨트롤을 위에서 아래로 차례로 놓는 레이아웃.",
+    "summaryBasis": "공식 클래스 설명: “the content controls are rendered one below the other.”",
+    "whenToUse": [
+      {
+        "text": "컨트롤 몇 개를 단순히 세로로 쌓을 때.",
+        "kind": "service",
+        "basis": "공식 설명: 내용 컨트롤을 아래로 이어서 렌더링."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.m.VBox",
+        "role": "flexbox 기반 세로 배치"
+      },
+      {
+        "api": "sap.ui.layout.HorizontalLayout",
+        "role": "가로 배치"
+      }
+    ]
+  },
+  "members": {
+    "property:width": {
+      "text": "레이아웃 너비."
+    },
+    "property:enabled": {
+      "text": "끄면 안의 컨트롤도 함께 비활성화됩니다."
+    },
+    "aggregation:content": {
+      "text": "배치할 컨트롤."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

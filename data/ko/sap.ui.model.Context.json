@@ -1,0 +1,52 @@
+{
+  "api": "sap.ui.model.Context",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "3150421d44e9",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "모델 데이터 안의 한 객체를 가리키는 위치. 상대 경로 바인딩의 기준이 됩니다.",
+    "summaryBasis": "공식 클래스 설명: “The Context is a pointer to an object in the model data.”",
+    "whenToUse": [
+      {
+        "text": "선택한 줄의 데이터를 읽거나 상세 화면의 기준으로 삼을 때.",
+        "kind": "service",
+        "basis": "공식 설명: 상대 바인딩은 경로를 풀 기준으로 context 가 필요."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.ui.core.Element",
+        "role": "bindElement 와 getBindingContext 를 가진 클래스"
+      }
+    ]
+  },
+  "members": {
+    "method:getPath": {
+      "text": "이 context 의 경로를 돌려줍니다."
+    },
+    "method:getObject": {
+      "text": "context 가 가리키는 객체를 돌려줍니다."
+    },
+    "method:getProperty": {
+      "text": "주어진 바인딩 경로의 속성 값을 읽습니다."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

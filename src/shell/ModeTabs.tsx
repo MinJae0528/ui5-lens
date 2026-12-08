@@ -1,16 +1,27 @@
+import { useEffect, useRef } from 'react';
 import type { Mode } from '../controller/route';
 
 const TABS: { id: Mode; label: string; hint: string }[] = [
-  { id: 'name', label: '이름·메서드 검색', hint: '알고 있는 이름으로' },
-  { id: 'feature', label: '기능으로 추천', hint: '하고 싶은 일로' },
-  { id: 'browse', label: 'API 탐색', hint: '목록을 훑어보며' },
-  { id: 'guide', label: '문서 가이드', hint: '공식 문서 목차' },
+  { id: 'name', label: '이름으로 찾기', hint: '클래스·메서드 이름을 알 때' },
+  { id: 'feature', label: '하고 싶은 일로 찾기', hint: '이름을 모를 때' },
+  { id: 'browse', label: '라이브러리별 보기', hint: '목록을 훑어볼 때' },
+  { id: 'guide', label: '공식 문서 목차', hint: '본문은 공식 사이트(영어)' },
+  { id: 'concept', label: '개념 익히기', hint: '연결해서 읽기' },
 ];
 
 /** UI5 안에서 무엇을 어떻게 찾을지 고르는 줄(ABAP 은 상위 탭에서 따로 고른다). 탭을 누르면 그 방식의 화면으로 바뀐다. */
 export function ModeTabs({ mode, onMode, docBase }: { mode: Mode; onMode: (m: Mode) => void; docBase: string }) {
+  // 좁은 화면에서는 탭 줄이 옆으로 넘치므로, 지금 고른 탭이 보이게 줄만 옆으로 옮긴다.
+  const nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const box = nav.current, on = box?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!box || !on) return;
+    const b = box.getBoundingClientRect(), t = on.getBoundingClientRect();
+    if (t.left < b.left) box.scrollLeft -= b.left - t.left;
+    else if (t.right > b.right) box.scrollLeft += t.right - b.right;
+  }, [mode]);
   return (
-    <nav className="mode-nav" aria-label="찾는 방법">
+    <nav ref={nav} className="mode-nav" aria-label="찾는 방법">
       <div className="mode-tabs" role="tablist" aria-label="찾는 방법">
         {TABS.map((t) => (
           <button key={t.id} role="tab" id={`mode-${t.id}`} aria-selected={mode === t.id} className={`mode-tab ${mode === t.id ? 'on' : ''}`} onClick={() => onMode(t.id)}>

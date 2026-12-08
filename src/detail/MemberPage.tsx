@@ -37,7 +37,7 @@ export function MemberPage({ p, chain, ko, kind, name, back }: { p: DetailProps;
         <div className="notice warn" role="alert">
           <h3><span className="mono">{doc.name}</span> 에는 UI5 {vd.meta.version} 공식 자료에 {spec.label} <span className="mono">{name}</span> 이(가) 없습니다.</h3>
           <p>이 버전에서 사용할 수 없거나(아직 도입 전 / 제거됨) 이름이 다를 수 있습니다. 어느 쪽인지는 추측하지 않습니다. 다른 버전에서는 있는지 아래에서 확인하세요.</p>
-          <div className="row"><button className="btn" onClick={() => setRoute({ mem: '', tab: spec.id, mq: name }, true)}>{doc.name} 의 {spec.label} 목록 보기</button>
+          <div className="row"><button className="btn" onClick={() => setRoute({ mem: '', tab: spec.id, mq: name }, true)}>{doc.name}의 {spec.label} 목록 보기</button>
             <button className="btn" onClick={() => setRoute({ m: 'name', q: name, api: null, mem: '' }, true)}>“{name}” 이름으로 다시 검색</button></div>
         </div>
       </div>
@@ -52,8 +52,8 @@ export function MemberPage({ p, chain, ko, kind, name, back }: { p: DetailProps;
   // 관련 항목: 속성/구성 요소/참조 → 접근자, 이벤트 → attach/detach/fire, 접근자 → 대상 속성
   const methodNames = new Set(mergeMembers(chain, 'methods').map((x) => x.m.name));
   let related: { kind: MemberKind; name: string; note: string }[] = [];
-  if (kind === 'property' || kind === 'aggregation' || kind === 'association') related = (m as Prop | Aggr | Assoc).methods.filter((n) => methodNames.has(n)).map((n) => ({ kind: 'method', name: n, note: '접근자' }));
-  if (kind === 'event') related = ['attach', 'detach', 'fire'].map((v) => v + cap(name)).filter((n) => methodNames.has(n)).map((n) => ({ kind: 'method' as const, name: n, note: n.startsWith('attach') ? '핸들러 연결' : n.startsWith('detach') ? '핸들러 해제' : '발생시키기' }));
+  if (kind === 'property' || kind === 'aggregation' || kind === 'association') related = (m as Prop | Aggr | Assoc).methods.filter((n) => methodNames.has(n)).map((n) => ({ kind: 'method', name: n, note: 'get/set' }));
+  if (kind === 'event') related = ['attach', 'detach', 'fire'].map((v) => v + cap(name)).filter((n) => methodNames.has(n)).map((n) => ({ kind: 'method' as const, name: n, note: n.startsWith('attach') ? '핸들러 연결' : n.startsWith('detach') ? '핸들러 해제' : '이벤트 발생' }));
   const acc = kind === 'method' ? (m as Meth).accessorOf : null;
   if (acc && (acc.kind === 'property' || acc.kind === 'aggregation' || acc.kind === 'association' || acc.kind === 'event')) related = [{ kind: acc.kind as MemberKind, name: acc.name, note: `이 메서드가 다루는 ${spec.id === 'method' ? '대상' : ''}` }];
 
@@ -72,12 +72,12 @@ export function MemberPage({ p, chain, ko, kind, name, back }: { p: DetailProps;
           <span className="badge b-sel">UI5 {vd.meta.version}</span>
           <span className="badge b-kind">{spec.label}</span>
           {kind === 'method' && (m as Meth).static && <span className="badge">static</span>}
-          {acc && <span className="badge">자동 생성 접근자</span>}
-          {it.inherited ? <span className="badge b-inh">상속 · {it.definedIn}</span> : <span className="badge b-own">직접 선언</span>}
-          <DepBadge since={m.deprecated ? m.deprecated.since ?? true : null} />
+          {acc && <span className="badge">자동으로 생기는 get/set 메서드</span>}
+          {it.inherited ? <span className="badge b-inh">상속 · {it.definedIn}</span> : <span className="badge b-own">이 클래스에 있음</span>}
+          <DepBadge long since={m.deprecated ? m.deprecated.since ?? true : null} />
           {m.experimental && <span className="badge b-warn">experimental</span>}
           <CopyButton text={name} label="이름 복사" />
-          <a className="btn small" href={officialUrl} target="_blank" rel="noreferrer noopener">공식 원문 ↗</a>
+          <a className="btn small" href={officialUrl} target="_blank" rel="noreferrer noopener">공식 문서(영어) ↗</a>
         </div>
         <MemberGlance symbol={it.definedIn} memberKey={memberKey(kind, name)} since={m.since} g={g} current={vd.meta.minor} onVersion={p.onVersion} onMore={() => goTab('mver')} />
       </header>
@@ -100,7 +100,7 @@ export function MemberPage({ p, chain, ko, kind, name, back }: { p: DetailProps;
         {tab === 'mver' && (
           <div className="stack">
             <MemberLifeView symbol={it.definedIn} memberKey={memberKey(kind, name)} since={m.since} g={g} minor={vd.meta.minor} onVersion={p.onVersion} />
-            <p className="muted small">선언한 클래스({it.definedIn})의 공식 api.json 을 받아 둔 버전마다 비교한 결과입니다. 서버에 없는 마이너 버전은 비교하지 못해 “사이에”로 표기합니다.</p>
+            <p className="muted small">정의된 클래스({it.definedIn})의 공식 api.json을 앱에 담긴 버전마다 비교한 결과입니다. 서버에 없는 마이너 버전은 비교하지 못해 “사이에”로 표기합니다.</p>
           </div>
         )}
         {tab === 'mclasses' && <Classes p={p} it={it} kind={kind} name={name} onOpen={(cls) => setRoute({ api: cls, mem: `${kind}:${name}`, tab: 'mclasses' }, true)} />}
@@ -114,8 +114,8 @@ function Usage({ kind, it, doc, p }: { kind: MemberKind; it: Item; doc: ApiDoc; 
   return (
     <div className="stack">
       <MemberUsage kind={kind} it={it} doc={doc} />
-      {def && <section><h3>{doc.basename} 불러오는 법</h3><Code code={def} label="sap.ui.define (공식 모듈 경로로 자동 생성 · 실행 검증 안 함)" /></section>}
-      <p className="muted small">공식 api.json 에 이 항목의 예제가 없으면 위 코드는 이름·자료형으로 기계가 만든 호출 형태입니다. 실제로 돌려 본 예제가 아니므로 <button className="link" onClick={() => p.setRoute({ mem: '', tab: 'examples' }, true)}>{doc.basename} 의 검증된 예제</button>가 있는지도 확인하세요.</p>
+      {def && <section><h3>{doc.basename} 불러오는 법</h3><Code code={def} label="sap.ui.define (공식 모듈 경로로 자동으로 만듦 · 실행해 확인하지 않음)" /></section>}
+      <p className="muted small">공식 api.json에 이 항목의 예제가 없으면 위 코드는 이름·자료형으로 기계가 만든 호출 형태입니다. 실제로 돌려 본 예제가 아니므로 <button className="link" onClick={() => p.setRoute({ mem: '', tab: 'examples' }, true)}>{doc.basename}의 실행 확인한 예제</button>가 있는지도 확인하세요.</p>
     </div>
   );
 }
@@ -131,13 +131,13 @@ function Classes({ p, it, kind, name, onOpen }: { p: DetailProps; it: Item; kind
   const list = desc.filter((c) => !f || c.toLowerCase().includes(f));
   return (
     <div className="stack">
-      <section><h3>선언한 클래스</h3>
-        <p><button className="link mono" onClick={() => onOpen(it.definedIn)}>{it.definedIn}</button> <span className="muted small">— 이 클래스가 {name} 을(를) 직접 선언합니다.</span></p>
+      <section><h3>정의된 클래스</h3>
+        <p><button className="link mono" onClick={() => onOpen(it.definedIn)}>{it.definedIn}</button> <span className="muted small">— {name} 항목이 이 클래스에 있습니다.</span></p>
       </section>
       <section><h3>상속받아 쓸 수 있는 클래스 ({desc.length})</h3>
-        <p className="muted small">{it.definedIn} 을(를) 상속하는 클래스는 같은 이름으로 호출할 수 있습니다(재정의 여부는 확인하지 않았습니다). 이름을 누르면 그 클래스 기준의 상세가 열립니다.</p>
-        {desc.length === 0 ? <p className="muted">받아 둔 자료에서 이 클래스를 상속하는 클래스가 없습니다.</p> : <>
-          <input type="search" className="inline-search" aria-label="클래스 거르기" placeholder="클래스 이름으로 거르기" value={filter} onChange={(e) => { setFilter(e.target.value); setLimit(60); }} />
+        <p className="muted small">{it.definedIn}을(를) 상속하는 클래스는 같은 이름으로 호출할 수 있습니다(재정의 여부는 확인하지 않았습니다). 이름을 누르면 그 클래스 기준의 상세가 열립니다.</p>
+        {desc.length === 0 ? <p className="muted">앱에 담긴 자료에서 이 클래스를 상속하는 클래스가 없습니다.</p> : <>
+          <input type="search" className="inline-search" aria-label="클래스 이름 검색" placeholder="클래스 이름 검색" value={filter} onChange={(e) => { setFilter(e.target.value); setLimit(60); }} />
           <ul className="plain two-col">{list.slice(0, limit).map((c) => <li key={c}><button className="link mono" onClick={() => onOpen(c)}>{c}</button></li>)}</ul>
           {list.length > limit && <button className="btn small" onClick={() => setLimit((n) => n + 200)}>{list.length - limit}개 더 보기</button>}
         </>}

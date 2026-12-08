@@ -1,0 +1,55 @@
+{
+  "api": "sap.m.SearchField",
+  "provenance": {
+    "ui5Version": "1.154.0",
+    "checkedAt": "2026-12-03",
+    "generator": "AI(Claude) 간단 설명 초안",
+    "ai": true,
+    "review": "draft",
+    "depth": "brief",
+    "reviewNote": "간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.",
+    "versionNote": "공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음)."
+  },
+  "basedOn": {
+    "officialHash": "f3437a1b7ee3",
+    "stampedAt": "2026-12-03"
+  },
+  "overview": {
+    "summary": "목록에서 찾을 낱말을 입력하는 검색칸.",
+    "summaryBasis": "공식 클래스 설명: “An input field to search for a specific item.”",
+    "whenToUse": [
+      {
+        "text": "표나 목록을 검색어로 거를 때.",
+        "kind": "service",
+        "basis": "공식 설명: 많은 데이터에서 특정 정보를 찾을 때 필요."
+      }
+    ],
+    "compare": [],
+    "related": [
+      {
+        "api": "sap.ui.model.Filter",
+        "role": "검색어로 만드는 필터"
+      }
+    ]
+  },
+  "members": {
+    "property:value": {
+      "text": "입력한 값."
+    },
+    "property:placeholder": {
+      "text": "비었을 때 보이는 안내 글."
+    },
+    "event:search": {
+      "text": "검색을 실행하면 발생합니다."
+    },
+    "event:liveChange": {
+      "text": "글자를 칠 때마다 발생합니다."
+    }
+  },
+  "usage": {
+    "prerequisites": [],
+    "exampleFlow": [],
+    "recommended": []
+  },
+  "examples": []
+}

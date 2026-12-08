@@ -35,7 +35,7 @@
         try { (new Function(d.code))(); } catch (err) { console.error('[example-error] ' + err.message); }
       });
     };
-    s.onerror = function () { console.error('[example-error] UI5 을 불러오지 못했습니다(인터넷 연결 확인)'); };
+    s.onerror = function () { console.error('[example-error] UI5를 불러오지 못했습니다. 인터넷 연결을 확인하세요.'); };
     document.head.appendChild(s);
   });
 })();

@@ -5,9 +5,9 @@
     "generator": "AI(Claude) 초안",
     "review": "unreviewed",
     "executed": false,
-    "note": "설명과 예제는 AI 가 직접 쓴 초안이고 ABAP 시스템에서 실행해 검증하지 않았다. 공식 링크는 SAP 가 공개한 SAP-samples/abap-cheat-sheets (Apache-2.0) 안에 실제로 쓰인 주소만 골랐다. 2026-11-13 에 추가한 항목(개념·환경 그룹 등)은 수업 정리노트를 바탕으로 한 AI 요약이고, 링크는 노트에 실린 SAP 공식 주소 중 열리는 것만 골랐다. 2026-11-14 에 수업 노트(11/11~11/13)를 바탕으로 sy-index, 비교 연산자, 내장 함수, Message Class, 디버거 항목을 더했고 기존 항목의 주의점을 보강했다. 디버거는 연결할 공식 링크를 확인하지 못해 근거 문구만 둔다. 2026-11-19 에 수업 노트(11/16~11/18)와 수업 노션 필기를 바탕으로 모듈화(서브루틴·펑션 모듈·BAPI·글로벌 클래스) 그룹, 시스템 필드, 구조체, 내부 테이블 종류·LINES OF·비우기 항목을 더했다. BAPI 는 연결할 공식 링크를 확인하지 못해 근거 문구만 둔다. 2026-11-23 에 수업 노트(11/19~11/23)와 수업 노션 필기(23~25일차)를 바탕으로 SELECT 읽기 방식·INTO 변형·정렬/DISTINCT·집계·WHERE 연산자·PACKAGE SIZE·JOIN, Open SQL/DB Interface, 이벤트, SELECT-OPTIONS 조건 테이블, WRITE 위치, Header Line, 클래스 메서드 호출, P 타입 LENGTH, ABAP Dictionary 그룹(개요·Domain/Data Element·Structure/Table Type·CURR 참조)을 더했다. 이 항목의 코드 예제는 수업 시스템 이름을 쓰지 않은 설명용 예시이며 실행해 검증하지 않았다.",
+    "note": "설명과 예제는 AI 가 직접 쓴 초안이고 ABAP 시스템에서 실행해 검증하지 않았다. 공식 링크는 SAP 가 공개한 SAP-samples/abap-cheat-sheets (Apache-2.0) 안에 실제로 쓰인 주소만 골랐다. 2026-11-13 에 추가한 항목(개념·환경 그룹 등)은 수업 정리노트를 바탕으로 한 AI 요약이고, 링크는 노트에 실린 SAP 공식 주소 중 열리는 것만 골랐다. 2026-11-14 에 수업 노트(11/11~11/13)를 바탕으로 sy-index, 비교 연산자, 내장 함수, Message Class, 디버거 항목을 더했고 기존 항목의 주의점을 보강했다. 디버거는 연결할 공식 링크를 확인하지 못해 근거 문구만 둔다. 2026-11-19 에 수업 노트(11/16~11/18)와 수업 노션 필기를 바탕으로 모듈화(서브루틴·펑션 모듈·BAPI·글로벌 클래스) 그룹, 시스템 필드, 구조체, 내부 테이블 종류·LINES OF·비우기 항목을 더했다. BAPI 는 연결할 공식 링크를 확인하지 못해 근거 문구만 둔다. 2026-11-23 에 수업 노트(11/19~11/23)와 수업 노션 필기(23~25일차)를 바탕으로 SELECT 읽기 방식·INTO 변형·정렬/DISTINCT·집계·WHERE 연산자·PACKAGE SIZE·JOIN, Open SQL/DB Interface, 이벤트, SELECT-OPTIONS 조건 테이블, WRITE 위치, Header Line, 클래스 메서드 호출, P 타입 LENGTH, ABAP Dictionary 그룹(개요·Domain/Data Element·Structure/Table Type·CURR 참조)을 더했다. 이 항목의 코드 예제는 수업 시스템 이름을 쓰지 않은 설명용 예시이며 실행해 검증하지 않았다. 2026-12-03 에 수업 노션 필기(27~28일차)와 시험 대비 정리를 바탕으로 DB 테이블·인덱스·버퍼링·입력 검사·외래키·텍스트 테이블·구조 변경·Append·View·Search Help 항목과 TYPE RANGE OF 를 더했다. 새 항목의 코드 예제는 설명용 예시이며 실행해 검증하지 않았다. 2026-12-03: 17~28일차와 시험 준비 페이지를 다시 대조해 주의점을 보강했습니다.",
     "linkSource": "https://github.com/SAP-samples/abap-cheat-sheets",
-    "checkedAt": "2026-11-23"
+    "checkedAt": "2026-12-03"
   },
   "sites": {
     "cloud": "ABAP Keyword Documentation (ABAP Cloud) — 클라우드 ABAP 에서 쓸 수 있는 문법만 담김",
@@ -319,7 +319,7 @@
         "같은 이름의 INSERT 가 데이터베이스 테이블용으로도 있습니다. 대상이 내부 테이블인지 DB 테이블인지로 구분됩니다.",
         "INSERT 구조체 INTO TABLE itab 은 테이블 종류에 맞는 자리에 넣습니다(Standard 는 맨 뒤, Sorted 는 키 순서 자리). INSERT 구조체 INTO itab INDEX n 은 n번째 위치에 끼워 넣습니다.",
         "UNIQUE 키인데 이미 있는 키를 다시 넣으면 덤프가 나는 것이 아니라 줄이 들어가지 않고 sy-subrc 가 4 가 됩니다. 디버거에서 줄 수가 그대로인지 확인해 보세요.",
-        "Sorted 테이블에 APPEND 를 쓰면 정렬이 깨질 수 있어 INSERT 를 씁니다. 여러 줄은 “APPEND LINES OF · INSERT LINES OF” 항목을 보세요."
+        "Sorted 테이블에 키 순서를 어기는 APPEND 를 하면 런타임 오류가 나므로 INSERT 를 씁니다. 여러 줄은 “APPEND LINES OF · INSERT LINES OF” 항목을 보세요."
       ],
       "links": [
         {
@@ -361,7 +361,8 @@
       "notes": [
         "TRANSPORTING 으로 바꿀 열만 지정할 수 있습니다.",
         "MODIFY TABLE itab FROM wa [TRANSPORTING 필드들] 은 wa 의 키와 같은 줄을, MODIFY itab FROM wa INDEX n 은 n번째 줄을 바꿉니다. TRANSPORTING 이 없으면 줄 전체가 바뀌고, 있으면 적은 필드만 바뀝니다.",
-        "MODIFY itab FROM wa TRANSPORTING 필드들 WHERE 조건 은 조건에 맞는 모든 줄을 바꿉니다. WHERE 를 쓸 때는 TRANSPORTING 이 필수입니다. 같은 키가 여러 줄이면 인덱스가 앞선 것이 바뀌므로, 다른 줄을 바꾸려면 INDEX 로 지정합니다."
+        "MODIFY itab FROM wa TRANSPORTING 필드들 WHERE 조건 은 조건에 맞는 모든 줄을 바꿉니다. WHERE 를 쓸 때는 TRANSPORTING 이 필수입니다. 같은 키가 여러 줄이면 인덱스가 앞선 것이 바뀌므로, 다른 줄을 바꾸려면 INDEX 로 지정합니다.",
+        "MODIFY TABLE 에서 키가 같은 줄이 없으면 덤프 없이 끝나고 sy-subrc 가 4 가 됩니다. 바로 확인합니다."
       ],
       "links": [
         {
@@ -658,7 +659,8 @@
         "e001(zmsg) 는 메시지 클래스 zmsg 의 001번 메시지입니다.",
         "표시 위치: I·A 는 팝업, S·E 는 하단 상태바, X 는 덤프(런타임 오류) 화면입니다. 이후 흐름은 I 확인 후 계속, S 그냥 계속, E·A·X 종료입니다. 같은 타입이라도 보내는 이벤트에 따라 달라지며 이 설명은 START-OF-SELECTION 같은 일반 리포트 기준입니다.",
         "W 는 일반 리포트에서는 E 처럼 프로그램이 끝납니다(화면 입력 검사에서는 Enter 로 넘어갈 수 있음). 결과를 알려 주는 용도라면 E·W 가 아니라 I(팝업)나 S(상태바)를 씁니다.",
-        "문구를 번호로 모아 관리하는 방법은 \"Message Class\" 항목을 보세요."
+        "문구를 번호로 모아 관리하는 방법은 \"Message Class\" 항목을 보세요.",
+        "START-OF-SELECTION 에서 MESSAGE ... TYPE 'S' DISPLAY LIKE 'E'. 뒤에 LEAVE LIST-PROCESSING. 을 쓰면 목록 처리를 끝내고 선택 화면으로 돌아갑니다."
       ],
       "links": [
         {
@@ -683,7 +685,11 @@
         "입력칸 제목은 Goto → Text Elements → Selection Texts 에서 바꾸고 활성화합니다.",
         "AS CHECKBOX 는 체크하면 'X', 해제하면 빈 값(' ')이 들어갑니다. IF pa_check = 'X'. 로 확인합니다.",
         "SELECT-OPTIONS 가 만드는 조건 테이블 so_con(Header)과 so_con[](Body)의 차이, sign·option·low·high 는 “SELECT-OPTIONS 조건 테이블” 항목을, 이벤트로 기본값을 넣고 입력을 검증하는 법은 “ABAP Events” 항목을 보세요.",
-        "PARAMETERS 의 TYPE 에는 구조체의 필드(sflight-carrid)나 Dictionary 의 Data Element(s_carr_id)를 줄 수 있습니다. Dictionary 타입을 주면 라벨·F1·F4 같은 의미 정보도 따라옵니다."
+        "PARAMETERS 의 TYPE 에는 구조체의 필드(sflight-carrid)나 Dictionary 의 Data Element(s_carr_id)를 줄 수 있습니다. Dictionary 타입을 주면 라벨·F1·F4 같은 의미 정보도 따라옵니다.",
+        "라디오 버튼은 PARAMETERS pa_r1 RADIOBUTTON GROUP g1. 처럼 만들며 같은 GROUP 안에서 하나만 선택됩니다.",
+        "VALUE CHECK 를 붙이면 Dictionary 의 고정값이나 체크 테이블에 있는 값만 받습니다. 필수 입력(OBLIGATORY)은 “입력 검사” 항목을 보세요.",
+        "SELECT-OPTIONS 의 처음 범위는 DEFAULT '0017' TO '0064' 처럼 줍니다.",
+        "자주 쓰는 선택 화면 입력값은 Variant 로 저장해 다시 불러올 수 있습니다."
       ],
       "links": [
         {
@@ -759,7 +765,8 @@
         "N 은 숫자처럼 보이지만 문자입니다. 빈자리를 앞에서 0 으로 채우므로 우편번호·코드처럼 계산하지 않는 숫자에 씁니다.",
         "P 의 LENGTH 는 자릿수가 아니라 바이트 수입니다. 총 자릿수 = LENGTH × 2 − 1, 정수 자릿수 = 총 자릿수 − DECIMALS.",
         "TYPE p LENGTH 2 DECIMALS 4 는 소수 자릿수(4)가 총 자릿수(3)보다 커서 오류입니다.",
-        "DATA gv_dec(5) TYPE p 처럼 괄호로 길이를 쓰는 방식도 동작하지만 LENGTH 를 쓰는 것이 읽기 쉽습니다."
+        "DATA gv_dec(5) TYPE p 처럼 괄호로 길이를 쓰는 방식도 동작하지만 LENGTH 를 쓰는 것이 읽기 쉽습니다.",
+        "용어: 길이를 정해 줘야 하는 c·n·x·p 는 불완전(Incomplete) 타입, 길이가 정해져 있거나 필요 없는 d·t·i·f·string 등은 완전(Complete) 타입이라고 부릅니다."
       ],
       "links": [
         {
@@ -882,7 +889,8 @@
       "notes": [
         "모든 문장은 마침표(.)로 끝납니다. 마침표를 빠뜨리거나, 별표(*)가 1열이 아니거나, 쉼표로 여러 개를 쓰면서 콜론을 빠뜨리면 문법 오류입니다.",
         "문자열은 작은따옴표, 큰따옴표는 주석이라 헷갈리지 않게 주의합니다.",
-        "단축키: Ctrl+< / Ctrl+> 주석 달기·풀기, F1 키워드 도움말, Shift+F1 Pretty Printer(들여쓰기·대소문자 자동 정리, 설정은 Utilities → Settings → ABAP Editor)."
+        "단축키: Ctrl+< / Ctrl+> 주석 달기·풀기, F1 키워드 도움말, Shift+F1 Pretty Printer(들여쓰기·대소문자 자동 정리, 설정은 Utilities → Settings → ABAP Editor).",
+        "Ctrl+D 는 커서가 있는 줄을 복제합니다."
       ],
       "links": [
         {
@@ -997,7 +1005,8 @@
       "notes": [
         "순서: PL 이 CTS 생성 → 팀원이 개발(저장하면 자기 Task 에 기록) → 팀원이 Task 릴리즈 → PL 이 CTS 릴리즈(하위 Task 가 모두 릴리즈돼야 함) → Basis 담당자가 STMS 로 Import.",
         "Workbench Request 는 개발 오브젝트(Cross-Client)를, Customizing Request 는 클라이언트별 설정을 담습니다. 개발자는 대부분 Workbench Request 를 씁니다(관리 tcode: SE09, SE10).",
-        "CTS 의 Short Description 은 회사마다 이름 규칙이 있어 그 규칙에 맞춰 씁니다."
+        "CTS 의 Short Description 은 회사마다 이름 규칙이 있어 그 규칙에 맞춰 씁니다.",
+        "수업에서 쓴 요청 만들기 순서: SE09 → Display → Create → Workbench request → 설명 입력. 아래에 Task 가 함께 만들어집니다. 화면 문구는 시스템 버전에 따라 다를 수 있습니다."
       ],
       "links": [
         {
@@ -1018,7 +1027,8 @@
         "저장만 하면 여전히 Inactive 입니다. 활성화해야 실행되는 버전이 바뀝니다. Inactive 상태에서는 다른 사람이나 tcode 가 이 코드를 실행할 수 없습니다.",
         "SE80 트리에서 프로그램 이름이 파란색이면 Inactive 입니다. 새로 만든 오브젝트가 트리에 안 보이면 Refresh Object List 를 누릅니다.",
         "프로그램 만들기: 패키지 우클릭 → Create → Program → 이름(Z 시작) → Attributes 에서 Title 과 Type(Executable program) 입력 → 패키지·CTS 지정 → 에디터가 열리고 REPORT 문이 자동으로 들어갑니다.",
-        "Program Title 은 Goto → Attributes 에서 바꿉니다."
+        "Program Title 은 Goto → Attributes 에서 바꿉니다.",
+        "편집 중인(Inactive) 소스와 마지막으로 활성화한(Active) 소스는 에디터에서 번갈아 볼 수 있습니다."
       ],
       "links": [],
       "basis": "수업 정리노트(교재 BC400) 내용을 정리한 것입니다. 공식 문서로 직접 확인한 문장이 아니라 AI 요약입니다."
@@ -1101,7 +1111,8 @@
         "AND 와 OR 을 섞으면 AND 가 먼저 묶입니다. 의도대로 묶으려면 ( ) 를 쓰고, 괄호 안쪽에도 공백을 둡니다.",
         "\"~가 아니다\"를 여러 개 이을 때는 NE 를 AND 로 묶습니다. OR 로 묶으면 항상 참이 됩니다.",
         "BETWEEN a AND b 는 a 와 b 를 포함합니다. CA(Contains Any)는 오른쪽 문자 중 하나라도 왼쪽에 들어 있으면 참입니다.",
-        "연산자 양옆에는 공백이 꼭 필요합니다. a>b 는 오류이고 a > b 가 맞습니다. 값만 나눠 고르는 경우는 CASE, 범위·복합 조건은 IF 가 편합니다."
+        "연산자 양옆에는 공백이 꼭 필요합니다. a>b 는 오류이고 a > b 가 맞습니다. 값만 나눠 고르는 경우는 CASE, 범위·복합 조건은 IF 가 편합니다.",
+        "문자 값 비교는 대문자와 소문자를 구분합니다. 입력값과 저장값의 대소문자가 다르면 같지 않습니다."
       ],
       "links": [
         {
@@ -1128,7 +1139,8 @@
         "strlen( ) 은 문자열 길이이고 c 타입은 끝 공백을 빼고 셉니다. charlen( ) 은 문자열 전체가 아니라 첫 번째 문자 하나의 길이(보통 1)를 돌려줍니다(수업 필기의 \"char의 길이\"는 이렇게 보충해서 이해).",
         "MOD 는 나머지이고 결과가 항상 0 이상입니다. 7 MOD 2 는 1, -3 MOD 2 도 1 입니다.",
         "&& 는 두 문자열을 이어 붙이는 연산자입니다. 논리 AND 가 아닙니다.",
-        "자세한 문자열 함수와 | | 문자열 템플릿은 \"CONCATENATE · SPLIT · 문자열 템플릿\", 계산은 \"값 할당과 산술 연산\" 항목을 보세요."
+        "자세한 문자열 함수와 | | 문자열 템플릿은 \"CONCATENATE · SPLIT · 문자열 템플릿\", 계산은 \"값 할당과 산술 연산\" 항목을 보세요.",
+        "내부 테이블의 줄 수는 lines( itab ) 함수나 DESCRIBE TABLE itab LINES gv_cnt. 로 셉니다."
       ],
       "links": [
         {
@@ -1182,7 +1194,8 @@
         "F5(Single Step)는 한 줄씩, F6(Execute)은 코드 블록(서브루틴·펑션 모듈 호출)을 한 줄처럼 실행하고 안으로 들어가지 않습니다. 안에서 실행은 되므로 결과는 확인할 수 있습니다. F7(Return)은 블록 안에서 끝까지 실행해 호출한 줄 다음으로 나오고, F8(Continue)은 다음 브레이크포인트로 갑니다.",
         "디버거의 노란 화살표는 “바라보고 있는 줄”이고 그 줄은 아직 실행되기 전입니다(바로 위 줄까지 실행된 상태). 디버거에서 바꾼 값은 그 디버깅 실행에서만 바뀌고 원본 데이터는 바뀌지 않습니다.",
         "“서브루틴”, “펑션 모듈” 항목의 F6·F7 설명도 보세요.",
-        "내부 테이블은 변수 이름을 더블클릭하면 Row 번호와 필드 값이 표로 보이고 Attributes 에 Standard [30x6(44)] 처럼 종류와 줄 수가 나옵니다. Header Line 이 있는 옛 방식 내부 테이블은 모자 아이콘이 Header, 그 아래가 Body 입니다."
+        "내부 테이블은 변수 이름을 더블클릭하면 Row 번호와 필드 값이 표로 보이고 Attributes 에 Standard [30x6(44)] 처럼 종류와 줄 수가 나옵니다. Header Line 이 있는 옛 방식 내부 테이블은 모자 아이콘이 Header, 그 아래가 Body 입니다.",
+        "명령창에 /h 를 입력하고 실행하거나 코드에 BREAK-POINT. 를 두면 디버거가 열립니다. 런타임 오류(덤프) 기록은 tcode ST22 에서 봅니다."
       ],
       "links": [],
       "basis": "수업 정리노트(교재 BC400, 2026-11-13 오후) 내용을 정리한 것입니다. 공식 문서로 직접 확인한 문장이 아니라 AI 요약입니다."
@@ -1199,7 +1212,8 @@
         "sy-uname 은 사용자 “이름”이라기보다 로그인 ID 로 이해하면 됩니다.",
         "SE11 에서 데이터 타입 SYST 를 열면 시스템 필드의 전체 목록(구조)을 볼 수 있습니다.",
         "날짜·시간의 일부만 쓰려면 sy-datum+0(4)(연도), sy-datum+4(2)(월), sy-datum+6(2)(일)처럼 앞에서부터 잘라 씁니다. 자세한 내용은 “CONCATENATE · SPLIT” 항목을 보세요.",
-        "시스템 필드는 읽기만 합니다. 값을 직접 바꾸는 것은 권장하지 않습니다."
+        "시스템 필드는 읽기만 합니다. 값을 직접 바꾸는 것은 권장하지 않습니다.",
+        "sy-subrc 는 바로 앞 문장의 결과입니다. SELECT 다음 줄에서 바로 확인하고(0 = 찾음), PERFORM 뒤에서는 FORM 안 마지막 문장의 값일 수 있어 믿지 않습니다. 필요하면 CHANGING 변수로 돌려받습니다."
       ],
       "links": [
         {
@@ -1220,8 +1234,9 @@
         "Structure 는 객체 1개, Table Type 은 같은 구조의 줄이 여러 개 모인 객체 배열에 비유할 수 있습니다.",
         "DB 테이블 이름을 타입으로 쓰면 그 테이블의 “한 줄” 구조가 됩니다(예: DATA gs_scarr TYPE scarr). 여러 줄을 담는 내부 테이블은 TYPE TABLE OF scarr 로 만듭니다.",
         "INCLUDE TYPE 은 따로 떨어진 문장이라 BEGIN OF ts_ext. 처럼 마침표로 끊어 써야 합니다. 처음에 쉼표(TYPES: BEGIN OF ts_ext,)로 이어 써서 막힌 사례가 있었습니다.",
+        "INCLUDE TYPE 을 두 번 쓸 때 두 구조에 같은 이름의 필드(예: carrid)가 있으면 이름이 겹칩니다. 이때는 필요한 필드만 직접 나열합니다.",
         "TYPES 로 선언하던 부분을 DATA 로 바꾸면 변수 선언과 동시에 구조까지 정의됩니다. 타입에는 값을 저장할 수 없고, 타입으로 만든 변수에 저장합니다.",
-        "구조가 다른 두 구조체 사이에서 이름이 같은 필드끼리만 옮기려면 MOVE-CORRESPONDING 을 씁니다. 그냥 MOVE 는 이름이 아니라 위치 순서로 복사하므로 구조가 다르면 오류가 납니다.",
+        "구조가 다른 두 구조체 사이에서 이름이 같은 필드끼리만 옮기려면 MOVE-CORRESPONDING 을 씁니다. 그냥 MOVE 는 필드 이름을 보지 않습니다. 구조 모양에 따라 문법 오류가 나거나, 오류 없이 값이 엉뚱한 필드에 들어갈 수 있습니다.",
         "디버거에서 구조체의 필드를 하나씩 바꿔 가며 시험할 수 있습니다. 타입 이름은 회사의 네이밍 룰(예: ts_ 접두어)을 따릅니다."
       ],
       "links": [
@@ -1249,7 +1264,7 @@
         "Sorted: 항상 키 순서로 자동 정렬되고 인덱스·키 접근이 모두 가능하며 UNIQUE·NON-UNIQUE 를 둘 다 쓸 수 있습니다.",
         "Hashed: 키로만 접근하며(INDEX 로 읽으면 오류) UNIQUE 만 됩니다. 잘 쓰이지 않고, LOOP 안에서 sy-tabix 가 항상 0 입니다. 이 세 종류의 비교는 자격시험(Certi)에 표 형태로 자주 나온다고 수업에서 강조했습니다.",
         "itab 은 변수라서 줄을 지워도 DB 테이블에는 영향이 없습니다. 줄 번호(Index)는 1부터 시작합니다. 구성 요소는 Line Type(한 줄의 필드 구조), Primary Key, Index, Table Kind 입니다.",
-        "TABLE OF 가 핵심 키워드입니다. WITH DEFAULT KEY 는 문자형 필드를 합쳐서 키로 취급한다고 수업에서 설명했습니다.",
+        "TABLE OF 가 핵심 키워드입니다. WITH DEFAULT KEY 는 숫자형이 아닌 필드(문자형·바이트형)를 모두 합쳐 키로 취급합니다.",
         "TYPE 은 타입 이름 뒤에, LIKE 는 이미 만든 변수 뒤에 씁니다. TYPE TABLE OF 구조·DB테이블 / LIKE TABLE OF 구조체변수 / TYPE LINE OF 테이블타입 / LIKE LINE OF itab변수. 같은 DATA: 묶음 안에서는 위쪽 변수를 바로 LIKE 로 참조해도 됩니다.",
         "work area 는 itab 에 넣거나 꺼낼 한 줄을 잠깐 담는 구조체 변수(ls_line, gs_flight)입니다. 한 번 쓴 work area 는 CLEAR 로 비우고 다시 쓰는 습관을 들입니다.",
         "“키로 찾으면 더 빠르다”는 말은 주로 Sorted·Hashed 이야기입니다. Standard 는 키로 찾아도 처음부터 하나씩 훑습니다(선형 검색)."
@@ -1343,7 +1358,8 @@
         "캡슐화: 펑션 그룹이나 글로벌 클래스 안의 데이터에는 밖에서 직접 접근할 수 없습니다(메모리가 분리됨). 파라미터를 통해서만 주고받습니다.",
         "로컬 모듈화는 다른 프로그램의 서브루틴을 부를 수는 있어도 쓰지 않습니다. 해당 프로그램에서 한 번 쓰려고 만든 것이기 때문입니다.",
         "펑션 모듈을 모아 놓은 것이 펑션 그룹이고, 속성과 메서드를 모아 놓은 것이 글로벌 클래스입니다.",
-        "각각 “FORM · PERFORM”, “펑션 모듈”, “글로벌 클래스” 항목을 보세요."
+        "각각 “FORM · PERFORM”, “펑션 모듈”, “글로벌 클래스” 항목을 보세요.",
+        "파라미터 이름 접두어 관례: 첫 글자 i·e·c·r 은 방향(받기·내보내기·주고받기·반환), 둘째 글자 v·s·t 는 값·구조·테이블을 뜻합니다(예: iv_carrid, et_flights)."
       ],
       "links": [
         {
@@ -1366,7 +1382,9 @@
         "서브루틴 안에서 선언한 변수(로컬 변수)는 메인 프로그램에서 쓸 수 없습니다. 서브루틴이 메인의 글로벌 변수를 건드리는 것도 되지만 권장하지 않고, 파라미터로 주고받는 것이 잘 만든 서브루틴입니다.",
         "파라미터에 TYPE 을 지정할 수 있고, 프로그램에 만들어 둔 로컬 타입도 쓸 수 있습니다.",
         "디버거에서 F6(Execute)은 PERFORM 을 한 줄처럼 실행하고, F7(Return)은 서브루틴 안에서 끝까지 실행해 호출한 줄 다음으로 나옵니다. “ABAP Debugger” 항목을 보세요.",
-        "값을 복사할지 원본을 줄지는 “파라미터 전달 방식” 항목, 여러 프로그램이 같이 쓸 모듈은 “펑션 모듈” 항목을 보세요."
+        "값을 복사할지 원본을 줄지는 “파라미터 전달 방식” 항목, 여러 프로그램이 같이 쓸 모듈은 “펑션 모듈” 항목을 보세요.",
+        "범위 테이블이나 내부 테이블을 받는 FORM 파라미터는 TYPE 이 꼭 필요합니다. 없으면 IN 이나 LOOP AT 에서 문법 오류가 납니다. “TYPE RANGE OF” 항목을 보세요.",
+        "CHANGING 으로 결과를 받으려면 호출하는 쪽에 받을 변수가 있어야 합니다. 파라미터는 이름이 아니라 순서로 연결됩니다."
       ],
       "links": [
         {
@@ -1433,7 +1451,11 @@
         "Exceptions 탭의 Short text 는 화면에 출력되는 메시지가 아니라 설명입니다. 사용자에게 보여 줄 문구는 호출한 프로그램이 sy-subrc 를 보고 정합니다.",
         "펑션 모듈은 다른 프로그램에서도 부르므로 0 으로 나누기 같은 검사는 펑션 모듈 스스로 해야 합니다. 호출하는 쪽의 검사에 기대면 안 됩니다.",
         "CALL FUNCTION 은 직접 쓰기보다 드래그 앤 드롭이나 Pattern 버튼으로 만들면 파라미터 이름이 자동으로 맞습니다. 이름을 잘못 복사하면 문법 검사는 통과하고 실행할 때 CALL_FUNCTION_PARM_UNKNOWN 덤프가, 펑션 모듈 이름 오타는 CALL_FUNCTION_NOT_FOUND 덤프가 납니다. 프로그램만 고치고 펑션 모듈을 만들거나 활성화하지 않아도 실행할 때 덤프가 납니다.",
-        "디버거에서 F6 은 CALL FUNCTION 을 한 줄처럼 실행하고, F7 은 안으로 들어가 있을 때 끝까지 실행해 호출한 곳으로 나옵니다."
+        "디버거에서 F6 은 CALL FUNCTION 을 한 줄처럼 실행하고, F7 은 안으로 들어가 있을 때 끝까지 실행해 호출한 곳으로 나옵니다.",
+        "참조로 전달되는 Export 테이블에는 호출한 쪽의 이전 내용이 남아 있을 수 있습니다. APPEND 로 채우기 전에 CLEAR 합니다.",
+        "Pattern 으로 만든 호출문에서 * 로 주석 처리된 파라미터는 생략할 수 있는 것이고, 주석이 없는 것은 필수입니다.",
+        "펑션 모듈은 프로그램 안의 로컬 TYPES 를 볼 수 없어 파라미터 타입은 Dictionary 타입이어야 합니다. 선택 조건 테이블을 넘기려면 SE11 의 Table Type 에서 Ranges 테이블 타입으로 만듭니다(Edit → Define as ranges table type).",
+        "CALL FUNCTION 의 따옴표 안 이름은 대문자로 적습니다(예: 'Z_DEMO_FM')."
       ],
       "links": [
         {
@@ -1470,7 +1492,9 @@
         "비즈니스 오브젝트마다 보통 Create / CreateFromData(생성), GetDetail(1건 상세), GetList(목록), Change(변경)가 있습니다. 예: BAPI_SALESORDER_CREATEFROMDAT2, BAPI_MATERIAL_GET_DETAIL, BAPI_MATERIAL_GETLIST, BAPI_SALESORDER_CHANGE.",
         "호출하는 쪽은 객체 뒤의 테이블에 직접 접근하지 않고 BAPI 만 부릅니다. BAPI 안에서도 결국 DB 를 읽고 쓰지만, 검증·권한·관련 테이블 갱신 같은 표준 로직을 한 번에 처리해 줍니다. 직접 INSERT·UPDATE 를 하면 이를 모두 직접 챙겨야 하고 빠뜨리면 데이터가 깨질 수 있습니다.",
         "휴가 신청 같은 비즈니스 프로세스 단위의 처리도 BAPI 로 할 수 있습니다.",
-        "외부 시스템에서도 접근할 수 있도록(RFC) 설정한 펑션 모듈이라서 ABAP 프로그램에서도 CALL FUNCTION 으로 쓸 수 있습니다. “펑션 모듈” 항목을 같이 보세요."
+        "외부 시스템에서도 접근할 수 있도록(RFC) 설정한 펑션 모듈이라서 ABAP 프로그램에서도 CALL FUNCTION 으로 쓸 수 있습니다. “펑션 모듈” 항목을 같이 보세요.",
+        "BAPI 는 ABAP 예외나 화면 대신 RETURN 파라미터(BAPIRET2 계열)로 결과를 알립니다. sy-subrc 만 보고 성공으로 판단하지 말고 RETURN 의 TYPE 에 E 나 A 가 있는지 확인합니다.",
+        "데이터를 바꾸는 BAPI 는 보통 스스로 확정하지 않습니다. 오류가 없으면 CALL FUNCTION 'BAPI_TRANSACTION_COMMIT', 있으면 CALL FUNCTION 'BAPI_TRANSACTION_ROLLBACK' 을 호출한 쪽에서 부릅니다."
       ],
       "links": [],
       "basis": "수업 정리노트(교재 BC400)와 수업 노션 필기를 정리한 것입니다. 공식 문서로 직접 확인한 문장이 아니라 AI 요약입니다."
@@ -1536,7 +1560,8 @@
         "SELECT ~ ENDSELECT 는 “단일 건 조회”가 아닙니다. 여러 건을 읽되 담는 곳이 한 줄짜리라 한 줄씩 덮어쓰며 반복합니다. 딱 1건은 SELECT SINGLE 입니다. 반복 중에는 sy-dbcnt 에 읽은 건수가 들어갑니다.",
         "INTO TABLE 은 “Array Fetch” 입니다(필기에서 Array Patch 라고 적은 것은 Fetch 가 정확한 이름). 루프가 아니고 DB 왕복이 적어 여러 건을 읽을 때 보통 권장되는 방식입니다.",
         "SELECT * 는 필요 없는 열까지 가져오므로 필요한 필드를 SELECT 옆에 직접 나열하는 쪽이 더 좋은 코드라고 수업에서 설명했습니다.",
-        "오류 예: SELECT 마지막에 마침표를 찍으면 WHERE 가 떨어져 나가 문법 오류가 납니다. 마침표는 문장 맨 끝에 한 번만 찍습니다."
+        "오류 예: SELECT 마지막에 마침표를 찍으면 WHERE 가 떨어져 나가 문법 오류가 납니다. 마침표는 문장 맨 끝에 한 번만 찍습니다.",
+        "조회 결과를 빠르게 표로 확인할 때는 cl_demo_output=>display( itab ). 을 쓰기도 합니다."
       ],
       "links": [
         {
@@ -1781,7 +1806,10 @@
         "AT SELECTION-SCREEN 에서 E 메시지를 만나면 메인으로 가지 않고 선택 화면으로 돌아옵니다(다른 곳의 E 메시지는 에러를 보여 주고 프로그램이 끝나는 등 동작이 다릅니다). 그래서 START-OF-SELECTION 은 실행되지 않습니다.",
         "기본값을 LOAD-OF-PROGRAM 이 아니라 INITIALIZATION 에서 넣는 이유: SAP 문서 기준으로 PARAMETERS·SELECT-OPTIONS 의 시작값은 LOAD-OF-PROGRAM 다음에 세팅되어서, 거기서 넣은 값은 덮어써질 수 있습니다. INITIALIZATION 은 그 바로 다음이고 선택 화면 처리 직전이라 값이 화면에 그대로 보입니다.",
         "START-OF-SELECTION 은 쓰지 않아도 내부적으로 정의돼 있어서 이벤트 없이 짠 코드도 정상 동작합니다.",
-        "교재 예시: PARAMETERS pa_date TYPE sy-datum. 을 INITIALIZATION 에서 pa_date = sy-datum + 7. 로 세팅하면 선택 화면에 일주일 뒤 날짜가 기본값으로 뜹니다."
+        "교재 예시: PARAMETERS pa_date TYPE sy-datum. 을 INITIALIZATION 에서 pa_date = sy-datum + 7. 로 세팅하면 선택 화면에 일주일 뒤 날짜가 기본값으로 뜹니다.",
+        "E 메시지는 그 자리에서 처리를 멈춰 아래 줄이 실행되지 않습니다. 검사 결과를 담는 플래그 변수는 검사를 시작하기 전에 CLEAR 합니다.",
+        "입력값 검사는 INITIALIZATION 이 아니라 AT SELECTION-SCREEN 에 둡니다. INITIALIZATION 은 사용자가 입력하기 전입니다.",
+        "AT SELECTION-SCREEN OUTPUT 은 선택 화면을 그리기 직전에 일어나는 이벤트로, 화면 속성(입력 가능 여부 등)을 바꿀 때 씁니다."
       ],
       "links": [
         {
@@ -1840,7 +1868,8 @@
         "/ 는 줄바꿈, 숫자는 시작 칸, 괄호 안 숫자는 출력 너비입니다. ULINE 은 가로줄, SKIP 은 빈 줄입니다.",
         "숫자는 기본이 오른쪽 정렬이고, 왼쪽에 붙이려면 LEFT-JUSTIFIED 를 씁니다.",
         "NUMC 같은 숫자형 문자 필드는 5 를 넣으면 0000000005 처럼 앞이 0 으로 채워집니다. NO-ZERO 를 붙이면 앞자리 0 이 공백이 되어 5 만 보입니다(값이 전부 0 이면 아무것도 안 보입니다).",
-        "수업에서는 WRITE 옆에 이런 추가 옵션을 붙일 수 있다는 참고용으로만 다뤘습니다."
+        "수업에서는 WRITE 옆에 이런 추가 옵션을 붙일 수 있다는 참고용으로만 다뤘습니다.",
+        "구조 이름만 WRITE 하는 것은 문자 계열 필드로만 된 구조에서 가능합니다. 숫자 타입 필드가 섞이면 오류가 나므로 필드를 하나씩 씁니다."
       ],
       "links": [
         {
@@ -1898,7 +1927,8 @@
         "메서드 호출은 sy-subrc 를 세팅하지 않습니다. 실패는 TRY/CATCH 로, 결과는 받은 내부 테이블의 IF itab IS NOT INITIAL. 로 확인합니다.",
         "START-OF-SELECTION 안에서 E 메시지를 내면 처리가 그 자리에서 끊깁니다. CATCH 안에서는 MESSAGE ... TYPE 'S' DISPLAY LIKE 'E' 로 보이고 RETURN 으로 나갑니다.",
         "조회 조건(so_con[])과 조회 결과(gt_flight)는 역할과 타입이 달라 서로 대신 쓸 수 없습니다.",
-        "비슷한 결과를 직접 SELECT 로 얻을 수도 있지만 메서드 안의 권한 체크·계산(예: 좌석 점유율) 같은 로직이 빠집니다."
+        "비슷한 결과를 직접 SELECT 로 얻을 수도 있지만 메서드 안의 권한 체크·계산(예: 좌석 점유율) 같은 로직이 빠집니다.",
+        "테이블을 주고받는 파라미터는 줄 구조가 같아도 테이블 종류나 키가 다르면 타입 불일치 오류가 날 수 있습니다. DATA gt_conn TYPE zdemo_t_conn. 처럼 파라미터가 쓰는 테이블 타입 그대로 선언하는 것이 안전합니다."
       ],
       "links": [
         {
@@ -1939,6 +1969,28 @@
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/mapping-of-dictionary-to-abap-types"
         }
       ]
+    },
+    {
+      "id": "range-type",
+      "group": "선언·데이터",
+      "term": "TYPE RANGE OF (범위 테이블 타입)",
+      "summary": "sign·option·low·high 네 칸을 가진 범위 테이블 타입을 직접 선언합니다. SELECT-OPTIONS 가 만드는 조건 테이블과 같은 모양입니다.",
+      "whenToUse": "SELECT-OPTIONS 의 조건 테이블을 서브루틴에 넘길 때 파라미터 타입이 필요하거나, 선택 화면 없이 범위 조건을 만들 때.",
+      "syntax": "TYPES tt_num TYPE RANGE OF i.            \"이름 있는 범위 타입\nDATA lt_range TYPE tt_num.\n\n\"한 줄 = sign(I 포함 / E 제외) · option(EQ, BT ...) · low · high\nAPPEND VALUE #( sign = 'I' option = 'BT' low = 10 high = 20 ) TO lt_range.\n\nIF 15 IN lt_range.\n  WRITE / '범위 안'.\nENDIF.",
+      "notes": [
+        "FORM 의 파라미터 자리에는 TYPE RANGE OF 를 바로 쓰지 못합니다. TYPES 로 이름 있는 타입을 만든 뒤 TYPE 으로 씁니다.",
+        "테이블 전체는 TYPE tt_date, 한 줄(헤더 라인 so_date)은 TYPE LINE OF tt_date 로 짝을 맞춥니다. 한 줄 타입으로 받으면 WHERE ... IN 에 쓸 수 없습니다.",
+        "헤더 라인(so_date)만 검사하면 화면의 첫 조건만 보게 됩니다. 여러 조건을 모두 검사하려면 so_date[] 를 넘겨 LOOP 합니다.",
+        "TYPE RANGE OF 는 프로그램 안에서 쓰는 타입입니다. 펑션 모듈 파라미터로 선택 조건을 넘길 때는 Dictionary 의 Ranges 테이블 타입이 필요합니다. “펑션 모듈” 항목을 보세요."
+      ],
+      "links": [
+        {
+          "label": "Ranges Table(용어)",
+          "site": "standard",
+          "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenranges_table_glosry.html"
+        }
+      ],
+      "basis": "수업 노션 필기(27~28일차)와 시험 대비 정리를 AI 가 다시 정리한 요약입니다. 공식 문서로 직접 확인한 문장이 아닙니다."
     },
     {
       "id": "ddic-overview",
@@ -2015,12 +2067,13 @@
       "syntax": "\"Structure (SE11 > Data type > Structure)\nZST_SCARR   Component  Component Type\n            CARRID     S_CARR_ID\n            CARRNAME   S_CARRNAME\n            CITYFROM   S_FROM_CIT\n\n\"Table Type (SE11 > Data type > Table type)\nZTT_SCARR   Line Type   = ZST_SCARR\n            Access      = Standard Table\n            Primary Key = Key components -> CARRID\n\n\"프로그램에서\nDATA gt_scarr TYPE ztt_scarr.   \"내부 테이블 (CARRID 가 키인 Standard)\nDATA gs_scarr TYPE zst_scarr.   \"구조체 (한 줄)",
       "notes": [
         "Structure 의 Component Type 에 다른 Structure 나 Transparent Table 을 넣으면 그 구조가 통째로 들어간 중첩(Nested) Structure 가 됩니다. 필드를 펼쳐 같은 레벨에 넣으려면 .INCLUDE 를 쓰고, Table Type 을 넣으면 컴포넌트 하나가 내부 테이블인 깊은(Deep) Structure 가 됩니다.",
-        "Table Type 의 Line Type 에는 Structure · Data Element · Transparent Table 이 올 수 있습니다. Data Element 를 넣으면 필드 1개짜리 내부 테이블(같은 필드 값을 여러 건 담을 때)이 되지만 실제로 만들 일은 많지 않습니다. Domain 은 Data Element 에 기술 속성을 주는 오브젝트라 프로그램에서 TYPE 으로 직접 쓰는 타입이 아니므로 Line Type 이 될 수 없습니다.",
+        "Table Type 의 Line Type 에는 Structure · Data Element · Transparent Table · View 가 올 수 있습니다. Data Element 를 넣으면 필드 1개짜리 내부 테이블(같은 필드 값을 여러 건 담을 때)이 되지만 실제로 만들 일은 많지 않습니다. Domain 은 Data Element 에 기술 속성을 주는 오브젝트라 프로그램에서 TYPE 으로 직접 쓰는 타입이 아니므로 Line Type 이 될 수 없습니다.",
         "Table Type 의 Initialization and Access 탭 기본은 Standard Table, Primary Key 탭 기본은 Standard Key 이고 Key components 를 고르면 지정한 필드가 키가 됩니다.",
         "Structure 는 키를 설정하지 않습니다. 종류는 Simple(필드만) · Nested(구조 안에 구조) · Deep(구조 안에 테이블) 세 가지이고 세부는 “Nested Structure 와 .INCLUDE”, “Deep Structure” 항목을 보세요.",
         "코드 입력 중 gs_name- 다음에 Ctrl+Space 를 누르면 만든 Structure 의 Component 목록이 뜹니다.",
         "Component 이름과 타입만 입력하면 나머지는 자동으로 채워집니다. 활성화에 실패하면 먼저 Component Type 으로 쓴 Data Element 가 모두 활성화(Active)됐는지 봅니다.",
-        "Table Type 을 만든 뒤 SE11 에서 조회하고 라인 타입을 더블클릭하면 구조를 볼 수 있습니다."
+        "Table Type 을 만든 뒤 SE11 에서 조회하고 라인 타입을 더블클릭하면 구조를 볼 수 있습니다.",
+        "삭제·변경이 막히면 Where-used List 로 어디서 참조하는지 확인합니다. 편집 중인 Inactive 버전은 활성화하기 전까지 프로그램에 반영되지 않습니다."
       ],
       "links": [
         {
@@ -2049,7 +2102,8 @@
         "활성화 오류 메시지는 “... was not activated” 뒤에 어느 컴포넌트가 문제인지 함께 나옵니다.",
         "Reference field 에 넣는 CURR 은 타입 이름이 아니라 CUKY 타입으로 만든 통화 키 컴포넌트의 이름입니다. 내 Structure 의 통화 키 필드 이름이 CURRENCY 이면 CURRENCY 를 입력합니다(AI 보충).",
         "출력할 때는 WRITE gs-amount CURRENCY gs-curr. 처럼 통화 키를 같이 줍니다. KRW 처럼 소수 자리가 0인 통화는 내부 저장 방식 때문에 15000 을 넣으면 1,500,000 처럼 100배로 보일 수 있습니다(AI 보충).",
-        "실습에서 통화 코드(KRW·USD·EUR)는 금액 필드가 아니라 금액이 참조하는 CUKY 필드에 넣고, 금액은 따옴표 없이 숫자로 넣습니다(amount = 150)."
+        "실습에서 통화 코드(KRW·USD·EUR)는 금액 필드가 아니라 금액이 참조하는 CUKY 필드에 넣고, 금액은 따옴표 없이 숫자로 넣습니다(amount = 150).",
+        "소수 자리가 없는 통화(KRW 등)는 통화 키를 비운 채 금액을 먼저 처리하면 100배로 저장될 수 있습니다. 입력 화면에서 통화 키를 먼저 넣고 Enter 한 뒤 금액을 넣습니다."
       ],
       "links": [
         {
@@ -2100,7 +2154,8 @@
         "디버거에서 보면 ls_person TYPE zperson 은 deep structure, lt_phone LIKE ls_person-phone 은 내부 테이블, ls_phone LIKE LINE OF ls_person-phone 은 구조(워크 에어리어)입니다.",
         "타입만 만들면 값을 담지 못하고, 프로그램에서 DATA gt TYPE 테이블타입. 으로 쓰는 순간 변수(itab)가 됩니다. 이때 TABLE OF 를 또 붙이면 테이블의 테이블이 되니 주의합니다.",
         "구조 안 itab 에 줄을 넣을 때: Standard 는 APPEND wa TO gs-테이블, Sorted·Hashed 는 INSERT wa INTO TABLE gs-테이블(키 순서 자리에 들어감). 하나 넣은 뒤에는 워크 에어리어를 CLEAR 하고 다시 씁니다.",
-        "비유: 맛집 앱에서 가게 1개(객체) 안에 메뉴 목록(배열)이 여러 개 들어간 모양입니다."
+        "비유: 맛집 앱에서 가게 1개(객체) 안에 메뉴 목록(배열)이 여러 개 들어간 모양입니다.",
+        "길이가 정해지지 않은 string 타입 컴포넌트를 가진 구조도 Deep Structure 로 다룹니다."
       ],
       "links": [
         {
@@ -2142,6 +2197,289 @@
         }
       ],
       "basis": "수업 정리노트(교재 BC430, 2026-11-24)와 수업 노션 26일차 필기를 정리한 것입니다. 공식 문서로 직접 확인한 문장이 아니라 AI 요약입니다."
+    },
+    {
+      "id": "transparent-table",
+      "group": "ABAP Dictionary",
+      "term": "Transparent Table (DB 테이블 만들기)",
+      "summary": "SE11 의 Database table 은 DB 테이블의 설계도입니다. 활성화하면 실제 DB 에 테이블이 생기고, Structure 와 달리 데이터를 저장합니다.",
+      "whenToUse": "직접 만든 데이터를 DB 에 저장할 테이블이 필요할 때.",
+      "syntax": "\"SE11 -> Database table -> 이름(Z 또는 Y) -> Create\n\"Delivery and Maintenance : Delivery Class A (애플리케이션 데이터)\n\"Fields : MANDT 를 첫 키 필드로, 키 필드는 맨 위에 모아서\n\"Technical Settings -> 저장 -> Activate\n\"Utilities -> Table Contents -> Create Entries 로 한 건 입력\n\nDATA gs_emp TYPE zdemo_emp.   \"테이블 이름을 TYPE 에 쓰면 한 줄 구조\nSELECT SINGLE * FROM zdemo_emp INTO gs_emp WHERE pernr = '00000001'.",
+      "notes": [
+        "기본 키(Primary Key) 필드는 Key 와 Initial Values 를 체크하고 테이블 맨 위에 연속으로 둡니다. 키가 아닌 필드는 일반 필드(function field)입니다.",
+        "첫 번째 키 필드가 클라이언트 타입(MANDT)이어야 클라이언트별로 데이터가 나뉩니다. 아니면 모든 클라이언트가 함께 쓰는 테이블이 됩니다.",
+        "같은 필드 묶음은 Structure 로 만들어 .INCLUDE 로 넣습니다. 테이블 타입(안에 표가 들어가는 Deep 구조)은 넣을 수 없습니다.",
+        "실무에서 자주 붙이는 변경 기록 필드: ERDAT·ERZET·ERNAM(생성일·시각·사용자), AEDAT·AEZET·AENAM(변경). 값은 sy-datum·sy-uzeit·sy-uname 으로 프로그램이 채웁니다. 처음엔 여섯 개 모두, 이후에는 변경 세 개만 갱신합니다.",
+        "Data Browser(SE16)에서 직접 입력하려면 Delivery and Maintenance 탭의 Data Browser/Table View Editing 을 Display/Maintenance Allowed 로 지정해야 합니다.",
+        "항공 연습 데이터는 SCARR(항공사) → SPFLI(노선) → SFLIGHT(비행 일정) → SBOOK(예약) 순서로 키 필드가 늘어나며 이어집니다."
+      ],
+      "links": [
+        {
+          "label": "DB 테이블",
+          "site": "cloud",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-table"
+        },
+        {
+          "label": "DDIC DB 테이블 목록",
+          "site": "cloud",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-tables"
+        }
+      ],
+      "basis": "수업 노션 필기(27~28일차)와 시험 대비 정리를 AI 가 다시 정리한 요약입니다. 공식 문서로 직접 확인한 문장이 아닙니다."
+    },
+    {
+      "id": "table-technical-settings",
+      "group": "ABAP Dictionary",
+      "term": "Technical Settings (Data Class · Size Category · Logging)",
+      "summary": "DB 테이블이 어느 저장 영역에 어떤 크기로 만들어질지 정하는 설정입니다. Data Class 와 Size Category 는 반드시 정해야 활성화됩니다.",
+      "whenToUse": "테이블을 처음 활성화할 때, 또는 버퍼링·로그 설정을 바꿀 때.",
+      "syntax": "\"SE11 테이블 화면의 Technical Settings 버튼\n\"Data class     APPL0  마스터 데이터 (자주 안 바뀜)\n\"               APPL1  트랜잭션 데이터 (계속 쌓임)\n\"               APPL2  조직·설정 데이터\n\"Size category  0 부터, 예상 건수가 많을수록 큰 번호\n\"Log data changes (선택) · Buffering (선택)",
+      "notes": [
+        "Size Category 는 처음 잡힌 공간이 찼을 때 얼마나 크게 늘릴지와 관련됩니다. 많이 쌓이는 테이블은 크게 잡습니다.",
+        "변경 로그는 Log data changes 체크만으로는 남지 않습니다. 시스템 설정(프로파일 파라미터 rec/client)이 켜져 있어야 하고, 이력은 SCU3 에서 봅니다."
+      ],
+      "links": [
+        {
+          "label": "테이블의 기술 속성",
+          "site": "cloud",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-table-specific-technical-properties-of-database-tables"
+        }
+      ],
+      "basis": "수업 노션 필기(27~28일차)와 시험 대비 정리를 AI 가 다시 정리한 요약입니다. 공식 문서로 직접 확인한 문장이 아닙니다."
+    },
+    {
+      "id": "table-index",
+      "group": "ABAP Dictionary",
+      "term": "Primary Index · Secondary Index",
+      "summary": "인덱스는 원하는 줄을 빨리 찾기 위한 정렬된 목록입니다. 기본 키로 만드는 것이 Primary Index, 다른 필드로 따로 만드는 것이 Secondary Index 입니다.",
+      "whenToUse": "키가 아닌 필드로 자주 조회하는데 느릴 때.",
+      "syntax": "\"Primary Index   : 테이블을 활성화하면 자동 생성 (기본 키 기준)\n\"Secondary Index : SE11 테이블 -> Indexes 버튼 -> Create -> 필드 지정\n\n\"기본 키 조건 -> Primary Index 를 탈 수 있음\nSELECT SINGLE * FROM spfli INTO ls_spfli\n  WHERE carrid = 'LH' AND connid = '0400'.",
+      "notes": [
+        "정렬된 목록에서는 절반씩 좁혀 가는 이진 탐색(Binary Search)으로 찾습니다. 정렬되어 있어야 가능합니다.",
+        "인덱스는 데이터를 바꿀 때마다 함께 갱신되는 비용이 있어 필요한 것만 만듭니다.",
+        "Secondary Index 를 만들 때는 3자리 이내의 Index ID 를 지정합니다."
+      ],
+      "links": [
+        {
+          "label": "테이블 인덱스",
+          "site": "cloud",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/table-index"
+        },
+        {
+          "label": "Secondary 인덱스",
+          "site": "cloud",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/secondary-table-index"
+        }
+      ],
+      "basis": "수업 노션 필기(27~28일차)와 시험 대비 정리를 AI 가 다시 정리한 요약입니다. 공식 문서로 직접 확인한 문장이 아닙니다."
+    },
+    {
+      "id": "table-buffering",
+      "group": "ABAP Dictionary",
+      "term": "테이블 버퍼링 (Full · Generic · Single-record)",
+      "summary": "자주 읽고 거의 안 바뀌는 테이블의 내용을 애플리케이션 서버 메모리에 담아 두어 DB 를 덜 부르게 하는 설정입니다.",
+      "whenToUse": "설정값·코드 테이블처럼 읽기가 많고 변경이 드문 테이블을 만들 때.",
+      "syntax": "\"Technical Settings -> Buffering\n\"Buffering not allowed                  쓰지 않음\n\"Buffering allowed but switched off     허용하되 꺼 둠\n\"Buffering activated                    사용 -> 방식 선택\n\"  Full          테이블 전체\n\"  Generic n     앞쪽 키 n개가 같은 묶음 (n 은 전체 키 수 - 1 까지)\n\"  Single record 읽은 한 줄씩",
+      "notes": [
+        "키를 전부 지정하면 한 줄뿐이라 묶음이 생기지 않습니다. 그래서 Generic 키는 전체 키보다 하나 적게까지입니다.",
+        "서버가 여러 대면 한 곳의 변경이 동기화 기록을 통해 다른 서버에 늦게 반영됩니다. 자주 바뀌는 테이블이나 항상 최신이어야 하는 값은 버퍼링하지 않습니다.",
+        "버퍼는 DB Interface 가 다룹니다. “Open SQL · DB Interface” 항목을 함께 보세요."
+      ],
+      "links": [
+        {
+          "label": "ABAP Dictionary(용어)",
+          "site": "standard",
+          "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenabap_dictionary_glosry.html"
+        }
+      ],
+      "basis": "수업 노션 필기(27~28일차)와 시험 대비 정리를 AI 가 다시 정리한 요약입니다. 공식 문서로 직접 확인한 문장이 아닙니다."
+    },
+    {
+      "id": "input-check-fixed-values",
+      "group": "ABAP Dictionary",
+      "term": "자동 입력 검사 4가지 · Domain Fixed Values",
+      "summary": "선택 화면이나 유지보수 화면은 필수값, 외래키, Domain 고정값, 타입 검사를 자동으로 해 줍니다. 걸리면 본 로직으로 넘어가지 않고 메시지가 나옵니다.",
+      "whenToUse": "값 종류가 적고 잘 안 바뀌는 칸(구분 코드 등)에 허용 값만 받고 싶을 때.",
+      "syntax": "\"1) 필수값   PARAMETERS pa_car TYPE s_carr_id OBLIGATORY.\n\"2) 외래키   Check Table 에 있는 값만\n\"3) 고정값   Domain -> Value Range 에 적은 값만\n\"4) 타입     타입에 맞지 않는 입력 거부\n\nPARAMETERS pa_area TYPE zdemo_area.  \"Data Element 의 Domain 에 고정값 A / F / S",
+      "notes": [
+        "고정값은 값이 몇 개 안 되고 거의 안 바뀔 때, 값이 많거나 자주 바뀌면 Check Table(외래키)을 씁니다.",
+        "Domain 에 Value Table 만 적어서는 검사가 일어나지 않습니다. “외래키” 항목을 보세요."
+      ],
+      "links": [
+        {
+          "label": "Data Element",
+          "site": "cloud",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-element"
+        },
+        {
+          "label": "외래키",
+          "site": "cloud",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys"
+        }
+      ],
+      "basis": "수업 노션 필기(27~28일차)와 시험 대비 정리를 AI 가 다시 정리한 요약입니다. 공식 문서로 직접 확인한 문장이 아닙니다."
+    },
+    {
+      "id": "foreign-key",
+      "group": "ABAP Dictionary",
+      "term": "외래키 · Check Table · Value Table · Cardinality",
+      "summary": "값을 입력하는 테이블의 필드에 외래키를 걸면, Check Table 에 존재하는 값만 입력할 수 있습니다.",
+      "whenToUse": "부서 코드처럼 다른 테이블에 등록된 값만 받아야 할 때.",
+      "syntax": "\"SE11 -> 값을 입력하는 테이블 Change -> 필드 선택 -> Foreign Keys(열쇠) 버튼\n\"Check table 입력 -> Create Proposal 로 필드 짝 만들기\n\"Check required 체크\n\"Field type : Non-key fields / Key fields / Key fields of a text table\n\"Cardinality: 1:1  1:N(1 이상)  1:C(0 또는 1)  1:CN(0 이상)\n\"Copy -> Activate",
+      "notes": [
+        "외래키는 값을 적는 쪽 테이블에 겁니다. Check Table 의 기본 키 필드마다 짝이 있어야 하고, 짝지은 필드는 Domain 이 같아야 합니다(Data Element 는 달라도 됩니다).",
+        "Value Table 은 Domain 에 적는 것으로, 외래키를 만들 때 Check Table 후보를 제안할 뿐 스스로 검사하지 않습니다.",
+        "Cardinality 는 관계를 설명하는 정보이고 입력 검사 결과를 바꾸지 않습니다.",
+        "검사는 화면 입력에 적용됩니다. 프로그램의 INSERT·UPDATE 가 외래키로 자동 차단된다고 믿으면 안 되고 코드에서 확인합니다."
+      ],
+      "links": [
+        {
+          "label": "DDIC 외래키",
+          "site": "cloud",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys"
+        },
+        {
+          "label": "Foreign Key(용어)",
+          "site": "cloud",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/foreign-key"
+        }
+      ],
+      "basis": "수업 노션 필기(27~28일차)와 시험 대비 정리를 AI 가 다시 정리한 요약입니다. 공식 문서로 직접 확인한 문장이 아닙니다."
+    },
+    {
+      "id": "text-table",
+      "group": "ABAP Dictionary",
+      "term": "텍스트 테이블 (다국어 설명)",
+      "summary": "코드 테이블의 설명 글을 언어별로 따로 담는 테이블입니다. 원본의 키에 언어 키를 더한 것이 키가 됩니다.",
+      "whenToUse": "코드의 이름을 로그온 언어에 맞게 보여 주고 싶을 때.",
+      "syntax": "\"원본      zdemo_meal    : MANDT, CARRID, MEALNUMBER (키)\n\"텍스트    zdemo_mealt   : MANDT, CARRID, MEALNUMBER, SPRAS (키) + TEXT\n\n\"1) 원본의 가장 아래 키(MEALNUMBER)에 외래키 -> Key fields of a text table\n\"2) SPRAS(언어)에 Check Table T002 외래키",
+      "notes": [
+        "이름은 보통 원본 이름 끝에 T 를 붙입니다(SMEAL - SMEALT). 언어 필드는 반드시 키입니다.",
+        "원본 테이블을 SE16 이나 F4 로 보면 로그온 언어의 텍스트가 함께 나옵니다. 프로그램의 SELECT 는 자동으로 붙여 주지 않으니 JOIN 하거나 sy-langu 조건으로 따로 읽습니다.",
+        "언어가 한 글자(E, 3)로 보이면 SE16 의 User Parameters 에서 변환(Conversion Exit) 적용을 확인합니다."
+      ],
+      "links": [
+        {
+          "label": "DDIC 외래키",
+          "site": "cloud",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys"
+        }
+      ],
+      "basis": "수업 노션 필기(27~28일차)와 시험 대비 정리를 AI 가 다시 정리한 요약입니다. 공식 문서로 직접 확인한 문장이 아닙니다."
+    },
+    {
+      "id": "table-conversion",
+      "group": "ABAP Dictionary",
+      "term": "테이블 구조 변경과 Convert (SE14)",
+      "summary": "데이터가 있는 테이블의 필드 길이·타입을 바꾸면 단순 활성화가 안 될 수 있습니다. Database Utility 로 변환(Convert)하면 임시 테이블을 거쳐 데이터를 옮깁니다.",
+      "whenToUse": "필드를 줄이거나 타입을 바꿨는데 활성화 오류가 날 때.",
+      "syntax": "\"SE11 -> Utilities -> Database Object -> Database Utility (= SE14)\n\"Activate and adjust database\n\n\"변환 순서(개념)\n\"  테이블 잠금 -> 원본 이름 앞에 QCM 을 붙여 보관\n\"  새 구조의 임시 테이블(QCM8...) 생성 -> 데이터 복사\n\"  원래 이름으로 되돌리고 인덱스 재생성 -> 잠금 해제",
+      "notes": [
+        "길이를 줄이면 넘치는 글자가 잘려 되돌릴 수 없습니다. 먼저 데이터를 확인·백업합니다.",
+        "삭제 후 다시 만들면 데이터가 모두 사라집니다.",
+        "변환하는 동안에는 그 테이블을 쓰는 프로그램이 접근하지 못합니다. 어디서 쓰는지는 Where-used List 로 먼저 확인합니다."
+      ],
+      "links": [
+        {
+          "label": "DB 테이블",
+          "site": "cloud",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-table"
+        }
+      ],
+      "basis": "수업 노션 필기(27~28일차)와 시험 대비 정리를 AI 가 다시 정리한 요약입니다. 공식 문서로 직접 확인한 문장이 아닙니다."
+    },
+    {
+      "id": "append-structure",
+      "group": "ABAP Dictionary",
+      "term": "Append Structure (표준 테이블에 필드 추가)",
+      "summary": "SAP 표준 테이블 자체를 고치지 않고, 별도의 Append Structure 를 붙여 고객 필드를 추가합니다.",
+      "whenToUse": "표준 테이블에 우리 회사만 필요한 칸이 있어야 할 때.",
+      "syntax": "\"SE11 -> 표준 테이블 Display -> Append Structure 버튼\n\"이름: Z 또는 Y 로 시작 (예: ZDEMO_APPEND)\n\"필드 이름: ZZ 또는 YY 로 시작 (예: ZZNOTE)\n\"저장 -> Activate -> 원본 테이블에 .APPEND 줄이 생긴 것 확인",
+      "notes": [
+        "ZZ·YY 필드 이름은 SAP 이 표준 필드에 쓰지 않는 범위라 업그레이드 때 이름이 겹치지 않습니다.",
+        "한 테이블에 붙은 모든 Append 를 통틀어 같은 필드 이름은 하나만 있어야 합니다. 겹치면 활성화가 실패합니다.",
+        "“Enhancement category missing” 은 경고입니다. Extras -> Enhancement Category 에서 지정합니다."
+      ],
+      "links": [
+        {
+          "label": "구조의 Enhancement Category",
+          "site": "cloud",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-enhancement-category-of-structures"
+        },
+        {
+          "label": "DDIC Structure",
+          "site": "cloud",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-structure"
+        }
+      ],
+      "basis": "수업 노션 필기(27~28일차)와 시험 대비 정리를 AI 가 다시 정리한 요약입니다. 공식 문서로 직접 확인한 문장이 아닙니다."
+    },
+    {
+      "id": "ddic-views",
+      "group": "ABAP Dictionary",
+      "term": "View 4종 (Database · Projection · Maintenance · Help)",
+      "summary": "View 는 테이블의 필드를 골라 하나의 표처럼 보게 하는 Dictionary 오브젝트입니다. 용도에 따라 네 가지가 있습니다.",
+      "whenToUse": "여러 프로그램이 같은 조인을 쓰거나, 급여처럼 숨길 필드를 빼고 보여 주고 싶을 때.",
+      "syntax": "\"Database View    Inner Join, 프로그램의 SELECT 에서 사용\n\"Projection View  테이블 1개, 필드만 골라 보기\n\"Maintenance View Outer Join, 외래키 필요, 데이터 유지보수(SM30)\n\"Help View        Outer Join, 외래키 필요, Search Help 의 데이터\n\nSELECT * FROM zdemo_view INTO TABLE gt_data\n  WHERE carrid IN so_car.   \"View 의 Selection Condition + 이 WHERE 가 모두 적용",
+      "notes": [
+        "Database View 의 조인 조건은 Relationships 버튼으로 외래키에서 가져오거나 직접 적습니다. 클라이언트 필드(MANDT)와 기준 테이블의 키를 View Fields 위쪽에 둡니다.",
+        "Selection Conditions 에 적은 조건은 이 View 를 읽는 모든 프로그램에 걸립니다. 결과가 비면 먼저 확인합니다.",
+        "내 프로그램에서만 쓰는 조인은 SELECT 의 JOIN 으로 쓰는 편이 간단합니다.",
+        "조인 조건 없이 두 테이블을 합치면 모든 줄끼리 짝지어집니다(2건 × 4건 = 8건).",
+        "Projection View 는 DB 에 별도 객체가 생기지 않습니다. 프로그램에서 TYPE 으로 쓰면 구조체가 됩니다.",
+        "Database View 활성화 때 “... from join condition does not exist” 가 나오면 조인 조건의 필드 이름 오타를 확인합니다.",
+        "“Key field ... MANDT missing” 경고는 View Fields 에 MANDT 가 빠졌을 때 나옵니다. 조인 View 의 “View allows read-only access only” 는 정상적인 경고입니다."
+      ],
+      "links": [
+        {
+          "label": "Dictionary View(용어)",
+          "site": "standard",
+          "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenddic_view_glosry.html"
+        }
+      ],
+      "basis": "수업 노션 필기(27~28일차)와 시험 대비 정리를 AI 가 다시 정리한 요약입니다. 공식 문서로 직접 확인한 문장이 아닙니다."
+    },
+    {
+      "id": "maintenance-view",
+      "group": "ABAP Dictionary",
+      "term": "Maintenance View · Table Maintenance Generator",
+      "summary": "데이터를 화면에서 추가·수정·삭제할 수 있는 유지보수 화면을 만듭니다. View 정의와 Maintenance Dialog 생성이 모두 있어야 동작합니다.",
+      "whenToUse": "코드 값처럼 담당자가 직접 관리해야 하는 데이터의 관리 화면이 필요할 때.",
+      "syntax": "\"1) SE11 -> View -> Maintenance view (테이블이 둘 이상이면 외래키 필요)\n\"2) Maint.Status : Read, change, delete and insert -> Activate\n\"3) Utilities -> Table Maintenance Generator\n\"   권한 그룹, Function Group, 화면 번호(One step / Two step) -> Create\n\"4) SM30 에서 View 이름으로 유지보수\n\"5) 필요하면 SE93 : Transaction with parameters -> SM30, Skip initial screen,\n\"   VIEWNAME = View 이름, UPDATE = X",
+      "notes": [
+        "View Fields 의 유지보수 속성: 빈칸(제한 없음), R(읽기 전용), S(부분 집합), H(숨김). R·H 필드는 화면에서 입력하지 못합니다.",
+        "Two step 은 목록 화면과 상세 화면 두 개, One step 은 목록 화면 하나입니다.",
+        "Maintenance View 는 프로그램에서 타입처럼 쓰는 용도가 아니라 데이터 관리용입니다."
+      ],
+      "links": [
+        {
+          "label": "Dictionary View(용어)",
+          "site": "standard",
+          "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenddic_view_glosry.html"
+        }
+      ],
+      "basis": "수업 노션 필기(27~28일차)와 시험 대비 정리를 AI 가 다시 정리한 요약입니다. 공식 문서로 직접 확인한 문장이 아닙니다."
+    },
+    {
+      "id": "search-help",
+      "group": "ABAP Dictionary",
+      "term": "Search Help (F4 입력 도움) · MATCHCODE OBJECT",
+      "summary": "입력칸에서 F4 를 눌렀을 때 뜨는 값 목록을 직접 정의합니다. 어떤 표에서 읽고, 무엇을 조건으로 받고, 무엇을 돌려줄지 정합니다.",
+      "whenToUse": "표준 F4 목록으로는 부족해서 보여 줄 열이나 조건을 바꾸고 싶을 때.",
+      "syntax": "\"SE11 -> Search help -> Elementary\n\"Selection method : 데이터를 읽을 테이블·View\n\"Dialog type      : A(건수에 따라)  C(조건 화면부터)  D(바로 결과)\n\"파라미터         : Import / Export, LPos(결과 순서), SPos(조건 순서)\n\nPARAMETERS pa_car TYPE spfli-carrid MATCHCODE OBJECT zdemo_sh.",
+      "notes": [
+        "화면 필드나 Data Element 에 직접 연결하면 그 칸에는 파라미터 하나만 짝지어집니다. 여러 칸을 한꺼번에 채우려면 테이블·구조 필드에 Search Help 를 연결하고 그 필드를 TYPE 으로 씁니다.",
+        "우선순위(위가 먼저): 화면·프로그램의 입력 도움 -> 테이블 필드의 Search Help -> Check Table -> Data Element 의 Search Help -> Domain 고정값 -> 타입(날짜는 달력).",
+        "수업에서는 시험 범위 밖 참고 내용으로 다뤘습니다."
+      ],
+      "links": [
+        {
+          "label": "ABAP Dictionary",
+          "site": "cloud",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/abap-dictionary"
+        }
+      ],
+      "basis": "수업 노션 필기(27~28일차)와 시험 대비 정리를 AI 가 다시 정리한 요약입니다. 공식 문서로 직접 확인한 문장이 아닙니다."
     },
     {
       "id": "loop-select-pattern",
