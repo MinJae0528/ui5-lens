@@ -41,10 +41,8 @@
  },
  "03-ui5-detail-overview": {
   "url": "http://localhost:5173/#?q=Table&api=sap.m.Table",
-  "accentBars": 1,
-  "accentBarEls": [
-   "button.tab.on"
-  ],
+  "accentBars": 0,
+  "accentBarEls": [],
   "externalArrow": 2,
   "externalArrowTexts": [
    "공식 사이트 ↗",
@@ -65,10 +63,8 @@
  },
  "04-ui5-detail-member": {
   "url": "http://localhost:5173/#?q=Table&api=sap.m.Table&tab=method",
-  "accentBars": 1,
-  "accentBarEls": [
-   "button.tab.on"
-  ],
+  "accentBars": 0,
+  "accentBarEls": [],
   "externalArrow": 2,
   "externalArrowTexts": [
    "공식 사이트 ↗",

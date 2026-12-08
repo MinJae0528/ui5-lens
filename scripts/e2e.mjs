@@ -574,7 +574,7 @@ await page.context().close();
   await ctx.close();
 }
 
-// ---- 19b-2. 반복 장식 정리(A안, docs/ui-gestalt/plan.md): 색 막대는 가장 아래 탭 줄 하나, 설정은 머리 한 곳, ↗ 는 묶음 이름에만
+// ---- 19b-2. 반복 장식 정리(A안, docs/ui-gestalt/plan.md): 탭 색 막대 없음(선택은 색으로), 설정은 머리 한 곳, ↗ 는 묶음 이름에만
 {
   const p = await fresh();
   // 선택 표시용 색 막대: 2px 이상 테두리·안쪽 그림자를 가진 탭 요소
@@ -583,14 +583,32 @@ await page.context().close();
     const side = ['Top', 'Bottom', 'Left', 'Right'].some((k) => parseFloat(s[`border${k}Width`]) >= 2 && s[`border${k}Style`] !== 'none' && !/rgba\(0, 0, 0, 0\)|transparent/.test(s[`border${k}Color`]));
     return side || /inset/.test(s.boxShadow);
   }).map((e) => e.className));
-  check('장식: 검색 화면에는 탭 색 막대가 없음(제품·찾는 방법 탭은 굵은 글자·면으로 표시)', (await bars()).length === 0, (await bars()).join(','));
+  check('장식: 검색 화면에는 탭 색 막대가 없음(선택 탭은 색으로 구분)', (await bars()).length === 0, (await bars()).join(','));
   check('장식: 버전 선택은 머리 줄 안 한 곳', (await p.$$('#ver')).length === 1 && (await p.$('.top #ver')) !== null && (await p.$('.ctx #ver')) === null);
   const arrows = () => p.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.includes('↗'))).map((e) => e.className || e.tagName));
   check('장식: 공식 사이트 링크 3개에 ↗ 는 묶음 이름에 한 번', JSON.stringify(await arrows()) === '["ext-label"]' && (await p.$$('.mode-links a[target=_blank]')).length === 3, JSON.stringify(await arrows()));
   await type(p, 'Table');
   await p.click('#cands .card:has-text("sap.m.Table") >> nth=0');
   await p.waitForSelector('.detail-head .head-actions');
-  check('장식: 상세 화면의 탭 색 막대는 가장 아래 탭 줄(API 정보 종류)의 선택 탭 하나', JSON.stringify(await bars()) === '["tab on"]', (await bars()).join(','));
+  check('장식: 상세 화면에도 탭 색 막대가 없음(API 정보 종류 탭 포함)', (await bars()).length === 0, (await bars()).join(','));
+  // 선택 탭은 색으로만 구분: 글자색·배경이 선택 안 된 탭과 다르고, 글자와 배경의 대비가 4.5:1 이상
+  const tabColors = () => p.evaluate(() => {
+    const lum = (c) => { const [r, g, b] = c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const bgOf = (e) => { for (let x = e; x; x = x.parentElement) { const c = getComputedStyle(x).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'rgb(255, 255, 255)'; };
+    return ['.detail .tabs', '.mode-tabs'].map((sel) => {
+      const on = document.querySelector(`${sel} [aria-selected=true]`), off = document.querySelector(`${sel} [aria-selected=false]`);
+      const a = lum(getComputedStyle(on).color), b2 = lum(bgOf(on));
+      const ratio = (Math.max(a, b2) + 0.05) / (Math.min(a, b2) + 0.05);
+      return { sel, ratio: Math.round(ratio * 10) / 10, differs: getComputedStyle(on).color !== getComputedStyle(off).color && bgOf(on) !== bgOf(off) };
+    });
+  });
+  for (const scheme of ['light', 'dark']) {
+    await p.emulateMedia({ colorScheme: scheme });
+    await p.waitForFunction((t) => document.documentElement.dataset.theme === t, scheme, { timeout: 3000 });
+    const r = await tabColors();
+    check(`장식(${scheme}): 선택 탭은 글자색·배경으로 구분, 대비 4.5:1 이상`, r.every((x) => x.differs && x.ratio >= 4.5), JSON.stringify(r));
+  }
+  await p.emulateMedia({ colorScheme: 'light' });
   check('장식: 상세 머리의 공식 링크 2개(문서·예제)는 묶음 하나, 각 링크에 ↗ 없음', (await p.$$eval('.head-actions .ext-group a', (a) => a.map((x) => x.textContent).join('|'))) === '문서(영어)|예제' && (await p.$$eval('.head-actions .ext-group a', (a) => a.every((x) => x.target === '_blank' && /noopener/.test(x.rel)))));
   check('장식: 모양=기능 — 다른 검색 결과는 글자 링크, 필터는 붙은 분할 버튼, 상태 배지는 각진 표', await p.evaluate(() => {
     const sib = document.querySelector('.siblings button'), pill = document.querySelector('.pills .pill'), badge = document.querySelector('.detail-head .badge');
