@@ -23,5 +23,12 @@ jobs:
         run: npm test
       - name: 번들 빌드(데이터 없이도 빌드 가능)
         run: npx vite build
+      - name: HTML 정화기 공격 시험(실제 브라우저, 페이로드 30종)
+        env:
+          BROWSER_CHANNEL: chrome
+        run: |
+          npx vite --port 5173 --strictPort > vite.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:5173/ > /dev/null && break; sleep 1; done
+          node scripts/test-sanitize.mjs http://localhost:5173/
       - name: 의존성 취약점(높음 이상이면 실패)
         run: npm audit --audit-level=high

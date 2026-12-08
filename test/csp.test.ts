@@ -26,6 +26,12 @@ test('예제 러너 HTML 의 meta CSP 가 단일 출처 값과 같다', () => {
   assert.ok(html.includes(`content="${RUNNER_CSP}"`), 'public/example-runner.html 의 CSP 가 src/security/csp.ts 와 다름');
 });
 
+test('예제 러너는 부모 창·같은 출처에서 온 메시지만 받는다', () => {
+  const html = read('public/example-runner.html');
+  assert.ok(html.includes('e.source !== window.parent'), '부모 창 검사 없음');
+  assert.ok(html.includes('e.origin !== location.origin'), '보낸 쪽 출처 검사 없음');
+});
+
 test('public/_headers 의 CSP·보안 헤더가 단일 출처 값과 같다', () => {
   const h = read('public/_headers');
   assert.ok(h.includes(`Content-Security-Policy: ${APP_CSP}; frame-ancestors 'none'`));

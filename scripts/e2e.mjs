@@ -1,6 +1,7 @@
 // 완료 기준(9번) 사용자 흐름을 실제 브라우저(Edge)로 검증한다.  사용: 서버를 띄운 뒤  node scripts/e2e.mjs [URL] [스크린샷 폴더]
 import { chromium } from 'playwright-core';
 import { mkdirSync } from 'node:fs';
+import { createServer } from 'node:http';
 
 const URL_ = process.argv[2] ?? 'http://localhost:5173/';
 const SHOTS = process.argv[3];
@@ -502,6 +503,25 @@ const runner = await (async () => { for (let i = 0; i < 60; i++) { const f = pag
 check('예제 iframe: 실제로 UI5 테이블이 렌더링됨(postMessage 로 코드 전달)', !!runner);
 check('예제 iframe 안에서 부모 저장소에 접근 불가(opaque origin)', await (async () => { const f = page.frames().find((x) => /example-runner\.html/.test(x.url())); if (!f) return false; return f.evaluate(() => { try { return typeof window.parent.document.body === 'undefined'; } catch { return true; } }); })());
 await page.context().close();
+
+// 다른 출처의 사이트가 예제 실행 페이지를 (sandbox 없이) 끼워 넣고 코드를 보내도 실행하지 않는다.
+// 미리보기·개발 서버에는 frame-ancestors 헤더가 없어 끼워 넣기 자체는 되므로, 페이지 안의 출처 검사만 시험된다.
+{
+  // 다른 출처 = 같은 PC 의 다른 포트. (page.route 로 꾸민 가짜 공개 사이트는 브라우저가 localhost 끼워 넣기를 막아 시험이 안 된다)
+  const runnerUrl = new URL('example-runner.html', URL_).href;
+  const other = createServer((_, res) => { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(`<!doctype html><iframe id="f" src="${runnerUrl}"></iframe>`); });
+  await new Promise((ok) => other.listen(0, '127.0.0.1', ok));
+  const ctx = await browser.newContext();
+  const ap = await ctx.newPage();
+  await ap.goto(`http://127.0.0.1:${other.address().port}/`);
+  const f = await (async () => { for (let i = 0; i < 40; i++) { const x = ap.frames().find((fr) => /example-runner\.html/.test(fr.url())); if (x) { try { if (await x.$('#content')) return x; } catch {} } await ap.waitForTimeout(250); } return null; })();
+  await ap.evaluate(() => document.getElementById('f').contentWindow.postMessage({ type: 'run', version: '1.154.0', code: 'document.title = "ran"' }, '*'));
+  await ap.waitForTimeout(1500);
+  const state = f ? await f.evaluate(() => ({ boot: !!document.getElementById('sap-ui-bootstrap'), title: document.title })) : null;
+  check('예제 실행 페이지: 다른 출처가 끼워 넣고 보낸 코드는 무시(UI5 로딩·코드 실행 없음)', !!state && !state.boot && state.title !== 'ran', JSON.stringify(state));
+  await ctx.close();
+  other.close();
+}
 
 // 모바일: 탭은 한 줄(가로 스크롤), 머리글은 낮게
 {

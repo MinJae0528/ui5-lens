@@ -17,8 +17,10 @@
   var started = false;
   window.addEventListener('error', function (e) { console.error('[example-error] ' + e.message); });
   window.addEventListener('message', function (e) {
-    // 우리를 연 부모 창이 보낸 메시지만 받는다.
-    if (e.source !== window.parent || started) return;
+    // 우리를 연 부모 창이, 그리고 이 페이지와 같은 출처(앱)에서 보낸 메시지만 받는다.
+    // 출처 검사는 frame-ancestors 헤더가 없는 호스트·로컬 미리보기에서 다른 사이트가 이 페이지를 끼워 넣는 경우를 막는다.
+    // sandbox iframe 안에서도 location.origin 은 주소 기준 출처라 앱 출처와 같다(window.origin 은 'null').
+    if (e.source !== window.parent || e.origin !== location.origin || started) return;
     var d = e.data;
     if (!d || d.type !== 'run' || typeof d.code !== 'string' || d.code.length > 200000) return;
     if (!/^1\.\d{1,3}\.\d{1,3}$/.test(String(d.version))) return;
