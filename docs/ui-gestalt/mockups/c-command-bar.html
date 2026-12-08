@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C안 한 줄 명령 바</title>
+<style>
+:root { --bg:#ffffff; --panel:#fff; --ink:#1d2433; --muted:#5f6b7e; --line:#e3e6ec; --accent:#0a62c9; --accent-bg:#eef4fd; --abap:#0b7a75; --abap-bg:#e9f6f4; --mono: Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #c9ced6; font: 15px/1.6 "Segoe UI", "Malgun Gothic", sans-serif; color: var(--ink); padding: 24px; }
+.screen { width: 1280px; background: var(--bg); margin: 0 auto 32px; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+.screen.abap { --accent: var(--abap); --accent-bg: var(--abap-bg); }
+.cap { width: 1280px; margin: 0 auto 8px; font-weight: 700; }
+a { color: var(--accent); }
+/* 머리 한 줄: 위치(제품›찾는 방법)·버전·검색·공식 사이트를 같은 줄에 */
+.bar { display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+.logo { font-weight: 800; font-size: 1.1rem; margin-right: 8px; }
+.dd { border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-size: .9rem; background: #fff; white-space: nowrap; }
+.dd b { color: var(--accent); }
+.sep { color: var(--muted); }
+.bar input { flex: 1; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #f6f7f9; }
+.menu { color: var(--muted); font-size: .88rem; white-space: nowrap; }
+.theme { color: var(--muted); font-size: .88rem; }
+/* 펼친 메뉴(목업 설명용) */
+.pop { position: absolute; margin-top: 6px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.12); padding: 6px; font-size: .9rem; width: 260px; z-index: 3; }
+.pop div { padding: 6px 10px; border-radius: 6px; } .pop div.on { background: var(--accent-bg); font-weight: 700; }
+.pop small { color: var(--muted); display: block; font-size: .76rem; }
+.wrap { position: relative; }
+.panes { display: grid; grid-template-columns: 360px 1fr; min-height: 560px; }
+.list { padding: 14px 18px; border-right: 1px solid var(--line); background: #fafbfc; }
+.detail { padding: 22px 36px; max-width: 860px; }
+.meta { font-size: .8rem; color: var(--muted); margin-bottom: 8px; }
+.filt { font-size: .86rem; color: var(--muted); margin-bottom: 12px; }
+.filt b { color: var(--ink); }
+.row { padding: 7px 10px; border-radius: 8px; }
+.row.sel { background: var(--accent-bg); }
+.row .n { font-family: var(--mono); font-weight: 700; } .row p { margin: 1px 0 0; font-size: .85rem; color: var(--muted); }
+.sec-h { font-size: .78rem; color: var(--muted); margin: 12px 0 4px; }
+h1 { font-family: var(--mono); font-size: 1.7rem; margin: 0; }
+.status { font-size: .84rem; color: var(--muted); }
+/* 상세 탭 대신 섹션 목차(글자만, 막대 없음) */
+.toc { display: flex; gap: 18px; font-size: .88rem; color: var(--muted); margin: 14px 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.toc .on { color: var(--ink); font-weight: 700; }
+h3 { font-size: 1.02rem; margin: 22px 0 4px; }
+.lead { font-size: 1.12rem; }
+.note { color: var(--muted); font-size: .86rem; }
+pre { background: #121722; color: #e8ecf3; border-radius: 10px; padding: 14px; font-size: .85rem; }
+.foot { margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .86rem; color: var(--muted); }
+.pin { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #d9480f; color: #fff; font: 700 .72rem sans-serif; margin: 0 2px; vertical-align: middle; }
+.legend { padding: 10px 18px 14px; background: #fff7e6; border-top: 2px dashed #d9480f; font-size: .85rem; margin: 0; }
+.legend { list-style: none; } .legend li { margin: 2px 0; }
+</style>
+</head>
+<body>
+
+<div class="cap">C안 한 줄 명령 바 · 화면 1: UI5 이름으로 찾기 → sap.m.Table 상세 (찾는 방법 메뉴를 펼친 상태)</div>
+<section class="screen" id="s1">
+  <header class="bar">
+    <span class="logo">ERP Lens</span>
+    <span class="dd"><b>UI5</b> ▾</span><span class="sep">›</span>
+    <span class="wrap"><span class="dd">이름으로 찾기 ▾</span>
+      <div class="pop"><div class="on">이름으로 찾기<small>클래스·메서드 이름을 알 때</small></div><div>하고 싶은 일로 찾기<small>이름을 모를 때</small></div><div>라이브러리별 보기<small>목록을 훑어볼 때</small></div><div>공식 문서 목차<small>본문은 공식 사이트(영어)</small></div><div>개념 익히기<small>연결해서 읽기</small></div></div>
+    </span>
+    <span class="dd">1.154 ▾</span><span class="pin">1</span>
+    <input value="Table">
+    <span class="menu">공식 사이트 ↗ ▾</span><span class="pin">2</span>
+    <span class="theme">☀ ☾</span>
+  </header>
+  <div class="panes">
+    <div class="list">
+      <div class="meta">클래스 153개 · 메서드·속성·이벤트 74개</div>
+      <div class="filt"><b>전체 227</b> · 클래스 153 · 메서드 31 · 속성 31 · 이벤트 5 · 구성 요소·연결 7</div>
+      <div class="sec-h">클래스·네임스페이스</div>
+      <div class="row sel"><div class="n">sap.m.Table</div><p>화면 폭에 맞춰 열을 접어 보여 주는 반응형 테이블 컨트롤.</p></div>
+      <div class="row"><div class="n">sap.ui.table.Table</div><p>많은 양의 데이터를 다루는 그리드형 테이블.</p></div>
+      <div class="row"><div class="n">sap.ui.mdc.Table</div></div>
+      <div class="row"><div class="n">sap.fe.macros.Table</div></div>
+    </div>
+    <div class="detail">
+      <div class="status">sap.m · class</div>
+      <h1>sap.m.Table</h1>
+      <div class="status">AI 초안 · 사람이 검토하지 않음 · 1.154에서 사용 가능 (도입 ≤ 1.38)</div>
+      <div class="toc"><span class="on">개요</span><span>생성자</span><span>속성 8+31</span><span>구성 요소 1+11</span><span>연결 0+2</span><span>이벤트</span><span class="pin">3</span></div>
+      <h3>한 줄 설명</h3>
+      <div class="lead">모바일·태블릿·데스크톱 화면 폭에 맞춰 열을 접어 보여 주는 반응형 테이블 컨트롤.</div>
+      <div class="note">근거: 공식 클래스 설명 "set of sophisticated and easy-to-use functions for responsive table design"</div>
+      <h3>언제 쓰나요</h3>
+      <div>화면 폭이 달라지는 환경(모바일 포함)에서 목록형 데이터를 표로 보여 줄 때.</div>
+      <div class="foot">공식 ↗ <a href="#">문서(영어)</a> · <a href="#">예제</a> &nbsp;·&nbsp; 다른 검색 결과 <a href="#">sap.ui.table.Table</a> · <a href="#">sap.ui.mdc.Table</a><span class="pin">4</span></div>
+    </div>
+  </div>
+  <ol class="legend">
+    <li><b>1 근접성</b>: 위치(UI5 › 이름으로 찾기)와 버전, 검색이 한 줄. 탭 줄 3단이 0단이 된다.</li>
+    <li><b>2 유사성 줄이기</b>: 공식 사이트 3개는 메뉴 하나(↗ 한 번).</li>
+    <li><b>3 전경-배경</b>: 상세 탭도 막대 없는 글자 목차. 화면에서 색 막대 0개, 본문이 전경.</li>
+    <li><b>4 폐쇄성·단순성</b>: 외부 링크·다른 결과는 본문 끝 한 줄로 모음.</li>
+  </ol>
+</section>
+
+<div class="cap">C안 한 줄 명령 바 · 화면 2: ABAP 문법 사전 → DATA</div>
+<section class="screen abap" id="s2">
+  <header class="bar">
+    <span class="logo">ERP Lens</span>
+    <span class="dd"><b>ABAP</b> ▾</span><span class="sep">›</span><span class="dd">문법 사전 100 ▾</span><span class="sep">›</span><span class="dd">전체 그룹 ▾</span><span class="pin">1</span>
+    <input placeholder="키워드 검색 (예: SELECT, 반복, 내부 테이블)">
+    <span class="menu">공식 사이트 ↗ ▾</span>
+    <span class="theme">☀ ☾</span>
+  </header>
+  <div class="panes">
+    <div class="list">
+      <div class="meta">AI 초안 · 사람이 검토하지 않음 · 실행해 보지 않음 · 100 / 100개</div>
+      <div class="sec-h">선언·데이터</div>
+      <div class="row sel"><div class="n">DATA</div><p>프로그램에서 쓸 변수(데이터 객체)를 선언합니다.</p></div>
+      <div class="row"><div class="n">DATA( ) 인라인 선언</div><p>값을 처음 넣는 자리에서 변수를 동시에 선언합니다.</p></div>
+      <div class="row"><div class="n">TYPES</div><p>변수를 만들기 전에 '자료형' 자체를 이름 붙여 정의합니다.</p></div>
+    </div>
+    <div class="detail">
+      <div class="status">ABAP · 선언·데이터</div>
+      <h1>DATA</h1>
+      <div class="status">AI 초안 · 사람 검토 안 함 · 실행 안 해 봄</div>
+      <h3>한 줄 설명</h3><div class="lead">프로그램에서 쓸 변수(데이터 객체)를 선언합니다.</div>
+      <h3>언제 쓰나요</h3><div>값을 담아 둘 변수, 구조, 내부 테이블이 필요할 때 가장 먼저 씁니다.</div>
+      <h3>예제 <small class="note">(설명용 · 실행해 확인하지 않음)</small></h3>
+<pre>DATA lv_count TYPE i.
+DATA lv_name  TYPE string VALUE 'Kim'.
+DATA lt_flights TYPE STANDARD TABLE OF sflight WITH EMPTY KEY.</pre>
+      <div class="foot">공식 ↗ <a href="#">DATA</a> (ABAP Keyword Documentation, ABAP Cloud)</div>
+    </div>
+  </div>
+  <ol class="legend">
+    <li><b>1 연속성</b>: ABAP 은 같은 줄에서 "구역 › 그룹"까지 이어 고름. 그룹 칩 11개가 메뉴 하나로.</li>
+    <li><b>주의</b>: 찾는 방법·그룹이 메뉴 안에 숨어 한눈에 안 보인다(처음 쓰는 사람이 기능을 못 찾을 수 있음). 탐색 구조 변경이 가장 크다.</li>
+  </ol>
+</section>
+</body>
+</html>

@@ -1,0 +1,281 @@
+{
+ "01-ui5-name-empty": {
+  "url": "http://localhost:5173/",
+  "accentBars": 2,
+  "accentBarEls": [
+   "button.ptab.on",
+   "button.mode-tab.on"
+  ],
+  "externalArrow": 3,
+  "externalArrowTexts": [
+   "API Reference ↗",
+   "Samples ↗",
+   "Documentation ↗"
+  ],
+  "selects": 1,
+  "comboboxRole": 1,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법"
+  ],
+  "badges": 1,
+  "chips": 77,
+  "hints": 73,
+  "btns": 0,
+  "boxedPanels": 4
+ },
+ "02-ui5-name-results": {
+  "url": "http://localhost:5173/#?q=Table",
+  "accentBars": 2,
+  "accentBarEls": [
+   "button.ptab.on",
+   "button.mode-tab.on"
+  ],
+  "externalArrow": 3,
+  "externalArrowTexts": [
+   "API Reference ↗",
+   "Samples ↗",
+   "Documentation ↗"
+  ],
+  "selects": 1,
+  "comboboxRole": 1,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법"
+  ],
+  "badges": 123,
+  "chips": 129,
+  "hints": 74,
+  "btns": 2,
+  "boxedPanels": 53
+ },
+ "03-ui5-detail-overview": {
+  "url": "http://localhost:5173/#?q=Table&api=sap.m.Table",
+  "accentBars": 3,
+  "accentBarEls": [
+   "button.ptab.on",
+   "button.mode-tab.on",
+   "button.tab.on"
+  ],
+  "externalArrow": 6,
+  "externalArrowTexts": [
+   "API Reference ↗",
+   "Samples ↗",
+   "Documentation ↗",
+   "공식 문서(영어) ↗",
+   "공식 예제 ↗",
+   "https://ui5.sap.com/1.154.0/#/api/sap.m."
+  ],
+  "selects": 1,
+  "comboboxRole": 1,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법",
+   "API 정보 종류"
+  ],
+  "badges": 130,
+  "chips": 58,
+  "hints": 15,
+  "btns": 7,
+  "boxedPanels": 62
+ },
+ "04-ui5-detail-member": {
+  "url": "http://localhost:5173/#?q=Table&api=sap.m.Table&tab=method",
+  "accentBars": 3,
+  "accentBarEls": [
+   "button.ptab.on",
+   "button.mode-tab.on",
+   "button.tab.on"
+  ],
+  "externalArrow": 6,
+  "externalArrowTexts": [
+   "API Reference ↗",
+   "Samples ↗",
+   "Documentation ↗",
+   "공식 문서(영어) ↗",
+   "공식 예제 ↗",
+   "공식 설명 전체 ↗"
+  ],
+  "selects": 1,
+  "comboboxRole": 1,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법",
+   "API 정보 종류"
+  ],
+  "badges": 132,
+  "chips": 58,
+  "hints": 20,
+  "btns": 9,
+  "boxedPanels": 88
+ },
+ "05-ui5-feature": {
+  "url": "http://localhost:5173/#m=feature&q=%ED%91%9C%EC%97%90%20%ED%96%89%20%EC%B6%94%EA%B0%80",
+  "accentBars": 2,
+  "accentBarEls": [
+   "button.ptab.on",
+   "button.mode-tab.on"
+  ],
+  "externalArrow": 3,
+  "externalArrowTexts": [
+   "API Reference ↗",
+   "Samples ↗",
+   "Documentation ↗"
+  ],
+  "selects": 1,
+  "comboboxRole": 1,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법"
+  ],
+  "badges": 29,
+  "chips": 71,
+  "hints": 72,
+  "btns": 2,
+  "boxedPanels": 14
+ },
+ "06-ui5-browse": {
+  "url": "http://localhost:5173/#m=browse&lib=sap.m",
+  "accentBars": 2,
+  "accentBarEls": [
+   "button.ptab.on",
+   "button.mode-tab.on"
+  ],
+  "externalArrow": 3,
+  "externalArrowTexts": [
+   "API Reference ↗",
+   "Samples ↗",
+   "Documentation ↗"
+  ],
+  "selects": 1,
+  "comboboxRole": 0,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법"
+  ],
+  "badges": 204,
+  "chips": 79,
+  "hints": 80,
+  "btns": 2,
+  "boxedPanels": 154
+ },
+ "07-ui5-guide": {
+  "url": "http://localhost:5173/#m=guide",
+  "accentBars": 2,
+  "accentBarEls": [
+   "button.ptab.on",
+   "button.mode-tab.on"
+  ],
+  "externalArrow": 3,
+  "externalArrowTexts": [
+   "API Reference ↗",
+   "Samples ↗",
+   "Documentation ↗"
+  ],
+  "selects": 1,
+  "comboboxRole": 0,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법"
+  ],
+  "badges": 1,
+  "chips": 1,
+  "hints": 7,
+  "btns": 0,
+  "boxedPanels": 4
+ },
+ "08-ui5-concept": {
+  "url": "http://localhost:5173/#?m=concept&cp=mvc",
+  "accentBars": 2,
+  "accentBarEls": [
+   "button.ptab.on",
+   "button.mode-tab.on"
+  ],
+  "externalArrow": 5,
+  "externalArrowTexts": [
+   "API Reference ↗",
+   "Samples ↗",
+   "Documentation ↗",
+   "MVC 개념 활용 (공식 권장 사항) ↗",
+   "View ↗"
+  ],
+  "selects": 1,
+  "comboboxRole": 0,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "찾는 방법"
+  ],
+  "badges": 3,
+  "chips": 6,
+  "hints": 27,
+  "btns": 2,
+  "boxedPanels": 26
+ },
+ "09-abap-syntax": {
+  "url": "http://localhost:5173/#?m=abap&ab=data",
+  "accentBars": 2,
+  "accentBarEls": [
+   "button.ptab.on",
+   "button.azone"
+  ],
+  "externalArrow": 1,
+  "externalArrowTexts": [
+   "DATA ↗"
+  ],
+  "selects": 0,
+  "comboboxRole": 0,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "ABAP 구역"
+  ],
+  "badges": 1,
+  "chips": 11,
+  "hints": 7,
+  "btns": 1,
+  "boxedPanels": 103
+ },
+ "10-abap-tcode": {
+  "url": "http://localhost:5173/#?m=abap&az=tcode&ab=se80",
+  "accentBars": 2,
+  "accentBarEls": [
+   "button.ptab.on",
+   "button.azone"
+  ],
+  "externalArrow": 1,
+  "externalArrowTexts": [
+   "Transaction Codes (일반 설명) ↗"
+  ],
+  "selects": 0,
+  "comboboxRole": 0,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "ABAP 구역"
+  ],
+  "badges": 1,
+  "chips": 4,
+  "hints": 11,
+  "btns": 0,
+  "boxedPanels": 26
+ },
+ "11-abap-compare": {
+  "url": "http://localhost:5173/#?m=abap&az=compare&ab=into-vs-appending",
+  "accentBars": 2,
+  "accentBarEls": [
+   "button.ptab.on",
+   "button.azone"
+  ],
+  "externalArrow": 0,
+  "externalArrowTexts": [],
+  "selects": 0,
+  "comboboxRole": 0,
+  "tablists": [
+   "UI5와 ABAP 선택",
+   "ABAP 구역"
+  ],
+  "badges": 1,
+  "chips": 0,
+  "hints": 6,
+  "btns": 0,
+  "boxedPanels": 18
+ }
+}
