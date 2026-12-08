@@ -1,5 +1,6 @@
 // HTML 정화기(src/security/sanitize.ts) 공격 페이로드 시험. dev 서버(npm run dev 또는 vite)가 떠 있어야 한다.
 //   node scripts/test-sanitize.mjs [http://localhost:5173/]
+//   브라우저는 기본 Edge. CI(리눅스)처럼 Edge 가 없으면 BROWSER_CHANNEL=chrome 으로 바꾼다.
 // 방식: 정화 결과를 "실제 DOM 에 넣어" 스크립트가 실행되는지(window.__xss)까지 확인한다.
 import { chromium } from 'playwright-core';
 
@@ -45,7 +46,7 @@ const KEEP = [
   ['<pre>var a = 1 &lt; 2;</pre>', '<pre>var a = 1 &lt; 2;</pre>'],
 ];
 
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'msedge', headless: true });
 const page = await browser.newPage();
 await page.goto(URL_);
 let failed = 0;

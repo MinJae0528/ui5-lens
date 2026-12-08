@@ -70,7 +70,7 @@ node scripts/eval-model.mjs            # 분류기 + 이름 앵커 평가(dev �
 npm run typecheck           # 앱 + 테스트 타입 검사
 npm test                    # 도메인 단위 테스트(브라우저 불필요, 1초 이내)
 npm run test:e2e            # (Edge + 서버 필요) 사용자 흐름 시험. 개발 서버 또는 vite preview 주소를 인자로
-node scripts/test-sanitize.mjs   # (개발 서버 필요) HTML 정화기 공격 페이로드 30종
+node scripts/test-sanitize.mjs   # (개발 서버 필요) HTML 정화기 공격 페이로드 30종. CI 에서도 자동 실행
 npm run verify:examples     # 예제를 실제 UI5 1.154.0 에서 실행(인터넷 필요) → data/verification.json
 npm run docs:mockups        # docs/mockups/screens.html → docs/assets/mockups/*.png (서버 불필요)
 npm run docs:screens        # (개발 서버 필요) 실제 화면을 docs/assets/screens/ 에 캡처

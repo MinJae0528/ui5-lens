@@ -10,7 +10,8 @@ ERP Lens 는 서버·로그인·사용자 데이터 저장이 없는 정적 웹�
 - 공식 자료의 HTML 은 빌드 때 한 번, 브라우저에서 허용 목록으로 한 번 더 정화합니다(`src/security/sanitize.ts`, 공격 페이로드 30종 시험).
 - 앱 본체는 Content-Security-Policy(인라인 스크립트·eval·외부 출처 없음)로 보호합니다(`src/security/csp.ts`).
 - 예제 실행은 `sandbox="allow-scripts"` iframe 안의 전용 문서에서만 일어나며, 그 문서만 UI5 CDN 과 eval 을 허용합니다.
-- 의존성은 Dependabot 이 점검하고, CI 가 `npm audit` 을 실행합니다.
+- 예제 실행 문서는 앱과 같은 출처에서 보낸 메시지만 실행합니다.
+- 의존성은 Dependabot 이 점검하고, CI 가 `npm audit` 과 정화기 공격 시험을 실행합니다.
 
 ## 알려진 한계
 - 예제는 UI5 CDN(ui5.sap.com)의 스크립트를 무결성 검증(SRI) 없이 불러옵니다(UI5 는 수백 개 모듈을 동적으로 불러와 SRI 적용이 어렵습니다). 격리된 iframe 안에서만 실행됩니다.
