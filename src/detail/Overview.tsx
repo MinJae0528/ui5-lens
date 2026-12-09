@@ -3,6 +3,7 @@ import { defineSnippet, newSnippet, xmlSnippet } from '../domain/snippets';
 import { plain } from '../domain/text';
 import type { ApiDoc, KoDoc, KoStatus } from '../types';
 import { Code, Html, Origin } from '../ui';
+import { Sentence } from './Check';
 import { OfficialExamples, RefList } from './Refs';
 import type { DetailProps } from './props';
 
@@ -16,7 +17,7 @@ export function Overview({ chain, ko, koStatus, p, goTab }: { chain: ApiDoc[]; k
         <h3>한 줄 설명</h3>
         {ko ? (
           <>
-            <p className="lead">{ko.overview.summary}</p>
+            <Sentence ko={ko} id="overview.summary" text={ko.overview.summary} as="p" className="lead" />
             <p className="muted small">근거: {ko.overview.summaryBasis ?? '공식 설명'}</p>
             <ProvenanceNote ko={ko} status={koStatus} minor={p.vd.meta.minor} version={p.vd.meta.version} />
           </>
@@ -31,16 +32,16 @@ export function Overview({ chain, ko, koStatus, p, goTab }: { chain: ApiDoc[]; k
 
       {ko && ko.overview.whenToUse.length > 0 && (
         <section><h3>언제 쓰나요</h3>
-          <ul className="tagged">{ko.overview.whenToUse.map((w, i) => <li key={i}><Origin kind={w.kind} /> {w.text}{w.basis && <div className="muted small">근거: {w.basis}</div>}</li>)}</ul>
+          <ul className="tagged">{ko.overview.whenToUse.map((w, i) => <li key={i}><Origin kind={w.kind} /> <Sentence ko={ko} id={`overview.whenToUse[${i}].text`} text={w.text} />{w.basis && <div className="muted small">근거: {w.basis}</div>}</li>)}</ul>
         </section>
       )}
 
       {ko && ko.overview.compare.length > 0 && (
         <section><h3>비슷한 컴포넌트와 선택 기준</h3>
-          {ko.overview.compare.map((c) => (
+          {ko.overview.compare.map((c, i) => (
             <div key={c.api} className="compare">
               <div className="compare-head"><Origin kind={c.kind} /> <button className="link mono" onClick={() => onApi(c.api)}>{c.api}</button> 와 비교</div>
-              <p>{c.text}</p><p className="muted small">근거: {c.basis}</p>
+              <Sentence ko={ko} id={`overview.compare[${i}].text`} text={c.text} as="p" /><p className="muted small">근거: {c.basis}</p>
             </div>
           ))}
         </section>

@@ -93,7 +93,7 @@ export function MemberPage({ p, chain, ko, kind, name, back }: { p: DetailProps;
       <div className="tab-body" role="tabpanel">
         {tab === 'mdesc' && (
           <div className="stack">
-            <MemberDescription kind={kind} it={it} koText={koText} {...sh} />
+            <MemberDescription kind={kind} it={it} koText={koText} ko={ko} {...sh} />
             {related.length > 0 && (
               <section><h3>관련 항목</h3>
                 <ul className="plain">{related.map((r) => <li key={r.kind + r.name}><span className="badge">{r.note}</span> <button className="link mono" onClick={() => openMem(r.kind, r.name)}>{r.name}</button></li>)}</ul></section>

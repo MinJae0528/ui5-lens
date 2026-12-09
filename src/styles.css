@@ -3,17 +3,18 @@
   --ok: #17703a; --ok-bg: #e4f5ea; --warn: #8a4b00; --warn-bg: #fff1dc; --dep: #a1262f; --dep-bg: #fde8ea; --code-bg: #0f1722; --code-ink: #e6edf7;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ui5: #0a62c9; --abap: #0b7a75; --abap-bg: #e1f4f2; --chrome: #e4e8ee; --on-accent: #fff;
+  --tr: #5b3fb5; --tr-bg: #efeafd; --none: #5f6b7e; --none-bg: #eceff3;
 }
 /* 다크 색. 아래 두 규칙은 같은 값이다: 스크립트가 data-theme 을 달기 전(첫 로딩)에는 시스템 설정을, 달린 뒤에는 data-theme 을 따른다. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) { color-scheme: dark; --bg: #11151c; --panel: #1a202b; --ink: #e8ecf3; --muted: #9aa6ba; --line: #2c3544; --accent: #6fb0ff; --accent-bg: #172a45;
     --ok: #6fd392; --ok-bg: #12301f; --warn: #ffbf70; --warn-bg: #3a2a10; --dep: #ff9aa2; --dep-bg: #3b1a1e; --code-bg: #0a0e14;
-    --ui5: #6fb0ff; --abap: #5fd1c8; --abap-bg: #123430; --chrome: #0e1218; --on-accent: #0a1220; }
+    --ui5: #6fb0ff; --abap: #5fd1c8; --abap-bg: #123430; --chrome: #0e1218; --on-accent: #0a1220; --tr: #c3b2ff; --tr-bg: #2a2145; --none: #9aa6ba; --none-bg: #232b38; }
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; --bg: #11151c; --panel: #1a202b; --ink: #e8ecf3; --muted: #9aa6ba; --line: #2c3544; --accent: #6fb0ff; --accent-bg: #172a45;
   --ok: #6fd392; --ok-bg: #12301f; --warn: #ffbf70; --warn-bg: #3a2a10; --dep: #ff9aa2; --dep-bg: #3b1a1e; --code-bg: #0a0e14;
-  --ui5: #6fb0ff; --abap: #5fd1c8; --abap-bg: #123430; --chrome: #0e1218; --on-accent: #0a1220; }
+  --ui5: #6fb0ff; --abap: #5fd1c8; --abap-bg: #123430; --chrome: #0e1218; --on-accent: #0a1220; --tr: #c3b2ff; --tr-bg: #2a2145; --none: #9aa6ba; --none-bg: #232b38; }
 .theme-toggle { margin-left: auto; display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
 .tt-btn { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .tt-btn:hover { color: var(--ink); }
@@ -373,3 +374,27 @@ button.cp-node { cursor: pointer; }
 .cp-apis { display: flex; flex-wrap: wrap; gap: 8px; }
 .cp-api { max-width: 100%; text-align: left; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent-bg); color: var(--ink); font: inherit; padding: 6px 10px; cursor: pointer; }
 .cp-api b { display: block; font-family: var(--mono); font-size: .86rem; word-break: break-all; } .cp-api small { color: var(--muted); }
+
+/* 교차 검증: 문장 상태 배지 4종(누르면 근거 펼침)과 머리 요약. AI 번역(보라)은 이번에 새로 들인 색 */
+.s-ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; } .s-warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+.s-tr { background: var(--tr-bg); color: var(--tr); border-color: transparent; } .s-draft { background: var(--none-bg); color: var(--none); border-color: transparent; }
+.chk-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 10px 0 2px; padding: 8px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; font-size: .84rem; }
+.chk-sum .n { font-weight: 700; margin-left: 4px; }
+.chk-sum .who { flex-basis: 100%; color: var(--muted); font-size: .78rem; }
+.cb { font: inherit; font-size: .72rem; line-height: 1.5; padding: 1px 7px; border-radius: 4px; border: 1px solid transparent; cursor: pointer; white-space: nowrap; vertical-align: 1px; margin-left: 6px; }
+.cb .car { display: inline-block; font-size: .62rem; margin-left: 4px; transition: transform .15s; }
+.cb[aria-expanded="true"] .car { transform: rotate(180deg); }
+.cb:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cb.s-ok[aria-expanded="true"] { border-color: var(--ok); } .cb.s-warn[aria-expanded="true"] { border-color: var(--warn); }
+.cb.s-tr[aria-expanded="true"] { border-color: var(--tr); } .cb.s-draft[aria-expanded="true"] { border-color: var(--none); }
+.ev { margin: 8px 0 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: .82rem; display: grid; gap: 7px; }
+.ev[hidden] { display: none; }
+.ev-row { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 2px 10px; }
+.ev-k { color: var(--muted); font-weight: 600; }
+.ev-v { min-width: 0; overflow-wrap: anywhere; }
+.ev blockquote { margin: 0 0 4px; padding: 0 0 0 9px; border-left: 2px solid var(--line); font-family: var(--mono); font-size: .78rem; color: var(--ink); }
+.ev-note { color: var(--muted); font-size: .76rem; }
+.mv { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.mv b { display: inline-block; min-width: 4.2em; }
+.v-correct { color: var(--ok); } .v-wrong { color: var(--warn); font-weight: 600; } .v-none, .v-wait { color: var(--muted); }
+@media (max-width: 600px) { .ev-row { grid-template-columns: minmax(0, 1fr); } }

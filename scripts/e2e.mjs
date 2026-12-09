@@ -1028,6 +1028,71 @@ await page.context().close();
   await p.context().close();
 }
 
+// ---- 19b. 교차 검증 배지: 문장별 4종 배지(누르면 근거) + 머리 요약
+{
+  const CTRL = URL_ + '#?api=sap.ui.core.mvc.Controller';
+  const contrast = () => {
+    const rgb = (s) => s.match(/[\d.]+/g).slice(0, 3).map(Number).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    const lum = (s) => { const [r, g, b] = rgb(s); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    return [...document.querySelectorAll('.chk-sum .badge, .cb')].map((e) => {
+      const st = getComputedStyle(e); const a = lum(st.color), b = lum(st.backgroundColor);
+      return { c: e.className, r: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
+    });
+  };
+  const p = await fresh();
+  await p.goto(CTRL);
+  await p.waitForSelector('.detail-head .chk-sum');
+  const sum = await p.$$eval('.chk-sum .badge', (e) => e.map((x) => x.textContent));
+  check('교차 검증 머리 요약: 교차 검증됨 4 · 확인 필요 3 · AI 번역 2 (0개인 AI 초안은 생략)', sum.join('|') === '✓ 교차 검증됨4|! 확인 필요3|AI 번역(공식 원문)2', sum.join('|'));
+  const head = await p.textContent('.detail-head');
+  check('머리: “AI 초안 · 사람이 검토하지 않음” 배지 대신 요약, 판정 모델은 실제 2개·Gemini 대기', !head.includes('사람이 검토하지 않음') && /판정 모델 Claude·Codex 2개 · Gemini 대기/.test(head) && head.includes('한국어 문장 9개'), head.slice(0, 200));
+  check('한 줄 설명 문장 배지: 확인 필요, 닫혀 있음', (await p.textContent('.lead .cb')) === '! 확인 필요▾' && (await p.getAttribute('.lead .cb', 'aria-expanded')) === 'false' && !(await p.isVisible('.lead + .ev')));
+  await shot(p, '19b-check-closed');
+  await p.click('.lead .cb');
+  const ev = await p.textContent('.lead + .ev');
+  check('배지 누름 → 근거: 판정 모델 수·판정·공식 원문 인용·대기 모델·이유', (await p.getAttribute('.lead .cb', 'aria-expanded')) === 'true' && ev.includes('Claude·Codex 2개 중 1개 맞음 · 1개 공식 근거 없음') && ev.includes('A generic controller implementation') && /Gemini\s*대기/.test(ev) && ev.includes('판정이 엇갈림'), ev.slice(0, 200));
+  const links = await p.$$eval('.ev a', (a) => a.map((x) => ({ h: x.href, t: x.textContent, tg: x.target, rel: x.rel })));
+  check('근거 링크: 공식 URL 하나뿐(글자 링크, 새 탭·noopener, ↗ 없음)', links.length === 1 && /^https:\/\/ui5\.sap\.com\/1\.154\.0\/#\/api\/sap\.ui\.core\.mvc\.Controller$/.test(links[0].h) && links[0].t.startsWith('ui5.sap.com API 참조') && !links[0].t.includes('↗') && links[0].tg === '_blank' && /noopener/.test(links[0].rel), JSON.stringify(links));
+  await shot(p, '19b-check-open-light');
+  await p.click('.detail .tabs [role=tab]:has-text("메서드")');
+  await p.waitForSelector('.member-head');
+  const tags = await p.$$eval('.member-head', (e) => e.map((x) => `${x.querySelector('.m-name')?.textContent}:${x.querySelector('.m-sum [class*="s-"]')?.textContent ?? '-'}`));
+  check('메서드 목록: 한국어 문장마다 상태 표시(누를 수 없는 표, 줄 버튼 안에 버튼 없음)', tags.includes('onInit:AI 번역(공식 원문)') && tags.includes('byId:✓ 교차 검증됨') && tags.includes('onAfterRendering:! 확인 필요') && (await p.$$('.member-head button')).length === 0, tags.join(' '));
+  await p.click('.member-head:has(.m-name:text-is("onInit"))');
+  await p.click('.member-body .cb.s-tr');
+  const tr = await p.textContent('.member-body .ev');
+  check('AI 번역 배지 근거: 공식 영어 원문·뜻 대조(Codex 같음)·Gemini 대기·교체 전 문장', tr.includes('This method is called upon initialization of the View') && /Codex\s*원문과 뜻이 같음/.test(tr) && /Gemini\s*대기/.test(tr) && tr.includes('아직 교차 검증 전') && tr.includes('컨트롤러가 만들어질 때'), tr.slice(0, 200));
+  const all = await p.textContent('body');
+  check('화면 문구: “3모델”·“사람이 검토함” 없음', !/3\s*모델|3개 모델|사람이 검토함/.test(all));
+  const lc = await p.evaluate(contrast);
+  check('라이트: 배지 글자 대비 4.5:1 이상', lc.length > 0 && lc.every((x) => x.r >= 4.5), lc.map((x) => `${x.c.split(' ').pop()}=${x.r.toFixed(2)}`).join(' '));
+  await p.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+  const dc = await p.evaluate(contrast);
+  check('다크: 배지 글자 대비 4.5:1 이상', dc.length > 0 && dc.every((x) => x.r >= 4.5), dc.map((x) => `${x.c.split(' ').pop()}=${x.r.toFixed(2)}`).join(' '));
+  await shot(p, '19b-check-tr-dark');
+  await p.goto(URL_ + '#?api=sap.ui.core.mvc.Controller&mem=method:onExit&tab=mdesc');
+  await p.waitForSelector('.member-page .cb');
+  check('멤버 상세 페이지: 한국어 문장에 AI 번역 배지, 옛 “AI 초안 · 사람이 검토하지 않음” 문구 없음', (await p.textContent('.member-page .cb')).startsWith('AI 번역(공식 원문)') && !(await p.textContent('.member-page')).includes('사람이 검토하지 않음'));
+  await p.goto(URL_ + '#?api=sap.m.Table&tab=usage');
+  await p.waitForSelector('.tab-body .cb');
+  check('쓰기 전 확인: 교차 검증 결과가 없는 문장은 AI 초안 배지', (await p.$$eval('.tab-body .cb', (e) => e.every((x) => x.textContent.startsWith('AI 초안')) && e.length > 0)));
+  for (const t of ['light', 'dark']) {
+    await p.evaluate((x) => { document.documentElement.dataset.theme = x; }, t);
+    const c = (await p.evaluate(contrast)).filter((x) => /s-draft/.test(x.c));
+    check(`AI 초안 배지 대비(${t}) 4.5:1 이상`, c.length > 0 && c.every((x) => x.r >= 4.5), c.length ? c[0].r.toFixed(2) : '없음');
+  }
+  await p.context().close();
+
+  const m = await fresh({ width: 390, height: 844 });
+  await m.goto(CTRL);
+  await m.waitForSelector('.chk-sum');
+  await m.click('.lead .cb');
+  const wide = await m.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  check('390px: 요약·근거 펼침에서 가로 넘침 없음', !wide);
+  await shot(m, '19b-check-390');
+  await m.context().close();
+}
+
 // ---- 20. 보안: CSP 가 적용된 빌드(preview)에서 위반이 없어야 한다
 {
   const p = await fresh();

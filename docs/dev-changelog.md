@@ -1,5 +1,15 @@
 # 개발 변경 기록
 
+## 2026-12-09 · 교차 검증 배지 A안: 문장별 4단 배지와 헤더 요약
+
+- 무엇을: 빌드(`scripts/build-data.mjs`)가 `docs/cross-check/results/ko/<api>.review.json` 을 새 `scripts/cross-check-merge.mjs` 로 줄여 `public/data/ko/<api>.json` 의 `check` 필드(문장 경로 → 상태·판정·인용·공식 URL·번역 정보)로 붙인다. 화면은 새 `src/detail/Check.tsx`(배지 버튼+근거 패널, 목록용 표, 머리 요약)와 `src/domain/check.ts`(상태·문구 계산, URL 정화)를 쓴다. 붙인 곳: 개요의 한 줄 설명·언제 쓰나요·비교, 멤버 목록(누를 수 없는 표)·멤버 펼침·멤버 상세 페이지(누르는 배지), 쓰기 전 확인. 상세 머리의 "한국어 · AI 초안 · 사람이 검토하지 않음" 배지는 상태가 AI 초안일 때 문장 배지 요약으로 바꿨다(기준 버전과 원문이 달라진 stale, 번역만 있는 API 는 기존 배지 그대로). 멤버 설명 아래 "AI 초안 · 사람이 검토하지 않음" 줄은 배지로 대체.
+- 왜: 사용자 승인(2026-12-09) 배지 A안 목업(`badge-a-impl-7c3d.html`).
+- 안전 규칙: 공식 원문 해시(officialHash)가 다르면 결과 전체를 버림, 문장 해시(textHash, sha1 앞 12자)가 다르면 그 문장은 AI 초안("판정한 뒤 문장이 바뀜"). "교차 검증됨"은 결과 파일 status 만 믿지 않고 다시 확인(맞음+인용 확인 2개 이상, Claude 가 아닌 모델의 맞음, 틀림 없음; 어긋나면 확인 필요로 강등). 인용은 evidenceFound=true 인 것만. 모델 이름은 claude·codex·gemini 만. 링크는 https 의 ui5.sap.com·sapui5.hana.ondemand.com·help.sap.com 만(빌드와 화면에서 두 번 거름), 근거 패널에 다른 링크는 없다.
+- 결과: 96개 API 729문장 반영, 버림 0(교차 검증됨 620, 확인 필요 104, AI 번역 5). 쓰기 전 확인 문장 22개(Table 2개 API)는 교차 검증 대상이 아니어서 AI 초안.
+- 색: 새 토큰 `--tr`·`--tr-bg`(보라, AI 번역)와 `--none`·`--none-bg`(회색, AI 초안), 다크 값 포함. 대비(E2E 측정) 라이트 5.43/6.11/6.33/4.68, 다크 7.77/8.52/7.94/5.79 (교차 검증됨/확인 필요/AI 번역/AI 초안).
+- 시험: 단위 `test/ko-check.test.ts` 11개(상태 매핑, 해시 불일치, 강등, URL 정화, 실제 결과 729문장 수, 금지 문구). E2E 19b 절(머리 요약, 배지 누름→근거, 링크 1개·새 탭, 멤버 표, AI 번역 근거, 금지 문구, 대비 라이트·다크, 멤버 상세, 쓰기 전 확인 AI 초안, 390px 넘침).
+- 실행한 SQL: 없음.
+
 ## 2026-12-09 · 교차 검증: 틀린 설명 6건을 공식 원문의 AI 번역으로 교체
 
 - 무엇을: 새 스크립트 `scripts/apply-official-fixes.mjs` 가 리뷰 결과(`docs/cross-check/results/**/*.review.json`)에서 조건을 모두 만족하는 문장만 골라, 공식 원문 범위를 AI 가 번역한 문장으로 바꾼다. 이번 교체: UI5 API 설명 5건(`sap.m.Dialog` beginButton, `sap.m.StepInput` largerStep, `sap.m.Title` titleStyle, `sap.ui.core.mvc.Controller` onInit·onExit), recipes 1건(`date-get` → `DatePicker#getValue`).
