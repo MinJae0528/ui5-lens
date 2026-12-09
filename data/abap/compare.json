@@ -171,8 +171,8 @@
         ],
         [
           "관계",
-          "하나를 여러 Data Element 가 공유 (1)",
-          "Domain 을 딱 하나만 가짐 (N)"
+          "하나의 Domain 을 여러 Data Element 가 쓸 수 있음",
+          "Data Element 는 Domain 을 꼭 쓰지 않아도 됨"
         ],
         [
           "바꾸면",
@@ -182,7 +182,7 @@
         [
           "프로그램에서",
           "TYPE 으로 직접 쓰지 않음",
-          "TYPE 으로 씀 (라벨·길이가 따라옴)"
+          "TYPE 으로 쓰되, 그렇게 선언한 ABAP 데이터 객체는 Data Element 의 의미 속성을 무시함"
         ],
         [
           "활성화 순서",

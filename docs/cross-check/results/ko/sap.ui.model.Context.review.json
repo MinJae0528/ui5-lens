@@ -65,6 +65,18 @@
      "fix": null,
      "ranAt": "2026-12-08T15:04:40.839Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rpage:2467f96405",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/91f05e8b6f4d1014b6dd926db0e91070.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/91f05e8b6f4d1014b6dd926db0e91070.html",
+     "quote": "Context binding (or element binding) allows you to bind elements to a specific object in the model data, which will create a binding\n context and allow relative binding within the control and all of its children. This is especially helpful in list-detail\n scenarios.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T15:31:20.555Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",

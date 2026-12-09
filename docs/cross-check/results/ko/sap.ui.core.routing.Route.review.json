@@ -32,39 +32,18 @@
      "fix": null,
      "ranAt": "2026-12-08T15:04:17.516Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
-  },
-  "overview.whenToUse[0].text": {
-   "text": "상세 화면이 주소의 값(예: 선택한 번호)을 받아 데이터를 연결할 때.",
-   "textHash": "6724999f58b5",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Route"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:34.920Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
     },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rfull:sap.ui.core.routing.Route",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Route",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Route",
+     "quote": "Attaches event handler fnFunction to the matched event of this sap.ui.core.routing.Route .",
+     "evidenceFound": true,
      "fix": null,
-     "ranAt": "2026-12-08T15:04:17.516Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     "ranAt": "2026-12-09T15:30:59.972Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",

@@ -17,13 +17,7 @@
   "overview": {
     "summary": "제목과 보조 글로 객체 하나를 알아보게 하는 표시용 컨트롤.",
     "summaryBasis": "공식 클래스 설명: “a display control that enables the user to easily identify a specific object.”",
-    "whenToUse": [
-      {
-        "text": "표의 첫 열에 이름(제목)과 코드(보조 글)를 함께 보일 때.",
-        "kind": "service",
-        "basis": "공식 설명: 특정 객체를 쉽게 식별하게 하는 표시 컨트롤."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

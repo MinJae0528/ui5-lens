@@ -89,6 +89,18 @@
      "fix": null,
      "ranAt": "2026-12-08T15:03:10.695Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rpage:403479b45a",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/eedfe79e4c19462eafe8780aeab16a3c.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/eedfe79e4c19462eafe8780aeab16a3c.html",
+     "quote": "The List view slides in from the left hand side. The user can choose another list item which will update the detail view",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T10:45:26.605Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",

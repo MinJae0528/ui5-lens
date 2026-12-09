@@ -17,13 +17,7 @@
   "overview": {
     "summary": "라우터의 경로 하나. 그 경로와 주소가 맞을 때의 처리를 연결합니다.",
     "summaryBasis": "공식 메서드 설명: attachPatternMatched 는 이 Route 의 patternMatched 이벤트에 처리 함수를 붙입니다.",
-    "whenToUse": [
-      {
-        "text": "상세 화면이 주소의 값(예: 선택한 번호)을 받아 데이터를 연결할 때.",
-        "kind": "service",
-        "basis": "공식 설명: patternMatched 이벤트에 함수를 붙임."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

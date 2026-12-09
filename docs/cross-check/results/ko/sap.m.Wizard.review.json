@@ -65,6 +65,18 @@
      "fix": null,
      "ranAt": "2026-12-08T15:03:38.431Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rfull:sap.m.Wizard",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "quote": "Enables users to accomplish a single goal which consists of multiple dependable sub-tasks. Overview The sap.m.Wizard helps users complete a complex and unfamiliar task by dividing it into sections and guiding the user through it.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T10:45:38.353Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",

@@ -17,13 +17,7 @@
   "overview": {
     "summary": "Item 에 보조 글(additionalText)과 아이콘을 더한 목록 항목.",
     "summaryBasis": "공식 클래스 설명: “An item that is used in list controls ... usage of additional texts.”",
-    "whenToUse": [
-      {
-        "text": "ComboBox 선택지에 코드와 이름을 두 칸으로 함께 보일 때.",
-        "kind": "service",
-        "basis": "공식 설명: 추가 텍스트를 쓰는 목록용 항목."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

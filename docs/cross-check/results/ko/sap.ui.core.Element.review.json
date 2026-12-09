@@ -37,39 +37,6 @@
    "status": "cross-checked",
    "statusReason": "맞음+인용 확인: claude, codex"
   },
-  "overview.whenToUse[0].text": {
-   "text": "컨트롤에 element binding 을 걸거나 Dialog 를 View 의 dependents 로 붙일 때.",
-   "textHash": "3a51e1862247",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Element"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:26.379Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:01.384Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
-  },
   "members.method:bindElement": {
    "text": "모델의 한 항목을 이 요소의 바인딩 기준으로 연결합니다.",
    "textHash": "cb0605b9d781",

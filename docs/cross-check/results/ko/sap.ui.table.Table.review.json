@@ -821,72 +821,6 @@
    "status": "cross-checked",
    "statusReason": "맞음+인용 확인: claude, codex"
   },
-  "members.event:sort": {
-   "text": "열에 정렬이 적용되기 직전에 발생합니다(sort() 호출 또는 열 머리글 조작). 바인딩에 직접 적용한 Sorter 는 이 이벤트를 발생시키지 않습니다. preventDefault 로 기본 동작을 막을 수 있습니다.",
-   "textHash": "29d0c77d1fb8",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Table"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:52.343Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:05:27.088Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
-  },
-  "members.event:filter": {
-   "text": "열에 필터가 적용되기 직전에 발생합니다(filter() 호출 또는 열 머리글 조작). 바인딩에 직접 적용한 Filter 는 이 이벤트를 발생시키지 않습니다. preventDefault 로 기본 동작을 막을 수 있습니다.",
-   "textHash": "3231b8295a39",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Table"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:52.343Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:05:27.088Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
-  },
   "members.event:rowsUpdated": {
    "text": "렌더링·모델 업데이트·사용자 조작 등으로 행이 갱신된 뒤 발생합니다. 자주 발생하므로 성능이 중요한 작업에 쓰지 마세요.",
    "textHash": "505d9e27d882",
@@ -919,39 +853,6 @@
    },
    "status": "cross-checked",
    "statusReason": "맞음+인용 확인: claude, codex"
-  },
-  "members.event:columnResize": {
-   "text": "열 너비를 바꿀 때 발생합니다. preventDefault 로 기본 동작을 막을 수 있습니다.",
-   "textHash": "48e9de0967aa",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Table"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:52.343Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:05:27.088Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
   }
  }
 }

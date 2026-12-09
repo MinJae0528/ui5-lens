@@ -61,39 +61,6 @@
     }
    }
   },
-  "overview.whenToUse[0].text": {
-   "text": "열 없이 계층 구조(폴더 등)를 접고 펼치며 보여 줄 때.",
-   "textHash": "bbc9eab85b14",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.m.Tree"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:15.686Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:03:38.431Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
-  },
   "members.event:toggleOpenState": {
    "text": "사용자가 항목을 펼치거나 접을 때 발생합니다.",
    "textHash": "7f96ef3c21bb",

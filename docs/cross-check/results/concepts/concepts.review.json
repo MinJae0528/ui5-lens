@@ -2,7 +2,7 @@
  "target": "data/ui5/concepts.json",
  "officialHash": null,
  "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
- "generatedAt": "2026-12-08T15:13:58.476Z",
+ "generatedAt": "2026-12-09T11:31:03.084Z",
  "items": {
   "mvc.summary": {
    "text": "화면(View), 동작(Controller), 데이터(Model)를 파일로 나눠 두는 UI5 앱의 기본 구조.",
@@ -25,10 +25,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:96bc19f2df",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/07afcf400eb344c2916e4eb3a400ff7b.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/07afcf400eb344c2916e4eb3a400ff7b.html",
+     "quote": "The MVC concept is used in SAPUI5 to separate the definition of the user interface (view), the data used by the application (model), and the code for the business logic for processing the data (controller).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "mvc.text": {
    "text": "화면 파일과 동작 파일을 나눈 뒤에는 XML View와 Controller를 서로 이어 줍니다. Controller 파일의 첫 부분은 sap.ui.define입니다. 화면에 보일 데이터는 JSONModel 같은 Model에 담습니다.",
@@ -51,10 +62,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:26eed80e62",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/121b8e6337d147af9819129e428f1f75.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/121b8e6337d147af9819129e428f1f75.html",
+     "quote": "sap.ui.define([\n \"sap/ui/core/mvc/Controller\"\n], function(Controller) {\n \"use strict\";\n return Controller.extend(\"sap.hcm.Address\", {\n // controller logic goes here\n });\n});",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "mvc.whenToUse": {
    "text": "어느 파일에 무엇을 써야 할지 헷갈릴 때, 새 화면을 만들 때.",
@@ -77,10 +99,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "mvc.code[0]": {
    "text": "폴더 모양\nwebapp/\n  view/Main.view.xml              화면에 무엇이 보이나\n  controller/Main.controller.js   눌렀을 때 무엇을 하나\n  model/models.js                 데이터를 만드는 곳\n  manifest.json                   앱 설정과 라우팅\n  Component.js                    앱의 시작점",
@@ -103,10 +136,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "mvc.notes[0]": {
    "text": "View의 controllerName과 Controller의 이름이 글자까지 같아야 연결됩니다.",
@@ -129,10 +173,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "wrong",
+     "evidenceId": "page:26eed80e62",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/121b8e6337d147af9819129e428f1f75.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/121b8e6337d147af9819129e428f1f75.html",
+     "quote": "You could also use the module name syntax (e.g., module:sap/hcm/Address) to reference the controller.",
+     "evidenceFound": true,
+     "fix": "View의 controllerName에는 Controller 이름을 점 표기법으로 쓰거나 module: 접두사와 슬래시로 구분한 모듈 이름을 쓸 수 있으므로, Controller 이름과 항상 글자까지 같아야 하는 것은 아닙니다.",
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "틀림 의견: codex"
   },
   "mvc.notes[1]": {
    "text": "계산과 데이터 처리는 View에 쓰지 않고 Controller 나 formatter에 둡니다.",
@@ -155,10 +210,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:96bc19f2df",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/07afcf400eb344c2916e4eb3a400ff7b.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/07afcf400eb344c2916e4eb3a400ff7b.html",
+     "quote": "Most of the application's logic resides in the code of controller files, or in separate modules which are called by controller code.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "view-controller.summary": {
    "text": "XML의 이벤트 이름과 Controller의 함수 이름을 맞춰 화면과 동작을 잇는 방법.",
@@ -181,10 +247,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "view-controller.text": {
    "text": "같은 화면 조각을 여러 곳에서 쓰거나 팝업이 필요하면 Fragment와 Dialog로 빼냅니다. 화면이 둘 이상이 되면 라우팅으로 어느 View를 보일지 정합니다. 버튼을 눌러도 반응이 없으면 자주 나는 오류에서 controllerName과 함수 이름을 확인합니다.",
@@ -207,10 +284,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "view-controller.whenToUse": {
    "text": "버튼을 눌러도 아무 일이 없거나 함수를 어디에 쓸지 모를 때.",
@@ -233,10 +321,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "view-controller.code[0]": {
    "text": "Main.view.xml\n<mvc:View controllerName=\"zdemo.app.controller.Main\"\n    xmlns=\"sap.m\" xmlns:mvc=\"sap.ui.core.mvc\">\n  <Input id=\"nameInput\" />\n  <Button text=\"인사\" press=\".onGreet\" />\n</mvc:View>",
@@ -259,10 +358,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "view-controller.code[1]": {
    "text": "Main.controller.js\nsap.ui.define([\n  \"sap/ui/core/mvc/Controller\",\n  \"sap/m/MessageToast\"\n], function (Controller, MessageToast) {\n  \"use strict\";\n  return Controller.extend(\"zdemo.app.controller.Main\", {\n    onGreet: function () {\n      MessageToast.show(this.byId(\"nameInput\").getValue());\n    }\n  });\n});",
@@ -285,23 +395,8 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "view-controller.notes[0]": {
-   "text": "press=\".onGreet\"의 점은 이 View의 Controller에서 함수를 찾으라는 뜻입니다.",
-   "textHash": "bbd4054b906b",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/91f292806f4d1014b6dd926db0e91070.html",
-    "https://ui5.sap.com/1.154.0/docs/topics/121b8e6337d147af9819129e428f1f75.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.m.Button",
-    "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
-    "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageToast"
-   ],
-   "reviews": {
-    "claude": {
+    },
+    "codex": {
      "verdict": "no_evidence",
      "evidenceId": null,
      "url": null,
@@ -309,14 +404,14 @@
      "quote": null,
      "evidenceFound": false,
      "fix": null,
-     "ranAt": "2026-12-08T15:06:20.833Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
-  "view-controller.notes[1]": {
+  "view-controller.notes[0]": {
    "text": "this.byId는 이 View 안의 ID 만 찾습니다.",
    "textHash": "ee8e49fec978",
    "evidenceCandidates": [
@@ -337,10 +432,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "define.summary": {
    "text": "파일이 쓸 모듈을 배열에 적으면 UI5가 먼저 불러와 함수의 인자로 넘겨 줍니다.",
@@ -362,10 +468,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:b972173394",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/91f23a736f4d1014b6dd926db0e91070.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/91f23a736f4d1014b6dd926db0e91070.html",
+     "quote": "Every module defines a list of dependencies that have to be resolved before the callback function for the module is executed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "define.text": {
    "text": "sap.ui.define은 파일에 필요한 모듈을 먼저 불러옵니다. 값을 꾸미는 함수를 따로 둔 formatter 파일도 같은 방법으로 불러와 씁니다.",
@@ -387,10 +504,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "define.whenToUse": {
    "text": "Controller나 도우미 파일을 새로 만들 때, “정의되지 않음(undefined)” 오류가 날 때.",
@@ -412,10 +540,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "define.code[0]": {
    "text": "controller/Main.controller.js\nsap.ui.define([\n  \"sap/ui/core/mvc/Controller\",\n  \"sap/m/MessageToast\",\n  \"../model/formatter\"\n], function (Controller, MessageToast, formatter) {\n  \"use strict\";\n  return Controller.extend(\"zdemo.app.controller.Main\", {\n    formatter: formatter\n  });\n});",
@@ -437,10 +576,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "define.notes[0]": {
    "text": "배열의 순서와 함수 인자의 순서가 같아야 합니다.",
@@ -462,10 +612,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:b972173394",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/91f23a736f4d1014b6dd926db0e91070.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/91f23a736f4d1014b6dd926db0e91070.html",
+     "quote": "sap.ui.define(\"SomeClass\", ['sap/mylib/Helper', 'sap/m/Bar'], function(Helper, Bar) {",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
   },
   "define.notes[1]": {
    "text": "경로는 점이 아니라 빗금(/)으로 씁니다. 예: sap/m/MessageToast",
@@ -487,10 +648,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:b972173394",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/91f23a736f4d1014b6dd926db0e91070.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/91f23a736f4d1014b6dd926db0e91070.html",
+     "quote": "For example, use a slash (/) instead of a dot (.) when requiring the class from the example above.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "define.notes[2]": {
    "text": "함수가 return 한 값이 이 파일을 불러오는 쪽에서 받는 값입니다.",
@@ -512,10 +684,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:b972173394",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/91f23a736f4d1014b6dd926db0e91070.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/91f23a736f4d1014b6dd926db0e91070.html",
+     "quote": "// return the class as module value\n return SomeClass;",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "jsonmodel.summary": {
    "text": "JavaScript 객체나 JSON을 담아 화면에 연결하는 모델.",
@@ -538,10 +721,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:23e1631d3d",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/e1b625940c104b558e52f47afe5ddb4f.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/e1b625940c104b558e52f47afe5ddb4f.html",
+     "quote": "JSON model: Can be used to bind controls to JavaScript object data, which is usually serialized in the JSON format.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "jsonmodel.text": {
    "text": "JSONModel은 화면에 쓸 데이터를 JavaScript 객체로 담습니다. 모델을 View에 붙인 다음 바인딩으로 컨트롤의 속성과 이어 줍니다.",
@@ -564,10 +758,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "jsonmodel.whenToUse": {
    "text": "서버 없이 화면용 데이터를 만들 때, 선택 상태처럼 화면에서만 쓰는 값을 담을 때.",
@@ -590,10 +795,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:d8ee013750",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
+     "quote": "View models can be, for example, JSON models that communicate with a corresponding JSON object. JSON data can also be edited in the app, but they are not stored - as soon as you refresh the browser or restart the app, the changes are reset.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "jsonmodel.code[0]": {
    "text": "controller/Main.controller.js\nsap.ui.define([\n  \"sap/ui/core/mvc/Controller\",\n  \"sap/ui/model/json/JSONModel\"\n], function (Controller, JSONModel) {\n  \"use strict\";\n  return Controller.extend(\"zdemo.app.controller.Main\", {\n    onInit: function () {\n      var oModel = new JSONModel({\n        user: { name: \"학생\" },\n        products: [{ name: \"연필\" }, { name: \"공책\" }]\n      });\n      this.getView().setModel(oModel);\n    },\n    onRename: function () {\n      this.getView().getModel().setProperty(\"/user/name\", \"선생님\");\n    }\n  });\n});",
@@ -616,23 +832,8 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "jsonmodel.notes[0]": {
-   "text": "값은 setProperty로 바꿉니다. 원래 객체를 직접 고치면 화면이 바로 따라오지 않을 수 있습니다.",
-   "textHash": "b86d01436b42",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/e1b625940c104b558e52f47afe5ddb4f.html",
-    "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.View",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Model"
-   ],
-   "reviews": {
-    "claude": {
+    },
+    "codex": {
      "verdict": "no_evidence",
      "evidenceId": null,
      "url": null,
@@ -640,14 +841,14 @@
      "quote": null,
      "evidenceFound": false,
      "fix": null,
-     "ranAt": "2026-12-08T15:06:20.833Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
-  "jsonmodel.notes[1]": {
+  "jsonmodel.notes[0]": {
    "text": "모델의 크기 제한 기본값이 100이라, 나눠 불러오지 않는 목록(예: ComboBox)은 100개까지만 보일 수 있습니다. 더 필요하면 setSizeLimit를 씁니다.",
    "textHash": "da34da9458b9",
    "evidenceCandidates": [
@@ -668,23 +869,8 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:20.833Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "jsonmodel.notes[2]": {
-   "text": "setModel(oModel, \"view\")처럼 이름을 붙이면 {view>/경로}로 읽습니다.",
-   "textHash": "1bb7b23226ec",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/e1b625940c104b558e52f47afe5ddb4f.html",
-    "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.View",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Model"
-   ],
-   "reviews": {
-    "claude": {
+    },
+    "codex": {
      "verdict": "no_evidence",
      "evidenceId": null,
      "url": null,
@@ -692,12 +878,24 @@
      "quote": null,
      "evidenceFound": false,
      "fix": null,
-     "ranAt": "2026-12-08T15:06:20.833Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
+     "ranAt": "2026-12-09T03:33:02.341Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rfull:sap.ui.model.Model",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Model",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Model",
+     "quote": "method setSizeLimit: Set the maximum number of entries which are used for list bindings. The default size limit for models is 100.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T10:44:34.414Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "binding.summary": {
    "text": "모델의 값과 컨트롤의 속성을 이어 두면 값이 바뀔 때 화면이 따라옵니다.",
@@ -722,10 +920,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:29c1f05eee",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/91f0652b6f4d1014b6dd926db0e91070.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/91f0652b6f4d1014b6dd926db0e91070.html",
+     "quote": "With property binding, you can initialize properties of a control automatically and update them based on the data of the model.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "binding.text": {
    "text": "값이 화면에서 모델로도 돌아가는지는 바인딩 모드가 정합니다. 화면의 글자도 같은 중괄호 문법으로 i18n 모델에서 가져옵니다. 보이기 전에 값을 바꿔야 하면 formatter를 붙입니다. 목록 바인딩은 Filter와 Sorter로 거르고 정렬합니다. 상세 화면에서는 라우팅으로 넘겨받은 값으로 요소 바인딩을 겁니다. 화면에 값이 비어 있으면 자주 나는 오류에서 경로 오타부터 확인합니다.",
@@ -750,10 +959,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "binding.whenToUse": {
    "text": "setText를 여러 곳에서 부르고 있을 때, 데이터 개수만큼 목록을 그려야 할 때.",
@@ -778,10 +998,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "binding.code[0]": {
    "text": "속성 · 표현식 · 목록 · 요소\n<!-- 속성 바인딩 -->\n<Text text=\"{/user/name}\" />\n<!-- 표현식 바인딩 -->\n<Button text=\"확인\" enabled=\"{= ${/count} > 0 }\" />\n<!-- 목록(aggregation) 바인딩: 안쪽은 상대 경로 -->\n<List items=\"{/products}\">\n  <StandardListItem title=\"{name}\" />\n</List>\n<!-- 요소 바인딩: 한 객체를 기준으로 -->\n<VBox binding=\"{/user}\">\n  <Text text=\"{name}\" />\n</VBox>",
@@ -806,10 +1037,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "binding.notes[0]": {
    "text": "/로 시작하면 절대 경로, 아니면 바깥 바인딩 기준의 상대 경로입니다.",
@@ -834,40 +1076,23 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:f96563bd17",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/91f057786f4d1014b6dd926db0e91070.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/91f057786f4d1014b6dd926db0e91070.html",
+     "quote": "By omitting the slash '/' at the beginning, {name} is marked as a relative binding path.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "binding.notes[1]": {
-   "text": "이름 있는 모델은 {이름>/경로}로 씁니다.",
-   "textHash": "2506e388d0a6",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
-    "https://ui5.sap.com/1.154.0/docs/topics/91f0652b6f4d1014b6dd926db0e91070.html",
-    "https://ui5.sap.com/1.154.0/docs/topics/91f057786f4d1014b6dd926db0e91070.html",
-    "https://ui5.sap.com/1.154.0/docs/topics/91f05e8b6f4d1014b6dd926db0e91070.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
-    "https://ui5.sap.com/1.154.0/#/api/sap.m.List",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Context"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:06:32.347Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "binding.notes[2]": {
    "text": "i18n(ResourceModel)은 예외로, 키 앞에 /를 붙이지 않고 {i18n>키}로 씁니다.",
    "textHash": "98d7fd4c77da",
    "evidenceCandidates": [
@@ -890,10 +1115,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "binding-mode.summary": {
    "text": "모델과 화면 사이에서 값이 어느 방향으로 전달되는지 정하는 설정.",
@@ -915,10 +1151,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:d8ee013750",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
+     "quote": "The binding mode defines how the data sources are bound to the UI.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "binding-mode.text": {
    "text": "TwoWay, OneWay, OneTime 같은 모드로 값이 흐르는 방향을 정합니다.",
@@ -940,10 +1187,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:d8ee013750",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
+     "quote": "Binding Modes: One-way Binding, Two-way Binding, and One-time Binding",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "binding-mode.whenToUse": {
    "text": "입력한 값이 모델에 안 들어갈 때, 반대로 화면 입력이 모델을 바꾸면 안 될 때.",
@@ -965,10 +1223,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "binding-mode.code[0]": {
    "text": "Main.view.xml\n<!-- 이 속성만 모델 → 화면 한 방향 -->\n<Input value=\"{path: '/user/name', mode: 'sap.ui.model.BindingMode.OneWay'}\" />",
@@ -990,6 +1259,17 @@
      "fix": "XML 뷰에서는 <Input value=\"{path: '/user/name', mode: 'OneWay'}\" />처럼 mode에 'OneWay'를 씁니다.",
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
    "status": "needs-check",
@@ -1015,10 +1295,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:d8ee013750",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
+     "quote": "oModel.setDefaultBindingMode(sap.ui.model.BindingMode.OneWay);",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "binding-mode.notes[0]": {
    "text": "OneWay는 모델에서 화면으로, TwoWay는 양쪽으로, OneTime은 처음 한 번만 전달합니다.",
@@ -1040,10 +1331,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:d8ee013750",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
+     "quote": "Two-way binding means a binding from the model to the view and from the view to the model.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "binding-mode.notes[1]": {
    "text": "기본값은 모델 종류마다 다릅니다. JSONModel은 TwoWay, OData V2 모델은 OneWay 입니다.",
@@ -1065,35 +1367,93 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:d8ee013750",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
+     "quote": "Model One-time One-way Two-way\nOData V4 model\n \n \n \n (default)\nOData V2 model \n \n (default)\n \nODataMetaModel V4 \n (default)\n \n \nODataMetaModel \n (default)\n \n \nJSON model \n \n \n (default)",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "binding-mode.notes[2]": {
-   "text": "Input의 값은 보통 입력을 마쳤을 때 모델에 들어갑니다. 글자를 칠 때마다 필요하면 valueLiveUpdate를 켭니다.",
-   "textHash": "526c6471b948",
+   "text": "valueLiveUpdate 속성(boolean): 사용자가 바꾼 값이 갱신되는 시점을 나타냅니다. 키를 누를 때마다(true), 또는 Enter 를 누르거나 탭으로 벗어날 때 처음으로(false).",
+   "textHash": "033211ad12f1",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/docs/topics/68b9644a253741e8a4b9e4279a35c247.html",
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.BindingMode",
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Model",
     "https://ui5.sap.com/1.154.0/#/api/sap.m.Input"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:06:32.347Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "- property valueLiveUpdate (boolean): Indicates when the value gets updated with the user changes: At each keystroke (true) or first when the user presses enter or tabs out (false).",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+    "evidenceId": "rfull:sap.m.Input",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "값 갱신 시점과 true·false 조건이 일치하며 식별자도 유지되었습니다.",
+      "ranAt": "2026-12-10",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "valueLiveUpdate 속성(boolean): 사용자가 바꾼 값이 갱신되는 시점을 나타냅니다. 키를 누를 때마다(true), 또는 Enter 를 누르거나 탭으로 벗어날 때 처음으로(false)."
+     }
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "replacedFrom": {
+    "text": "Input의 값은 보통 입력을 마쳤을 때 모델에 들어갑니다. 글자를 칠 때마다 필요하면 valueLiveUpdate를 켭니다.",
+    "textHash": "526c6471b948",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:06:32.347Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-09T03:34:15.068Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "correct",
+      "evidenceId": "rfull:sap.m.Input",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+      "source": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+      "quote": "Indicates when the value gets updated with the user changes: At each keystroke (true) or first when the user presses enter or tabs out (false).",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T10:44:33.581Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   },
   "i18n.summary": {
    "text": "화면에 보일 글을 언어별 properties 파일에 모아 두고 키로 꺼내 쓰는 방법.",
@@ -1114,10 +1474,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:d6138e2021",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/91f225ce6f4d1014b6dd926db0e91070.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/91f225ce6f4d1014b6dd926db0e91070.html",
+     "quote": "It contains key-value pairs where the values are the language-dependent texts and the keys are language-independent and used by the application to identify and access the corresponding values.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "i18n.text": {
    "text": "화면에 보일 글을 properties 파일에 모으고 ResourceModel로 읽습니다.",
@@ -1138,10 +1509,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.resource.ResourceModel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.resource.ResourceModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "This model allows to bind control properties against translatable texts. Its data is taken from a module:sap/base/i18n/ResourceBundle and it only supports property bindings.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "i18n.whenToUse": {
    "text": "화면 글을 한곳에서 고치고 싶을 때, 여러 언어를 지원해야 할 때.",
@@ -1162,10 +1544,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "i18n.code[0]": {
    "text": "i18n/i18n.properties\nappTitle=예제 앱\nwelcome=안녕하세요, {0}",
@@ -1186,10 +1579,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:d6138e2021",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/91f225ce6f4d1014b6dd926db0e91070.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/91f225ce6f4d1014b6dd926db0e91070.html",
+     "quote": "helloWorld=Hello World\n#XBUT,10: Save button text\nbuttonSave=Save\n#XFLD,30: Greetings displayed in the upper right corner of the screen\nwelcome=Welcome {0}",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "i18n.code[1]": {
    "text": "manifest.json (sap.ui5 안)\n\"models\": {\n  \"i18n\": {\n    \"type\": \"sap.ui.model.resource.ResourceModel\",\n    \"settings\": { \"bundleName\": \"zdemo.app.i18n.i18n\" }\n  }\n}",
@@ -1210,10 +1614,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "i18n.code[2]": {
    "text": "View 와 Controller\n<Title text=\"{i18n>appTitle}\" />\n\n// Controller: 값을 끼워 넣어야 할 때\nvar oBundle = this.getView().getModel(\"i18n\").getResourceBundle();\nvar sText = oBundle.getText(\"welcome\", [\"학생\"]);",
@@ -1234,21 +1649,8 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "i18n.notes[0]": {
-   "text": "키 이름이 틀리면 글 대신 키 이름이 보일 수 있습니다.",
-   "textHash": "5b003e943b4d",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/91f217c46f4d1014b6dd926db0e91070.html",
-    "https://ui5.sap.com/1.154.0/docs/topics/91f225ce6f4d1014b6dd926db0e91070.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.resource.ResourceModel"
-   ],
-   "reviews": {
-    "claude": {
+    },
+    "codex": {
      "verdict": "no_evidence",
      "evidenceId": null,
      "url": null,
@@ -1256,14 +1658,14 @@
      "quote": null,
      "evidenceFound": false,
      "fix": null,
-     "ranAt": "2026-12-08T15:06:32.347Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
-  "i18n.notes[1]": {
+  "i18n.notes[0]": {
    "text": "언어별 파일은 i18n_ko.properties처럼 언어 코드를 붙입니다.",
    "textHash": "38ee1629feed",
    "evidenceCandidates": [
@@ -1282,34 +1684,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "i18n.notes[2]": {
-   "text": "모델을 비동기로 불러오게 설정했다면 getResourceBundle()이 Promise를 돌려줄 수 있습니다.",
-   "textHash": "7ba1e646e650",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/91f217c46f4d1014b6dd926db0e91070.html",
-    "https://ui5.sap.com/1.154.0/docs/topics/91f225ce6f4d1014b6dd926db0e91070.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.resource.ResourceModel"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:d6138e2021",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/91f225ce6f4d1014b6dd926db0e91070.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/91f225ce6f4d1014b6dd926db0e91070.html",
+     "quote": "All files are named with the same base name (prefix identifying the resource bundle), an optional suffix that identifies the language contained in each file, and the fixed .properties extension.",
+     "evidenceFound": true,
      "fix": null,
-     "ranAt": "2026-12-08T15:06:32.347Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "fragment.summary": {
    "text": "Controller 없이 화면 조각만 따로 만든 파일. Dialog를 담을 때 자주 씁니다.",
@@ -1332,10 +1721,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:322c227f41",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/36a5b130076e4b4aac2c27eebf324909.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/36a5b130076e4b4aac2c27eebf324909.html",
+     "quote": "Fragments are light-weight UI parts (UI sub-trees) which can be reused, defined similar to views, but do not have any controller or other behavior code involved.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "fragment.text": {
    "text": "Fragment는 따로 저장한 화면 조각이고 Dialog를 담아 두기 좋습니다. 팝업을 다시 열 때 ID가 겹친다는 메시지가 나오면 자주 나는 오류를 봅니다.",
@@ -1358,10 +1758,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "fragment.whenToUse": {
    "text": "팝업이 필요하거나 같은 화면 조각을 여러 곳에서 쓸 때.",
@@ -1384,10 +1795,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:5fe110d142",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/448c6418153149a79c8ff4370808f9c1.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/448c6418153149a79c8ff4370808f9c1.html",
+     "quote": "You can use fragments to declaratively define dialogs and other popup controls which are not part of the normal page UI structure.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
   },
   "fragment.code[0]": {
    "text": "view/fragment/Info.fragment.xml\n<core:FragmentDefinition xmlns=\"sap.m\" xmlns:core=\"sap.ui.core\">\n  <Dialog id=\"infoDialog\" title=\"안내\">\n    <Text text=\"내용\" />\n    <endButton><Button text=\"닫기\" press=\".onClose\" /></endButton>\n  </Dialog>\n</core:FragmentDefinition>",
@@ -1410,10 +1832,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "fragment.code[1]": {
    "text": "Controller\nonOpen: async function () {\n  this._pDialog ??= this.loadFragment({\n    name: \"zdemo.app.view.fragment.Info\"\n  });\n  (await this._pDialog).open();\n},\nonClose: function () {\n  this.byId(\"infoDialog\").close();\n}",
@@ -1436,10 +1869,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "fragment.notes[0]": {
    "text": "같은 Fragment를 매번 새로 만들면 ID가 겹칩니다. 한 번 만든 것을 다시 씁니다.",
@@ -1462,23 +1906,8 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:32.347Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "fragment.notes[1]": {
-   "text": "loadFragment는 최신 UI5 방식입니다. 선택한 버전에 있는지 API 상세에서 확인합니다.",
-   "textHash": "cdd9671e82cd",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/36a5b130076e4b4aac2c27eebf324909.html",
-    "https://ui5.sap.com/1.154.0/docs/topics/448c6418153149a79c8ff4370808f9c1.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Fragment",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.Controller"
-   ],
-   "reviews": {
-    "claude": {
+    },
+    "codex": {
      "verdict": "no_evidence",
      "evidenceId": null,
      "url": null,
@@ -1486,12 +1915,12 @@
      "quote": null,
      "evidenceFound": false,
      "fix": null,
-     "ranAt": "2026-12-08T15:06:32.347Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
+     "ranAt": "2026-12-09T03:34:15.068Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "routing.summary": {
    "text": "주소(URL)에 따라 보일 View를 manifest.json에 적어 화면을 옮기는 방법.",
@@ -1514,10 +1943,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:4bd256ed9a",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/3d18f20bd2294228acb6910d8e8a5fb5.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/3d18f20bd2294228acb6910d8e8a5fb5.html",
+     "quote": "You configure routing in SAPUI5 in the descriptor file (manifest.json)",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "routing.text": {
    "text": "manifest.json에 주소 모양과 보일 View를 적어 화면을 옮깁니다. 이동해도 화면이 안 바뀌면 자주 나는 오류에서 route와 target 이름을 맞춰 봅니다.",
@@ -1540,10 +1980,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "routing.whenToUse": {
    "text": "목록에서 상세 화면으로 갈 때, 뒤로 가기와 즐겨찾기가 동작해야 할 때.",
@@ -1566,10 +2017,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:4bd256ed9a",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/3d18f20bd2294228acb6910d8e8a5fb5.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/3d18f20bd2294228acb6910d8e8a5fb5.html",
+     "quote": "Enable users to navigate back using the browser history, for example, the Back button of the browser or a physical back button on mobile devices.\nEnable bookmarks and deep links to pages inside an app;",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "routing.code[0]": {
    "text": "manifest.json (sap.ui5 안)\n\"routing\": {\n  \"config\": {\n    \"routerClass\": \"sap.m.routing.Router\",\n    \"type\": \"View\", \"viewType\": \"XML\", \"async\": true,\n    \"path\": \"zdemo.app.view\",\n    \"controlId\": \"app\", \"controlAggregation\": \"pages\"\n  },\n  \"routes\": [\n    { \"name\": \"main\", \"pattern\": \"\", \"target\": \"main\" },\n    { \"name\": \"detail\", \"pattern\": \"detail/{index}\", \"target\": \"detail\" }\n  ],\n  \"targets\": {\n    \"main\": { \"name\": \"Main\" },\n    \"detail\": { \"name\": \"Detail\" }\n  }\n}",
@@ -1592,10 +2054,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:3e128b6f18",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/902313063d6f45aeaa3388cc4c13c34e.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/902313063d6f45aeaa3388cc4c13c34e.html",
+     "quote": "Every property that can be used in a route or a target can also be defined in the config section. These values will then act as defaults.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "routing.code[1]": {
    "text": "Component.js 의 init 안\nUIComponent.prototype.init.apply(this, arguments);\nthis.getRouter().initialize();",
@@ -1618,10 +2091,33 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rfull:sap.ui.core.routing.Router",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "quote": "method initialize: Attaches the router to the hash changer.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T10:45:05.515Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "routing.code[2]": {
    "text": "Controller\n// 이동\nthis.getOwnerComponent().getRouter().navTo(\"detail\", { index: \"0\" });\n\n// 상세 화면의 Controller\nonInit: function () {\n  this.getOwnerComponent().getRouter().getRoute(\"detail\")\n    .attachPatternMatched(this._onMatched, this);\n},\n_onMatched: function (oEvent) {\n  var sIndex = oEvent.getParameter(\"arguments\").index;\n  this.getView().bindElement(\"/products/\" + sIndex);\n}",
@@ -1644,23 +2140,8 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "routing.notes[0]": {
-   "text": "Component에서 getRouter().initialize()를 불러야 라우팅이 시작됩니다.",
-   "textHash": "64f7757dfe66",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/3d18f20bd2294228acb6910d8e8a5fb5.html",
-    "https://ui5.sap.com/1.154.0/docs/topics/902313063d6f45aeaa3388cc4c13c34e.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.m.routing.Router",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.UIComponent"
-   ],
-   "reviews": {
-    "claude": {
+    },
+    "codex": {
      "verdict": "no_evidence",
      "evidenceId": null,
      "url": null,
@@ -1668,12 +2149,85 @@
      "quote": null,
      "evidenceFound": false,
      "fix": null,
-     "ranAt": "2026-12-08T15:06:21.552Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "routing.notes[0]": {
+   "text": "initialize 메서드: 라우터를 해시 변경기(hash changer)에 연결합니다.",
+   "textHash": "4596a1975220",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/docs/topics/3d18f20bd2294228acb6910d8e8a5fb5.html",
+    "https://ui5.sap.com/1.154.0/docs/topics/902313063d6f45aeaa3388cc4c13c34e.html",
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.routing.Router",
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.UIComponent"
+   ],
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "- method initialize: Attaches the router to the hash changer.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+    "evidenceId": "rfull:sap.ui.core.routing.Router",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "initialize 식별자를 유지하며 원문의 의미를 빠짐없이 전달합니다.",
+      "ranAt": "2026-12-10",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "initialize 메서드: 라우터를 해시 변경기(hash changer)에 연결합니다."
+     }
+    }
+   },
+   "replacedFrom": {
+    "text": "Component에서 getRouter().initialize()를 불러야 라우팅이 시작됩니다.",
+    "textHash": "64f7757dfe66",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:06:21.552Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-09T03:36:07.848Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "correct",
+      "evidenceId": "rfull:sap.ui.core.routing.Router",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+      "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+      "quote": "method initialize: Attaches the router to the hash changer.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T10:45:05.515Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   },
   "routing.notes[1]": {
    "text": "routes의 target과 targets의 이름이 같아야 합니다.",
@@ -1696,62 +2250,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "routing.notes[2]": {
-   "text": "같은 View는 다시 쓰이므로, 주소의 값은 onInit이 아니라 patternMatched에서 읽습니다.",
-   "textHash": "7aae899ee828",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/3d18f20bd2294228acb6910d8e8a5fb5.html",
-    "https://ui5.sap.com/1.154.0/docs/topics/902313063d6f45aeaa3388cc4c13c34e.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.m.routing.Router",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.UIComponent"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:3e128b6f18",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/902313063d6f45aeaa3388cc4c13c34e.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/902313063d6f45aeaa3388cc4c13c34e.html",
+     "quote": "The targets section of the router configuration is an object in which each key defines the name of a target, and the corresponding value is a configuration object for that specific target.",
+     "evidenceFound": true,
      "fix": null,
-     "ranAt": "2026-12-08T15:06:21.552Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "routing.notes[3]": {
-   "text": "controlId의 app은 루트 View에 둔 <App id=\"app\" />의 ID 입니다.",
-   "textHash": "5e637a361329",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/3d18f20bd2294228acb6910d8e8a5fb5.html",
-    "https://ui5.sap.com/1.154.0/docs/topics/902313063d6f45aeaa3388cc4c13c34e.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.m.routing.Router",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.UIComponent"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:06:21.552Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "formatter.summary": {
    "text": "모델의 값을 화면에 보이기 직전에 함수로 바꾸는 방법.",
@@ -1772,10 +2285,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:71460d88ef",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/07e4b920f5734fd78fdaa236f26236d8.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/07e4b920f5734fd78fdaa236f26236d8.html",
+     "quote": "Formatters are used to define the formatting of data on the UI",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "formatter.text": {
    "text": "원래 값은 그대로 두고 화면에 보이는 모양만 함수로 바꿉니다.",
@@ -1796,10 +2320,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:71460d88ef",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/07e4b920f5734fd78fdaa236f26236d8.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/07e4b920f5734fd78fdaa236f26236d8.html",
+     "quote": "Formatters are used to define the formatting of data on the UI while data types work in both directions: they format the data on the UI and parse and validate user input that is entered.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "formatter.whenToUse": {
    "text": "코드값을 글로 보여 주거나, 값에 따라 글·색 상태를 정할 때.",
@@ -1820,10 +2355,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "formatter.code[0]": {
    "text": "model/formatter.js\nsap.ui.define([], function () {\n  \"use strict\";\n  return {\n    stockText: function (iCount) {\n      if (iCount === undefined) { return \"\"; }\n      return iCount > 0 ? \"재고 있음\" : \"품절\";\n    }\n  };\n});",
@@ -1844,10 +2390,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:71460d88ef",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/07e4b920f5734fd78fdaa236f26236d8.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/07e4b920f5734fd78fdaa236f26236d8.html",
+     "quote": "sap.ui.define([], function() {\n return {\n upperFirstLetter: function(sName) {\n return sName.charAt(0).toUpperCase() + sName.slice(1);\n }\n }\n});",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "formatter.code[1]": {
    "text": "View 와 Controller\n<Text text=\"{path: 'count', formatter: '.formatter.stockText'}\" />\n\n// Controller: 불러온 formatter 를 속성으로 둡니다\nformatter: formatter",
@@ -1868,21 +2425,8 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "formatter.notes[0]": {
-   "text": "데이터가 아직 오기 전에는 값이 비어 있을 수 있으니 그 경우를 먼저 처리합니다.",
-   "textHash": "d2e9a921ee2d",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/07e4b920f5734fd78fdaa236f26236d8.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat"
-   ],
-   "reviews": {
-    "claude": {
+    },
+    "codex": {
      "verdict": "no_evidence",
      "evidenceId": null,
      "url": null,
@@ -1890,14 +2434,14 @@
      "quote": null,
      "evidenceFound": false,
      "fix": null,
-     "ranAt": "2026-12-08T15:06:21.552Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
-  "formatter.notes[1]": {
+  "formatter.notes[0]": {
    "text": "숫자·날짜·통화 모양은 직접 만들기 전에 UI5의 형식(type, format)을 확인합니다.",
    "textHash": "6c4389167a50",
    "evidenceCandidates": [
@@ -1916,12 +2460,23 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
-  "formatter.notes[2]": {
+  "formatter.notes[1]": {
    "text": "formatter를 거친 값은 화면에서 모델로 되돌아가지 않습니다. 입력까지 필요하면 type을 씁니다.",
    "textHash": "06e9fe8b7a7a",
    "evidenceCandidates": [
@@ -1940,10 +2495,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:71460d88ef",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/07e4b920f5734fd78fdaa236f26236d8.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/07e4b920f5734fd78fdaa236f26236d8.html",
+     "quote": "When using formatter functions, the binding is automatically switched to \"one-way\". So you can't use a formatter function for \"two-way\" scenarios, but you can use Data Types.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "filter.summary": {
    "text": "목록 바인딩에 조건(Filter)과 순서(Sorter)를 적용해 보이는 항목을 바꿉니다.",
@@ -1966,10 +2532,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:05be851d4a",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
+     "quote": "To modify the sorting or filtering after the binding has been created, retrieve the binding and call its sort or filter function:",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "filter.text": {
    "text": "목록 바인딩에 Filter와 Sorter를 걸어 보일 항목과 순서를 바꿉니다.",
@@ -1992,10 +2569,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:05be851d4a",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
+     "quote": "To modify the sorting or filtering after the binding has been created, retrieve the binding and call its sort or filter function:",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "filter.whenToUse": {
    "text": "검색창으로 목록을 좁힐 때, 이름이나 날짜 순으로 정렬할 때.",
@@ -2018,10 +2606,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "filter.code[0]": {
    "text": "Main.view.xml\n<SearchField search=\".onSearch\" />\n<Button text=\"이름순\" press=\".onSort\" />\n<List id=\"productList\" items=\"{/products}\">\n  <StandardListItem title=\"{name}\" />\n</List>",
@@ -2044,14 +2643,25 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "filter.code[1]": {
-   "text": "Controller\n// Filter, FilterOperator, Sorter 는 sap/ui/model/... 에서 불러옵니다\nonSearch: function (oEvent) {\n  var sQuery = oEvent.getParameter(\"query\");\n  var aFilters = sQuery\n    ? [new Filter(\"name\", FilterOperator.Contains, sQuery)]\n    : [];\n  this.byId(\"productList\").getBinding(\"items\").filter(aFilters);\n},\nonSort: function () {\n  this.byId(\"productList\").getBinding(\"items\").sort(new Sorter(\"name\"));\n}",
-   "textHash": "2e57b55fab9b",
+   "text": "Controller\n// Filter, FilterOperator, FilterType, Sorter 는 sap/ui/model/... 에서 불러옵니다\nonSearch: function (oEvent) {\n  var sQuery = oEvent.getParameter(\"query\");\n  var aFilters = sQuery\n    ? [new Filter(\"name\", FilterOperator.Contains, sQuery)]\n    : [];\n  this.byId(\"productList\").getBinding(\"items\").filter(aFilters, FilterType.Application);\n},\nonSort: function () {\n  this.byId(\"productList\").getBinding(\"items\").sort(new Sorter(\"name\"));\n}",
+   "textHash": "941d7f3fdb02",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Filter",
@@ -2059,21 +2669,43 @@
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Sorter",
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.ListBinding"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "wrong",
-     "evidenceId": "page:05be851d4a",
-     "url": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
-     "source": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
-     "quote": "When calling filter(), make sure to always pass the filter type explicitly",
-     "evidenceFound": true,
-     "fix": "filter를 부를 때는 filter(aFilters, FilterType.Application)처럼 FilterType을 명시적으로 넘깁니다.",
-     "ranAt": "2026-12-08T15:06:21.552Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    }
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "두 모델이 틀림으로 판정(인용이 공식 원문에 있음)해 공식 원문에 맞춰 고침. 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "When calling filter(), make sure to always pass the filter type explicitly: FilterType.Application - for regular application filters (static filter values)",
+    "url": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html"
    },
-   "status": "needs-check",
-   "statusReason": "틀림 의견: claude"
+   "replacedFrom": {
+    "text": "Controller\n// Filter, FilterOperator, Sorter 는 sap/ui/model/... 에서 불러옵니다\nonSearch: function (oEvent) {\n  var sQuery = oEvent.getParameter(\"query\");\n  var aFilters = sQuery\n    ? [new Filter(\"name\", FilterOperator.Contains, sQuery)]\n    : [];\n  this.byId(\"productList\").getBinding(\"items\").filter(aFilters);\n},\nonSort: function () {\n  this.byId(\"productList\").getBinding(\"items\").sort(new Sorter(\"name\"));\n}",
+    "textHash": "2e57b55fab9b",
+    "status": "needs-check",
+    "statusReason": "틀림 의견: claude, codex",
+    "reviews": {
+     "claude": {
+      "verdict": "wrong",
+      "evidenceId": "page:05be851d4a",
+      "url": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
+      "source": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
+      "quote": "When calling filter(), make sure to always pass the filter type explicitly",
+      "evidenceFound": true,
+      "fix": "filter를 부를 때는 filter(aFilters, FilterType.Application)처럼 FilterType을 명시적으로 넘깁니다.",
+      "ranAt": "2026-12-08T15:06:21.552Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "wrong",
+      "evidenceId": "page:05be851d4a",
+      "url": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
+      "source": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
+      "quote": "When calling filter(), make sure to always pass the filter type explicitly:",
+      "evidenceFound": true,
+      "fix": "애플리케이션 필터를 적용할 때는 FilterType을 가져오고 filter(aFilters, FilterType.Application)처럼 필터 유형을 명시합니다.",
+      "ranAt": "2026-12-09T03:36:07.848Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    }
+   }
   },
   "filter.notes[0]": {
    "text": "getBinding(\"items\")의 이름은 바인딩한 목록 속성(aggregation) 이름과 같아야 합니다.",
@@ -2096,62 +2728,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "filter.notes[1]": {
-   "text": "빈 배열로 filter를 부르면 조건이 풀립니다.",
-   "textHash": "c533f15c63d8",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Filter",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.FilterOperator",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Sorter",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.ListBinding"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:05be851d4a",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
+     "quote": "getBinding requires the name of the bound aggregation. In this example, we are looking at the items aggregation of the sap.m.List control.",
+     "evidenceFound": true,
      "fix": null,
-     "ranAt": "2026-12-08T15:06:21.552Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "filter.notes[2]": {
-   "text": "원본 데이터는 바뀌지 않고 화면에 보이는 목록만 달라집니다.",
-   "textHash": "7d70ea83e7d6",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Filter",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.FilterOperator",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Sorter",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.ListBinding"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:06:21.552Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "errors.summary": {
    "text": "화면이 비거나 반응이 없을 때, 증상별로 먼저 볼 곳을 모았습니다.",
@@ -2172,10 +2763,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "errors.text": {
    "text": "증상에서 거꾸로 원인을 찾는 페이지입니다. 아래 백링크에서 막힌 상황과 가까운 문장을 고르세요.",
@@ -2196,10 +2798,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "errors.whenToUse": {
    "text": "오류가 났는데 어디부터 봐야 할지 모를 때.",
@@ -2220,10 +2833,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "errors.code[0]": {
    "text": "증상과 먼저 볼 곳\n눌러도 반응이 없음      controllerName, press 의 함수 이름과 앞의 점(.)\n값이 비어 있음          바인딩 경로(/ 유무, i18n 키는 / 없음), 모델 이름(i18n> 같은 접두)\n화면 이동이 안 됨       route 와 target 이름, router.initialize()\nID 가 겹친다는 메시지   같은 Fragment 나 View 를 두 번 만들지 않았는지\n파일을 못 찾음(404)     모듈 경로와 파일 이름의 대소문자",
@@ -2244,10 +2868,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "errors.notes[0]": {
    "text": "브라우저 개발자 도구(F12)의 콘솔에서 가장 먼저 난 오류부터 읽습니다.",
@@ -2268,21 +2903,8 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:21.552Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "errors.notes[1]": {
-   "text": "UI5 진단 창은 Ctrl+Alt+Shift+S로 엽니다.",
-   "textHash": "7a9778fe06a0",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/dfe4f79843c44c40b3fb95ebffb65646.html",
-    "https://ui5.sap.com/1.154.0/docs/topics/4363b3fe3561414ca1b030afc8cd30ce.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.Controller"
-   ],
-   "reviews": {
-    "claude": {
+    },
+    "codex": {
      "verdict": "no_evidence",
      "evidenceId": null,
      "url": null,
@@ -2290,36 +2912,12 @@
      "quote": null,
      "evidenceFound": false,
      "fix": null,
-     "ranAt": "2026-12-08T15:06:21.552Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
+     "ranAt": "2026-12-09T03:36:07.848Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
-  },
-  "errors.notes[2]": {
-   "text": "이 표는 흔한 원인을 모은 것이라 다른 원인일 수 있습니다.",
-   "textHash": "cd71cc357f2a",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/docs/topics/dfe4f79843c44c40b3fb95ebffb65646.html",
-    "https://ui5.sap.com/1.154.0/docs/topics/4363b3fe3561414ca1b030afc8cd30ce.html",
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.Controller"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:06:21.552Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    }
-   },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   }
  }
 }

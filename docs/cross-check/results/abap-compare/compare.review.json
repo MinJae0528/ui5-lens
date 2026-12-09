@@ -2,7 +2,7 @@
  "target": "data/abap/compare.json",
  "officialHash": null,
  "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
- "generatedAt": "2026-12-08T15:13:58.476Z",
+ "generatedAt": "2026-12-09T11:31:03.084Z",
  "items": {
   "into-vs-appending.diff": {
    "text": "INTO TABLE 은 받는 내부 테이블을 비우고 새로 채우고, APPENDING TABLE 은 기존 줄 밑에 이어 붙입니다.",
@@ -25,10 +25,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:33.779Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:37.217Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "into-vs-appending.rows[0]": {
    "text": "기존 내용: INTO TABLE = 지우고 채움 / APPENDING TABLE = 그대로 두고 뒤에 붙임",
@@ -51,10 +62,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:36.588Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:32.526Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "into-vs-appending.rows[1]": {
    "text": "PACKAGE SIZE 와 함께: INTO TABLE = 묶음마다 itab 이 새 n건으로 교체됨 / APPENDING TABLE = 계속 쌓임 (결국 메모리에 다 올라감)",
@@ -77,10 +99,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:40.812Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:44.303Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "into-vs-appending.rows[2]": {
    "text": "언제 쓰나: INTO TABLE = 한 번 읽어 처리할 때 / APPENDING TABLE = 여러 번 읽은 결과를 모을 때",
@@ -103,10 +136,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:47.055Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:59.846Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "parameters-vs-select-options.diff": {
    "text": "PARAMETERS 는 선택 화면에 값 하나를 받고, SELECT-OPTIONS 는 범위·여러 값을 조건 테이블로 받습니다.",
@@ -128,10 +172,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:47.055Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:9a81cc1694",
+     "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/select-options-abapselect-options?locale=en-US",
+     "quote": "Selection criteria are components of a selection screen, which are assigned a selection table in the ABAP program, as well as two input fields and a pushbutton for multiple selection.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:59.846Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "parameters-vs-select-options.rows[0]": {
    "text": "받는 값: PARAMETERS = TYPE 으로 정한 값 1개 / SELECT-OPTIONS = FOR 변수-필드, 범위·여러 값 (조건 테이블)",
@@ -153,10 +208,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:47.055Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:59.846Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "parameters-vs-select-options.rows[1]": {
    "text": "이름 관례: PARAMETERS = pa_ 로 시작 / SELECT-OPTIONS = so_ 로 시작",
@@ -178,10 +244,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:47.055Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:59.846Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "parameters-vs-select-options.rows[2]": {
    "text": "WHERE 에서: PARAMETERS = carrid = pa_car / SELECT-OPTIONS = connid IN so_con",
@@ -203,10 +280,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:47.055Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:59.846Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "parameters-vs-select-options.rows[3]": {
    "text": "비워 두면: PARAMETERS = 빈 값으로 조회 / SELECT-OPTIONS = 조건이 없는 것이라 전체 조회",
@@ -228,10 +316,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:47.055Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:59.846Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "load-of-program-vs-initialization.diff": {
    "text": "LOAD-OF-PROGRAM 은 프로그램이 메모리에 올라올 때, INITIALIZATION 은 선택 화면이 뜨기 직전에 실행됩니다.",
@@ -251,10 +350,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:47.055Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:59.846Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "load-of-program-vs-initialization.rows[0]": {
    "text": "대상: LOAD-OF-PROGRAM = 모든 프로그램 타입 / INITIALIZATION = 리포트 전용",
@@ -274,10 +384,33 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:47.055Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:59.846Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "wrong",
+     "evidenceId": "rpage:abd0050838",
+     "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
+     "source": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
+     "quote": "Processing block without local data area, which can be defined in every ABAP program except for type pools, class pools, and interface pools.",
+     "evidenceFound": true,
+     "fix": "LOAD-OF-PROGRAM을 모든 프로그램 타입에서 사용할 수 있는 것은 아니며, 타입 풀·클래스 풀·인터페이스 풀에는 이벤트 블록을 정의할 수 없습니다.",
+     "ranAt": "2026-12-09T10:45:41.273Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "load-of-program-vs-initialization.rows[1]": {
    "text": "실행 시점: LOAD-OF-PROGRAM = 프로그램이 메모리에 올라올 때 (가장 먼저) / INITIALIZATION = 선택 화면이 뜨기 직전",
@@ -297,10 +430,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:47.055Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:59.846Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "load-of-program-vs-initialization.rows[2]": {
    "text": "쓰는 곳: LOAD-OF-PROGRAM = 전역 초기화 (생성자 역할) / INITIALIZATION = 선택 화면 기본값 넣기",
@@ -320,10 +464,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:47.055Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:59.846Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "exporting-vs-importing.diff": {
    "text": "호출하는 내 프로그램 입장에서, EXPORTING 은 메서드·펑션 모듈로 내보내는 값이고 IMPORTING 은 돌려받는 값입니다.",
@@ -347,10 +502,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:47.189Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:55.494Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "exporting-vs-importing.rows[0]": {
    "text": "방향: EXPORTING = 내 프로그램 → 메서드·펑션 모듈 / IMPORTING = 메서드·펑션 모듈 → 내 프로그램",
@@ -374,10 +540,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:47.189Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:55.494Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "exporting-vs-importing.rows[1]": {
    "text": "펑션 모듈 쪽 이름: EXPORTING = 그쪽의 Import 로 들어감 / IMPORTING = 그쪽의 Export 가 돌아옴",
@@ -401,10 +578,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:47.189Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:55.494Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "exporting-vs-importing.rows[2]": {
    "text": "호출문의 =: EXPORTING = 대입이 아니라 연결 (왼쪽이 파라미터 이름, 오른쪽이 내 변수) / IMPORTING = 같음",
@@ -428,10 +616,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:47.189Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:30:55.494Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "domain-vs-data-element.diff": {
    "text": "Domain 은 타입·길이 같은 기술 속성을, Data Element 는 그 필드가 무슨 뜻인지(라벨·F1 설명)를 담습니다.",
@@ -454,10 +653,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:55.315Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:16.705Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "domain-vs-data-element.rows[0]": {
    "text": "담는 것: Domain = 기술 속성: 타입 · 길이 · 소수 · Sign · Lower Case / Data Element = 의미: 짧은 설명 · 필드 라벨 · F1 도움말",
@@ -480,14 +690,25 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:55.315Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:16.705Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "domain-vs-data-element.rows[1]": {
-   "text": "관계: Domain = 하나를 여러 Data Element 가 공유 (1) / Data Element = Domain 을 딱 하나만 가짐 (N)",
-   "textHash": "d9db41970bd1",
+   "text": "관계: Domain = 하나의 Domain 을 여러 Data Element 가 쓸 수 있음 / Data Element = Data Element 는 Domain 을 꼭 쓰지 않아도 됨",
+   "textHash": "03657cbe79d8",
    "evidenceCandidates": [
     "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-element",
     "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
@@ -495,21 +716,43 @@
     "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
     "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-table"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "wrong",
-     "evidenceId": "page:ad2ef5e87d",
-     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
-     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/ddic-data-types?locale=en-US",
-     "quote": "A domain can be used by any number of data elements. A data element does not need to use a domain.",
-     "evidenceFound": true,
-     "fix": "관계: Domain = 여러 Data Element 가 하나를 함께 쓸 수 있음 / Data Element = Domain 을 쓰지 않아도 되며, 타입 속성을 직접 정의할 수도 있음",
-     "ranAt": "2026-12-08T15:05:55.315Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    }
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "두 모델이 틀림으로 판정(인용이 공식 원문에 있음)해 공식 원문에 맞춰 고침. 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "A domain can be used by any number of data elements. A data element does not need to use a domain.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types"
    },
-   "status": "needs-check",
-   "statusReason": "틀림 의견: claude"
+   "replacedFrom": {
+    "text": "관계: Domain = 하나를 여러 Data Element 가 공유 (1) / Data Element = Domain 을 딱 하나만 가짐 (N)",
+    "textHash": "d9db41970bd1",
+    "status": "needs-check",
+    "statusReason": "틀림 의견: claude, codex",
+    "reviews": {
+     "claude": {
+      "verdict": "wrong",
+      "evidenceId": "page:ad2ef5e87d",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/ddic-data-types?locale=en-US",
+      "quote": "A domain can be used by any number of data elements. A data element does not need to use a domain.",
+      "evidenceFound": true,
+      "fix": "관계: Domain = 여러 Data Element 가 하나를 함께 쓸 수 있음 / Data Element = Domain 을 쓰지 않아도 되며, 타입 속성을 직접 정의할 수도 있음",
+      "ranAt": "2026-12-08T15:05:55.315Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "wrong",
+      "evidenceId": "page:ad2ef5e87d",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/ddic-data-types?locale=en-US",
+      "quote": "A domain can be used by any number of data elements. A data element does not need to use a domain.",
+      "evidenceFound": true,
+      "fix": "하나의 Domain을 여러 Data Element가 공유할 수 있으며, Data Element는 Domain 없이도 정의할 수 있습니다.",
+      "ranAt": "2026-12-09T06:31:16.705Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    }
+   }
   },
   "domain-vs-data-element.rows[2]": {
    "text": "바꾸면: Domain = 공유하는 Data Element 모두 따라 바뀜 / Data Element = 그 의미 하나만 바뀜",
@@ -532,14 +775,37 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:55.315Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:16.705Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "wrong",
+     "evidenceId": "rpage:626ba41965",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keywords/ddic-technical-properties-of-data-elements",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/ddic-technical-properties-of-data-elements",
+     "quote": "When existing data elements are modified, all consumers of the data element are also affected.",
+     "evidenceFound": true,
+     "fix": "Data Element를 변경하면 그 의미만 바뀌는 것이 아니라 해당 Data Element를 사용하는 모든 대상이 영향을 받습니다.",
+     "ranAt": "2026-12-09T10:45:40.428Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "domain-vs-data-element.rows[3]": {
-   "text": "프로그램에서: Domain = TYPE 으로 직접 쓰지 않음 / Data Element = TYPE 으로 씀 (라벨·길이가 따라옴)",
-   "textHash": "a27839882cd3",
+   "text": "프로그램에서: Domain = TYPE 으로 직접 쓰지 않음 / Data Element = TYPE 으로 쓰되, 그렇게 선언한 ABAP 데이터 객체는 Data Element 의 의미 속성을 무시함",
+   "textHash": "ddbfdc3b5603",
    "evidenceCandidates": [
     "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-element",
     "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
@@ -547,21 +813,43 @@
     "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
     "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-table"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "wrong",
-     "evidenceId": "page:57d5d6216b",
-     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
-     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/ddic-semantic-properties-of-data-elements?locale=en-US",
-     "quote": "ABAP data objects declared with reference to a data element ignore the semantic properties of the data element.",
-     "evidenceFound": true,
-     "fix": "프로그램에서: Domain 은 직접 참조할 수 없음 / Data Element 는 TYPE 으로 참조하며, 기술 속성은 따라오지만 라벨 같은 의미 속성은 ABAP 데이터 객체에서 무시됨",
-     "ranAt": "2026-12-08T15:05:55.315Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    }
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "두 모델이 틀림으로 판정(인용이 공식 원문에 있음)해 공식 원문에 맞춰 고침. 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "ABAP data objects declared with reference to a data element ignore the semantic properties of the data element.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements"
    },
-   "status": "needs-check",
-   "statusReason": "틀림 의견: claude"
+   "replacedFrom": {
+    "text": "프로그램에서: Domain = TYPE 으로 직접 쓰지 않음 / Data Element = TYPE 으로 씀 (라벨·길이가 따라옴)",
+    "textHash": "a27839882cd3",
+    "status": "needs-check",
+    "statusReason": "틀림 의견: claude, codex",
+    "reviews": {
+     "claude": {
+      "verdict": "wrong",
+      "evidenceId": "page:57d5d6216b",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/ddic-semantic-properties-of-data-elements?locale=en-US",
+      "quote": "ABAP data objects declared with reference to a data element ignore the semantic properties of the data element.",
+      "evidenceFound": true,
+      "fix": "프로그램에서: Domain 은 직접 참조할 수 없음 / Data Element 는 TYPE 으로 참조하며, 기술 속성은 따라오지만 라벨 같은 의미 속성은 ABAP 데이터 객체에서 무시됨",
+      "ranAt": "2026-12-08T15:05:55.315Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "wrong",
+      "evidenceId": "page:57d5d6216b",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/ddic-semantic-properties-of-data-elements?locale=en-US",
+      "quote": "ABAP data objects declared with reference to a data element ignore the semantic properties of the data element.",
+      "evidenceFound": true,
+      "fix": "프로그램에서 Domain을 직접 참조할 수는 없고 Data Element는 TYPE으로 참조할 수 있지만, 선언된 ABAP 데이터 객체는 라벨 등 Data Element의 의미 속성을 무시합니다.",
+      "ranAt": "2026-12-09T06:31:16.705Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    }
+   }
   },
   "domain-vs-data-element.rows[4]": {
    "text": "활성화 순서: Domain = 먼저 / Data Element = 그다음",
@@ -584,10 +872,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:55.315Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:16.705Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "where-vs-having.diff": {
    "text": "WHERE 는 그룹을 만들기 전에 줄 하나하나를 거르고, HAVING 은 그룹을 만든 뒤 집계 결과로 그룹을 거릅니다.",
@@ -610,10 +909,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:49.411Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:9b9e534a61",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-having",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/select-having?locale=en-US",
+     "quote": "The addition HAVING limits the number of rows in groups in the result set of a query by using the logical expression sql_cond on these rows. The logical expression evaluates the content of row groups.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:18.347Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "where-vs-having.rows[0]": {
    "text": "거르는 시점: WHERE = GROUP BY 로 묶기 전 / HAVING = 묶은 뒤",
@@ -636,10 +946,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:49.411Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:9b9e534a61",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-having",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/select-having?locale=en-US",
+     "quote": "This kind of aggregate expression is evaluated for each row group defined in GROUP BY and its result is used as an operand in the comparison.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:18.347Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
   },
   "where-vs-having.rows[1]": {
    "text": "거르는 단위: WHERE = 줄 하나 / HAVING = 그룹 하나 (집계 결과)",
@@ -662,10 +983,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:49.411Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:9b9e534a61",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-having",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/select-having?locale=en-US",
+     "quote": "The logical expression evaluates the content of row groups. Those rows are placed in the result set for which the logical expression is true.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:18.347Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "where-vs-having.rows[2]": {
    "text": "집계 함수 조건: WHERE = 쓸 수 없음 (예: COUNT( * ) > 5 는 HAVING) / HAVING = 쓸 수 있음",
@@ -688,10 +1020,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:49.411Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:26a7f032af",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-where",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/select-where?locale=en-US",
+     "quote": "It is currently not possible to use aggregate expressions as operands in a WHERE condition. This is only possible in the HAVING clause.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:18.347Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "nested-vs-include.diff": {
    "text": "이름을 붙여 넣으면 Nested(구조 안의 구조)라 하이픈을 두 번 쓰고, .INCLUDE 로 넣으면 필드가 같은 레벨로 펼쳐져 한 번만 씁니다.",
@@ -711,10 +1054,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:52.242Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:09.753Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "nested-vs-include.rows[0]": {
    "text": "Component 칸: Nested = NAME · ADDR 같은 이름 + 구조 타입 / .INCLUDE = .INCLUDE + 구조 타입",
@@ -734,10 +1088,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:52.242Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:09.753Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "nested-vs-include.rows[1]": {
    "text": "접근: Nested = gs_person-name-fname (하이픈 두 번) / .INCLUDE = gs_person-fname (하이픈 한 번)",
@@ -757,10 +1122,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:52.242Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:09.753Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "nested-vs-include.rows[2]": {
    "text": "필드 이름 충돌: Nested = 소속 이름이 달라 문제 없음 / .INCLUDE = 같은 이름이 있으면 활성화 오류, 접미사로 구분",
@@ -780,10 +1156,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:52.242Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:09.753Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "nested-vs-deep.diff": {
    "text": "Nested 는 구조 안에 구조가 들어 있고, Deep 은 구조 안에 내부 테이블(Table Type 컴포넌트)이 들어 있습니다.",
@@ -805,10 +1192,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:52.242Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:09.753Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "nested-vs-deep.rows[0]": {
    "text": "컴포넌트 타입: Nested = 다른 Structure / Deep = Table Type",
@@ -830,10 +1228,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:52.242Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:09.753Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "nested-vs-deep.rows[1]": {
    "text": "담는 데이터: Nested = 한 건의 하위 정보 (이름 · 주소) / Deep = 여러 건의 목록 (전화번호 N개)",
@@ -855,10 +1264,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:52.242Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:09.753Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "nested-vs-deep.rows[2]": {
    "text": "값 넣기: Nested = gs-name-fname = 'Hong'. / Deep = INSERT wa INTO TABLE gs-phone. (itab 문법 그대로)",
@@ -880,10 +1300,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:52.242Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:09.753Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "nested-vs-deep.rows[3]": {
    "text": "출력: Nested = WRITE 로 필드를 바로 / Deep = LOOP AT gs-phone INTO wa.",
@@ -905,10 +1336,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:52.242Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:09.753Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "header-vs-body.diff": {
    "text": "이름만 쓰면 한 줄짜리 Header Line, 뒤에 [] 를 붙이면 조건 테이블 전체(Body)를 가리킵니다.",
@@ -930,10 +1372,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:53.551Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:f071f7fd30",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/clear?locale=en-US",
+     "quote": "If dobj is an internal table with a header line, dobj[] must be specified to delete the lines, otherwise only the header line is deleted.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:18.515Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "header-vs-body.rows[0]": {
    "text": "가리키는 것: so_con = Header Line (작업용 한 줄 구조체) / so_con[] = Body (조건 테이블 전체)",
@@ -955,10 +1408,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:53.551Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:f071f7fd30",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/clear?locale=en-US",
+     "quote": "If dobj is an internal table with a header line, dobj[] must be specified to delete the lines, otherwise only the header line is deleted.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:18.515Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
   },
   "header-vs-body.rows[1]": {
    "text": "APPEND · CLEAR: so_con = APPEND so_con. 은 헤더 값을 표에 추가, CLEAR so_con. 은 헤더만 비움 / so_con[] = CLEAR so_con[]. 은 표 전체 비움",
@@ -980,10 +1444,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:53.551Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:18.515Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "header-vs-body.rows[2]": {
    "text": "메서드에 넘길 때: so_con = 한 줄만 넘어가 타입이 안 맞음 / so_con[] = 테이블 전체가 넘어감 (이쪽을 씀)",
@@ -1005,10 +1480,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:53.551Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:18.515Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "header-vs-body.rows[3]": {
    "text": "WHERE … IN: so_con = — / so_con[] = IN so_con 이면 자동으로 테이블 전체가 쓰임",
@@ -1030,10 +1516,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:53.551Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "page:9a81cc1694",
+     "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/select-options-abapselect-options?locale=en-US",
+     "quote": "The content of selection tables can be evaluated in a comparison expression with the comparison operator IN or in a similar expression of a WHERE condition in ABAP SQL.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:18.515Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
   },
   "standard-sorted-hashed.diff": {
    "text": "Standard 는 줄 순서대로, Sorted 는 키 순서로 자동 정렬, Hashed 는 키로만 찾는 내부 테이블입니다.",
@@ -1056,10 +1553,33 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:57.078Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:27.433Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "wrong",
+     "evidenceId": "rpage:c8ec38a9e8",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keywords/hashed-table?locale=en-US&state=PRODUCTION&version=latest",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/hashed-table?locale=en-US&state=PRODUCTION&version=latest",
+     "quote": "A hashed table does not have a primary table index, but it can be assigned a secondary table index using a secondary table key.",
+     "evidenceFound": true,
+     "fix": "Standard는 기본 테이블 인덱스로 관리되고, Sorted는 기본 키 순서로 정렬된다. Hashed는 고유 해시 키로 접근하며, 보조 키를 통한 보조 인덱스 접근도 가능하다.",
+     "ranAt": "2026-12-09T10:44:12.508Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "standard-sorted-hashed.rows[0]": {
    "text": "접근 방법: Standard = 인덱스·키 모두 / Sorted = 인덱스·키 모두",
@@ -1082,10 +1602,33 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:57.078Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:27.433Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rpage:0160fca197",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keywords/itab-selection-of-table-category?locale=en-US&state=PRODUCTION&version=latest",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/itab-selection-of-table-category?locale=en-US&state=PRODUCTION&version=latest",
+     "quote": "A table scarr_tab_down intended for index access should be sorted by key field in descending order. This can only be a standard table. To sort in ascending order, a sorted table can and should be used, in this case scarr_tab_up.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T10:44:12.508Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "standard-sorted-hashed.rows[1]": {
    "text": "키 종류: Standard = NON-UNIQUE 만 (중복 허용) / Sorted = UNIQUE · NON-UNIQUE 모두",
@@ -1108,10 +1651,33 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:57.078Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:27.433Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "wrong",
+     "evidenceId": "rpage:daf388c403",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/read-table-itab",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keyword/read-table-itab",
+     "quote": "DATA itab TYPE STANDARD TABLE OF i \n WITH EMPTY KEY \n WITH UNIQUE SORTED KEY skey COMPONENTS table_line.",
+     "evidenceFound": true,
+     "fix": "Standard의 기본 키는 비고유 키이지만 UNIQUE 보조 키도 정의할 수 있다. 기본 키와 보조 키를 구분해서 설명해야 한다.",
+     "ranAt": "2026-12-09T10:44:12.508Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "standard-sorted-hashed.rows[2]": {
    "text": "줄 순서: Standard = 넣은 순서 / Sorted = 키 순서로 자동 정렬",
@@ -1134,10 +1700,33 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:57.078Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:27.433Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "wrong",
+     "evidenceId": "rpage:0160fca197",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keywords/itab-selection-of-table-category?locale=en-US&state=PRODUCTION&version=latest",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/itab-selection-of-table-category?locale=en-US&state=PRODUCTION&version=latest",
+     "quote": "A table scarr_tab_down intended for index access should be sorted by key field in descending order. This can only be a standard table.",
+     "evidenceFound": true,
+     "fix": "Standard는 정렬할 수 있으므로 줄 순서가 항상 삽입 순서인 것은 아니다. Sorted는 기본 키 순서로 항상 정렬된다.",
+     "ranAt": "2026-12-09T10:44:12.508Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "standard-sorted-hashed.rows[3]": {
    "text": "키로 찾을 때: Standard = 처음부터 훑음 (선형 검색) / Sorted = 빠름",
@@ -1160,10 +1749,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:57.078Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:27.433Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "value-table-vs-check-table.diff": {
    "text": "Value Table 은 Domain 에 적는 후보 제안이고, Check Table 은 외래키로 실제 입력 검사를 하는 테이블입니다.",
@@ -1185,10 +1785,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:00.947Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:30.672Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "value-table-vs-check-table.rows[0]": {
    "text": "어디에 정하나: Value Table = Domain 의 Value Range / Check Table = 테이블 필드의 외래키",
@@ -1210,10 +1821,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:00.947Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:30.672Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "value-table-vs-check-table.rows[1]": {
    "text": "입력 검사: Value Table = 하지 않음 / Check Table = 함",
@@ -1235,10 +1857,33 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:00.947Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:30.672Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "wrong",
+     "evidenceId": "rpage:1f3461d4ad",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys",
+     "quote": "In the definition of the foreign key, input checks by means of foreign key dependencies can be switched on or off.",
+     "evidenceFound": true,
+     "fix": "Check Table을 통한 외래키 입력 검사는 외래키 정의에서 켜거나 끌 수 있다.",
+     "ranAt": "2026-12-09T10:44:12.508Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "value-table-vs-check-table.rows[2]": {
    "text": "역할: Value Table = 외래키를 만들 때 후보 제안 / Check Table = 등록된 값만 허용",
@@ -1260,10 +1905,33 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:00.947Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:30.672Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "wrong",
+     "evidenceId": "rpage:1f3461d4ad",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys",
+     "quote": "The developer must consider this in writes made using ABAP SQL, since there is no automatic check.",
+     "evidenceFound": true,
+     "fix": "Check Table은 외래키 입력 검사에 사용되지만, ABAP SQL 쓰기에서는 자동 검사가 없으므로 개발자가 참조 관계의 일관성을 보장해야 한다.",
+     "ranAt": "2026-12-09T10:44:12.508Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "structure-vs-transparent-table.diff": {
    "text": "Structure 는 한 줄의 모양만 정하고, Transparent Table 은 활성화하면 DB 에 실제 테이블이 생겨 데이터를 저장합니다.",
@@ -1285,10 +1953,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:03.168Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:32.313Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
   },
   "structure-vs-transparent-table.rows[0]": {
    "text": "데이터 저장: Structure = 안 함 / Transparent Table = 함",
@@ -1310,10 +1989,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:03.168Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:32.313Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "structure-vs-transparent-table.rows[1]": {
    "text": "기본 키·Technical Settings: Structure = 없음 / Transparent Table = 있음",
@@ -1335,10 +2025,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:03.168Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:32.313Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "structure-vs-transparent-table.rows[2]": {
    "text": "프로그램에서 TYPE 으로: Structure = 한 줄 구조 / Transparent Table = 한 줄 구조",
@@ -1360,10 +2061,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:03.168Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:32.313Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "primary-vs-secondary-index.diff": {
    "text": "Primary Index 는 기본 키로 자동 생성되고, Secondary Index 는 다른 필드로 찾기 위해 직접 만듭니다.",
@@ -1383,10 +2095,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:59.202Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:30.844Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "primary-vs-secondary-index.rows[0]": {
    "text": "기준 필드: Primary = 기본 키 / Secondary = 직접 고른 필드",
@@ -1406,10 +2129,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:59.202Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:30.844Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "primary-vs-secondary-index.rows[1]": {
    "text": "만드는 법: Primary = 활성화 때 자동 / Secondary = SE11 의 Indexes 에서 생성",
@@ -1429,10 +2163,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:59.202Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:30.844Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "primary-vs-secondary-index.rows[2]": {
    "text": "주의: Primary = 키 조건이 있어야 효과 / Secondary = 변경 때마다 갱신 비용",
@@ -1452,10 +2197,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:59.202Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:30.844Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "buffering-types.diff": {
    "text": "Full 은 테이블 전체, Generic 은 앞쪽 키가 같은 묶음, Single-record 는 읽은 한 줄을 버퍼에 담습니다.",
@@ -1474,10 +2230,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:59.202Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:30.844Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "buffering-types.rows[0]": {
    "text": "담는 범위: Full = 테이블 전체 / Generic = 앞쪽 키 n개가 같은 줄들",
@@ -1496,10 +2263,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:59.202Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:30.844Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "buffering-types.rows[1]": {
    "text": "추가 설정: Full = 없음 / Generic = 키 개수 n (전체 키 - 1 까지)",
@@ -1518,10 +2296,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:59.202Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:30.844Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "buffering-types.rows[2]": {
    "text": "어울리는 경우: Full = 작고 거의 안 바뀜 / Generic = 묶음 단위로 읽음",
@@ -1540,10 +2329,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:05:59.202Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T06:31:30.844Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "view-types-db-projection-maint.diff": {
    "text": "Database View 는 프로그램에서 조인 결과를 읽고, Projection View 는 한 테이블의 필드를 추리고, Maintenance View 는 데이터를 관리하는 화면용입니다.",
@@ -1563,10 +2363,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:00.451Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:29:09.733Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "view-types-db-projection-maint.rows[0]": {
    "text": "테이블 수: Database = 여러 개 / Projection = 1개",
@@ -1586,10 +2397,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:00.451Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:29:09.733Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "view-types-db-projection-maint.rows[1]": {
    "text": "조인: Database = Inner Join / Projection = 없음",
@@ -1609,10 +2431,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:00.451Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:29:09.733Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "view-types-db-projection-maint.rows[2]": {
    "text": "주 용도: Database = 프로그램의 SELECT / Projection = 필드 숨기기",
@@ -1632,10 +2465,21 @@
      "fix": null,
      "ranAt": "2026-12-08T15:06:00.451Z",
      "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-09T03:29:09.733Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "draft",
-   "statusReason": "검토자 1개만 결과 있음(claude)"
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
   }
  }
 }

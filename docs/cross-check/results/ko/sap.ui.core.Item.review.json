@@ -37,39 +37,6 @@
    "status": "needs-check",
    "statusReason": "모든 검토자가 공식 근거 없음"
   },
-  "overview.whenToUse[0].text": {
-   "text": "드롭다운의 선택지를 XML 에 직접 쓰거나 items 바인딩의 템플릿으로 쓸 때.",
-   "textHash": "bef867914440",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Item"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:26.398Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:10.243Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
-  },
   "members.property:key": {
    "text": "이후 처리에서 값으로 쓰는 식별자.",
    "textHash": "515f9e5862be",

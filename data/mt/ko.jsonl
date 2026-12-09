@@ -7584,7 +7584,7 @@
 {"k":"4bb45d65eca6be39","t":"이 컨트롤은 서로 다른 팝업 컨트롤에서 개인화 관련 콘텐츠를 표시하는 데 사용할 수 있습니다."}
 {"k":"d8e658b9df4708d9","t":"개인화 팝업을 설명하는 텍스트입니다."}
 {"k":"ecad2d3499c0fb00","t":"해당 팝업 모드를 설명합니다. sap.m.P13nPopupMode도 참조하십시오."}
-{"k":"c9da77f303f30b39","t":"REST 콜백을 실행하기 전에 메시지로 표시되는 경고 텍스트입니다."}
+{"k":"c9da77f303f30b39","t":"rest 콜백을 실행하기 전에 메시지로 표시되는 경고 텍스트입니다."}
 {"k":"6b792ddb71bf4f79","t":"초기화가 트리거되면 실행되는 콜백입니다."}
 {"k":"f2b47fb5e515dd4f","t":"sap.m.p13n.Popup에 표시되는 패널입니다."}
 {"k":"259d4dbfbe3137f5","t":"기존 확인 및 취소 버튼에 추가되는 sap.m.Button 컨트롤의 추가 집합입니다."}
@@ -12709,7 +12709,7 @@
 {"k":"755d22ee847512b3","t":"속성 charge 에 새 값을 설정합니다."}
 {"k":"73eb8d0b3fe1bdad","t":"속성 friction 에 새 값을 설정합니다."}
 {"k":"be9b7499becd37a6","t":"속성 maximumDuration 에 새 값을 설정합니다."}
-{"k":"343637085669fe19","t":"이 알고리즘은 결정적(deterministic) 변형인 힘 기반 레이아웃 알고리즘 sap.suite.ui.commons.networkgraph.layout.ForceBasedLayout 을 사용하여 네트워크 그래프에 포함된 노드를 배치합니다."}
+{"k":"343637085669fe19","t":"이 알고리즘은 힘 기반 레이아웃 알고리즘 sap.suite.ui.commons.networkgraph.layout.ForceBasedLayout의 결정적(deterministic) 변형을 사용하여 네트워크 그래프에 포함된 노드를 배치합니다."}
 {"k":"3be75f7ab64f9695","t":"Fruchterman-Reingold 알고리즘에서 사용하는 최적 거리 방정식의 \"C\" 상수입니다."}
 {"k":"ed50c5aade3989f8","t":"레이아웃 과정이 거치는 최대 반복 횟수(또는 냉각 단계 수)입니다."}
 {"k":"1de27b15ecffde94","t":"레이아웃 과정이 실행되는 최대 시간을 밀리초 단위로 지정합니다."}

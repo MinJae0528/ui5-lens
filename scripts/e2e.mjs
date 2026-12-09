@@ -756,7 +756,7 @@ await page.context().close();
   check('tcode 사전: 그룹 칩(전체+3)과 목록 20개', (await p.$$('.gchip')).length === 4 && (await p.$$('.member-head')).length === 20);
   // 검색: 이름·하고 싶은 일·명령
   await p.fill('#tcode-q', '테이블 보기');
-  check('"테이블 보기" → SE11·SE16·SE84', (await p.$$eval('.member-head .m-name', (e) => e.map((x) => x.textContent).sort().join(','))) === 'SE11,SE16,SE84');
+  check('"테이블 보기" → SE11·SE16 (SE84 설명 문장은 근거 없음으로 뺐다)', (await p.$$eval('.member-head .m-name', (e) => e.map((x) => x.textContent).sort().join(','))) === 'SE11,SE16');
   await p.fill('#tcode-q', '/nse38');
   check('"/nse38" → 명령 항목과 SE38 이 함께, 설명 줄 표시', (await p.$$eval('.member-head .m-name', (e) => e.map((x) => x.textContent).join('|'))) === 'Command Field|SE38' && (await p.textContent('.cmd-explain')).includes('/n') && (await p.textContent('.cmd-explain')).includes('ABAP Editor'));
   await p.fill('#tcode-q', 'se11');

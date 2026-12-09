@@ -17,13 +17,7 @@
   "overview": {
     "summary": "다른 앱이나 웹 페이지로 이동하거나 동작을 실행하는 하이퍼링크 컨트롤.",
     "summaryBasis": "공식 클래스 설명: “A hyperlink control used to navigate to other apps and web pages or to trigger actions.”",
-    "whenToUse": [
-      {
-        "text": "다른 페이지·앱으로 이동하거나, 버튼보다 가벼운 동작을 글자 링크로 실행할 때.",
-        "kind": "service",
-        "basis": "공식 설명: 이동 또는 동작 실행용 클릭 가능한 글자."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

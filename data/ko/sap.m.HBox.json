@@ -19,9 +19,28 @@
     "summaryBasis": "공식 클래스 설명: “The HBox control builds the container for a horizontal flexible box layout.”",
     "whenToUse": [
       {
-        "text": "컨트롤들을 왼쪽에서 오른쪽으로 나란히 놓고 싶을 때.",
+        "text": "HBox 컨트롤은 가로 방향 flexible box 레이아웃의 컨테이너를 만듭니다.",
         "kind": "service",
-        "basis": "공식 설명: 가로 방향 flexible box 레이아웃 컨테이너."
+        "basis": "공식 설명: 가로 방향 flexible box 레이아웃 컨테이너.",
+        "textOfficial": {
+          "en": "The HBox control builds the container for a horizontal flexible box layout.",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.HBox",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+          "evidenceId": "rfull:sap.m.HBox",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "의미의 추가나 누락이 없고 HBox 식별자도 유지되었습니다.",
+              "ranAt": "2026-12-10",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "HBox 컨트롤은 가로 방향 flexible box 레이아웃의 컨테이너를 만듭니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       }
     ],
     "compare": [],

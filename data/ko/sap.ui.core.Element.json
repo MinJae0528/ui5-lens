@@ -17,13 +17,7 @@
   "overview": {
     "summary": "모든 UI 요소의 바탕 클래스. ID, 바인딩 context, 부속 객체를 다룹니다.",
     "summaryBasis": "공식 클래스 설명: “Base Class for UI Elements.”",
-    "whenToUse": [
-      {
-        "text": "컨트롤에 element binding 을 걸거나 Dialog 를 View 의 dependents 로 붙일 때.",
-        "kind": "service",
-        "basis": "공식 설명: UI 요소의 바탕 클래스."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

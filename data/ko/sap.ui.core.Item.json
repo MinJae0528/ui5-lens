@@ -17,13 +17,7 @@
   "overview": {
     "summary": "Select·ComboBox 같은 목록형 컨트롤의 선택지 하나(key 와 text).",
     "summaryBasis": "공식 속성 설명: key 는 “Can be used as input for subsequent actions.”, text 는 “The text to be displayed for the item.”",
-    "whenToUse": [
-      {
-        "text": "드롭다운의 선택지를 XML 에 직접 쓰거나 items 바인딩의 템플릿으로 쓸 때.",
-        "kind": "service",
-        "basis": "공식 설명: 항목의 표시 글자와 key 를 가진 기본 타입."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

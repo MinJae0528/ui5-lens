@@ -61,39 +61,6 @@
     }
    }
   },
-  "overview.whenToUse[0].text": {
-   "text": "항목이 한 줄씩 세로로 나열되는 목록을 보여 줄 때.",
-   "textHash": "35fcd8d076ae",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.m.List"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:01:38.208Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:16.450Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
-  },
   "members.property:backgroundDesign": {
    "text": "목록의 배경 스타일. 테마에 따라 효과가 다릅니다.",
    "textHash": "854b33772496",

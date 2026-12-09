@@ -38,37 +38,73 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "overview.whenToUse[0].text": {
-   "text": "parts 바인딩으로 금액과 통화 코드를 한 칸에 보일 때.",
-   "textHash": "8fa8862a022e",
+   "text": "이 클래스는 \"amount\"(number 또는 string 타입)와 \"currency\"(string 타입) 두 부분으로 이루어진 복합 타입 Currency 를 나타냅니다.",
+   "textHash": "c68a1ed12023",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:58.532Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:05:22.790Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "This class represents the composite type Currency, which consists of the parts \"amount\" (of type number or string) and \"currency\" (of type string).",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+    "evidenceId": "rfull:sap.ui.model.type.Currency",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-10",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "구성 요소와 각 타입의 의미가 동일하며 식별자도 유지되었습니다.",
+      "ranAt": "2026-12-10",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "이 클래스는 \"amount\"(number 또는 string 타입)와 \"currency\"(string 타입) 두 부분으로 이루어진 복합 타입 Currency 를 나타냅니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "parts 바인딩으로 금액과 통화 코드를 한 칸에 보일 때.",
+    "textHash": "8fa8862a022e",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:02:58.532Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:05:22.790Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "correct",
+      "evidenceId": "rfull:sap.ui.model.type.Currency",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency",
+      "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency",
+      "quote": "This class represents the composite type Currency , which consists of the parts \"amount\" (of type number or string ) and \"currency\" (of type string ).",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T15:31:26.165Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   },
   "members.method:formatValue": {
    "text": "값을 보여 줄 형식으로 바꿉니다.",

@@ -3,74 +3,74 @@
   "ko": {
    "items": 729,
    "cross-checked": 620,
-   "needs-check": 68,
+   "needs-check": 21,
    "draft": 0,
    "wrongAny": 10,
    "wrongVerified": 10,
    "wrongBoth": 5,
    "noEvidenceData": 0,
-   "ai-translation": 41
+   "ai-translation": 67
   },
   "abap-basics": {
    "items": 757,
-   "cross-checked": 0,
-   "needs-check": 69,
-   "draft": 679,
+   "cross-checked": 100,
+   "needs-check": 312,
+   "draft": 0,
    "wrongAny": 10,
    "wrongVerified": 10,
    "wrongBoth": 0,
    "noEvidenceData": 68,
-   "ai-translation": 9
+   "ai-translation": 29
   },
   "abap-tcodes": {
    "items": 161,
-   "cross-checked": 0,
-   "needs-check": 7,
-   "draft": 154,
+   "cross-checked": 6,
+   "needs-check": 85,
+   "draft": 0,
    "wrongAny": 0,
    "wrongVerified": 0,
    "wrongBoth": 0,
    "noEvidenceData": 7,
-   "ai-translation": 0
+   "ai-translation": 3
   },
   "abap-compare": {
    "items": 66,
-   "cross-checked": 0,
-   "needs-check": 2,
-   "draft": 64,
+   "cross-checked": 6,
+   "needs-check": 58,
+   "draft": 0,
    "wrongAny": 2,
    "wrongVerified": 2,
    "wrongBoth": 0,
    "noEvidenceData": 0,
-   "ai-translation": 0
+   "ai-translation": 2
   },
   "concepts": {
    "items": 91,
-   "cross-checked": 0,
-   "needs-check": 2,
-   "draft": 89,
+   "cross-checked": 31,
+   "needs-check": 43,
+   "draft": 0,
    "wrongAny": 2,
    "wrongVerified": 2,
    "wrongBoth": 0,
    "noEvidenceData": 0,
-   "ai-translation": 0
+   "ai-translation": 3
   },
   "recipes": {
    "items": 181,
    "cross-checked": 163,
-   "needs-check": 8,
+   "needs-check": 5,
    "draft": 0,
    "wrongAny": 2,
    "wrongVerified": 2,
    "wrongBoth": 1,
    "noEvidenceData": 0,
-   "ai-translation": 10
+   "ai-translation": 13
   },
   "mt-sample": {
    "items": 1000,
-   "cross-checked": 0,
-   "needs-check": 2,
-   "draft": 998,
+   "cross-checked": 994,
+   "needs-check": 6,
+   "draft": 0,
    "wrongAny": 2,
    "wrongVerified": 2,
    "wrongBoth": 0,

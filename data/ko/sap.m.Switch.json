@@ -17,13 +17,7 @@
   "overview": {
     "summary": "두 가지 상태(켬/끔)를 전환하는 스위치. 손잡이를 끌거나 눌러서 바꿉니다.",
     "summaryBasis": "공식 클래스 설명: “used for change between binary states. The user can also drag the button handle or tap to change the state.”",
-    "whenToUse": [
-      {
-        "text": "설정을 즉시 켜고 끄는 화면에서.",
-        "kind": "service",
-        "basis": "공식 설명: 이진 상태를 전환하는 컨트롤."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

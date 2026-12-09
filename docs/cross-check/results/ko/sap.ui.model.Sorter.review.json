@@ -38,37 +38,73 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "overview.whenToUse[0].text": {
-   "text": "목록이나 표를 특정 값 기준으로 오름차순·내림차순 정렬할 때.",
-   "textHash": "89f2e517a018",
+   "text": "리스트 바인딩용 Sorter 입니다. 이 클래스의 인스턴스는 리스트 바인딩의 정렬 순서를 정합니다.",
+   "textHash": "fc5e2dfcff58",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Sorter"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:54.167Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:49.107Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "Sorter for list bindings. Instances of this class define the sort order for a list binding.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Sorter",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+    "evidenceId": "rfull:sap.ui.model.Sorter",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-10",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "의미의 추가나 누락이 없고 Sorter 식별자도 유지되었습니다.",
+      "ranAt": "2026-12-10",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "리스트 바인딩용 Sorter 입니다. 이 클래스의 인스턴스는 리스트 바인딩의 정렬 순서를 정합니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "목록이나 표를 특정 값 기준으로 오름차순·내림차순 정렬할 때.",
+    "textHash": "89f2e517a018",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:02:54.167Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:04:49.107Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "correct",
+      "evidenceId": "rfull:sap.ui.model.Sorter",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Sorter",
+      "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Sorter",
+      "quote": "Sorter for list bindings. Instances of this class define the sort order for a list binding.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T15:31:18.827Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   }
  }
 }

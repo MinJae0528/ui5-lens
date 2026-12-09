@@ -1,0 +1,45 @@
+{
+ "rule": "두 모델 모두 틀림 + 두 모델의 고친 문장이 같음 + 인용이 공식 영어 원문에 있음 → 그 문장으로 교체. scripts/apply-mt-fixes.mjs",
+ "fixes": [
+  {
+   "key": "c9da77f303f30b39",
+   "before": "REST 콜백을 실행하기 전에 메시지로 표시되는 경고 텍스트입니다.",
+   "after": "rest 콜백을 실행하기 전에 메시지로 표시되는 경고 텍스트입니다.",
+   "en": "Warning text which appears as a message prior to executing the rest callback.",
+   "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.p13n.Popup",
+   "wrongBy": [
+    "claude",
+    "codex"
+   ],
+   "appliedOn": "2026-12-10",
+   "check": {
+    "codex": {
+     "verdict": "same",
+     "note": "경고 텍스트가 rest 콜백 실행 전에 메시지로 표시된다는 의미가 동일합니다.",
+     "ranAt": "2026-12-10",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   }
+  },
+  {
+   "key": "343637085669fe19",
+   "before": "이 알고리즘은 결정적(deterministic) 변형인 힘 기반 레이아웃 알고리즘 sap.suite.ui.commons.networkgraph.layout.ForceBasedLayout 을 사용하여 네트워크 그래프에 포함된 노드를 배치합니다.",
+   "after": "이 알고리즘은 힘 기반 레이아웃 알고리즘 sap.suite.ui.commons.networkgraph.layout.ForceBasedLayout의 결정적(deterministic) 변형을 사용하여 네트워크 그래프에 포함된 노드를 배치합니다.",
+   "en": "This algorithm uses the deterministic variant of the force-directed layout algorithm sap.suite.ui.commons.networkgraph.layout.ForceBasedLayout to arrange the nodes included in the network graph.",
+   "url": "https://ui5.sap.com/1.154.0/#/api/sap.suite.ui.commons.networkgraph.layout.ForceDirectedLayout",
+   "wrongBy": [
+    "claude",
+    "codex"
+   ],
+   "appliedOn": "2026-12-10",
+   "check": {
+    "codex": {
+     "verdict": "same",
+     "note": "원문의 의미가 빠짐없이 전달되며 API 식별자도 그대로 유지되었습니다.",
+     "ranAt": "2026-12-10",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   }
+  }
+ ]
+}

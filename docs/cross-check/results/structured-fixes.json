@@ -1,0 +1,75 @@
+{
+ "rule": "틀림 2개 모델 + 인용이 공식 원문에 있음 + 칸이 표의 행·코드라 apply-official-fixes.mjs 로 못 바꾸는 것을 공식 원문에 맞춰 고침. scripts/apply-structured-fixes.mjs",
+ "fixes": [
+  {
+   "cat": "abap-compare",
+   "target": "data/abap/compare.json",
+   "field": "domain-vs-data-element.rows[1]",
+   "before": [
+    "관계",
+    "하나를 여러 Data Element 가 공유 (1)",
+    "Domain 을 딱 하나만 가짐 (N)"
+   ],
+   "after": [
+    "관계",
+    "하나의 Domain 을 여러 Data Element 가 쓸 수 있음",
+    "Data Element 는 Domain 을 꼭 쓰지 않아도 됨"
+   ],
+   "en": "A domain can be used by any number of data elements. A data element does not need to use a domain.",
+   "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
+   "appliedOn": "2026-12-10",
+   "check": {
+    "codex": {
+     "verdict": "same",
+     "note": "Domain을 여러 Data Element가 사용할 수 있고, Domain 사용은 필수가 아니라는 의미가 일치함.",
+     "ranAt": "2026-12-10",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   }
+  },
+  {
+   "cat": "abap-compare",
+   "target": "data/abap/compare.json",
+   "field": "domain-vs-data-element.rows[3]",
+   "before": [
+    "프로그램에서",
+    "TYPE 으로 직접 쓰지 않음",
+    "TYPE 으로 씀 (라벨·길이가 따라옴)"
+   ],
+   "after": [
+    "프로그램에서",
+    "TYPE 으로 직접 쓰지 않음",
+    "TYPE 으로 쓰되, 그렇게 선언한 ABAP 데이터 객체는 Data Element 의 의미 속성을 무시함"
+   ],
+   "en": "ABAP data objects declared with reference to a data element ignore the semantic properties of the data element.",
+   "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
+   "appliedOn": "2026-12-10",
+   "check": {
+    "codex": {
+     "verdict": "different",
+     "note": "Codex: different — 고치지 않은 A 칸(\"TYPE 으로 직접 쓰지 않음\", 기존 문장 유지)에 원문 근거가 없다는 지적. 고친 B 칸은 원문과 일치. 사람이 확인 필요",
+     "ranAt": "2026-12-10",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   }
+  },
+  {
+   "cat": "concepts",
+   "target": "data/ui5/concepts.json",
+   "field": "filter.code[1]",
+   "before": "// Filter, FilterOperator, Sorter 는 sap/ui/model/... 에서 불러옵니다\nonSearch: function (oEvent) {\n  var sQuery = oEvent.getParameter(\"query\");\n  var aFilters = sQuery\n    ? [new Filter(\"name\", FilterOperator.Contains, sQuery)]\n    : [];\n  this.byId(\"productList\").getBinding(\"items\").filter(aFilters);\n},\nonSort: function () {\n  this.byId(\"productList\").getBinding(\"items\").sort(new Sorter(\"name\"));\n}",
+   "after": "// Filter, FilterOperator, FilterType, Sorter 는 sap/ui/model/... 에서 불러옵니다\nonSearch: function (oEvent) {\n  var sQuery = oEvent.getParameter(\"query\");\n  var aFilters = sQuery\n    ? [new Filter(\"name\", FilterOperator.Contains, sQuery)]\n    : [];\n  this.byId(\"productList\").getBinding(\"items\").filter(aFilters, FilterType.Application);\n},\nonSort: function () {\n  this.byId(\"productList\").getBinding(\"items\").sort(new Sorter(\"name\"));\n}",
+   "en": "When calling filter(), make sure to always pass the filter type explicitly: FilterType.Application - for regular application filters (static filter values)",
+   "url": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
+   "appliedOn": "2026-12-10",
+   "check": {
+    "codex": {
+     "verdict": "different",
+     "note": "Codex: different — 코드 예시 한 줄을 영어 문장과 비교하는 검사라 판정 한계(원문은 filter() 호출 때 FilterType 을 꼭 넘기라고 함, 고친 것은 그 한 줄과 import 주석). 사람이 확인 필요",
+     "ranAt": "2026-12-10",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   }
+  }
+ ]
+}

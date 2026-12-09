@@ -19,9 +19,28 @@
     "summaryBasis": "공식 클래스 설명: “The SimpleForm control provides an easy-to-use API to create simple forms.”",
     "whenToUse": [
       {
-        "text": "“이름: [입력창]” 같은 레이블-입력 쌍을 모은 입력·조회 폼을 빠르게 만들 때.",
+        "text": "Label 컨트롤을 추가해 새 행(FormElement)을 시작합니다. 필요에 따라 입력 필드, 텍스트 필드 등의 컨트롤을 추가합니다.",
         "kind": "service",
-        "basis": "공식 설명: 간단한 폼을 만드는 사용하기 쉬운 API."
+        "basis": "공식 설명: 간단한 폼을 만드는 사용하기 쉬운 API.",
+        "textOfficial": {
+          "en": "Add a Label control to start a new row (FormElement). Add controls as input fields, text fields or other as needed.",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.SimpleForm",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+          "evidenceId": "rfull:sap.ui.layout.form.SimpleForm",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-10",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "의미의 추가나 누락이 없고 Label과 FormElement도 그대로 유지되었습니다.",
+              "ranAt": "2026-12-10",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "Label 컨트롤을 추가해 새 행(FormElement)을 시작합니다. 필요에 따라 입력 필드, 텍스트 필드 등의 컨트롤을 추가합니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       }
     ],
     "compare": [],

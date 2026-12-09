@@ -100,7 +100,7 @@
         }
       }
     },
-    "data/abap/basics.json#domain-data-element.notes[7]": {
+    "data/abap/basics.json#domain-data-element.notes[3]": {
       "en": "ABAP data objects declared with reference to a data element ignore the semantic properties of the data element.",
       "ko": "Data Element 를 참조해 선언한 ABAP 데이터 객체는 그 Data Element 의 의미(semantic) 속성을 무시합니다.",
       "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
@@ -130,7 +130,7 @@
         }
       }
     },
-    "data/abap/basics.json#select-into-variants.notes[4]": {
+    "data/abap/basics.json#select-into-variants.notes[2]": {
       "en": "If data has to be accessed in a different client, USING should be used instead of the obsolete addition CLIENT SPECIFIED, since all necessary conditions are set implicitly and accessing client-dependent CDS entities is also easier.",
       "ko": "다른 클라이언트의 데이터에 접근해야 하면, 더 이상 쓰지 않는(obsolete) 추가 구문 CLIENT SPECIFIED 대신 USING 을 써야 합니다. 필요한 조건이 모두 암묵적으로 설정되고, 클라이언트 종속 CDS 엔티티에 접근하기도 더 쉽기 때문입니다.",
       "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
@@ -205,7 +205,7 @@
         }
       }
     },
-    "data/abap/basics.json#write.notes[4]": {
+    "data/abap/basics.json#write.notes[1]": {
       "en": "The output length is determined by specifying len, *, or ** in parentheses. len can be used to specify an absolute value.",
       "ko": "출력 길이는 괄호 안에 len, *, ** 중 하나를 지정해 정합니다. len 으로는 길이를 절대값으로 지정할 수 있습니다.",
       "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
@@ -914,6 +914,1106 @@
           "checkedKo": "Tree 컨트롤은 데이터를 계층 구조로 보여 주는 트리 구조를 제공합니다. 참고: Tree 는 growing 기능을 지원하지 않습니다."
         }
       }
+    },
+    "data/abap/basics.json#assign.whenToUse": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#builtin-types-fixed.notes[0]": {
+      "en": "The built-in data types string and xstring describe data objects of variable length (dynamic data objects).",
+      "ko": "기본 제공 데이터 타입 string 과 xstring 은 길이가 변하는 데이터 객체(동적 데이터 객체)를 나타냅니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미가 정확히 일치하며 string과 xstring 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "기본 제공 데이터 타입 string 과 xstring 은 길이가 변하는 데이터 객체(동적 데이터 객체)를 나타냅니다."
+        }
+      }
+    },
+    "data/abap/basics.json#builtin-types-fixed.notes[1]": {
+      "en": "Here, the data type f for binary floating point numbers is replaced largely by the types decfloat16 and decfloat34 for decimal floating point numbers.",
+      "ko": "여기서 이진 부동소수점 수를 위한 데이터 타입 f 는 십진 부동소수점 수를 위한 타입 decfloat16 과 decfloat34 로 대부분 대체됩니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락 없이 원문과 일치하며, 타입 식별자도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "여기서 이진 부동소수점 수를 위한 데이터 타입 f 는 십진 부동소수점 수를 위한 타입 decfloat16 과 decfloat34 로 대부분 대체됩니다."
+        }
+      }
+    },
+    "data/abap/basics.json#builtin-types-length.notes[0]": {
+      "en": "For example, a packed number with length 1 and two decimal places would have a value range of -0.09 to +0.09 in increments of 0.01 but there cannot be a value for which the first decimal place is also filled, as for example 0.14.",
+      "ko": "예를 들어 길이 1에 소수 두 자리인 packed 수는 -0.09 에서 +0.09 까지 0.01 단위의 값 범위를 갖지만, 첫째 소수 자리까지 채워진 값(예: 0.14)은 가질 수 없습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "값의 범위, 증분, 첫째 소수 자리의 제한과 예시가 모두 원문과 같습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "예를 들어 길이 1에 소수 두 자리인 packed 수는 -0.09 에서 +0.09 까지 0.01 단위의 값 범위를 갖지만, 첫째 소수 자리까지 채워진 값(예: 0.14)은 가질 수 없습니다."
+        }
+      }
+    },
+    "data/abap/basics.json#builtin-types-length.summary": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#class-method-call.notes[1]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#client.notes[0]": {
+      "en": "Each client has its own customer data, which can be considered as the exclusive property of this client.\nHowever, the SAP System offers a system solution that is implemented for all clients in a central repository and cross-client tables (central data source).",
+      "ko": "각 클라이언트는 자기만의 고객 데이터를 가지며, 이 데이터는 해당 클라이언트의 고유한 자산으로 볼 수 있습니다. 그러나 SAP 시스템은 모든 클라이언트에 대해 중앙 repository 와 클라이언트 공통 테이블(중앙 데이터 소스)에 구현된 시스템 해법을 제공합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "원문의 의미가 추가나 누락 없이 동일하게 전달됩니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "각 클라이언트는 자기만의 고객 데이터를 가지며, 이 데이터는 해당 클라이언트의 고유한 자산으로 볼 수 있습니다. 그러나 SAP 시스템은 모든 클라이언트에 대해 중앙 repository 와 클라이언트 공통 테이블(중앙 데이터 소스)에 구현된 시스템 해법을 제공합니다."
+        }
+      }
+    },
+    "data/abap/basics.json#client.summary": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#comparison-operators.notes[0]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#comparison-operators.summary": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#constants.whenToUse": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#data-inline.whenToUse": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#ddic-overview.notes[0]": {
+      "en": "DDIC table types which can have any other DDIC data type except for built-in data types as a line type.",
+      "ko": "DDIC 테이블 타입은 기본 제공 데이터 타입을 제외한 어떤 DDIC 데이터 타입이든 줄 타입(line type)으로 가질 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "기본 제공 데이터 타입을 제외한 모든 DDIC 데이터 타입을 줄 타입으로 사용할 수 있다는 의미가 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "DDIC 테이블 타입은 기본 제공 데이터 타입을 제외한 어떤 DDIC 데이터 타입이든 줄 타입(line type)으로 가질 수 있습니다."
+        }
+      }
+    },
+    "data/abap/basics.json#debugger.summary": {
+      "en": "The ABAP debugger stops as soon as the value of the variable is changed after a debug step or the specified condition for the watchpoint is fulfilled.",
+      "ko": "ABAP 디버거는 디버그 단계를 진행한 뒤 변수 값이 바뀌거나 워치포인트에 지정한 조건이 충족되는 즉시 멈춥니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "디버그 단계 후 변수 값이 변경되거나 워치포인트 조건이 충족되면 즉시 멈춘다는 의미가 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "ABAP 디버거는 디버그 단계를 진행한 뒤 변수 값이 바뀌거나 워치포인트에 지정한 조건이 충족되는 즉시 멈춥니다."
+        }
+      }
+    },
+    "data/abap/basics.json#deep-structure.notes[0]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#delete-db.whenToUse": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#easy-access.notes[0]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#easy-access.summary": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#exit-continue.whenToUse": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#foreign-key.whenToUse": {
+      "en": "A foreign key table usually only contains entries where the content of the foreign key also occurs exactly once as content of the primary key in the check table.",
+      "ko": "외래 키 테이블에는 보통 외래 키의 내용이 체크 테이블의 기본 키 내용으로도 정확히 한 번 나타나는 항목만 들어 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "빈도와 조건을 포함해 원문의 의미가 빠짐없이 동일하게 전달됩니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "외래 키 테이블에는 보통 외래 키의 내용이 체크 테이블의 기본 키 내용으로도 정확히 한 번 나타나는 항목만 들어 있습니다."
+        }
+      }
+    },
+    "data/abap/basics.json#global-class.notes[0]": {
+      "en": "A private component of a class can be accessed only by the class itself and its friends, which also only can create objects of a class with private instances.",
+      "ko": "클래스의 private 구성요소는 그 클래스 자신과 그 friend 만 접근할 수 있고, private 인스턴스를 가진 클래스의 객체도 클래스 자신과 friend 만 만들 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "private 구성요소의 접근 권한과 객체 생성 권한이 모두 원문과 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "클래스의 private 구성요소는 그 클래스 자신과 그 friend 만 접근할 수 있고, private 인스턴스를 가진 클래스의 객체도 클래스 자신과 friend 만 만들 수 있습니다."
+        }
+      }
+    },
+    "data/abap/basics.json#global-class.notes[1]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#initial-default.notes[1]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#insert-itab.notes[1]": {
+      "en": "If a line to be appended would destroy the sort sequence of sorted tables, an uncatchable exception is raised (the secondary index of a sorted secondary key, however, is updated before it is used again).",
+      "ko": "추가하려는 줄이 sorted 테이블의 정렬 순서를 깨뜨리면 잡을 수 없는 예외가 발생합니다(단, sorted 보조 키의 보조 인덱스는 다시 쓰이기 전에 갱신됩니다).",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "예외 발생 조건과 보조 인덱스의 갱신 시점이 원문과 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "추가하려는 줄이 sorted 테이블의 정렬 순서를 깨뜨리면 잡을 수 없는 예외가 발생합니다(단, sorted 보조 키의 보조 인덱스는 다시 쓰이기 전에 갱신됩니다)."
+        }
+      }
+    },
+    "data/abap/basics.json#internal-table-kinds.notes[0]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#internal-table-kinds.notes[1]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#internal-table-kinds.notes[2]": {
+      "en": "A hashed table does not have a primary table index, but it can be assigned a secondary table index using a secondary table key.",
+      "ko": "hashed 테이블에는 기본 테이블 인덱스가 없지만, 보조 테이블 키를 사용해 보조 테이블 인덱스를 지정할 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "기본 테이블 인덱스가 없고 보조 테이블 키로 보조 테이블 인덱스를 지정할 수 있다는 의미가 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "hashed 테이블에는 기본 테이블 인덱스가 없지만, 보조 테이블 키를 사용해 보조 테이블 인덱스를 지정할 수 있습니다."
+        }
+      }
+    },
+    "data/abap/basics.json#internal-table-kinds.notes[3]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#internal-table-kinds.notes[5]": {
+      "en": "When a standard table is accessed using its primary table key, it is searched linearly. Secondary table keys can be defined for more efficient key access to standard tables.",
+      "ko": "standard 테이블을 기본 테이블 키로 접근하면 선형으로 검색합니다. standard 테이블의 키 접근을 더 효율적으로 하려면 보조 테이블 키를 정의할 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "두 문장의 의미가 추가나 누락 없이 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "standard 테이블을 기본 테이블 키로 접근하면 선형으로 검색합니다. standard 테이블의 키 접근을 더 효율적으로 하려면 보조 테이블 키를 정의할 수 있습니다."
+        }
+      }
+    },
+    "data/abap/basics.json#internal-table-kinds.summary": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#join-select.notes[3]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#join-select.notes[4]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#loop-at.whenToUse": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#modify-db.whenToUse": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#parameter-passing.notes[0]": {
+      "en": "A changed formal parameter is only passed to the actual parameter if the procedure is completed without errors.",
+      "ko": "프로시저가 오류 없이 끝나야만 바뀐 형식 파라미터가 실제 파라미터에 전달됩니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "프로시저가 오류 없이 완료된 경우에만 변경된 형식 파라미터가 실제 파라미터에 전달된다는 의미가 같습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "프로시저가 오류 없이 끝나야만 바뀐 형식 파라미터가 실제 파라미터에 전달됩니다."
+        }
+      }
+    },
+    "data/abap/basics.json#parameter-passing.summary": {
+      "en": "In all procedures, input/output parameters are defined using the addition CHANGING and are therefore also referred to as changing parameters.",
+      "ko": "모든 프로시저에서 입력/출력 파라미터는 CHANGING 추가를 사용해 정의하며, 그래서 changing 파라미터라고도 부릅니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락 없이 원문과 일치하며 CHANGING과 changing도 그대로 유지했습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "모든 프로시저에서 입력/출력 파라미터는 CHANGING 추가를 사용해 정의하며, 그래서 changing 파라미터라고도 부릅니다."
+        }
+      }
+    },
+    "data/abap/basics.json#parameter-passing.whenToUse": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#parameters-select-options.notes[1]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#program-workflow.notes[0]": {
+      "en": "The inactive version of an executable program can be run from the ABAP Editor. If you execute a program from the object list, there must be an active version.",
+      "ko": "실행 가능한 프로그램의 비활성(inactive) 버전은 ABAP 에디터에서 실행할 수 있습니다. 오브젝트 목록에서 프로그램을 실행하려면 활성(active) 버전이 있어야 합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "비활성 버전의 실행 위치와 오브젝트 목록에서 실행할 때의 활성 버전 요건이 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "실행 가능한 프로그램의 비활성(inactive) 버전은 ABAP 에디터에서 실행할 수 있습니다. 오브젝트 목록에서 프로그램을 실행하려면 활성(active) 버전이 있어야 합니다."
+        }
+      }
+    },
+    "data/abap/basics.json#program-workflow.notes[1]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#range-type.summary": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#report-events.notes[0]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#report-events.summary": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#repository-cbo.notes[0]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#repository-cbo.summary": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#run-flow.notes[0]": {
+      "en": "The program starts with an initialization phase, followed by a selection screen.",
+      "ko": "프로그램은 초기화 단계로 시작하고, 이어서 선택 화면이 나옵니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "초기화 단계로 시작한 뒤 선택 화면이 나온다는 의미가 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "프로그램은 초기화 단계로 시작하고, 이어서 선택 화면이 나옵니다."
+        }
+      }
+    },
+    "data/abap/basics.json#run-flow.summary": {
+      "en": "Control then passes to the reporting processor. It creates the START-OF-SELECTION event and calls the corresponding event block (if it has been defined in the ABAP program).\nThe logical database, if you are using one, calls further event blocks at this point.",
+      "ko": "그다음 제어가 리포팅 프로세서로 넘어갑니다. 리포팅 프로세서는 START-OF-SELECTION 이벤트를 만들고, ABAP 프로그램에 해당 이벤트 블록이 정의돼 있으면 그것을 호출합니다. 논리적 데이터베이스를 쓰고 있다면, 이 시점에 논리적 데이터베이스가 추가 이벤트 블록을 호출합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 START-OF-SELECTION 식별자도 그대로 유지됐습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "그다음 제어가 리포팅 프로세서로 넘어갑니다. 리포팅 프로세서는 START-OF-SELECTION 이벤트를 만들고, ABAP 프로그램에 해당 이벤트 블록이 정의돼 있으면 그것을 호출합니다. 논리적 데이터베이스를 쓰고 있다면, 이 시점에 논리적 데이터베이스가 추가 이벤트 블록을 호출합니다."
+        }
+      }
+    },
+    "data/abap/basics.json#select-order-distinct.whenToUse": {
+      "en": "If the addition ORDER BY is also specified, the rows of the hit list are sorted on the database server and only the number of sorted rows specified in n are passed to the result set.",
+      "ko": "ORDER BY 추가도 함께 지정하면 결과 목록의 행은 데이터베이스 서버에서 정렬되고, 정렬된 행 중 n 에 지정한 개수만 결과 집합으로 전달됩니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "정렬 위치와 n에 지정된 행 수만 결과 집합으로 전달된다는 의미가 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "ORDER BY 추가도 함께 지정하면 결과 목록의 행은 데이터베이스 서버에서 정렬되고, 정렬된 행 중 n 에 지정한 개수만 결과 집합으로 전달됩니다."
+        }
+      }
+    },
+    "data/abap/basics.json#select-three-forms.notes[4]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#subroutine.notes[0]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#table-index.notes[0]": {
+      "en": "When an internal table is accessed using a sorted key, the response time logarithmically depends on the number of table entries because the table is accessed using a binary search.",
+      "ko": "정렬된 키로 내부 테이블에 접근하면 이진 검색으로 접근하므로, 응답 시간은 테이블 항목 수에 로그 비율로 달라집니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "정렬된 키와 이진 검색을 통한 접근, 항목 수에 따른 응답 시간의 로그 관계가 모두 동일하게 전달됩니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "정렬된 키로 내부 테이블에 접근하면 이진 검색으로 접근하므로, 응답 시간은 테이블 항목 수에 로그 비율로 달라집니다."
+        }
+      }
+    },
+    "data/abap/basics.json#table-index.summary": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#three-tier.notes[0]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#three-tier.summary": {
+      "en": "Most of the components of an AS ABAP can be organized according to their tasks in the layers of a three-tier client-server architecture with presentation, application, and database layers.",
+      "ko": "AS ABAP 의 구성요소 대부분은 맡은 일에 따라 프레젠테이션, 애플리케이션, 데이터베이스 계층을 가진 3계층 클라이언트-서버 아키텍처의 계층으로 나눌 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "구성요소 대부분을 맡은 일에 따라 3계층으로 나눌 수 있다는 의미가 동일하며, 추가나 누락이 없습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "AS ABAP 의 구성요소 대부분은 맡은 일에 따라 프레젠테이션, 애플리케이션, 데이터베이스 계층을 가진 3계층 클라이언트-서버 아키텍처의 계층으로 나눌 수 있습니다."
+        }
+      }
+    },
+    "data/abap/basics.json#try-catch.notes[0]": {
+      "en": "The processing statements for internal tables check whether writes are performed on individual key fields and a corresponding attempt raises an uncatchable exception.",
+      "ko": "내부 테이블 처리 구문은 개별 키 필드에 쓰기가 일어나는지 검사하며, 그런 시도가 있으면 잡을 수 없는 예외가 발생합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "개별 키 필드의 쓰기 여부 검사와 해당 시도 시 잡을 수 없는 예외 발생이라는 의미가 정확히 일치합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "내부 테이블 처리 구문은 개별 키 필드에 쓰기가 일어나는지 검사하며, 그런 시도가 있으면 잡을 수 없는 예외가 발생합니다."
+        }
+      }
+    },
+    "data/abap/basics.json#update-db.whenToUse": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#where-operators.notes[0]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#where-operators.notes[1]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/compare.json#standard-sorted-hashed.diff": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/abap/tcodes.json#se03.notes[0]": {
+      "en": "Exceptions are local development classes (starting with '$', no connection to the correction system) and test development classes (starting with 'T', optional connection to the correction system).",
+      "ko": "예외는 로컬 개발 클래스($ 로 시작하며 수정 시스템과 연결되지 않음)와 테스트 개발 클래스(T 로 시작하며 수정 시스템과의 연결은 선택 사항)입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "두 클래스의 시작 문자와 수정 시스템 연결 조건이 모두 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "예외는 로컬 개발 클래스($ 로 시작하며 수정 시스템과 연결되지 않음)와 테스트 개발 클래스(T 로 시작하며 수정 시스템과의 연결은 선택 사항)입니다."
+        }
+      }
+    },
+    "data/abap/tcodes.json#se09.does[0]": {
+      "en": "The Own requests option displays a hierarchical list of requests and tasks that may be used. It also shows tasks/requests created in SE01. The request or task you require can be chosen from the list.",
+      "ko": "Own requests 옵션은 사용할 수 있는 요청과 태스크의 계층 목록을 보여 줍니다. SE01 에서 만든 태스크/요청도 함께 보여 줍니다. 필요한 요청이나 태스크는 목록에서 고를 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 옵션명과 코드 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "Own requests 옵션은 사용할 수 있는 요청과 태스크의 계층 목록을 보여 줍니다. SE01 에서 만든 태스크/요청도 함께 보여 줍니다. 필요한 요청이나 태스크는 목록에서 고를 수 있습니다."
+        }
+      }
+    },
+    "data/abap/tcodes.json#se09.does[1]": {
+      "en": "When the individual developers have completed their work, they release their tasks to the change request. When all tasks have been released, the responsible project manager can release and export the change request.",
+      "ko": "개별 개발자가 작업을 마치면 자기 태스크를 변경 요청에 릴리즈합니다. 모든 태스크가 릴리즈되면 책임 프로젝트 관리자가 변경 요청을 릴리즈하고 내보낼 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "작업 완료 후 태스크를 릴리즈하는 절차와 모든 태스크 릴리즈 후 책임 프로젝트 관리자가 변경 요청을 릴리즈하고 내보낼 수 있다는 의미가 일치합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "개별 개발자가 작업을 마치면 자기 태스크를 변경 요청에 릴리즈합니다. 모든 태스크가 릴리즈되면 책임 프로젝트 관리자가 변경 요청을 릴리즈하고 내보낼 수 있습니다."
+        }
+      }
+    },
+    "data/ko/sap.m.BusyIndicator.json#overview.whenToUse[0].text": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Button.json#overview.whenToUse[0].text": {
+      "en": "Overview The user triggers an action by clicking or tapping the Button or by pressing certain keyboard keys, such as Enter.",
+      "ko": "개요 사용자는 Button 을 클릭하거나 탭하거나 Enter 같은 특정 키보드 키를 눌러 동작을 실행합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없으며 Button과 Enter도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "개요 사용자는 Button 을 클릭하거나 탭하거나 Enter 같은 특정 키보드 키를 눌러 동작을 실행합니다."
+        }
+      }
+    },
+    "data/ko/sap.m.FlexBox.json#overview.whenToUse[0].text": {
+      "en": "- property direction (sap.m.FlexDirection): Determines the direction of the layout of child elements.",
+      "ko": "direction 속성(sap.m.FlexDirection): 자식 요소의 배치 방향을 정합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미가 동일하며 API 이름과 코드 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "direction 속성(sap.m.FlexDirection): 자식 요소의 배치 방향을 정합니다."
+        }
+      }
+    },
+    "data/ko/sap.m.HBox.json#overview.whenToUse[0].text": {
+      "en": "The HBox control builds the container for a horizontal flexible box layout.",
+      "ko": "HBox 컨트롤은 가로 방향 flexible box 레이아웃의 컨테이너를 만듭니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 HBox 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "HBox 컨트롤은 가로 방향 flexible box 레이아웃의 컨테이너를 만듭니다."
+        }
+      }
+    },
+    "data/ko/sap.m.IconTabBar.json#overview.whenToUse[0].text": {
+      "en": "Normal tab bar - The contents of each tab are independent from each other.",
+      "ko": "일반 탭 바 - 각 탭의 내용은 서로 독립적입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "각 탭의 내용이 서로 독립적이라는 의미가 정확히 일치합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "일반 탭 바 - 각 탭의 내용은 서로 독립적입니다."
+        }
+      }
+    },
+    "data/ko/sap.m.MessageBox.json#overview.whenToUse[0].text": {
+      "en": "alert(), confirm(), error(), information(), success() and warning() - predefined templates of message dialogs.",
+      "ko": "alert(), confirm(), error(), information(), success(), warning() - 미리 정의된 메시지 대화상자 템플릿입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "API 이름이 모두 유지되었고, 의미의 추가나 누락 없이 동일하게 번역되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "alert(), confirm(), error(), information(), success(), warning() - 미리 정의된 메시지 대화상자 템플릿입니다."
+        }
+      }
+    },
+    "data/ko/sap.m.MultiInput.json#overview.whenToUse[0].text": {
+      "en": "You can select single tokens or a range of tokens and you can copy/cut/delete them.",
+      "ko": "토큰 하나 또는 여러 토큰의 범위를 선택할 수 있고, 복사/잘라내기/삭제할 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "토큰 선택 범위와 복사·잘라내기·삭제 기능의 의미가 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "토큰 하나 또는 여러 토큰의 범위를 선택할 수 있고, 복사/잘라내기/삭제할 수 있습니다."
+        }
+      }
+    },
+    "data/ko/sap.m.ObjectStatus.json#overview.whenToUse[0].text": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Popover.json#overview.whenToUse[0].text": {
+      "en": "Overview The popover displays additional information for an object in a compact way and without leaving the page. The popover can contain various UI elements such as fields, tables, images, and charts. It can also include actions in the footer.",
+      "ko": "개요 Popover 는 페이지를 벗어나지 않고 오브젝트의 추가 정보를 간결하게 보여 줍니다. Popover 에는 필드, 표, 이미지, 차트 같은 다양한 UI 요소를 담을 수 있고, 푸터에 액션을 넣을 수도 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "추가 정보 표시 방식, 포함 가능한 UI 요소, 푸터 액션에 대한 의미가 모두 일치합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "개요 Popover 는 페이지를 벗어나지 않고 오브젝트의 추가 정보를 간결하게 보여 줍니다. Popover 에는 필드, 표, 이미지, 차트 같은 다양한 UI 요소를 담을 수 있고, 푸터에 액션을 넣을 수도 있습니다."
+        }
+      }
+    },
+    "data/ko/sap.m.ProgressIndicator.json#overview.whenToUse[0].text": {
+      "en": "Shows the progress of a process in a graphical way. To indicate the progress, the inside of the ProgressIndicator is filled with a color.",
+      "ko": "프로세스의 진행 상황을 그래픽으로 보여 줍니다. 진행을 나타내기 위해 ProgressIndicator 의 안쪽을 색으로 채웁니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락 없이 원문을 옮겼으며 ProgressIndicator 식별자도 유지했습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "프로세스의 진행 상황을 그래픽으로 보여 줍니다. 진행을 나타내기 위해 ProgressIndicator 의 안쪽을 색으로 채웁니다."
+        }
+      }
+    },
+    "data/ko/sap.m.RadioButton.json#overview.whenToUse[0].text": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.RatingIndicator.json#overview.whenToUse[0].text": {
+      "en": "The rating indicator is used to display a specific number of icons that are used to rate an item.",
+      "ko": "별점 표시기(rating indicator)는 항목을 평가하는 데 쓰는 아이콘을 정해진 개수만큼 보여 주는 데 사용합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "항목 평가에 쓰이는 아이콘을 정해진 개수만큼 표시한다는 의미가 같습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "별점 표시기(rating indicator)는 항목을 평가하는 데 쓰는 아이콘을 정해진 개수만큼 보여 주는 데 사용합니다."
+        }
+      }
+    },
+    "data/ko/sap.m.SplitApp.json#overview.whenToUse[0].text": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Table.json#members.event:beforeOpenContextMenu": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Table.json#members.event:paste": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Wizard.json#overview.whenToUse[0].text": {
+      "skip": "원문의 dependable 을 뜻이 바뀌지 않게 한국어로 옮기기 어려워(Codex 뜻 검사 불통과) 교체하지 않음",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-10"
+    },
+    "data/ko/sap.ui.core.BusyIndicator.json#overview.whenToUse[0].text": {
+      "en": "Provides methods to show or hide a waiting animation covering the whole page and blocking user interaction.",
+      "ko": "페이지 전체를 덮고 사용자 조작을 막는 대기 애니메이션을 보여 주거나 숨기는 메서드를 제공합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락 없이 원문과 일치합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "페이지 전체를 덮고 사용자 조작을 막는 대기 애니메이션을 보여 주거나 숨기는 메서드를 제공합니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.core.Control.json#overview.whenToUse[0].text": {
+      "en": "custom style classes: all controls allow to add custom CSS classes to their rendered DOM without modifying their renderer code.",
+      "ko": "사용자 정의 스타일 클래스: 모든 컨트롤은 렌더러 코드를 수정하지 않고도 렌더링된 DOM 에 사용자 정의 CSS 클래스를 추가할 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락 없이 원문과 일치합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "사용자 정의 스타일 클래스: 모든 컨트롤은 렌더러 코드를 수정하지 않고도 렌더링된 DOM 에 사용자 정의 CSS 클래스를 추가할 수 있습니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.core.Fragment.json#overview.whenToUse[0].text": {
+      "en": "Use-cases for Fragments are e.g.: - Modularization of UIs without fragmenting the controller structure - Re-use of UI parts - 100%-declarative definition of Views",
+      "ko": "Fragment 의 사용 사례는 예를 들어 다음과 같습니다. - 컨트롤러 구조를 쪼개지 않고 UI 를 모듈화 - UI 부분의 재사용 - 뷰를 100% 선언형으로 정의",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "세 가지 사용 사례가 추가나 누락 없이 동일한 의미로 번역되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "Fragment 의 사용 사례는 예를 들어 다음과 같습니다. - 컨트롤러 구조를 쪼개지 않고 UI 를 모듈화 - UI 부분의 재사용 - 뷰를 100% 선언형으로 정의"
+        }
+      }
+    },
+    "data/ui5/concepts.json#binding-mode.notes[2]": {
+      "en": "- property valueLiveUpdate (boolean): Indicates when the value gets updated with the user changes: At each keystroke (true) or first when the user presses enter or tabs out (false).",
+      "ko": "valueLiveUpdate 속성(boolean): 사용자가 바꾼 값이 갱신되는 시점을 나타냅니다. 키를 누를 때마다(true), 또는 Enter 를 누르거나 탭으로 벗어날 때 처음으로(false).",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "값 갱신 시점과 true·false 조건이 일치하며 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "valueLiveUpdate 속성(boolean): 사용자가 바꾼 값이 갱신되는 시점을 나타냅니다. 키를 누를 때마다(true), 또는 Enter 를 누르거나 탭으로 벗어날 때 처음으로(false)."
+        }
+      }
+    },
+    "data/ui5/concepts.json#jsonmodel.notes[0]": {
+      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/ui5/concepts.json#routing.notes[0]": {
+      "en": "- method initialize: Attaches the router to the hash changer.",
+      "ko": "initialize 메서드: 라우터를 해시 변경기(hash changer)에 연결합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "initialize 식별자를 유지하며 원문의 의미를 빠짐없이 전달합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "initialize 메서드: 라우터를 해시 변경기(hash changer)에 연결합니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.core.mvc.Controller.json#overview.whenToUse[0].text": {
+      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-10"
+    },
+    "data/ko/sap.ui.core.mvc.View.json#overview.whenToUse[0].text": {
+      "en": "With method #byId, elements or controls can be found with their view-local ID.",
+      "ko": "#byId 메서드로 view 안에서 정한 ID(view-local ID)를 써서 요소나 컨트롤을 찾을 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "view-local ID로 요소나 컨트롤을 찾을 수 있다는 의미가 같고, #byId도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "#byId 메서드로 view 안에서 정한 ID(view-local ID)를 써서 요소나 컨트롤을 찾을 수 있습니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.core.routing.Route.json#overview.summary": {
+      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-10"
+    },
+    "data/ko/sap.ui.core.routing.Router.json#overview.summary": {
+      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-10"
+    },
+    "data/ko/sap.ui.core.routing.Router.json#overview.whenToUse[0].text": {
+      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-10"
+    },
+    "data/ko/sap.ui.layout.form.ColumnLayout.json#overview.whenToUse[0].text": {
+      "en": "Depending on its size, the Form control is divided into one or more columns. (XL - max. 6 columns, L - max. 4 columns, M - max. 3 columns and S - 1 column.) The FormContainer elements are spread out to the columns depending on the number of FormContainer elements and their size.",
+      "ko": "크기에 따라 Form 컨트롤은 하나 이상의 열로 나뉩니다. (XL - 최대 6열, L - 최대 4열, M - 최대 3열, S - 1열.) FormContainer 요소는 FormContainer 요소의 수와 크기에 따라 열에 나뉘어 배치됩니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "크기별 열 수와 FormContainer 요소의 배치 조건이 동일하며 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "크기에 따라 Form 컨트롤은 하나 이상의 열로 나뉩니다. (XL - 최대 6열, L - 최대 4열, M - 최대 3열, S - 1열.) FormContainer 요소는 FormContainer 요소의 수와 크기에 따라 열에 나뉘어 배치됩니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.layout.form.FormContainer.json#overview.whenToUse[0].text": {
+      "en": "A FormContainer represents a group inside a Form. It consists of FormElements.",
+      "ko": "FormContainer 는 Form 안의 그룹을 나타냅니다. FormContainer 는 FormElements 로 이루어집니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 API 식별자도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "FormContainer 는 Form 안의 그룹을 나타냅니다. FormContainer 는 FormElements 로 이루어집니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.layout.form.FormElement.json#overview.whenToUse[0].text": {
+      "en": "A FormElement represents a row in a FormContainer. A FormElement is a combination of one label and different controls associated to this label.",
+      "ko": "FormElement 는 FormContainer 안의 한 행을 나타냅니다. FormElement 는 레이블 하나와 그 레이블에 연결된 여러 컨트롤의 조합입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 API 식별자도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "FormElement 는 FormContainer 안의 한 행을 나타냅니다. FormElement 는 레이블 하나와 그 레이블에 연결된 여러 컨트롤의 조합입니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.layout.form.SimpleForm.json#overview.whenToUse[0].text": {
+      "en": "Add a Label control to start a new row (FormElement). Add controls as input fields, text fields or other as needed.",
+      "ko": "Label 컨트롤을 추가해 새 행(FormElement)을 시작합니다. 필요에 따라 입력 필드, 텍스트 필드 등의 컨트롤을 추가합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 Label과 FormElement도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "Label 컨트롤을 추가해 새 행(FormElement)을 시작합니다. 필요에 따라 입력 필드, 텍스트 필드 등의 컨트롤을 추가합니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.layout.VerticalLayout.json#overview.whenToUse[0].text": {
+      "en": "In this layout the content controls are rendered one below the other.",
+      "ko": "이 레이아웃에서는 내용 컨트롤이 위에서 아래로 차례로 렌더링됩니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "내용 컨트롤이 위아래로 차례로 배치되어 렌더링된다는 의미가 같습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "이 레이아웃에서는 내용 컨트롤이 위에서 아래로 차례로 렌더링됩니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.model.Context.json#overview.whenToUse[0].text": {
+      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-10"
+    },
+    "data/ko/sap.ui.model.Filter.json#overview.whenToUse[0].text": {
+      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-10"
+    },
+    "data/ko/sap.ui.model.FilterOperator.json#overview.whenToUse[0].text": {
+      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-10"
+    },
+    "data/ko/sap.ui.model.json.JSONModel.json#overview.whenToUse[0].text": {
+      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-10"
+    },
+    "data/ko/sap.ui.model.odata.v2.ODataModel.json#overview.whenToUse[0].text": {
+      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-10"
+    },
+    "data/ko/sap.ui.model.Sorter.json#overview.whenToUse[0].text": {
+      "en": "Sorter for list bindings. Instances of this class define the sort order for a list binding.",
+      "ko": "리스트 바인딩용 Sorter 입니다. 이 클래스의 인스턴스는 리스트 바인딩의 정렬 순서를 정합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 Sorter 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "리스트 바인딩용 Sorter 입니다. 이 클래스의 인스턴스는 리스트 바인딩의 정렬 순서를 정합니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.model.type.Currency.json#overview.whenToUse[0].text": {
+      "en": "This class represents the composite type Currency, which consists of the parts \"amount\" (of type number or string) and \"currency\" (of type string).",
+      "ko": "이 클래스는 \"amount\"(number 또는 string 타입)와 \"currency\"(string 타입) 두 부분으로 이루어진 복합 타입 Currency 를 나타냅니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "구성 요소와 각 타입의 의미가 동일하며 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "이 클래스는 \"amount\"(number 또는 string 타입)와 \"currency\"(string 타입) 두 부분으로 이루어진 복합 타입 Currency 를 나타냅니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.model.type.Date.json#overview.summary": {
+      "en": "A simple type can format a raw model value based on the given format options, parse an external value based on the given format options and validate the raw model value based on the given constraints.",
+      "ko": "단순 타입(simple type)은 주어진 포맷 옵션에 따라 원시 모델 값을 서식화하고, 포맷 옵션에 따라 외부 값을 파싱하며, 주어진 제약에 따라 원시 모델 값을 검증할 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "포맷 옵션에 따른 서식화·파싱과 제약에 따른 검증의 의미가 모두 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "단순 타입(simple type)은 주어진 포맷 옵션에 따라 원시 모델 값을 서식화하고, 포맷 옵션에 따라 외부 값을 파싱하며, 주어진 제약에 따라 원시 모델 값을 검증할 수 있습니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.model.type.Date.json#overview.whenToUse[0].text": {
+      "en": "A simple type can format a raw model value based on the given format options, parse an external value based on the given format options and validate the raw model value based on the given constraints.",
+      "ko": "단순 타입(simple type)은 주어진 포맷 옵션에 따라 원시 모델 값을 서식화하고, 포맷 옵션에 따라 외부 값을 파싱하며, 주어진 제약에 따라 원시 모델 값을 검증할 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "서식화·파싱·검증의 대상과 조건, 가능 여부가 원문과 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "단순 타입(simple type)은 주어진 포맷 옵션에 따라 원시 모델 값을 서식화하고, 포맷 옵션에 따라 외부 값을 파싱하며, 주어진 제약에 따라 원시 모델 값을 검증할 수 있습니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.model.type.Integer.json#overview.summary": {
+      "en": "A simple type can format a raw model value based on the given format options, parse an external value based on the given format options and validate the raw model value based on the given constraints.",
+      "ko": "단순 타입(simple type)은 주어진 포맷 옵션에 따라 원시 모델 값을 서식화하고, 포맷 옵션에 따라 외부 값을 파싱하며, 주어진 제약에 따라 원시 모델 값을 검증할 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "포맷 옵션에 따른 서식화·파싱과 제약에 따른 검증의 의미가 모두 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "단순 타입(simple type)은 주어진 포맷 옵션에 따라 원시 모델 값을 서식화하고, 포맷 옵션에 따라 외부 값을 파싱하며, 주어진 제약에 따라 원시 모델 값을 검증할 수 있습니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.model.type.Integer.json#overview.whenToUse[0].text": {
+      "en": "A simple type can format a raw model value based on the given format options, parse an external value based on the given format options and validate the raw model value based on the given constraints.",
+      "ko": "단순 타입(simple type)은 주어진 포맷 옵션에 따라 원시 모델 값을 서식화하고, 포맷 옵션에 따라 외부 값을 파싱하며, 주어진 제약에 따라 원시 모델 값을 검증할 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "서식화·파싱·검증의 대상과 기준이 모두 원문과 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "단순 타입(simple type)은 주어진 포맷 옵션에 따라 원시 모델 값을 서식화하고, 포맷 옵션에 따라 외부 값을 파싱하며, 주어진 제약에 따라 원시 모델 값을 검증할 수 있습니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.table.TreeTable.json#overview.whenToUse[0].text": {
+      "en": "class sap.ui.table.TreeTable extends sap.ui.table.Table. The TreeTable control provides a comprehensive set of features to display hierarchical data.",
+      "ko": "클래스 sap.ui.table.TreeTable 은 sap.ui.table.Table 을 확장합니다. TreeTable 컨트롤은 계층형 데이터를 보여 주는 포괄적인 기능 집합을 제공합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락 없이 일치하며 API 이름도 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "클래스 sap.ui.table.TreeTable 은 sap.ui.table.Table 을 확장합니다. TreeTable 컨트롤은 계층형 데이터를 보여 주는 포괄적인 기능 집합을 제공합니다."
+        }
+      }
+    },
+    "data/ko/sap.ui.unified.FileUploader.json#overview.whenToUse[0].text": {
+      "en": "The API supports features such as on change uploads (the upload starts immediately after a file has been selected), file uploads with explicit calls, adjustable control sizes, text display after uploads, or tooltips containing complete file paths.",
+      "ko": "이 API 는 파일을 고르면 바로 업로드가 시작되는 변경 시 업로드, 명시적 호출로 하는 파일 업로드, 조절할 수 있는 컨트롤 크기, 업로드 뒤 텍스트 표시, 전체 파일 경로를 담은 툴팁 같은 기능을 지원합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "모든 기능과 설명이 추가나 누락 없이 동일하게 번역되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "이 API 는 파일을 고르면 바로 업로드가 시작되는 변경 시 업로드, 명시적 호출로 하는 파일 업로드, 조절할 수 있는 컨트롤 크기, 업로드 뒤 텍스트 표시, 전체 파일 경로를 담은 툴팁 같은 기능을 지원합니다."
+        }
+      }
+    },
+    "data/recipes.json#chart.answers[1].why": {
+      "en": "On the UI, the SmartChart control consists of a toolbar and a chart\n area. The control uses the sap.chart.Chart control, which is shown\n in the chart area.",
+      "ko": "UI 에서 SmartChart 컨트롤은 툴바와 차트 영역으로 이루어집니다. 이 컨트롤은 차트 영역에 표시되는 sap.chart.Chart 컨트롤을 사용합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 API 이름과 코드 식별자도 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "UI 에서 SmartChart 컨트롤은 툴바와 차트 영역으로 이루어집니다. 이 컨트롤은 차트 영역에 표시되는 sap.chart.Chart 컨트롤을 사용합니다."
+        }
+      }
+    },
+    "data/recipes.json#format-currency.answers[0].why": {
+      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-10"
+    },
+    "data/recipes.json#format-currency.answers[1].why": {
+      "en": "This class represents the composite type Currency, which consists of the parts \"amount\" (of type number or string) and \"currency\" (of type string).",
+      "ko": "이 클래스는 \"amount\"(number 또는 string 타입)와 \"currency\"(string 타입) 두 부분으로 이루어진 복합 타입 Currency 를 나타냅니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미와 구성 요소의 타입이 모두 일치하며 식별자도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "이 클래스는 \"amount\"(number 또는 string 타입)와 \"currency\"(string 타입) 두 부분으로 이루어진 복합 타입 Currency 를 나타냅니다."
+        }
+      }
+    },
+    "data/recipes.json#format-date.answers[1].why": {
+      "en": "A simple type can format a raw model value based on the given format options, parse an external value based on the given format options and validate the raw model value based on the given constraints.",
+      "ko": "단순 타입(simple type)은 주어진 포맷 옵션에 따라 원시 모델 값을 서식화하고, 포맷 옵션에 따라 외부 값을 파싱하며, 주어진 제약에 따라 원시 모델 값을 검증할 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "서식화·파싱·검증의 대상과 기준이 모두 동일합니다.",
+          "ranAt": "2026-12-10",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "단순 타입(simple type)은 주어진 포맷 옵션에 따라 원시 모델 값을 서식화하고, 포맷 옵션에 따라 외부 값을 파싱하며, 주어진 제약에 따라 원시 모델 값을 검증할 수 있습니다."
+        }
+      }
+    },
+    "data/recipes.json#message-list.answers[1].why": {
+      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-10"
     }
   }
 }

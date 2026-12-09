@@ -19,9 +19,28 @@
     "summaryBasis": "공식 클래스 설명: “the content controls are rendered one below the other.”",
     "whenToUse": [
       {
-        "text": "컨트롤 몇 개를 단순히 세로로 쌓을 때.",
+        "text": "이 레이아웃에서는 내용 컨트롤이 위에서 아래로 차례로 렌더링됩니다.",
         "kind": "service",
-        "basis": "공식 설명: 내용 컨트롤을 아래로 이어서 렌더링."
+        "basis": "공식 설명: 내용 컨트롤을 아래로 이어서 렌더링.",
+        "textOfficial": {
+          "en": "In this layout the content controls are rendered one below the other.",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.VerticalLayout",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+          "evidenceId": "rfull:sap.ui.layout.VerticalLayout",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-10",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "내용 컨트롤이 위아래로 차례로 배치되어 렌더링된다는 의미가 같습니다.",
+              "ranAt": "2026-12-10",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "이 레이아웃에서는 내용 컨트롤이 위에서 아래로 차례로 렌더링됩니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       }
     ],
     "compare": [],
