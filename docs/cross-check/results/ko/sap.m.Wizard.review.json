@@ -1,0 +1,404 @@
+{
+ "target": "data/ko/sap.m.Wizard.json",
+ "officialHash": "9eab285c1039",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.463Z",
+ "items": {
+  "overview.summary": {
+   "text": "여러 단계로 이뤄진 하나의 목표를 순서대로 진행하게 하는 컨트롤.",
+   "textHash": "f136350d954e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enables users to accomplish a single goal which consists of multiple dependable sub-tasks.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enables users to accomplish a single goal which consists of multiple dependable sub-tasks.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "가입·주문처럼 앞 단계에 따라 다음 단계가 이어지는 절차를 안내할 때.",
+   "textHash": "25fdc04662e9",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.aggregation:steps": {
+   "text": "마법사 내용에 포함할 단계들.",
+   "textHash": "0e18d8da6051",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#aggregation:steps",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The wizard steps to be included in the content of the control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#aggregation:steps",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The wizard steps to be included in the content of the control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showNextButton": {
+   "text": "다음 버튼의 표시 여부.",
+   "textHash": "fb7071aedb47",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#property:showNextButton",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Controls the visibility of the next button.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#property:showNextButton",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Controls the visibility of the next button.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:finishButtonText": {
+   "text": "마지막 단계 완료 버튼의 글자.",
+   "textHash": "9210fcc46fd6",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#property:finishButtonText",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Changes the text of the finish button for the last step.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#property:finishButtonText",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Changes the text of the finish button for the last step.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:enableBranching": {
+   "text": "단계 분기 기능을 켭니다.",
+   "textHash": "3e064e08a924",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#property:enableBranching",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enables the branching functionality of the Wizard.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#property:enableBranching",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enables the branching functionality of the Wizard.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:complete": {
+   "text": "사용자가 마지막 단계의 완료 버튼을 누르면 발생합니다.",
+   "textHash": "340e055bed8c",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#event:complete",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The complete event is fired when the user clicks the finish button of the Wizard. The finish button is only available on the last step of the Wizard.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#event:complete",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The complete event is fired when the user clicks the finish button of the Wizard. The finish button is only available on the last step of the Wizard.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:stepActivate": {
+   "text": "새 단계가 활성화될 때마다 발생합니다.",
+   "textHash": "e596f238eadf",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#event:stepActivate",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The StepActivated event is fired every time a new step is activated.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#event:stepActivate",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The StepActivated event is fired every time a new step is activated.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:nextStep": {
+   "text": "현재 단계를 검증하고 한 단계 앞으로 이동합니다.",
+   "textHash": "1f7931adc63b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#method:nextStep",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Validates the current step, and moves one step further.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#method:nextStep",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Validates the current step, and moves one step further.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:previousStep": {
+   "text": "현재 단계를 버리고 한 단계 뒤로 이동합니다.",
+   "textHash": "bfc535daa43a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#method:previousStep",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Discards the current step and goes one step back.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#method:previousStep",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Discards the current step and goes one step back.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:goToStep": {
+   "text": "지정한 단계로 이동합니다(이미 활성화되어 보이는 단계여야 함).",
+   "textHash": "5ab813688ee2",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#method:goToStep",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Goes to the given step. The step must already be activated and visible.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#method:goToStep",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Goes to the given step. The step must already be activated and visible.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:discardProgress": {
+   "text": "지정한 단계부터 끝까지의 진행을 모두 버립니다.",
+   "textHash": "9e0e7662b125",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#method:discardProgress",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Discards all progress done from the given step(incl.) to the end of the wizard.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:15.686Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Wizard#method:discardProgress",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Wizard",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Discards all progress done from the given step(incl.) to the end of the wizard.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.431Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

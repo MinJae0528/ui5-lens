@@ -1,0 +1,140 @@
+{
+ "target": "data/ko/sap.ui.core.mvc.XMLView.json",
+ "officialHash": "c64c4b9ad8bd",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.467Z",
+ "items": {
+  "overview.summary": {
+   "text": "XML(필요하면 순수 HTML 포함)로 정의한 뷰.",
+   "textHash": "0c9a4f1625b5",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.XMLView"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.mvc.XMLView",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.XMLView",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "A View defined using XML and, optionally, pure HTML markup.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:34.920Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.mvc.XMLView",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.XMLView",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "A View defined using XML and, optionally, pure HTML markup.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:17.516Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "화면을 XML 로 선언하고 컨트롤러와 연결할 때.",
+   "textHash": "7daddf1ace54",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.XMLView"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:34.920Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.mvc.XMLView#method:create",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.XMLView",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The controller property is optional and can hold a controller instance. When given, it overrides the controller class defined in the view definition.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:17.516Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
+  },
+  "members.method:create": {
+   "text": "주어진 설정으로 XMLView 를 만듭니다(비동기).",
+   "textHash": "c89023087ea8",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.XMLView"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.mvc.XMLView#method:create",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.XMLView",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Instantiates an XMLView from the given configuration options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:34.920Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.mvc.XMLView#method:create",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.XMLView",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Returns: Promise<sap.ui.core.mvc.XMLView> A Promise that resolves with the view instance or rejects with any thrown error.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:17.516Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:registerPreprocessor": {
+   "text": "특정 종류의 모든 뷰에 대한 전처리기를 등록합니다.",
+   "textHash": "893bfc22e095",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.XMLView"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.mvc.XMLView#method:registerPreprocessor",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.XMLView",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Register a preprocessor for all views of a specific type.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:34.920Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.mvc.XMLView#method:registerPreprocessor",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.XMLView",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Register a preprocessor for all views of a specific type.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:17.516Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

@@ -1,0 +1,371 @@
+{
+ "target": "data/ko/sap.f.DynamicPage.json",
+ "officialHash": "75b508b156cd",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.447Z",
+ "items": {
+  "overview.summary": {
+   "text": "제목, 스크롤하면 접히는 헤더, 내용 영역, 선택 푸터로 구성된 웹 페이지형 레이아웃.",
+   "textHash": "14285170ac31",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "consisting of a title, header with dynamic behavior, a content area, and an optional floating footer",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "A layout control, representing a web page, consisting of a title, header with dynamic behavior, a content area, and an optional floating footer.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "제목과 요약 헤더가 스크롤에 따라 접히는 상세·목록 페이지를 만들 때.",
+   "textHash": "08ad3539f95c",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Use the DynamicPage if you need to have a title, that is always visible and a header, that has configurable Expanding/Snapping functionality.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+  },
+  "members.aggregation:title": {
+   "text": "DynamicPage 의 제목.",
+   "textHash": "5526c3331db4",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#aggregation:title",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "aggregation \"title\" of sap.f.DynamicPage. DynamicPage title.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#aggregation:title",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "DynamicPage title.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:header": {
+   "text": "DynamicPage 의 헤더.",
+   "textHash": "33b5f3075702",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#aggregation:header",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "aggregation \"header\" of sap.f.DynamicPage. DynamicPage header.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#aggregation:header",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "DynamicPage header.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:content": {
+   "text": "DynamicPage 의 내용.",
+   "textHash": "b1ca79b6c671",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#aggregation:content",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "aggregation \"content\" of sap.f.DynamicPage. DynamicPage content.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#aggregation:content",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "DynamicPage content.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:footer": {
+   "text": "화면 아래에 떠 있는 푸터.",
+   "textHash": "ceb74e075b7a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#aggregation:footer",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "aggregation \"footer\" of sap.f.DynamicPage. DynamicPage floating footer.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Footer - positioned at the bottom with a small offset and used for additional actions, the footer floats above the content.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:headerExpanded": {
+   "text": "헤더가 펼쳐져 있는지 여부.",
+   "textHash": "ef99c67c2864",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#property:headerExpanded",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "property \"headerExpanded\" of sap.f.DynamicPage. Determines whether the header is expanded.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#property:headerExpanded",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Determines whether the header is expanded.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:headerPinned": {
+   "text": "헤더를 고정할지 여부.",
+   "textHash": "9197f794f3eb",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#property:headerPinned",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Determines whether the DynamicPageHeader is pinned.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#property:headerPinned",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Determines whether the DynamicPageHeader is pinned.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showFooter": {
+   "text": "푸터를 보일지 정합니다.",
+   "textHash": "986649e68d7a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#property:showFooter",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "property \"showFooter\" of sap.f.DynamicPage. Determines whether the footer is visible.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#property:showFooter",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Determines whether the footer is visible.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:fitContent": {
+   "text": "내용 컨테이너가 늘어나는 컨트롤을 위해 공간을 채우게 합니다.",
+   "textHash": "c9d00bc8368a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#property:fitContent",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Forces the content container of the DynamicPage to make room for stretchable controls in the content aggregation to fill exactly the visible space between the header and the footer.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#property:fitContent",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Forces the content container of the DynamicPage to make room for stretchable controls in the content aggregation to fill exactly the visible space between the header and the footer.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:pinnedStateChange": {
+   "text": "사용자가 헤더 고정 상태를 바꾸면 발생합니다.",
+   "textHash": "1fe3c7983f3d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#event:pinnedStateChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The event is fired when the headerPinned property is changed via user interaction.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage#event:pinnedStateChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The event is fired when the headerPinned property is changed via user interaction.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

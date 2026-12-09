@@ -1,0 +1,107 @@
+{
+ "target": "data/ko/sap.ui.model.resource.ResourceModel.json",
+ "officialHash": "8149a0ca4080",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.471Z",
+ "items": {
+  "overview.summary": {
+   "text": "다국어 글 파일(i18n)을 모델로 만들어 화면 속성에 바인딩합니다.",
+   "textHash": "c3a4345ee3d5",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.resource.ResourceModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.resource.ResourceModel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.resource.ResourceModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "This model allows to bind control properties against translatable texts.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:58.532Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.resource.ResourceModel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.resource.ResourceModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "This model allows to bind control properties against translatable texts.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:22.790Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "화면 글자를 언어별 properties 파일에서 가져올 때.",
+   "textHash": "301f7b067205",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.resource.ResourceModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:58.532Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:22.790Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.method:getResourceBundle": {
+   "text": "글을 직접 꺼낼 수 있는 resource bundle 을 돌려줍니다.",
+   "textHash": "69dd9b3b6920",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.resource.ResourceModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.resource.ResourceModel#method:getResourceBundle",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.resource.ResourceModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Gets the resource bundle of this model.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:58.532Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.resource.ResourceModel#method:getResourceBundle",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.resource.ResourceModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Gets the resource bundle of this model.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:22.790Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

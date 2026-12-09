@@ -1,0 +1,107 @@
+{
+ "target": "data/ko/sap.m.MessageToast.json",
+ "officialHash": "c3e9c7c3cf45",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.456Z",
+ "items": {
+  "overview.summary": {
+   "text": "성공·안내 메시지를 잠깐 보였다가 저절로 사라지는 작은 알림. 사용자의 작업을 방해하지 않습니다.",
+   "textHash": "eca0cf95d6b2",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageToast"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MessageToast",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageToast",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A message toast is a small, non-disruptive popup for success or information messages that disappears automatically after a few seconds.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MessageToast",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageToast",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A message toast is a small, non-disruptive popup for success or information messages that disappears automatically after a few seconds.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "저장 완료 같은 짧은 안내를 보여 주고 사용자는 아무것도 누르지 않아도 될 때.",
+   "textHash": "e07f6afd6436",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageToast"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MessageToast",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageToast",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "You do not want to interrupt users while they are performing an action. You want to confirm a successful action.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MessageToast",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageToast",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "You want to display a short success of information message. You do not want to interrupt users while they are performing an action. You want to confirm a successful action.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:show": {
+   "text": "간단한 메시지 토스트를 만들어 보여 줍니다.",
+   "textHash": "aff59ef2c5e2",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageToast"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MessageToast#method:show",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageToast",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Creates and displays a simple message toast notification message with the given text",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.MessageToast#method:show",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageToast",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Creates and displays a simple message toast notification message with the given text, and optionally other options.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

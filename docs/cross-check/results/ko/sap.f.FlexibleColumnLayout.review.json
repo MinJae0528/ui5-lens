@@ -1,0 +1,338 @@
+{
+ "target": "data/ko/sap.f.FlexibleColumnLayout.json",
+ "officialHash": "f60cffd1148e",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.450Z",
+ "items": {
+  "overview.summary": {
+   "text": "목록-상세-상세 패턴을 구현하는 레이아웃. 최대 세 개의 페이지를 서로 다른 열에 보여 줍니다.",
+   "textHash": "a8c78f6894d8",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Implements the list-detail-detail paradigm by displaying up to three pages in separate columns.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Implements the list-detail-detail paradigm by displaying up to three pages in separate columns.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "왼쪽에 목록, 가운데·오른쪽에 상세를 단계적으로 열어 보여 주는 화면을 만들 때.",
+   "textHash": "ef7aee78211b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Use this control for applications that need to display several logical levels of related information side by side (e.g. list of items, item, sub-item, etc.).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Use this control for applications that need to display several logical levels of related information side by side (e.g. list of items, item, sub-item, etc.).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:layout": {
+   "text": "보이는 열의 수와 너비 분배를 정하는 레이아웃.",
+   "textHash": "ab27e9c45fce",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#property:layout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Determines the layout of the control - number of visible columns and their relative sizes.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#property:layout",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Determines the layout of the control - number of visible columns and their relative sizes.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:beginColumnPages": {
+   "text": "첫 번째(시작) 열에서 이동할 페이지들.",
+   "textHash": "f677253feca8",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#aggregation:beginColumnPages",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The content entities between which the FlexibleColumnLayout navigates in the Begin column.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#aggregation:beginColumnPages",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The content entities between which the FlexibleColumnLayout navigates in the Begin column.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:midColumnPages": {
+   "text": "가운데 열에서 이동할 페이지들.",
+   "textHash": "0210ee1bcdad",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#aggregation:midColumnPages",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The content entities between which the FlexibleColumnLayout navigates in the Mid column.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#aggregation:midColumnPages",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The content entities between which the FlexibleColumnLayout navigates in the Mid column.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:endColumnPages": {
+   "text": "마지막 열에서 이동할 페이지들.",
+   "textHash": "cd30fa4c9010",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#aggregation:endColumnPages",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The content entities between which the FlexibleColumnLayout navigates in the End column.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#aggregation:endColumnPages",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The content entities between which the FlexibleColumnLayout navigates in the End column.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:stateChange": {
+   "text": "layout 속성이나 최대 열 수가 바뀔 때 발생합니다.",
+   "textHash": "1fc2d6ecb1db",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#event:stateChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Fired when there is a change in the layout property or in the maximum number of columns that can be displayed at once.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#event:stateChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Fired when there is a change in the layout property or in the maximum number of columns that can be displayed at once.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:columnResize": {
+   "text": "각 열의 크기 조절이 끝나면 발생합니다.",
+   "textHash": "338cb526fae0",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#event:columnResize",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Fired when resize of each column has completed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#event:columnResize",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Fired when resize of each column has completed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:to": {
+   "text": "FlexibleColumnLayout 안의 지정한 페이지로 이동합니다.",
+   "textHash": "d99333f3b3c4",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#method:to",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Navigates to the given page inside the FlexibleColumnLayout.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#method:to",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Navigates to the given page inside the FlexibleColumnLayout.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:backToPage": {
+   "text": "FlexibleColumnLayout 안의 지정한 페이지로 돌아갑니다.",
+   "textHash": "cae839ad228a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#method:backToPage",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Navigates back to a page in the FlexibleColumnLayout .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.FlexibleColumnLayout#method:backToPage",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.FlexibleColumnLayout",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Navigates back to a page in the FlexibleColumnLayout .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

@@ -1,0 +1,272 @@
+{
+ "target": "data/ko/sap.ui.layout.Grid.json",
+ "officialHash": "8b0e3ef71f5f",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.468Z",
+ "items": {
+  "overview.summary": {
+   "text": "자식 컨트롤을 12열 흐름 레이아웃으로 배치하는 컨트롤. 화면 크기별로 차지하는 칸을 지정할 수 있습니다.",
+   "textHash": "bfb6d69ab1ca",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "A layout control which positions its child controls in a 12 column flow layout. The Grid control's children can be specified to take on a variable amount of columns depending on available screen size.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "A layout control which positions its child controls in a 12 column flow layout. The Grid control's children can be specified to take on a variable amount of columns depending on available screen size.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "화면 폭에 따라 컨트롤이 차지하는 칸 수를 바꾸는 반응형 배치를 할 때.",
+   "textHash": "df71ac59fe1d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "The Grid control's children can be specified to take on a variable amount of columns depending on available screen size.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "The Grid control's children can be specified to take on a variable amount of columns depending on available screen size.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:content": {
+   "text": "Grid 레이아웃에 놓이는 컨트롤들.",
+   "textHash": "499110294154",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid#aggregation:content",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Controls that are placed into Grid layout.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid#aggregation:content",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Controls that are placed into Grid layout.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:defaultSpan": {
+   "text": "화면 크기별로 자식이 기본으로 차지하는 칸 수.",
+   "textHash": "3834e5bb9771",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid#property:defaultSpan",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "A string type that represents the span values of the Grid for large, medium and small screens.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid#property:defaultSpan",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "A string type that represents the span values of the Grid for large, medium and small screens.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:vSpacing": {
+   "text": "행 사이의 세로 간격.",
+   "textHash": "963c7165ee5e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid#property:vSpacing",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Defines the vertical spacing between the rows in the Grid",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid#property:vSpacing",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Defines the vertical spacing between the rows in the Grid .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:hSpacing": {
+   "text": "내용 사이의 가로 간격.",
+   "textHash": "649bd550411b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid#property:hSpacing",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Defines the horizontal spacing between the content in the Grid",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid#property:hSpacing",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Defines the horizontal spacing between the content in the Grid .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:width": {
+   "text": "Grid 의 너비(지정하지 않으면 100%).",
+   "textHash": "f81ec9a7403e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid#property:width",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Defines the width of the Grid . If not specified, then 100%.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid#property:width",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Defines the width of the Grid . If not specified, then 100%.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:defaultIndent": {
+   "text": "Grid 전체의 기본 빈 열 수.",
+   "textHash": "71597bcb5e36",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid#property:defaultIndent",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Defines default for the whole Grid numbers of empty columns before the current span begins.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:36.120Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.Grid#property:defaultIndent",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.Grid",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Defines default for the whole Grid numbers of empty columns before the current span begins.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:27.046Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

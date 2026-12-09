@@ -1,0 +1,206 @@
+{
+ "target": "data/ko/sap.m.ObjectIdentifier.json",
+ "officialHash": "f0eb1173490f",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.456Z",
+ "items": {
+  "overview.summary": {
+   "text": "제목과 보조 글로 객체 하나를 알아보게 하는 표시용 컨트롤.",
+   "textHash": "db5798bf099e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ObjectIdentifier",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The ObjectIdentifier title is the key identifier of the object and additional text can be used to further distinguish it from other objects.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ObjectIdentifier",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The ObjectIdentifier is a display control that enables the user to easily identify a specific object. The ObjectIdentifier title is the key identifier of the object and additional text can be used to further distinguish it from other objects.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "표의 첫 열에 이름(제목)과 코드(보조 글)를 함께 보일 때.",
+   "textHash": "5f8b0e02d927",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.property:title": {
+   "text": "객체의 제목.",
+   "textHash": "b51b2da6151a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ObjectIdentifier#property:title",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "of sap.m.ObjectIdentifier. Defines the object title.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ObjectIdentifier#property:title",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the object title.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:text": {
+   "text": "보조 설명 글.",
+   "textHash": "d0cc6b8a5092",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ObjectIdentifier#property:text",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "of sap.m.ObjectIdentifier. Defines the object text.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ObjectIdentifier",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The ObjectIdentifier title is the key identifier of the object and additional text can be used to further distinguish it from other objects.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:titleActive": {
+   "text": "제목을 누를 수 있게 할지 정합니다.",
+   "textHash": "04f38e4c5fff",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ObjectIdentifier#property:titleActive",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates if the ObjectIdentifier's title is clickable.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ObjectIdentifier#property:titleActive",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates if the ObjectIdentifier's title is clickable.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:titlePress": {
+   "text": "누를 수 있는 제목을 누르면 발생합니다.",
+   "textHash": "1b0240970f4d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ObjectIdentifier#event:titlePress",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fires when the title is active and the user taps/clicks on it.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:45.438Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.ObjectIdentifier#event:titlePress",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectIdentifier",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fires when the title is active and the user taps/clicks on it.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:25.527Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

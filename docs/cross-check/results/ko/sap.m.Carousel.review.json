@@ -1,0 +1,371 @@
+{
+ "target": "data/ko/sap.m.Carousel.json",
+ "officialHash": "b03e92e0d998",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.452Z",
+ "items": {
+  "overview.summary": {
+   "text": "좌우로 넘기며 여러 항목을 둘러보게 하는 컨트롤.",
+   "textHash": "01c187c6f39c",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The carousel allows the user to browse through a set of items by swiping right or left.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The carousel allows the user to browse through a set of items by swiping right or left.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "이미지·카드를 한 장씩 넘겨 보게 하는 갤러리를 만들 때.",
+   "textHash": "93deaa7b29ed",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The control is mostly used for showing a gallery of images, but can hold any sap.m control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+  },
+  "members.aggregation:pages": {
+   "text": "캐러셀이 보여 주는 내용(페이지).",
+   "textHash": "f865e735ec82",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#aggregation:pages",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The content which the carousel displays.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#aggregation:pages",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The content which the carousel displays.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:loop": {
+   "text": "마지막 페이지 다음에 처음 페이지로 돌아갈지 정합니다.",
+   "textHash": "a5499ca7efde",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#property:loop",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines whether the carousel should loop, i.e show the first page after the last page is reached and vice versa.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#property:loop",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines whether the carousel should loop, i.e show the first page after the last page is reached and vice versa.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showPageIndicator": {
+   "text": "페이지 표시기를 보일지 정합니다.",
+   "textHash": "bfa80f869a5d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#property:showPageIndicator",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Show or hide carousel's page indicator.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#property:showPageIndicator",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Show or hide carousel's page indicator.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:height": {
+   "text": "캐러셀 높이.",
+   "textHash": "c3c1773bb0d2",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#property:height",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The height of the carousel.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#property:height",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The height of the carousel.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:width": {
+   "text": "캐러셀 너비.",
+   "textHash": "df5166896521",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#property:width",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The width of the carousel.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#property:width",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The width of the carousel.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:pageChanged": {
+   "text": "스와이프가 끝난 뒤에 발생합니다.",
+   "textHash": "19d3e4077d10",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#event:pageChanged",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired after a carousel swipe has been completed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#event:pageChanged",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired after a carousel swipe has been completed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:beforePageChanged": {
+   "text": "스와이프가 끝나기 전에 발생합니다.",
+   "textHash": "284789419955",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#event:beforePageChanged",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired before a carousel swipe has been completed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#event:beforePageChanged",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is fired before a carousel swipe has been completed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:next": {
+   "text": "다음 페이지를 보여 줍니다.",
+   "textHash": "4e58fc4943cc",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#method:next",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Call this method to display the next page (corresponds to a swipe right).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#method:next",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Call this method to display the next page (corresponds to a swipe right).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:previous": {
+   "text": "이전 페이지를 보여 줍니다.",
+   "textHash": "fad0bec74ae2",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#method:previous",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Call this method to display the previous page (corresponds to a swipe left).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:09.936Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Carousel#method:previous",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Call this method to display the previous page (corresponds to a swipe left).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:26.931Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

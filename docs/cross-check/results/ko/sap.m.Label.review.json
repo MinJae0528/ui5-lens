@@ -1,0 +1,272 @@
+{
+ "target": "data/ko/sap.m.Label.json",
+ "officialHash": "0a9eb56ac4df",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.455Z",
+ "items": {
+  "overview.summary": {
+   "text": "다른 컨트롤의 이름표를 표시하는 컨트롤. 필수 입력 항목에는 별표가 붙습니다.",
+   "textHash": "5525773567e0",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Label"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Provides a textual label for other controls. Overview Labels are used as titles for single controls or groups of controls. Labels for required fields are marked with an asterisk.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Provides a textual label for other controls. Overview Labels are used as titles for single controls or groups of controls. Labels for required fields are marked with an asterisk.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "입력창 등 컨트롤 하나 또는 묶음에 제목(이름표)을 달 때.",
+   "textHash": "dfdb8450a636",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Label"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Labels are used as titles for single controls or groups of controls.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Labels are used as titles for single controls or groups of controls.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:text": {
+   "text": "표시할 이름표 글자.",
+   "textHash": "7586af788305",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Label"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label#property:text",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the Label text to be displayed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label#property:text",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the Label text to be displayed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:required": {
+   "text": "이름표가 붙은 입력 컨트롤이 필수 입력임을 표시합니다.",
+   "textHash": "998d79116e58",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Label"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label#property:required",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates that user input is required for input control labeled by the sap.m.Label.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label#property:required",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates that user input is required for input control labeled by the sap.m.Label.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:design": {
+   "text": "이름표의 굵기(Standard 또는 Bold).",
+   "textHash": "ed6b93628364",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Label"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label#property:design",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Sets the design of a Label to either Standard or Bold.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label#property:design",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enum sap.m.LabelDesign values: Bold (Displays the label in bold.); Standard (Displays the label in normal mode.)",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showColon": {
+   "text": "글자 뒤에 콜론(:)을 붙일지 정합니다.",
+   "textHash": "535bc1614639",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Label"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label#property:showColon",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines whether a colon (:) character is added to the label.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label#property:showColon",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines whether a colon (:) character is added to the label.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:width": {
+   "text": "이름표의 너비.",
+   "textHash": "57ea7ddde47a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Label"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label#property:width",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the width of the label. Type: sap.ui.core.CSSSize.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label#property:width",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the width of the label.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:wrapping": {
+   "text": "이름표 글자를 줄바꿈할지 정합니다.",
+   "textHash": "437e48b326ea",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Label"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label#property:wrapping",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the wrapping of the text within the Label .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:31.732Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Label#property:wrapping",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Label",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the wrapping of the text within the Label .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:05.894Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

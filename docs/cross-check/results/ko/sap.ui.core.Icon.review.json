@@ -1,0 +1,305 @@
+{
+ "target": "data/ko/sap.ui.core.Icon.json",
+ "officialHash": "056c56606171",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.465Z",
+ "items": {
+  "overview.summary": {
+   "text": "그림 대신 아이콘 글꼴로 그리는 아이콘 컨트롤. 크기를 키워도 깨지지 않고 색을 바꿀 수 있습니다.",
+   "textHash": "b81c39f58f71",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Icon uses embedded font instead of pixel image. Comparing to image, Icon is easily scalable, color can be altered live",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.398Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Icon uses embedded font instead of pixel image. Comparing to image, Icon is easily scalable, color can be altered live and various effects can be added using css.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:10.243Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "버튼·목록 항목 옆에 크기 조절과 색 변경이 쉬운 아이콘을 둘 때.",
+   "textHash": "3411e3d5431e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.398Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:10.243Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.property:src": {
+   "text": "아이콘을 지정하는 값(아이콘 URI, 예: sap-icon://add).",
+   "textHash": "18d70b1bb828",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon#property:src",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The value has to be matched by following pattern sap-icon://collection-name/icon-name",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.398Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon#property:src",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The value has to be matched by following pattern sap-icon://collection-name/icon-name where collection-name and icon-name have to be replaced by the desired values. In case the default UI5 icons are used the collection-name can be omited.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:10.243Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:size": {
+   "text": "아이콘 크기(글꼴 크기로 적용됩니다).",
+   "textHash": "ff9fa922ff3b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon#property:size",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Since Icon uses font, this property will be applied to the css font-size property on the rendered DOM element.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.398Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon#property:size",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Since Icon uses font, this property will be applied to the css font-size property on the rendered DOM element.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:10.243Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:color": {
+   "text": "아이콘 색. 지정하지 않으면 주변 글자색을 따릅니다.",
+   "textHash": "47e66c296ce1",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon#property:color",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "If color is not defined here, the Icon inherits the color from its DOM parent.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.398Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon#property:color",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The color of the Icon. If color is not defined here, the Icon inherits the color from its DOM parent.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:10.243Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:hoverColor": {
+   "text": "마우스를 올렸을 때의 색.",
+   "textHash": "42887235765f",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon#property:hoverColor",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "This color is shown when icon is hovered.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.398Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon#property:hoverColor",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "This color is shown when icon is hovered.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:10.243Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:activeColor": {
+   "text": "눌렀을 때의 색.",
+   "textHash": "ab5fcceaed43",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon#property:activeColor",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "This color is shown when icon is pressed/activated by the user.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.398Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon#property:activeColor",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "This color is shown when icon is pressed/activated by the user.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:10.243Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:decorative": {
+   "text": "꾸밈용 아이콘인지 여부. 접근성 도구가 무시합니다.",
+   "textHash": "6b1dc3919f73",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon#property:decorative",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "A decorative icon is included for design reasons. Accessibility tools will ignore decorative icons.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.398Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon#property:decorative",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "A decorative icon is included for design reasons. Accessibility tools will ignore decorative icons.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:10.243Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:press": {
+   "text": "사용자가 아이콘을 누르면 발생합니다.",
+   "textHash": "e7db2adbf2b5",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon#event:press",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "This event is fired when icon is pressed/activated by the user.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:26.398Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.core.Icon#event:press",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "This event is fired when icon is pressed/activated by the user.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:10.243Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

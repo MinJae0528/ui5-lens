@@ -1,0 +1,371 @@
+{
+ "target": "data/ko/sap.m.TextArea.json",
+ "officialHash": "1d30695a55ab",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.462Z",
+ "items": {
+  "overview.summary": {
+   "text": "여러 줄 텍스트를 입력받는 컨트롤. 줄 수·크기를 정하거나 내용에 따라 자동으로 늘어나게 할 수 있습니다.",
+   "textHash": "1bd328348dda",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "growing - The text area adjusts its size based on the content",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "height - Height of the control width - Width of the control Parameters that determine the behavior: growing - The text area adjusts its size based on the content",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "설명·메모처럼 여러 줄 글을 입력받을 때.",
+   "textHash": "cde55f0670ea",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "When to use You want to enter multiple lines of text.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Usage When to use You want to enter multiple lines of text.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:rows": {
+   "text": "보이는 줄 수. height 도 지정하면 height 가 우선합니다.",
+   "textHash": "2b32e2c0d25b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:rows",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the number of visible text lines for the control. Note: The height property wins over the rows property, if both are set.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:rows",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the number of visible text lines for the control. Note: The height property wins over the rows property, if both are set.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:cols": {
+   "text": "보이는 너비(평균 글자 너비 기준). width 도 지정하면 width 가 우선합니다.",
+   "textHash": "d1352ca63c6a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:cols",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the visible width of the control, in average character widths. Note: The width property wins over the cols property, if both are set.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:cols",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the visible width of the control, in average character widths. Note: The width property wins over the cols property, if both are set.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:maxLength": {
+   "text": "입력할 수 있는 최대 글자 수.",
+   "textHash": "ca15df623038",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:maxLength",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the maximum number of characters that the value can be.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:maxLength",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the maximum number of characters that the value can be.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showExceededText": {
+   "text": "허용 글자 수를 넘긴 글자도 입력창에 보이게 할지 정합니다.",
+   "textHash": "bcdf785c4039",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:showExceededText",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines whether the characters, exceeding the maximum allowed character count, are visible in the input field.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:showExceededText",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines whether the characters, exceeding the maximum allowed character count, are visible in the input field.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:wrapping": {
+   "text": "줄바꿈 방식(Soft, Hard, Off).",
+   "textHash": "8d9b6a2d7686",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:wrapping",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates how the control wraps the text, e.g. Soft , Hard , Off .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:wrapping",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates how the control wraps the text, e.g. Soft , Hard , Off .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:growing": {
+   "text": "내용에 따라 높이가 자동으로 늘거나 줄어들게 합니다.",
+   "textHash": "55a087cc408c",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:growing",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates the ability of the control to automatically grow and shrink dynamically with its content.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:growing",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates the ability of the control to automatically grow and shrink dynamically with its content.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:growingMaxLines": {
+   "text": "자동으로 늘어날 최대 줄 수.",
+   "textHash": "97b3dec0e82a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:growingMaxLines",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the maximum number of lines that the control can grow.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:growingMaxLines",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the maximum number of lines that the control can grow.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:valueLiveUpdate": {
+   "text": "true 이면 value 속성이 글자를 칠 때마다 갱신됩니다.",
+   "textHash": "ac59312fc3f5",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:valueLiveUpdate",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Setting it to true updates the value property whenever the user has modified the text shown on the text area.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#property:valueLiveUpdate",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Setting it to true updates the value property whenever the user has modified the text shown on the text area.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:liveChange": {
+   "text": "사용자가 텍스트를 수정할 때마다 발생합니다.",
+   "textHash": "1651e7d9b6cc",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#event:liveChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Is fired whenever the user has modified the text shown on the text area.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TextArea#event:liveChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TextArea",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Is fired whenever the user has modified the text shown on the text area.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

@@ -1,0 +1,504 @@
+[
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.m.Avatar.json",
+  "field": "members.property:initials",
+  "text": "표시할 이니셜. 1~3자의 글자여야 합니다.",
+  "by": [
+   {
+    "m": "codex",
+    "quote": "Defines the displayed initials. They should consist of only 1,2 or 3 latin letters.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+    "found": true,
+    "fix": "표시할 이니셜. 1~3자의 라틴 문자로만 구성되어야 합니다."
+   }
+  ],
+  "others": [
+   "claude=correct"
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.m.Dialog.json",
+  "field": "members.aggregation:beginButton",
+  "text": "푸터 왼쪽(RTL 에서는 오른쪽)에 놓이는 버튼.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "The button which is rendered to the left side (right side in RTL mode) of the endButton in the footer area inside the Dialog.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog",
+    "found": true,
+    "fix": "푸터 영역에서 endButton의 왼쪽(RTL 에서는 오른쪽)에 놓이는 버튼."
+   },
+   {
+    "m": "codex",
+    "quote": "The button which is rendered to the left side (right side in RTL mode) of the endButton in the footer area inside the Dialog.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog",
+    "found": true,
+    "fix": "푸터 영역에서 endButton의 왼쪽(RTL에서는 오른쪽)에 렌더링되는 버튼입니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.m.Dialog.json",
+  "field": "members.aggregation:endButton",
+  "text": "푸터 오른쪽(RTL 에서는 왼쪽)에 놓이는 버튼.",
+  "by": [
+   {
+    "m": "codex",
+    "quote": "The button which is rendered to the right side (left side in RTL mode) of the beginButton in the footer area inside the Dialog.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog",
+    "found": true,
+    "fix": "푸터 영역에서 beginButton의 오른쪽(RTL에서는 왼쪽)에 렌더링되는 버튼입니다."
+   }
+  ],
+  "others": [
+   "claude=correct"
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.m.ResponsivePopover.json",
+  "field": "members.method:openBy",
+  "text": "지정한 컨트롤을 기준으로 엽니다.",
+  "by": [
+   {
+    "m": "codex",
+    "quote": "The ResponsivePopover is positioned relatively to the control parameter on tablet or desktop and is full screen on phone.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+    "found": true,
+    "fix": "데스크톱·태블릿에서는 지정한 컨트롤을 기준으로 열고, 폰에서는 해당 매개변수를 무시하고 전체 화면으로 엽니다."
+   }
+  ],
+  "others": [
+   "claude=correct"
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.m.Select.json",
+  "field": "members.event:change",
+  "text": "선택 필드의 값이 바뀔 때 발생합니다.",
+  "by": [
+   {
+    "m": "codex",
+    "quote": "This event is fired when the value in the selection field is changed in combination with one of the following actions: The focus leaves the selection field The Enter key is pressed The item is pressed",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+    "found": true,
+    "fix": "선택 필드의 값이 바뀌면서 포커스가 필드를 벗어나거나, Enter 키를 누르거나, 항목을 누르면 발생합니다."
+   }
+  ],
+  "others": [
+   "claude=correct"
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.m.StepInput.json",
+  "field": "members.property:largerStep",
+  "text": "키보드 등으로 더 크게 늘리거나 줄일 때의 값.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "Increases/decreases the value with a larger value than the set step only when using the PageUp/PageDown keys.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StepInput",
+    "found": true,
+    "fix": "PageUp/PageDown 키를 사용할 때에만 적용되는, 설정된 step보다 더 큰 증감 값(기본값은 step의 2배)."
+   },
+   {
+    "m": "codex",
+    "quote": "Increases/decreases the value with a larger value than the set step only when using the PageUp/PageDown keys.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.StepInput",
+    "found": true,
+    "fix": "PageUp/PageDown 키를 사용할 때만 적용되는, 기본 step보다 큰 증감 폭을 정하는 값."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.m.Title.json",
+  "field": "members.property:titleStyle",
+  "text": "제목의 시각 스타일. Auto 이면 level 에 따라 정해집니다.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "When using the Auto styling, the appearance of the title depends on the current position of the title (e.g. inside a Toolbar ).",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Title",
+    "found": true,
+    "fix": "제목의 시각 스타일. Auto 이면 제목의 현재 위치(예: Toolbar 안)에 따라 모양이 정해집니다."
+   },
+   {
+    "m": "codex",
+    "quote": "When using the Auto styling, the appearance of the title depends on the current position of the title (e.g. inside a Toolbar ).",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Title",
+    "found": true,
+    "fix": "제목의 시각 스타일. Auto이면 제목이 놓인 현재 위치에 따라 모양이 정해지며, 실제 모양은 사용 중인 테마에 따라 달라집니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.core.mvc.Controller.json",
+  "field": "members.method:onInit",
+  "text": "컨트롤러가 만들어질 때 한 번 호출되는 초기화 함수.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "This method is called upon initialization of the View. The controller can perform its internal setup in this hook. It is only called once per View instance",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.Controller",
+    "found": true,
+    "fix": "뷰가 초기화될 때 뷰 인스턴스마다 한 번 호출되는 초기화 함수."
+   },
+   {
+    "m": "codex",
+    "quote": "This method is called upon initialization of the View. The controller can perform its internal setup in this hook. It is only called once per View instance, unlike the onBeforeRendering and onAfterRendering hooks.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.Controller",
+    "found": true,
+    "fix": "뷰가 초기화될 때 뷰 인스턴스마다 한 번 호출되는 초기화 함수입니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.core.mvc.Controller.json",
+  "field": "members.method:onExit",
+  "text": "컨트롤러가 없어질 때 호출되는 정리 함수.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "This method is called upon desctuction of the View. The controller should perform its internal destruction in this hook.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.Controller",
+    "found": true,
+    "fix": "뷰가 소멸될 때 호출되는 정리 함수."
+   },
+   {
+    "m": "codex",
+    "quote": "This method is called upon desctuction of the View. The controller should perform its internal destruction in this hook.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.Controller",
+    "found": true,
+    "fix": "뷰가 파괴될 때 호출되며, 컨트롤러 내부의 정리 작업을 수행하는 함수입니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.core.mvc.Controller.json",
+  "field": "members.method:onAfterRendering",
+  "text": "뷰가 렌더링될 때마다 HTML 이 만들어진 후에 호출됩니다.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "This method is called every time the View is rendered, after the HTML is placed in the DOM-Tree.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.Controller",
+    "found": true,
+    "fix": "뷰가 렌더링될 때마다 HTML 이 DOM 트리에 배치된 후에 호출됩니다."
+   }
+  ],
+  "others": [
+   "codex=correct"
+  ]
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "data-inline.notes[0]",
+  "text": "같은 이름이 이미 있으면 선언이 아니라 다른 의미로 해석될 수 있습니다.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "If a data object called data already exists in the current context, DATA(var) is interpreted as a substring access and not as an inline declaration.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/data-inline-declaration-for-variables",
+    "found": true,
+    "fix": "현재 컨텍스트에 data 라는 이름의 데이터 객체가 이미 있으면 DATA(var)는 인라인 선언이 아니라 부분 문자열 접근으로 해석됩니다. 같은 변수 이름을 그 컨텍스트에서 이미 DATA 로 선언했다면 인라인 선언 자체를 할 수 없습니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "read-table.notes[3]",
+  "text": "없는 줄을 읽으면(예: INDEX 8 인데 줄이 3개) 오류가 아니라 sy-subrc = 4 입니다. Hashed 테이블은 INDEX 로 읽을 수 없습니다.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "index for a table index. This is possible only for index tables and when using a sorted secondary key.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/read-table-itab",
+    "found": true,
+    "fix": "없는 줄을 읽으면 오류가 아니라 sy-subrc = 4 입니다. INDEX 로 읽기는 인덱스 테이블이거나 정렬된 보조 키(USING KEY)를 쓸 때만 가능하므로, Hashed 테이블은 정렬 보조 키 없이 INDEX 로 읽을 수 없습니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "sort.notes[0]",
+  "text": "표준 테이블에서만 의미가 큽니다. 정렬 테이블(SORTED)은 항상 키 순서로 유지됩니다.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "itab expects a standard table or a hashed table.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/sort-itab",
+    "found": true,
+    "fix": "SORT 는 표준 테이블과 해시 테이블에 사용할 수 있습니다. 정렬 테이블(SORTED)에는 SORT 를 쓸 수 없습니다(구문으로 금지)."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "write.notes[4]",
+  "text": "WRITE:/10(2) 변수 는 화면의 10번째 칸부터 2자리를 써서 값을 출력합니다. WRITE 앞에 붙인 숫자는 출력 자릿수입니다.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "The output length is determined by specifying len, *, or ** in parentheses.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapwrite-.html",
+    "found": true,
+    "fix": "WRITE:/10(2) 변수 는 10번째 칸부터 2자리 길이로 값을 출력합니다. 괄호 앞의 숫자(10)는 출력 위치이고, 괄호 안의 숫자(2)는 출력 길이입니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "call-transaction-submit.syntax",
+  "text": "CALL TRANSACTION 'SE38'.\nSUBMIT zreport WITH p_carr = 'LH' AND RETURN.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "The use of the statement CALL TRANSACTION without one of the additions WITH AUTHORITY-CHECK or WITHOUT AUTHORITY-CHECK is obsolete.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapcall_transaction.html",
+    "found": true,
+    "fix": "CALL TRANSACTION 'SE38' WITH AUTHORITY-CHECK. SUBMIT zreport WITH p_carr = 'LH' AND RETURN."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "subroutine.summary",
+  "text": "FORM ~ ENDFORM 으로 코드 덩어리를 만들고 PERFORM 으로 부릅니다. 프로그램 안에서만 쓰는 로컬 모듈화입니다.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "subroutines were mainly used for the local modularization of an ABAP program, however, they can also be called externally",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenabap_subroutines.html",
+    "found": true,
+    "fix": "FORM ~ ENDFORM 으로 코드 덩어리를 만들고 PERFORM 으로 부릅니다. 주로 프로그램 안의 로컬 모듈화에 쓰지만 외부 프로그램에서 호출할 수도 있습니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "select-into-variants.notes[4]",
+  "text": "Open SQL 은 로그인한 클라이언트(MANDT)로 자동 조회하므로 WHERE 에 mandt 를 쓰지 않습니다. 다른 클라이언트를 읽어야 할 때만 CLIENT SPECIFIED 를 쓰는데 값이 꼬일 수 있어 권장하지 않습니다.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "If data has to be accessed in a different client, USING should be used instead of the obsolete addition CLIENT SPECIFIED",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect_client.html",
+    "found": true,
+    "fix": "Open SQL 은 로그인한 클라이언트로 자동 조회하므로 WHERE 에 mandt 를 쓰지 않습니다. 다른 클라이언트를 읽어야 할 때는 폐기된(obsolete) CLIENT SPECIFIED 대신 USING CLIENT 등 USING 추가 구문을 씁니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "select-order-distinct.notes[0]",
+  "text": "ORDER BY 는 WHERE 뒤에 씁니다. 필드를 쓴 순서가 정렬 우선순위이고, 필드마다 ASCENDING(생략 시 기본)·DESCENDING 을 줍니다. 정렬 필드는 SELECT 목록에 있어야 합니다.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "If not, other columns can also be used, as long as there are no restrictions by other additions such as GROUP BY.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-order-by",
+    "found": true,
+    "fix": "ORDER BY 는 WHERE 뒤에 씁니다. 필드를 쓴 순서가 정렬 우선순위이고, 필드마다 ASCENDING(생략 시 기본)·DESCENDING 을 줍니다. 정렬 필드가 반드시 SELECT 목록에 있어야 하는 것은 DISTINCT 를 쓸 때(또는 GROUP BY·집계 함수 등 다른 추가 구문의 제약이 있을 때)입니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "select-order-distinct.notes[1]",
+  "text": "ORDER BY PRIMARY KEY 는 기본 키 오름차순입니다. 필드를 골라 조회하면서 이 방식을 쓸 때는 MANDT 를 포함한 모든 키 필드가 SELECT 목록에 있어야 한다고 교재가 설명합니다.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "If ORDER BY PRIMARY KEY is used with the addition FOR ALL ENTRIES in front of the WHERE condition, all fields of the primary key, except for the client column in client-dependent table, must be in the SELECT list.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-order-by",
+    "found": true,
+    "fix": "ORDER BY PRIMARY KEY 는 기본 키 오름차순입니다. FOR ALL ENTRIES 와 함께 쓸 때만 기본 키 필드가 모두 SELECT 목록에 있어야 하며, 이때 클라이언트 열(MANDT)은 제외됩니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "domain-data-element.notes[7]",
+  "text": "변수 타입은 웬만하면 Data Element 로 씁니다. 프로그램에서 이 타입을 쓰면 라벨·F1·길이가 따라오고, 길이를 바꿔야 할 때 Dictionary 한 곳만 고치면 됩니다.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "ABAP data objects declared with reference to a data element ignore the semantic properties of the data element.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
+    "found": true,
+    "fix": "변수 타입은 웬만하면 Data Element 로 씁니다. 길이 같은 기술 속성은 따라오고, 바꿔야 할 때 Dictionary 한 곳만 고치면 됩니다. 다만 ABAP 데이터 오브젝트(변수)는 라벨·F1 같은 의미 속성을 무시하며, 이런 속성은 주로 화면 필드에서 의미가 있습니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "abap-compare",
+  "target": "data/abap/compare.json",
+  "field": "domain-vs-data-element.rows[1]",
+  "text": "관계: Domain = 하나를 여러 Data Element 가 공유 (1) / Data Element = Domain 을 딱 하나만 가짐 (N)",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "A domain can be used by any number of data elements. A data element does not need to use a domain.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
+    "found": true,
+    "fix": "관계: Domain = 여러 Data Element 가 하나를 함께 쓸 수 있음 / Data Element = Domain 을 쓰지 않아도 되며, 타입 속성을 직접 정의할 수도 있음"
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "abap-compare",
+  "target": "data/abap/compare.json",
+  "field": "domain-vs-data-element.rows[3]",
+  "text": "프로그램에서: Domain = TYPE 으로 직접 쓰지 않음 / Data Element = TYPE 으로 씀 (라벨·길이가 따라옴)",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "ABAP data objects declared with reference to a data element ignore the semantic properties of the data element.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
+    "found": true,
+    "fix": "프로그램에서: Domain 은 직접 참조할 수 없음 / Data Element 는 TYPE 으로 참조하며, 기술 속성은 따라오지만 라벨 같은 의미 속성은 ABAP 데이터 객체에서 무시됨"
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "concepts",
+  "target": "data/ui5/concepts.json",
+  "field": "binding-mode.code[0]",
+  "text": "Main.view.xml\n<!-- 이 속성만 모델 → 화면 한 방향 -->\n<Input value=\"{path: '/user/name', mode: 'sap.ui.model.BindingMode.OneWay'}\" />",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "<Input value=\"{path: '/company/name', mode: 'OneWay'}\"/>",
+    "url": "https://ui5.sap.com/1.154.0/docs/topics/91f0652b6f4d1014b6dd926db0e91070.html",
+    "found": true,
+    "fix": "XML 뷰에서는 <Input value=\"{path: '/user/name', mode: 'OneWay'}\" />처럼 mode에 'OneWay'를 씁니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "concepts",
+  "target": "data/ui5/concepts.json",
+  "field": "filter.code[1]",
+  "text": "Controller\n// Filter, FilterOperator, Sorter 는 sap/ui/model/... 에서 불러옵니다\nonSearch: function (oEvent) {\n  var sQuery = oEvent.getParameter(\"query\");\n  var aFilters = sQuery\n    ? [new Filter(\"name\", FilterOperator.Contains, sQuery)]\n    : [];\n  this.byId(\"productList\").getBinding(\"items\").filter(aFilters);\n},\nonSort: function () {\n  this.byId(\"productList\").getBinding(\"items\").sort(new Sorter(\"name\"));\n}",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "When calling filter(), make sure to always pass the filter type explicitly",
+    "url": "https://ui5.sap.com/1.154.0/docs/topics/ec79a5d5918f4f7f9cbc2150e66778cc.html",
+    "found": true,
+    "fix": "filter를 부를 때는 filter(aFilters, FilterType.Application)처럼 FilterType을 명시적으로 넘깁니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "recipes",
+  "target": "data/recipes.json",
+  "field": "list-deselect.answers[0].why",
+  "text": "질문 \"선택 해제하기\" 에 대한 답 sap.m.ListBase#method:removeSelections: 목록의 선택을 모두 해제합니다.",
+  "by": [
+   {
+    "m": "codex",
+    "quote": "Removes visible selections of the current selection mode.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ListBase",
+    "found": true,
+    "fix": "현재 선택 모드의 보이는 선택을 해제하며, 모든 선택을 해제하려면 bAll을 true로 지정합니다."
+   }
+  ],
+  "others": [
+   "claude=correct"
+  ]
+ },
+ {
+  "cat": "recipes",
+  "target": "data/recipes.json",
+  "field": "date-get.answers[1].why",
+  "text": "질문 \"날짜 값 읽기\" 에 대한 답 sap.m.DatePicker#method:getValue: 표시 문자열로 읽습니다.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "Returns a date as a string in the format defined in property valueFormat .",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+    "found": true,
+    "fix": "질문 \"날짜 값 읽기\" 에 대한 답 sap.m.DatePicker#method:getValue: valueFormat 속성에 정의된 형식의 문자열로 읽습니다."
+   },
+   {
+    "m": "codex",
+    "quote": "Returns a date as a string in the format defined in property valueFormat .",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.DatePicker",
+    "found": true,
+    "fix": "날짜를 valueFormat 속성에 정의된 형식의 문자열로 읽습니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "mt-sample",
+  "target": "data/mt/ko.jsonl",
+  "field": "c9da77f303f30b39",
+  "text": "REST 콜백을 실행하기 전에 메시지로 표시되는 경고 텍스트입니다.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "Warning text which appears as a message prior to executing the rest callback.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.p13n.Popup",
+    "found": true,
+    "fix": "rest 콜백을 실행하기 전에 메시지로 표시되는 경고 텍스트입니다."
+   }
+  ],
+  "others": []
+ },
+ {
+  "cat": "mt-sample",
+  "target": "data/mt/ko.jsonl",
+  "field": "343637085669fe19",
+  "text": "이 알고리즘은 결정적(deterministic) 변형인 힘 기반 레이아웃 알고리즘 sap.suite.ui.commons.networkgraph.layout.ForceBasedLayout 을 사용하여 네트워크 그래프에 포함된 노드를 배치합니다.",
+  "by": [
+   {
+    "m": "claude",
+    "quote": "This algorithm uses the deterministic variant of the force-directed layout algorithm sap.suite.ui.commons.networkgraph.layout.ForceBasedLayout to arrange the nodes included in the network graph.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.suite.ui.commons.networkgraph.layout.ForceDirectedLayout",
+    "found": true,
+    "fix": "이 알고리즘은 힘 기반 레이아웃 알고리즘 sap.suite.ui.commons.networkgraph.layout.ForceBasedLayout 의 결정적(deterministic) 변형을 사용하여 네트워크 그래프에 포함된 노드를 배치합니다."
+   }
+  ],
+  "others": []
+ }
+]

@@ -1,0 +1,239 @@
+{
+ "target": "data/ko/sap.f.DynamicPageTitle.json",
+ "officialHash": "cbc9fd69ad4c",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.450Z",
+ "items": {
+  "overview.summary": {
+   "text": "sap.f.DynamicPage 의 제목 영역. 펼친 상태와 접힌 상태에 서로 다른 내용을 둘 수 있습니다.",
+   "textHash": "2449ed8948cf",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPageTitle",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The DynamicPageTitle control is part of the sap.f.DynamicPage family and is used to serve as title of the DynamicPage.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "DynamicPageTitle - consists of a heading on the left side, content in the middle, and actions on the right. The displayed content changes based on the current mode of the DynamicPageHeader.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "DynamicPage 의 제목, 동작 버튼, 접혔을 때 보일 요약을 구성할 때.",
+   "textHash": "2a5b281cdfb8",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPageTitle",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The DynamicPageTitle can hold any control and displays the most important information regarding the object that will always remain visible while scrolling.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPage",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "DynamicPageTitle - consists of a heading on the left side, content in the middle, and actions on the right. The displayed content changes based on the current mode of the DynamicPageHeader.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:heading": {
+   "text": "제목 영역 왼쪽의 머리 컨트롤.",
+   "textHash": "eb67029dd7e3",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPageTitle#aggregation:heading",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The heading is positioned in the DynamicPageTitle left area and is displayed in both expanded and collapsed (snapped) states of the header.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPageTitle#aggregation:heading",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The heading is positioned in the DynamicPageTitle left area and is displayed in both expanded and collapsed (snapped) states of the header.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:actions": {
+   "text": "제목 영역의 동작 버튼.",
+   "textHash": "cb26ff379430",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPageTitle#aggregation:actions",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "aggregation \"actions\" of sap.f.DynamicPageTitle. The DynamicPageTitle actions.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPageTitle#aggregation:actions",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "However, it is best to use buttons or controls that work well inside toolbars, such as those typically used with sap.m.Toolbar and sap.m.OverflowToolbar.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:expandedContent": {
+   "text": "펼친 상태에서만 보이는 내용.",
+   "textHash": "2b17db514bb3",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPageTitle#aggregation:expandedContent",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The content that is displayed in the DynamicPageTitle in expanded state.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPageTitle#aggregation:expandedContent",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The content that is displayed in the DynamicPageTitle in expanded state.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:snappedContent": {
+   "text": "접힌 상태에서 보이는 내용.",
+   "textHash": "541c8789b2db",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPageTitle#aggregation:snappedContent",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The content that is displayed in the DynamicPageTitle in collapsed (snapped) state.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPageTitle#aggregation:snappedContent",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "The content that is displayed in the DynamicPageTitle in collapsed (snapped) state.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:stateChange": {
+   "text": "펼침·접힘이 바뀌면 발생합니다.",
+   "textHash": "b712c9f674f9",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPageTitle#event:stateChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Fired when the title state (expanded/collapsed) is toggled by user interaction.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:19.377Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.f.DynamicPageTitle#event:stateChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPageTitle",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+     "quote": "Fired when the title state (expanded/collapsed) is toggled by user interaction.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.458Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

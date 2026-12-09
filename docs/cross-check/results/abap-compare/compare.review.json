@@ -1,0 +1,1641 @@
+{
+ "target": "data/abap/compare.json",
+ "officialHash": null,
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.476Z",
+ "items": {
+  "into-vs-appending.diff": {
+   "text": "INTO TABLE 은 받는 내부 테이블을 비우고 새로 채우고, APPENDING TABLE 은 기존 줄 밑에 이어 붙입니다.",
+   "textHash": "8992bf03a7f1",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-target",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect_client.html",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-target",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:33.779Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "into-vs-appending.rows[0]": {
+   "text": "기존 내용: INTO TABLE = 지우고 채움 / APPENDING TABLE = 그대로 두고 뒤에 붙임",
+   "textHash": "ec25273ee41b",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-target",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect_client.html",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-target",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:36.588Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "into-vs-appending.rows[1]": {
+   "text": "PACKAGE SIZE 와 함께: INTO TABLE = 묶음마다 itab 이 새 n건으로 교체됨 / APPENDING TABLE = 계속 쌓임 (결국 메모리에 다 올라감)",
+   "textHash": "fbe345752ce8",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-target",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect_client.html",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-target",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:40.812Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "into-vs-appending.rows[2]": {
+   "text": "언제 쓰나: INTO TABLE = 한 번 읽어 처리할 때 / APPENDING TABLE = 여러 번 읽은 결과를 모을 때",
+   "textHash": "739e0a673aa6",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-target",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect_client.html",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-target",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:47.055Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "parameters-vs-select-options.diff": {
+   "text": "PARAMETERS 는 선택 화면에 값 하나를 받고, SELECT-OPTIONS 는 범위·여러 값을 조건 테이블로 받습니다.",
+   "textHash": "b2e36500445b",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapparameters.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "page:9a81cc1694",
+     "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/select-options-abapselect-options?locale=en-US",
+     "quote": "Selection tables can be used to store ranges conditions that link multiple comparison expressions with each other.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:47.055Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "parameters-vs-select-options.rows[0]": {
+   "text": "받는 값: PARAMETERS = TYPE 으로 정한 값 1개 / SELECT-OPTIONS = FOR 변수-필드, 범위·여러 값 (조건 테이블)",
+   "textHash": "461e74f18e06",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapparameters.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "page:9a81cc1694",
+     "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/select-options-abapselect-options?locale=en-US",
+     "quote": "This declares a selection criterion selcrit for a data object dobj or a type specified in name.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:47.055Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "parameters-vs-select-options.rows[1]": {
+   "text": "이름 관례: PARAMETERS = pa_ 로 시작 / SELECT-OPTIONS = so_ 로 시작",
+   "textHash": "6bd7def581db",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapparameters.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:47.055Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "parameters-vs-select-options.rows[2]": {
+   "text": "WHERE 에서: PARAMETERS = carrid = pa_car / SELECT-OPTIONS = connid IN so_con",
+   "textHash": "096bbd509619",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapparameters.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "page:9a81cc1694",
+     "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/select-options-abapselect-options?locale=en-US",
+     "quote": "The content of selection tables can be evaluated in a comparison expression with the comparison operator IN or in a similar expression of a WHERE condition in ABAP SQL.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:47.055Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "parameters-vs-select-options.rows[3]": {
+   "text": "비워 두면: PARAMETERS = 빈 값으로 조회 / SELECT-OPTIONS = 조건이 없는 것이라 전체 조회",
+   "textHash": "17764e14a186",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapparameters.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:47.055Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "load-of-program-vs-initialization.diff": {
+   "text": "LOAD-OF-PROGRAM 은 프로그램이 메모리에 올라올 때, INITIALIZATION 은 선택 화면이 뜨기 직전에 실행됩니다.",
+   "textHash": "d8bb9346671e",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:47.055Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "load-of-program-vs-initialization.rows[0]": {
+   "text": "대상: LOAD-OF-PROGRAM = 모든 프로그램 타입 / INITIALIZATION = 리포트 전용",
+   "textHash": "4ba0a644eeaa",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:47.055Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "load-of-program-vs-initialization.rows[1]": {
+   "text": "실행 시점: LOAD-OF-PROGRAM = 프로그램이 메모리에 올라올 때 (가장 먼저) / INITIALIZATION = 선택 화면이 뜨기 직전",
+   "textHash": "6c98dddafae6",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:47.055Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "load-of-program-vs-initialization.rows[2]": {
+   "text": "쓰는 곳: LOAD-OF-PROGRAM = 전역 초기화 (생성자 역할) / INITIALIZATION = 선택 화면 기본값 넣기",
+   "textHash": "2909ac1ffc42",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:47.055Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "exporting-vs-importing.diff": {
+   "text": "호출하는 내 프로그램 입장에서, EXPORTING 은 메서드·펑션 모듈로 내보내는 값이고 IMPORTING 은 돌려받는 값입니다.",
+   "textHash": "2ca480d7c6fd",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/methods-importing-exporting-changing-raising",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/catch",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/function-module",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/function-module-interface",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenfunction_group_glosry.html",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/non-class-based-exceptions"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:47.189Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "exporting-vs-importing.rows[0]": {
+   "text": "방향: EXPORTING = 내 프로그램 → 메서드·펑션 모듈 / IMPORTING = 메서드·펑션 모듈 → 내 프로그램",
+   "textHash": "2ebc96845429",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/methods-importing-exporting-changing-raising",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/catch",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/function-module",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/function-module-interface",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenfunction_group_glosry.html",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/non-class-based-exceptions"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:47.189Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "exporting-vs-importing.rows[1]": {
+   "text": "펑션 모듈 쪽 이름: EXPORTING = 그쪽의 Import 로 들어감 / IMPORTING = 그쪽의 Export 가 돌아옴",
+   "textHash": "57e9060d3bf5",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/methods-importing-exporting-changing-raising",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/catch",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/function-module",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/function-module-interface",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenfunction_group_glosry.html",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/non-class-based-exceptions"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:47.189Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "exporting-vs-importing.rows[2]": {
+   "text": "호출문의 =: EXPORTING = 대입이 아니라 연결 (왼쪽이 파라미터 이름, 오른쪽이 내 변수) / IMPORTING = 같음",
+   "textHash": "cd838f4f596a",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/methods-importing-exporting-changing-raising",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/catch",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/function-module",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/function-module-interface",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenfunction_group_glosry.html",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/non-class-based-exceptions"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:47.189Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "domain-vs-data-element.diff": {
+   "text": "Domain 은 타입·길이 같은 기술 속성을, Data Element 는 그 필드가 무슨 뜻인지(라벨·F1 설명)를 담습니다.",
+   "textHash": "4ba55a84ba31",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-element",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/abap-dictionary",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "page:ad2ef5e87d",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/ddic-data-types?locale=en-US",
+     "quote": "Elementary data types or reference types with semantic properties, such as documentation or text labels. The type properties of a data element are defined either directly or using a domain.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:55.315Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "domain-vs-data-element.rows[0]": {
+   "text": "담는 것: Domain = 기술 속성: 타입 · 길이 · 소수 · Sign · Lower Case / Data Element = 의미: 짧은 설명 · 필드 라벨 · F1 도움말",
+   "textHash": "84986cfe1182",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-element",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/abap-dictionary",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:55.315Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "domain-vs-data-element.rows[1]": {
+   "text": "관계: Domain = 하나를 여러 Data Element 가 공유 (1) / Data Element = Domain 을 딱 하나만 가짐 (N)",
+   "textHash": "d9db41970bd1",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-element",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/abap-dictionary",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "wrong",
+     "evidenceId": "page:ad2ef5e87d",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/ddic-data-types?locale=en-US",
+     "quote": "A domain can be used by any number of data elements. A data element does not need to use a domain.",
+     "evidenceFound": true,
+     "fix": "관계: Domain = 여러 Data Element 가 하나를 함께 쓸 수 있음 / Data Element = Domain 을 쓰지 않아도 되며, 타입 속성을 직접 정의할 수도 있음",
+     "ranAt": "2026-12-08T15:05:55.315Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "틀림 의견: claude"
+  },
+  "domain-vs-data-element.rows[2]": {
+   "text": "바꾸면: Domain = 공유하는 Data Element 모두 따라 바뀜 / Data Element = 그 의미 하나만 바뀜",
+   "textHash": "d8de39e4f226",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-element",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/abap-dictionary",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:55.315Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "domain-vs-data-element.rows[3]": {
+   "text": "프로그램에서: Domain = TYPE 으로 직접 쓰지 않음 / Data Element = TYPE 으로 씀 (라벨·길이가 따라옴)",
+   "textHash": "a27839882cd3",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-element",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/abap-dictionary",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "wrong",
+     "evidenceId": "page:57d5d6216b",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/ddic-semantic-properties-of-data-elements?locale=en-US",
+     "quote": "ABAP data objects declared with reference to a data element ignore the semantic properties of the data element.",
+     "evidenceFound": true,
+     "fix": "프로그램에서: Domain 은 직접 참조할 수 없음 / Data Element 는 TYPE 으로 참조하며, 기술 속성은 따라오지만 라벨 같은 의미 속성은 ABAP 데이터 객체에서 무시됨",
+     "ranAt": "2026-12-08T15:05:55.315Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "틀림 의견: claude"
+  },
+  "domain-vs-data-element.rows[4]": {
+   "text": "활성화 순서: Domain = 먼저 / Data Element = 그다음",
+   "textHash": "542660d10297",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-element",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/abap-dictionary",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-types",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-table"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:55.315Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "where-vs-having.diff": {
+   "text": "WHERE 는 그룹을 만들기 전에 줄 하나하나를 거르고, HAVING 은 그룹을 만든 뒤 집계 결과로 그룹을 거릅니다.",
+   "textHash": "3cb6aa055676",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/aggregate-function",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-group-by",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-having",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-where",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "page:9b9e534a61",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-having",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/select-having?locale=en-US",
+     "quote": "This kind of aggregate expression is evaluated for each row group defined in GROUP BY and its result is used as an operand in the comparison.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:49.411Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "where-vs-having.rows[0]": {
+   "text": "거르는 시점: WHERE = GROUP BY 로 묶기 전 / HAVING = 묶은 뒤",
+   "textHash": "f79f8ded1082",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/aggregate-function",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-group-by",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-having",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-where",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:49.411Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "where-vs-having.rows[1]": {
+   "text": "거르는 단위: WHERE = 줄 하나 / HAVING = 그룹 하나 (집계 결과)",
+   "textHash": "1994957fcc3b",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/aggregate-function",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-group-by",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-having",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-where",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "page:9b9e534a61",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-having",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/select-having?locale=en-US",
+     "quote": "The logical expression evaluates the content of row groups.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:49.411Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "where-vs-having.rows[2]": {
+   "text": "집계 함수 조건: WHERE = 쓸 수 없음 (예: COUNT( * ) > 5 는 HAVING) / HAVING = 쓸 수 있음",
+   "textHash": "618a115f8321",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/aggregate-function",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-group-by",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-having",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/select-where",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "page:26a7f032af",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-where",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/select-where?locale=en-US",
+     "quote": "It is currently not possible to use aggregate expressions as operands in a WHERE condition. This is only possible in the HAVING clause.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:49.411Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "nested-vs-include.diff": {
+   "text": "이름을 붙여 넣으면 Nested(구조 안의 구조)라 하이픈을 두 번 쓰고, .INCLUDE 로 넣으면 필드가 같은 레벨로 펼쳐져 한 번만 씁니다.",
+   "textHash": "a21bfcd2121f",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/nested-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/flat-structure"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:52.242Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "nested-vs-include.rows[0]": {
+   "text": "Component 칸: Nested = NAME · ADDR 같은 이름 + 구조 타입 / .INCLUDE = .INCLUDE + 구조 타입",
+   "textHash": "ae97799d8a0e",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/nested-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/flat-structure"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:52.242Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "nested-vs-include.rows[1]": {
+   "text": "접근: Nested = gs_person-name-fname (하이픈 두 번) / .INCLUDE = gs_person-fname (하이픈 한 번)",
+   "textHash": "7599b07cf695",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/nested-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/flat-structure"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:52.242Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "nested-vs-include.rows[2]": {
+   "text": "필드 이름 충돌: Nested = 소속 이름이 달라 문제 없음 / .INCLUDE = 같은 이름이 있으면 활성화 오류, 접미사로 구분",
+   "textHash": "2dcf2975771a",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/nested-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/flat-structure"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:52.242Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "nested-vs-deep.diff": {
+   "text": "Nested 는 구조 안에 구조가 들어 있고, Deep 은 구조 안에 내부 테이블(Table Type 컴포넌트)이 들어 있습니다.",
+   "textHash": "be4b914eb639",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/nested-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/flat-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/deep-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/nested-structure"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:52.242Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "nested-vs-deep.rows[0]": {
+   "text": "컴포넌트 타입: Nested = 다른 Structure / Deep = Table Type",
+   "textHash": "7aaea8182f7d",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/nested-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/flat-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/deep-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/nested-structure"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:52.242Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "nested-vs-deep.rows[1]": {
+   "text": "담는 데이터: Nested = 한 건의 하위 정보 (이름 · 주소) / Deep = 여러 건의 목록 (전화번호 N개)",
+   "textHash": "4a4b67f4991b",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/nested-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/flat-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/deep-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/nested-structure"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:52.242Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "nested-vs-deep.rows[2]": {
+   "text": "값 넣기: Nested = gs-name-fname = 'Hong'. / Deep = INSERT wa INTO TABLE gs-phone. (itab 문법 그대로)",
+   "textHash": "3879553d7bfb",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/nested-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/flat-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/deep-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/nested-structure"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:52.242Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "nested-vs-deep.rows[3]": {
+   "text": "출력: Nested = WRITE 로 필드를 바로 / Deep = LOOP AT gs-phone INTO wa.",
+   "textHash": "2136fc54eb7f",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/nested-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/flat-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/deep-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/nested-structure"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:52.242Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "header-vs-body.diff": {
+   "text": "이름만 쓰면 한 줄짜리 Header Line, 뒤에 [] 를 붙이면 조건 테이블 전체(Body)를 가리킵니다.",
+   "textHash": "738761798560",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/internal-table",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/clear"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "page:f071f7fd30",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/clear?locale=en-US",
+     "quote": "If dobj is an internal table with a header line, dobj[] must be specified to delete the lines, otherwise only the header line is deleted.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:53.551Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "header-vs-body.rows[0]": {
+   "text": "가리키는 것: so_con = Header Line (작업용 한 줄 구조체) / so_con[] = Body (조건 테이블 전체)",
+   "textHash": "9b7ebe9405c0",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/internal-table",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/clear"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "page:9a81cc1694",
+     "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/select-options-abapselect-options?locale=en-US",
+     "quote": "A selection table is an internal standard table with header line and standard key.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:53.551Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "header-vs-body.rows[1]": {
+   "text": "APPEND · CLEAR: so_con = APPEND so_con. 은 헤더 값을 표에 추가, CLEAR so_con. 은 헤더만 비움 / so_con[] = CLEAR so_con[]. 은 표 전체 비움",
+   "textHash": "e5f2e64cdb80",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/internal-table",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/clear"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "page:f071f7fd30",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/clear?locale=en-US",
+     "quote": "If dobj is an internal table with a header line, dobj[] must be specified to delete the lines, otherwise only the header line is deleted.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:53.551Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "header-vs-body.rows[2]": {
+   "text": "메서드에 넘길 때: so_con = 한 줄만 넘어가 타입이 안 맞음 / so_con[] = 테이블 전체가 넘어감 (이쪽을 씀)",
+   "textHash": "87fa68d39f12",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/internal-table",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/clear"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:53.551Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "header-vs-body.rows[3]": {
+   "text": "WHERE … IN: so_con = — / so_con[] = IN so_con 이면 자동으로 테이블 전체가 쓰임",
+   "textHash": "f841c1f661a4",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/internal-table",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/clear"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:53.551Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "standard-sorted-hashed.diff": {
+   "text": "Standard 는 줄 순서대로, Sorted 는 키 순서로 자동 정렬, Hashed 는 키로만 찾는 내부 테이블입니다.",
+   "textHash": "49b9810cf169",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/internal-table",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/table-category",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/types-tabkeys",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/work-area",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/read-table-itab"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:57.078Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "standard-sorted-hashed.rows[0]": {
+   "text": "접근 방법: Standard = 인덱스·키 모두 / Sorted = 인덱스·키 모두",
+   "textHash": "9dfdb96a8332",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/internal-table",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/table-category",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/types-tabkeys",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/work-area",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/read-table-itab"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:57.078Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "standard-sorted-hashed.rows[1]": {
+   "text": "키 종류: Standard = NON-UNIQUE 만 (중복 허용) / Sorted = UNIQUE · NON-UNIQUE 모두",
+   "textHash": "cc0d5a0a08f5",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/internal-table",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/table-category",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/types-tabkeys",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/work-area",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/read-table-itab"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:57.078Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "standard-sorted-hashed.rows[2]": {
+   "text": "줄 순서: Standard = 넣은 순서 / Sorted = 키 순서로 자동 정렬",
+   "textHash": "a5a2f1546901",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/internal-table",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/table-category",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/types-tabkeys",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/work-area",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/read-table-itab"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:57.078Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "standard-sorted-hashed.rows[3]": {
+   "text": "키로 찾을 때: Standard = 처음부터 훑음 (선형 검색) / Sorted = 빠름",
+   "textHash": "fb9c06ca825f",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/internal-table",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/table-category",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/types-tabkeys",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/work-area",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/read-table-itab"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:57.078Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "value-table-vs-check-table.diff": {
+   "text": "Value Table 은 Domain 에 적는 후보 제안이고, Check Table 은 외래키로 실제 입력 검사를 하는 테이블입니다.",
+   "textHash": "1c31d024985c",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/foreign-key",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-element",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:06:00.947Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "value-table-vs-check-table.rows[0]": {
+   "text": "어디에 정하나: Value Table = Domain 의 Value Range / Check Table = 테이블 필드의 외래키",
+   "textHash": "ac378eb0f12c",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/foreign-key",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-element",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:06:00.947Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "value-table-vs-check-table.rows[1]": {
+   "text": "입력 검사: Value Table = 하지 않음 / Check Table = 함",
+   "textHash": "dbccb0ca2766",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/foreign-key",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-element",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:06:00.947Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "value-table-vs-check-table.rows[2]": {
+   "text": "역할: Value Table = 외래키를 만들 때 후보 제안 / Check Table = 등록된 값만 허용",
+   "textHash": "317fad9d1826",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/foreign-key",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-data-element",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:06:00.947Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "structure-vs-transparent-table.diff": {
+   "text": "Structure 는 한 줄의 모양만 정하고, Transparent Table 은 활성화하면 DB 에 실제 테이블이 생겨 데이터를 저장합니다.",
+   "textHash": "d04e9ec2d1b0",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-table",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-tables",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-table-type"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "page:c9fedb2617",
+     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-tables",
+     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/ddic-database-tables?locale=en-US",
+     "quote": "When the table is activated, the platform-dependent SQL DDL statement CREATE TABLE is used to generate a physical database table",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:06:03.168Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "structure-vs-transparent-table.rows[0]": {
+   "text": "데이터 저장: Structure = 안 함 / Transparent Table = 함",
+   "textHash": "3d6cc94b93d4",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-table",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-tables",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-table-type"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:06:03.168Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "structure-vs-transparent-table.rows[1]": {
+   "text": "기본 키·Technical Settings: Structure = 없음 / Transparent Table = 있음",
+   "textHash": "af5398d1399b",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-table",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-tables",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-table-type"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:06:03.168Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "structure-vs-transparent-table.rows[2]": {
+   "text": "프로그램에서 TYPE 으로: Structure = 한 줄 구조 / Transparent Table = 한 줄 구조",
+   "textHash": "b56d3cfb1586",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-table",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-database-tables",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-structure",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-table-type"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:06:03.168Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "primary-vs-secondary-index.diff": {
+   "text": "Primary Index 는 기본 키로 자동 생성되고, Secondary Index 는 다른 필드로 찾기 위해 직접 만듭니다.",
+   "textHash": "437f1803cd78",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/table-index",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/secondary-table-index"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:59.202Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "primary-vs-secondary-index.rows[0]": {
+   "text": "기준 필드: Primary = 기본 키 / Secondary = 직접 고른 필드",
+   "textHash": "79280a67abfa",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/table-index",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/secondary-table-index"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:59.202Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "primary-vs-secondary-index.rows[1]": {
+   "text": "만드는 법: Primary = 활성화 때 자동 / Secondary = SE11 의 Indexes 에서 생성",
+   "textHash": "70a7391df312",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/table-index",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/secondary-table-index"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:59.202Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "primary-vs-secondary-index.rows[2]": {
+   "text": "주의: Primary = 키 조건이 있어야 효과 / Secondary = 변경 때마다 갱신 비용",
+   "textHash": "5a8214c33e64",
+   "evidenceCandidates": [
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/table-index",
+    "https://help.sap.com/docs/abap-cloud/abap-keyword/secondary-table-index"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:59.202Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "buffering-types.diff": {
+   "text": "Full 은 테이블 전체, Generic 은 앞쪽 키가 같은 묶음, Single-record 는 읽은 한 줄을 버퍼에 담습니다.",
+   "textHash": "89c2186c6106",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenabap_dictionary_glosry.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:59.202Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "buffering-types.rows[0]": {
+   "text": "담는 범위: Full = 테이블 전체 / Generic = 앞쪽 키 n개가 같은 줄들",
+   "textHash": "e51a50f6ee29",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenabap_dictionary_glosry.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:59.202Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "buffering-types.rows[1]": {
+   "text": "추가 설정: Full = 없음 / Generic = 키 개수 n (전체 키 - 1 까지)",
+   "textHash": "91e0bc128324",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenabap_dictionary_glosry.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:59.202Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "buffering-types.rows[2]": {
+   "text": "어울리는 경우: Full = 작고 거의 안 바뀜 / Generic = 묶음 단위로 읽음",
+   "textHash": "b54b32bab2f3",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenabap_dictionary_glosry.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:59.202Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "view-types-db-projection-maint.diff": {
+   "text": "Database View 는 프로그램에서 조인 결과를 읽고, Projection View 는 한 테이블의 필드를 추리고, Maintenance View 는 데이터를 관리하는 화면용입니다.",
+   "textHash": "b04ae9985402",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenddic_view_glosry.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenddic_view_glosry.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:06:00.451Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "view-types-db-projection-maint.rows[0]": {
+   "text": "테이블 수: Database = 여러 개 / Projection = 1개",
+   "textHash": "6e2adf3ca586",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenddic_view_glosry.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenddic_view_glosry.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:06:00.451Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "view-types-db-projection-maint.rows[1]": {
+   "text": "조인: Database = Inner Join / Projection = 없음",
+   "textHash": "a26e5b57acbe",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenddic_view_glosry.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenddic_view_glosry.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:06:00.451Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  },
+  "view-types-db-projection-maint.rows[2]": {
+   "text": "주 용도: Database = 프로그램의 SELECT / Projection = 필드 숨기기",
+   "textHash": "1c8a6e6fbcea",
+   "evidenceCandidates": [
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenddic_view_glosry.html",
+    "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenddic_view_glosry.html"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:06:00.451Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    }
+   },
+   "status": "draft",
+   "statusReason": "검토자 1개만 결과 있음(claude)"
+  }
+ }
+}

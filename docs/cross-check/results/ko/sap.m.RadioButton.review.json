@@ -1,0 +1,239 @@
+{
+ "target": "data/ko/sap.m.RadioButton.json",
+ "officialHash": "680a57dcd9a4",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.459Z",
+ "items": {
+  "overview.summary": {
+   "text": "미리 정한 선택지 중 하나만 고르게 하는 컨트롤. 같은 그룹 이름을 가진 라디오 버튼끼리 하나만 선택됩니다.",
+   "textHash": "0c0b65c3be1a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RadioButton",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "it allows you to choose only one of the predefined set of options. Multiple radio buttons have to belong to the same group (have the same value for groupName ) in order to be mutually exclusive.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:50.569Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RadioButton",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "RadioButton is a control similar to a checkbox, but it allows you to choose only one of the predefined set of options. Multiple radio buttons have to belong to the same group (have the same value for groupName ) in order to be mutually exclusive.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:46.253Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "선택지가 적고 모두 화면에 보이면서 하나만 고르게 할 때.",
+   "textHash": "2d20f152c940",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:50.569Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:46.253Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.property:selected": {
+   "text": "선택된 상태인지 여부.",
+   "textHash": "acc4695c9cc1",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RadioButton#property:selected",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Specifies the select state of the radio button",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:50.569Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RadioButton#property:selected",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Specifies the select state of the radio button",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:46.253Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:groupName": {
+   "text": "소속된 라디오 그룹 이름. 같은 이름끼리 하나만 선택됩니다.",
+   "textHash": "97e3f6636953",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RadioButton#property:groupName",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Default behavior of a radio button in a group is that when one of the radio buttons in a group is selected, all others are unselected.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:50.569Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RadioButton#property:groupName",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Default behavior of a radio button in a group is that when one of the radio buttons in a group is selected, all others are unselected.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:46.253Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:text": {
+   "text": "라디오 버튼 옆에 표시할 글자.",
+   "textHash": "f36ec102128a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RadioButton#property:text",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Specifies the text displayed next to the RadioButton",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:50.569Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RadioButton#property:text",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Specifies the text displayed next to the RadioButton",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:46.253Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:enabled": {
+   "text": "사용할 수 있는지 여부.",
+   "textHash": "894905bf194d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RadioButton#property:enabled",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Specifies if the radio button is disabled. Type: boolean. Default value: true.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:50.569Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RadioButton#property:enabled",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "property \"enabled\" of sap.m.RadioButton. Specifies if the radio button is disabled. Type: boolean. Default value: true.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:46.253Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:select": {
+   "text": "사용자가 라디오 버튼을 선택하거나 해제할 때 발생합니다.",
+   "textHash": "472d4c933300",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RadioButton#event:select",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The event is triggered when the user selects or deselects the radio button.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:50.569Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RadioButton#event:select",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The event is triggered when the user selects or deselects the radio button.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:46.253Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "target": "data/ko/sap.ui.layout.form.FormElement.json",
+ "officialHash": "66092147e529",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.469Z",
+ "items": {
+  "overview.summary": {
+   "text": "Form 의 한 줄. 라벨 하나와 그에 딸린 입력 컨트롤을 묶습니다.",
+   "textHash": "c69930c06204",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.FormElement"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.FormElement",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.FormElement",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "A FormElement represents a row in a FormContainer. A FormElement is a combination of one label and different controls associated to this label.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:45.830Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.FormElement",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.FormElement",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "A FormElement represents a row in a FormContainer. A FormElement is a combination of one label and different controls associated to this label.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:40.839Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "Form 에 라벨과 입력칸 한 쌍을 넣을 때.",
+   "textHash": "2a83127de472",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.FormElement"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:45.830Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:40.839Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.aggregation:label": {
+   "text": "줄의 라벨.",
+   "textHash": "157c9d1a90dc",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.FormElement"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.FormElement#aggregation:label",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.FormElement",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Label of the fields. Can either be a Label control or a string.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:45.830Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.FormElement#aggregation:label",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.FormElement",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Label of the fields.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:40.839Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:fields": {
+   "text": "같은 줄에 놓는 입력 컨트롤.",
+   "textHash": "4be44f8706fd",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.FormElement"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.FormElement#aggregation:fields",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.FormElement",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Form controls that belong together to be displayed in one row of a Form",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:45.830Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.layout.form.FormElement#aggregation:fields",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.FormElement",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+     "quote": "Form controls that belong together to be displayed in one row of a Form .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:40.839Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

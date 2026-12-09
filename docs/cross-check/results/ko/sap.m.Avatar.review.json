@@ -1,0 +1,338 @@
+{
+ "target": "data/ko/sap.m.Avatar.json",
+ "officialHash": "2a02117f16ed",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.450Z",
+ "items": {
+  "overview.summary": {
+   "text": "이미지, 이니셜, 아이콘을 다양한 모양으로 표시하는 이미지 형태의 컨트롤.",
+   "textHash": "f7c1f89d5b26",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "An image-like control that has different display options for representing images, initials, and icons.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "An image-like control that has different display options for representing images, initials, and icons.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "사용자 프로필처럼 이미지·이니셜·아이콘을 동그라미나 사각형으로 보여 줄 때.",
+   "textHash": "338bfe98eb34",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The content types that can be displayed are either images, icons, or initials. The shape can be circular or square.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+  },
+  "members.property:src": {
+   "text": "표시할 이미지 또는 아이콘의 경로.",
+   "textHash": "aeb314fa7124",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#property:src",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the path to the desired image or icon.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#property:src",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the path to the desired image or icon.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:initials": {
+   "text": "표시할 이니셜. 1~3자의 글자여야 합니다.",
+   "textHash": "a35affa00641",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#property:initials",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the displayed initials. They should consist of only 1,2 or 3 latin letters.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "wrong",
+     "evidenceId": "api:sap.m.Avatar#property:initials",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the displayed initials. They should consist of only 1,2 or 3 latin letters.",
+     "evidenceFound": true,
+     "fix": "표시할 이니셜. 1~3자의 라틴 문자로만 구성되어야 합니다.",
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "틀림 의견: codex"
+  },
+  "members.property:displayShape": {
+   "text": "아바타의 모양(원형, 사각형 등).",
+   "textHash": "8930b35bb7b6",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#property:displayShape",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enum sap.m.AvatarShape values: Circle (Circular shape.); Square (Square shape.)",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#property:displayShape",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enum sap.m.AvatarShape values: Circle (Circular shape.); Square (Square shape.)",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:displaySize": {
+   "text": "미리 정해진 크기.",
+   "textHash": "7d60c3f57cd5",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#property:displaySize",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Sets a predefined display size of the Avatar .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#property:displaySize",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Sets a predefined display size of the Avatar .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:backgroundColor": {
+   "text": "배경색.",
+   "textHash": "325f70317f31",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#property:backgroundColor",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the background color of the control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#property:backgroundColor",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines the background color of the control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:fallbackIcon": {
+   "text": "이미지 경로가 잘못되고 이니셜도 없을 때 보여 줄 대체 아이콘.",
+   "textHash": "c8ad1165b046",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#property:fallbackIcon",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the fallback icon displayed in case of wrong image src and no initials set.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#property:fallbackIcon",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the fallback icon displayed in case of wrong image src and no initials set.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showBorder": {
+   "text": "테두리를 표시할지 정합니다.",
+   "textHash": "d7ada61db084",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#property:showBorder",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines whether the control is displayed with border.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#property:showBorder",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines whether the control is displayed with border.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:press": {
+   "text": "사용자가 아바타를 선택하면 발생합니다.",
+   "textHash": "0db54e049f61",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#event:press",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when the user selects the control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Avatar#event:press",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when the user selects the control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

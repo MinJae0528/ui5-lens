@@ -1,0 +1,371 @@
+{
+ "target": "data/ko/sap.m.Slider.json",
+ "officialHash": "08b34bca0947",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.460Z",
+ "items": {
+  "overview.summary": {
+   "text": "숫자 범위와 손잡이를 보여 주고, 손잡이를 끌어 값을 고르게 하는 슬라이더.",
+   "textHash": "6b000d124c24",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The purpose of the control is to enable visual selection of a value in a continuous numerical range by moving an adjustable handle.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:04.442Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A sap.m.Slider control represents a numerical range and a handle. The purpose of the control is to enable visual selection of a value in a continuous numerical range by moving an adjustable handle.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:02.609Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "음량·밝기처럼 범위 안에서 값을 시각적으로 고르게 할 때.",
+   "textHash": "188237d9b391",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The most common usecase is to select values on a continuous numerical scale (e.g. temperature, volume, etc. ).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:04.442Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The most common usecase is to select values on a continuous numerical scale (e.g. temperature, volume, etc. ).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:02.609Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:value": {
+   "text": "슬라이더의 값.",
+   "textHash": "f07942032890",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#property:value",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Define the value. If the value is lower/higher than the allowed minimum/maximum",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:04.442Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#property:value",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Define the value.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:02.609Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:min": {
+   "text": "최솟값.",
+   "textHash": "c70699e9eb8e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#property:min",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The minimum value. Type: float.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:04.442Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#property:min",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The minimum value.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:02.609Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:max": {
+   "text": "최댓값.",
+   "textHash": "a8ae2adb618b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#property:max",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The maximum value. Type: float.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:04.442Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#property:max",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The maximum value.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:02.609Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:step": {
+   "text": "드래그나 키보드로 값을 바꿀 때 한 번에 바뀌는 양.",
+   "textHash": "c012e7d898e4",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#property:step",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Define the amount of units to change the slider when adjusting by drag and drop.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:04.442Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:02.609Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+  },
+  "members.property:progress": {
+   "text": "진행 막대를 보일지 정합니다.",
+   "textHash": "822fa4994aba",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#property:progress",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicate whether a progress bar indicator is shown.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:04.442Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#property:progress",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicate whether a progress bar indicator is shown.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:02.609Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:enableTickmarks": {
+   "text": "눈금 표시를 켭니다.",
+   "textHash": "39816002851d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#property:enableTickmarks",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enables tickmarks visualisation",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:04.442Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#property:enableTickmarks",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Enables tickmarks visualisation",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:02.609Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showHandleTooltip": {
+   "text": "손잡이 툴팁을 보일지 정합니다.",
+   "textHash": "2578235d4372",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#property:showHandleTooltip",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicate whether the handle tooltip is shown.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:04.442Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#property:showHandleTooltip",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicate whether the handle tooltip is shown.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:02.609Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:change": {
+   "text": "사용자가 조작을 마친 뒤 값이 바뀌었을 때 발생합니다.",
+   "textHash": "e59bee0ba96d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is triggered after the end user finishes interacting, if there is any change.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:04.442Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is triggered after the end user finishes interacting, if there is any change.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:02.609Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:liveChange": {
+   "text": "드래그하는 동안 값이 바뀔 때마다 발생합니다.",
+   "textHash": "5a5bbf8cff81",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#event:liveChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is triggered during the dragging period, each time the slider value changes.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:04.442Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Slider#event:liveChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "This event is triggered during the dragging period, each time the slider value changes.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:02.609Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

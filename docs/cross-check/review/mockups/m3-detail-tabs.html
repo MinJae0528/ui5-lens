@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상세 탭 넘침</title><link rel="stylesheet" href="_base.css"></head>
+<body><div class="frame" id="shot">
+<div class="mock-label">2단계 통합안 목업 · 상세 탭 넘침·키보드 (통합안 4번) · 코드 변경 없음, 제안용</div>
+<div class="detail"><h4 class="muted small">현재: 넓은 화면에서도 오른쪽이 잘리는데 더 있다는 표시가 없음 (03-detail 캡처 "이벤트 Even")</h4>
+<div class="tabs" style="width:640px"><button class="tab on">개요</button><button class="tab">생성자 <small>Constructor</small></button><button class="tab">속성 <small>Properties · 8+31</small></button><button class="tab">구성 요소(Aggregation) <small>1+11</small></button><button class="tab">연결(Association) <small>0+2</small></button><button class="tab">이벤트 <small>Events</small></button><button class="tab">메서드</button></div>
+</div>
+<div class="detail" style="margin-top:12px"><h4 class="small" style="color:var(--accent)">제안: 오른쪽 끝 흐림 + "더 보기" 버튼, 화살표 키로 탭 이동</h4>
+<div class="tabs mask" style="width:640px" role="tablist" aria-label="API 정보 종류"><button class="tab on" role="tab" aria-selected="true" tabindex="0">개요</button><button class="tab" role="tab" tabindex="-1">생성자 <small>Constructor</small></button><button class="tab" role="tab" tabindex="-1">속성 <small>Properties · 8+31</small></button><button class="tab" role="tab" tabindex="-1">구성 요소(Aggregation) <small>1+11</small></button><button class="tab" role="tab" tabindex="-1">연결(Association) <small>0+2</small></button><button class="tab" role="tab" tabindex="-1">이벤트 <small>Events</small></button><button class="tab" role="tab" tabindex="-1">메서드</button><span class="more-btn" aria-hidden="true">더 보기 ▸</span></div>
+<p class="why">탭 묶음 안에서는 Tab 키 한 번으로 들어오고 ← → 로 이동 (ProductTabs.tsx 와 같은 방식). 좁은 화면에만 있던 흐림 표시(styles.css:300)를 넓은 화면에도 적용.</p>
+</div>
+</div></body></html>

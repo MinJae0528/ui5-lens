@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다크 대비 수정</title><link rel="stylesheet" href="_base.css"></head>
+<body><div class="frame" id="shot">
+<div class="mock-label">2단계 통합안 목업 · 다크 모드 대비 (통합안 3번) · 코드 변경 없음, 제안용</div>
+<div class="pair">
+<div class="col now detail"><h4>현재 (흰 글자 #fff)</h4>
+<p><span class="badge b-sel-now">UI5 1.154.0</span> <span class="badge b-sel-now">선택됨</span></p>
+<p><span class="rank" style="color:#fff">1</span>Input 추천 1순위</p>
+<p class="why">다크 배경색 #6fb0ff 위 흰 글자: 대비 약 2.3:1 (계산값, WCAG AA 기준 4.5:1 미달)</p>
+</div>
+<div class="col new detail"><h4>제안 (var(--on-accent) = #0a1220)</h4>
+<p><span class="badge b-sel-new">UI5 1.154.0</span> <span class="badge b-sel-new">선택됨</span></p>
+<p><span class="rank" style="color:var(--on-accent)">1</span>Input 추천 1순위</p>
+<p class="why">같은 배경 위 어두운 글자: 대비 약 8.3:1 (계산값). 토큰은 이미 styles.css 에 있음, 3곳(.b-sel, .rank 2곳)만 바꾸면 됨.</p>
+</div></div>
+</div></body></html>

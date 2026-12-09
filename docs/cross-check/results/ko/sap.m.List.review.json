@@ -1,0 +1,107 @@
+{
+ "target": "data/ko/sap.m.List.json",
+ "officialHash": "2daaad387747",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.455Z",
+ "items": {
+  "overview.summary": {
+   "text": "모든 종류의 목록 항목을 담는 컨테이너. 항목·선택 모드·이벤트 대부분은 부모 클래스(ListBase)에서 상속받습니다.",
+   "textHash": "21bdeac7fb7c",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.List"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.List",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.List",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "class sap.m.List extends sap.m.ListBase. The List control provides a container for all types of list items.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.208Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:16.450Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "항목이 한 줄씩 세로로 나열되는 목록을 보여 줄 때.",
+   "textHash": "35fcd8d076ae",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.List"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.208Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:16.450Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.property:backgroundDesign": {
+   "text": "목록의 배경 스타일. 테마에 따라 효과가 다릅니다.",
+   "textHash": "854b33772496",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.List"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.List#property:backgroundDesign",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.List",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Sets the background style of the list. Depending on the theme, you can change the state of the background from Solid to Translucent or to Transparent .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:38.208Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.List#property:backgroundDesign",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.List",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Sets the background style of the list. Depending on the theme, you can change the state of the background from Solid to Translucent or to Transparent .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:16.450Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

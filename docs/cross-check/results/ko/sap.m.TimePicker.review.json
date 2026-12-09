@@ -1,0 +1,371 @@
+{
+ "target": "data/ko/sap.m.TimePicker.json",
+ "officialHash": "ff999a460e09",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.462Z",
+ "items": {
+  "overview.summary": {
+   "text": "시간을 입력하거나 시계 팝업에서 고르는 한 줄 입력 컨트롤.",
+   "textHash": "778113418cfd",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A single-field input control that enables the users to fill time related input fields.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The user can fill time by: Using the time picker button that opens a popover with а time picker clock dial Using the time input field.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "시간(시:분:초)을 입력받을 때.",
+   "textHash": "17b55d4ab001",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Use this control if you want the user to select a time.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The format pattern symbols supported in TimePicker are as follows: \"h\"/\"H\" (Hour), \"m\" (Minute), \"s\" (Second), and \"a\" (AM/PM).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:minutesStep": {
+   "text": "분 단위 증가 간격.",
+   "textHash": "99f41e74dc59",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#property:minutesStep",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Sets the minutes step. If step is less than 1, it will be automatically converted back to 1.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#property:minutesStep",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Sets the minutes step.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:secondsStep": {
+   "text": "초 단위 증가 간격.",
+   "textHash": "2c62cb386ad5",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#property:secondsStep",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Sets the seconds step. If step is less than 1, it will be automatically converted back to 1.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#property:secondsStep",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Sets the seconds step.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:mask": {
+   "text": "입력 형식을 정하는 마스크(문자 종류와 길이).",
+   "textHash": "55612539f899",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#property:mask",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Mask defined by its characters type (respectively, by its length).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#property:mask",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Mask defined by its characters type (respectively, by its length).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:maskMode": {
+   "text": "마스크의 상태(On 등).",
+   "textHash": "1cfeeb0d9597",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#property:maskMode",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the state of the mask. The available mask modes are: On",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#property:maskMode",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines the state of the mask. The available mask modes are: On - The mask is automatically enabled for fixed-length time formats, and disabled when the time format does not have a fixed length.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:support2400": {
+   "text": "하루의 끝을 나타내는 24:00 값을 허용합니다.",
+   "textHash": "9eee35c3945e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#property:support2400",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Allows to set a value of 24:00, used to indicate the end of the day.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#property:support2400",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Allows to set a value of 24:00, used to indicate the end of the day.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showCurrentTimeButton": {
+   "text": "현재 시간으로 바로 이동하는 버튼을 보일지 정합니다.",
+   "textHash": "db20d24f47c5",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#property:showCurrentTimeButton",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines whether there is a shortcut navigation to current time.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#property:showCurrentTimeButton",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "property \"showCurrentTimeButton\" of sap.m.TimePicker. Determines whether there is a shortcut navigation to current time.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:change": {
+   "text": "입력이 끝나고 값이 바뀌었을 때 발생합니다.",
+   "textHash": "e0d7f4d14b7a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fires when the input operation has finished and the value has changed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fires when the input operation has finished and the value has changed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:liveChange": {
+   "text": "사용자가 값을 바꿀 때마다 발생합니다.",
+   "textHash": "931863646181",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#event:liveChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when the value of the TimePicker is changed by user interaction - each keystroke, delete, paste, etc.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#event:liveChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fired when the value of the TimePicker is changed by user interaction - each keystroke, delete, paste, etc.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:openBy": {
+   "text": "선택 팝오버를 엽니다.",
+   "textHash": "eb560620c247",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#method:openBy",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Opens the picker popover. The popover is positioned relatively to the control given as oDomRef parameter",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:21.300Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.TimePicker#method:openBy",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.TimePicker",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Opens the picker popover.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:38.075Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

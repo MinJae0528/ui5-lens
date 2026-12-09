@@ -44,7 +44,25 @@
       "text": "제목의 의미 수준(H1~H6 등). 접근성 도구가 활용합니다."
     },
     "property:titleStyle": {
-      "text": "제목의 시각 스타일. Auto 이면 level 에 따라 정해집니다."
+      "text": "제목의 스타일을 정의합니다. Auto 스타일을 쓰면 제목의 모양은 제목의 현재 위치(예: Toolbar 안)에 따라 달라집니다.",
+      "textOfficial": {
+        "en": "Defines the style of the title. When using the Auto styling, the appearance of the title depends on the current position of the title (e.g. inside a Toolbar).",
+        "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Title",
+        "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+        "evidenceId": "api:sap.m.Title#property:titleStyle",
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-09",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "note": "의미의 추가나 누락이 없고 Auto와 Toolbar도 그대로 유지되었습니다.",
+            "ranAt": "2026-12-09",
+            "model": "codex exec (ChatGPT 로그인 기본 모델)"
+          }
+        },
+        "replacedBecause": "교차 검증에서 claude·codex 가 틀림으로 판정"
+      }
     },
     "property:width": {
       "text": "제목의 너비."

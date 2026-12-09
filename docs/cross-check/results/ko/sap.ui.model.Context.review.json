@@ -1,0 +1,173 @@
+{
+ "target": "data/ko/sap.ui.model.Context.json",
+ "officialHash": "3150421d44e9",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.470Z",
+ "items": {
+  "overview.summary": {
+   "text": "모델 데이터 안의 한 객체를 가리키는 위치. 상대 경로 바인딩의 기준이 됩니다.",
+   "textHash": "1a96fe46b366",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Context"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.Context",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Context",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The Context is a pointer to an object in the model data. A relative binding needs a context as a reference point in order to resolve its path",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:45.830Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.Context",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Context",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "The Context is a pointer to an object in the model data. A relative binding needs a context as a reference point in order to resolve its path; without a context, a relative binding is unresolved and does not point to model data.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:40.839Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "선택한 줄의 데이터를 읽거나 상세 화면의 기준으로 삼을 때.",
+   "textHash": "a38725249f18",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Context"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:45.830Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:40.839Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.method:getPath": {
+   "text": "이 context 의 경로를 돌려줍니다.",
+   "textHash": "8cf9564ba683",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Context"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.Context#method:getPath",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Context",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Getter for path of the context itself or a subpath",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:45.830Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.Context#method:getPath",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Context",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Getter for path of the context itself or a subpath",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:40.839Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:getObject": {
+   "text": "context 가 가리키는 객체를 돌려줍니다.",
+   "textHash": "008ccfb146ee",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Context"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.Context#method:getObject",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Context",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Gets the (model-dependent) object the context points to",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:45.830Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.Context#method:getObject",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Context",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Gets the (model-dependent) object the context points to, or the object with the given relative binding path.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:40.839Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:getProperty": {
+   "text": "주어진 바인딩 경로의 속성 값을 읽습니다.",
+   "textHash": "efd9a04ac3e0",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Context"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.Context#method:getProperty",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Context",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Gets the property with the given relative binding path",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:45.830Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.Context#method:getProperty",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Context",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Gets the property with the given relative binding path",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:40.839Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

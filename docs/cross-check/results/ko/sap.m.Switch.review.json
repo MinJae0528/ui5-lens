@@ -1,0 +1,239 @@
+{
+ "target": "data/ko/sap.m.Switch.json",
+ "officialHash": "fb900d5f58e7",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.461Z",
+ "items": {
+  "overview.summary": {
+   "text": "두 가지 상태(켬/끔)를 전환하는 스위치. 손잡이를 끌거나 눌러서 바꿉니다.",
+   "textHash": "f522bc725eb6",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Switch",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A switch is a user interface control on mobile devices that is used for change between binary states. The user can also drag the button handle or tap to change the state.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Switch",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A switch is a user interface control on mobile devices that is used for change between binary states. The user can also drag the button handle or tap to change the state.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "설정을 즉시 켜고 끄는 화면에서.",
+   "textHash": "a414179db729",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.property:state": {
+   "text": "켜져 있는지(true) 꺼져 있는지(false).",
+   "textHash": "ababb84ac72d",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Switch#property:state",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A boolean value indicating whether the switch is on or off.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Switch#property:state",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "A boolean value indicating whether the switch is on or off.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:customTextOn": {
+   "text": "켬 상태에 표시할 글자. 지정하지 않으면 현재 언어의 “ON”.",
+   "textHash": "d693c6cb9b8e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Switch#property:customTextOn",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Custom text for the \"ON\" state. \"ON\" translated to the current language is the default value.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Switch#property:customTextOn",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Custom text for the \"ON\" state. \"ON\" translated to the current language is the default value.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:customTextOff": {
+   "text": "끔 상태에 표시할 글자. 지정하지 않으면 현재 언어의 “OFF”.",
+   "textHash": "db8e1f5b449b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Switch#property:customTextOff",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Custom text for the \"OFF\" state. \"OFF\" translated to the current language is the default value.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Switch#property:customTextOff",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Custom text for the \"OFF\" state. \"OFF\" translated to the current language is the default value.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:type": {
+   "text": "스위치 형태(Default, AcceptReject).",
+   "textHash": "ac4bd903324e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Switch#property:type",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Type of a Switch. Possibles values \"Default\", \"AcceptReject\".",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Switch#property:type",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Type of a Switch. Possibles values \"Default\", \"AcceptReject\".",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:change": {
+   "text": "스위치 상태가 바뀔 때 발생합니다.",
+   "textHash": "40a1c5e3a6fb",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Switch#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Triggered when a switch changes the state.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:06.585Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.Switch#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Switch",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Triggered when a switch changes the state.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:03:31.550Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

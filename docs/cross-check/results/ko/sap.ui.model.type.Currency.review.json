@@ -1,0 +1,140 @@
+{
+ "target": "data/ko/sap.ui.model.type.Currency.json",
+ "officialHash": "49fc37d70a97",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.471Z",
+ "items": {
+  "overview.summary": {
+   "text": "금액과 통화 두 값을 함께 서식화하는 복합 타입.",
+   "textHash": "05c56b90e471",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.type.Currency",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "This class represents the composite type Currency , which consists of the parts \"amount\" (of type number or string ) and \"currency\" (of type string ).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:58.532Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.type.Currency",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "This class represents the composite type Currency , which consists of the parts \"amount\" (of type number or string ) and \"currency\" (of type string ).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:22.790Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "parts 바인딩으로 금액과 통화 코드를 한 칸에 보일 때.",
+   "textHash": "8fa8862a022e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:58.532Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:22.790Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.method:formatValue": {
+   "text": "값을 보여 줄 형식으로 바꿉니다.",
+   "textHash": "e52b79338c08",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.type.Currency#method:formatValue",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Formats the given value to the given target type.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:58.532Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.type.Currency#method:formatValue",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Formats the given value to the given target type.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:22.790Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:parseValue": {
+   "text": "입력 글자를 값으로 해석합니다.",
+   "textHash": "a644dae2d896",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.type.Currency#method:parseValue",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Parses a string value.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:58.532Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.type.Currency#method:parseValue",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Parses a string value.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:22.790Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

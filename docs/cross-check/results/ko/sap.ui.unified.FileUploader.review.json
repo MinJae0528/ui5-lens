@@ -1,0 +1,536 @@
+{
+ "target": "data/ko/sap.ui.unified.FileUploader.json",
+ "officialHash": "548b1d056f50",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.473Z",
+ "items": {
+  "overview.summary": {
+   "text": "파일을 고르고 서버로 올리는 컨트롤. 입력 필드와 “찾아보기” 버튼을 만들어 줍니다.",
+   "textHash": "0b5dc869c6ff",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "The framework generates an input field and a button with text \"Browse ...\".",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "The framework generates an input field and a button with text \"Browse ...\". The API supports features such as on change uploads (the upload starts immediately after a file has been selected), file uploads with explicit calls",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "사용자가 PC 의 파일을 선택해 서버로 업로드하게 할 때.",
+   "textHash": "773e51b8bdf0",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.property:uploadUrl": {
+   "text": "업로드할 서버 주소.",
+   "textHash": "93f1337d6f4a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#property:uploadUrl",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Used when URL address is on a remote server.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#property:uploadUrl",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "property \"uploadUrl\" of sap.ui.unified.FileUploader. Used when URL address is on a remote server.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:uploadOnChange": {
+   "text": "true 이면 파일을 고르자마자 업로드를 시작합니다.",
+   "textHash": "2b1a1c36f332",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#property:uploadOnChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "If set to \"true\", the upload immediately starts after file selection.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#property:uploadOnChange",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "If set to \"true\", the upload immediately starts after file selection.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:multiple": {
+   "text": "같은 폴더의 파일 여러 개를 고를 수 있게 합니다.",
+   "textHash": "454888cb4558",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#property:multiple",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Allows multiple files to be chosen and uploaded from the same folder.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#property:multiple",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Allows multiple files to be chosen and uploaded from the same folder.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:fileType": {
+   "text": "고른 파일의 확장자를 이 목록과 대조합니다.",
+   "textHash": "732456c2fb27",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#property:fileType",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "The chosen files will be checked against an array of file types.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#property:fileType",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "The chosen files will be checked against an array of file types. If at least one file does not fit the file type restriction, the upload is prevented. Example: [\"jpg\", \"png\", \"bmp\"] .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:mimeType": {
+   "text": "고른 파일의 MIME 형식을 이 목록과 대조합니다.",
+   "textHash": "b23d8e7ad840",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#property:mimeType",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "The chosen files will be checked against an array of MIME types defined in this property.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#property:mimeType",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "The chosen files will be checked against an array of MIME types defined in this property.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:maximumFileSize": {
+   "text": "업로드를 막는 파일 크기 한도(MB).",
+   "textHash": "2fcae9f54d53",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#property:maximumFileSize",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "A file size limit in megabytes which prevents the upload if at least one file exceeds it.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#property:maximumFileSize",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "A file size limit in megabytes which prevents the upload if at least one file exceeds it.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:buttonText": {
+   "text": "버튼 글자를 바꿉니다.",
+   "textHash": "98aedd6ef10f",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#property:buttonText",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "The button's text can be overwritten using this property.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#property:buttonText",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "The button's text can be overwritten using this property.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:change": {
+   "text": "파일 경로 값이 바뀌었을 때 발생합니다.",
+   "textHash": "81d80ca2d2e1",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Event is fired when the value of the file path has been changed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Event is fired when the value of the file path has been changed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:uploadComplete": {
+   "text": "업로드 요청이 끝나면(성공이든 실패든) 발생합니다.",
+   "textHash": "e586caea7e8f",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#event:uploadComplete",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Event is fired as soon as the upload request is completed (either successful or unsuccessful).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#event:uploadComplete",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Event is fired as soon as the upload request is completed (either successful or unsuccessful).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:fileSizeExceed": {
+   "text": "파일 크기가 maximumFileSize 를 넘을 때 발생합니다.",
+   "textHash": "6a9f0a71b486",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#event:fileSizeExceed",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Event is fired when the size of a file is above the maximumFileSize property.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#event:fileSizeExceed",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Event is fired when the size of a file is above the maximumFileSize property.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:typeMissmatch": {
+   "text": "파일 형식이 허용 목록과 맞지 않을 때 발생합니다.",
+   "textHash": "b04369a0b89e",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#event:typeMissmatch",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Event is fired when the type of a file does not match the mimeType or fileType property.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#event:typeMissmatch",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Event is fired when the type of a file does not match the mimeType or fileType property.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:upload": {
+   "text": "uploadUrl 에 정의된 대로 업로드를 시작합니다.",
+   "textHash": "e432e2634e05",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#method:upload",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Starts the upload (as defined by uploadUrl).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#method:upload",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Starts the upload (as defined by uploadUrl).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:abort": {
+   "text": "진행 중인 업로드를 중단합니다.",
+   "textHash": "eb8f85bbf560",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#method:abort",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Aborts the currently running upload.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#method:abort",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Aborts the currently running upload.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:clear": {
+   "text": "FileUploader 의 내용을 비웁니다.",
+   "textHash": "6c11b04765f7",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#method:clear",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Clears the content of the FileUploader . Note: The attached additional data however is retained.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:52.343Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.unified.FileUploader#method:clear",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+     "quote": "Clears the content of the FileUploader .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:27.088Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

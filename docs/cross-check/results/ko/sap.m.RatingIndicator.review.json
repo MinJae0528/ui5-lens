@@ -1,0 +1,239 @@
+{
+ "target": "data/ko/sap.m.RatingIndicator.json",
+ "officialHash": "9cb2e80f138b",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.459Z",
+ "items": {
+  "overview.summary": {
+   "text": "별 같은 아이콘 개수로 평점을 보여 주거나 입력받는 컨트롤.",
+   "textHash": "99b788934fe6",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RatingIndicator",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The rating indicator is used to display a specific number of icons that are used to rate an item.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:50.569Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RatingIndicator",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The rating indicator is used to display a specific number of icons that are used to rate an item. Additionally it is also used to display the average over all ratings.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:46.253Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "맛집·상품처럼 점수를 아이콘으로 보여 주거나 매기게 할 때.",
+   "textHash": "4d3c838893c9",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:50.569Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:46.253Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.property:value": {
+   "text": "현재 평점.",
+   "textHash": "3341bcfce1cf",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RatingIndicator#property:value",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The indicated value of the rating",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:50.569Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RatingIndicator#property:value",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The indicated value of the rating",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:46.253Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:maxValue": {
+   "text": "아이콘 개수(최대 점수).",
+   "textHash": "0015f4720c3b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RatingIndicator#property:maxValue",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The number of displayed rating symbols",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:50.569Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RatingIndicator#property:maxValue",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "property \"maxValue\" of sap.m.RatingIndicator. The number of displayed rating symbols Type: int. Default value: 5.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:46.253Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:displayOnly": {
+   "text": "보기 전용으로 만듭니다.",
+   "textHash": "2ea17ce26be8",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RatingIndicator#property:displayOnly",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The RatingIndicator in displayOnly mode is not interactive, not editable, not focusable, and not in the tab chain.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:50.569Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RatingIndicator#property:displayOnly",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The RatingIndicator in displayOnly mode is not interactive, not editable, not focusable, and not in the tab chain.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:46.253Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:editable": {
+   "text": "사용자가 평점을 바꿀 수 있는지 정합니다.",
+   "textHash": "5e0766e5d2b7",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RatingIndicator#property:editable",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines whether the user is allowed to edit the RatingIndicator.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:50.569Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RatingIndicator#property:editable",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Defines whether the user is allowed to edit the RatingIndicator.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:46.253Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:change": {
+   "text": "사용자가 평점을 매기면 발생합니다.",
+   "textHash": "a0badd9ffbda",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RatingIndicator#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The event is fired when the user has done a rating.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:50.569Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.RatingIndicator#event:change",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The event is fired when the user has done a rating.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:46.253Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

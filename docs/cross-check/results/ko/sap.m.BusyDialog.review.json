@@ -1,0 +1,305 @@
+{
+ "target": "data/ko/sap.m.BusyDialog.json",
+ "officialHash": "f8c33e84f0c5",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.451Z",
+ "items": {
+  "overview.summary": {
+   "text": "시스템이 바쁘다는 것을 알리는 대화상자. 열려 있는 동안 앱 전체가 막힙니다.",
+   "textHash": "c16a5b025208",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "BusyDialog is used to indicate that the system is busy. Overview When the busy dialog is displayed, the whole application is blocked.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "BusyDialog is used to indicate that the system is busy. Overview When the busy dialog is displayed, the whole application is blocked.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "오래 걸리는 작업 동안 사용자 조작을 막고 로딩을 알릴 때.",
+   "textHash": "bdd2cacb5f25",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "When to use The operation lasts more than one second. You want to indicate loading in a page-to-page navigation (lightweight version).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Usage When to use The operation lasts more than one second. You want to indicate loading in a page-to-page navigation (lightweight version).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:open": {
+   "text": "바쁨 대화상자를 엽니다.",
+   "textHash": "46f95d904ce8",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog#method:open",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Opens the BusyDialog. Returns: this BusyDialog reference for chaining.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog#method:open",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Opens the BusyDialog.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:close": {
+   "text": "바쁨 대화상자를 닫습니다.",
+   "textHash": "31f12acee26a",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog#method:close",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Closes the BusyDialog. Parameters: isClosedFromUserInteraction",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog#method:close",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Closes the BusyDialog.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:text": {
+   "text": "대화상자 안에 표시할 글자(선택).",
+   "textHash": "4745ce4bd313",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog#property:text",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Optional text displayed inside the dialog.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog#property:text",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Optional text displayed inside the dialog.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:title": {
+   "text": "대화상자의 제목.",
+   "textHash": "91e6e82a86c0",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog#property:title",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Sets the title of the BusyDialog. The default value is an empty string.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog#property:title",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Sets the title of the BusyDialog.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:showCancelButton": {
+   "text": "취소 버튼을 보일지 정합니다.",
+   "textHash": "191cc92b04ee",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog#property:showCancelButton",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates if the cancel button will be rendered inside the busy dialog.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog#property:showCancelButton",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Indicates if the cancel button will be rendered inside the busy dialog.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:cancelButtonText": {
+   "text": "취소 버튼의 글자.",
+   "textHash": "aaa4b06e1f6c",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog#property:cancelButtonText",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The text of the cancel button. The default text is \"Cancel\" (translated to the respective language).",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog#property:cancelButtonText",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The text of the cancel button.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:close": {
+   "text": "바쁨 대화상자가 닫힐 때 발생합니다.",
+   "textHash": "127d9e73cbe0",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog#event:close",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fires when the busy dialog is closed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.BusyDialog#event:close",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.BusyDialog",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Fires when the busy dialog is closed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

@@ -1,0 +1,437 @@
+{
+ "target": "data/ko/sap.ui.model.odata.v2.ODataModel.json",
+ "officialHash": "4d750402ad32",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.471Z",
+ "items": {
+  "overview.summary": {
+   "text": "OData V2 프로토콜로 서버 데이터를 읽고 쓰는 모델.",
+   "textHash": "7474c5a10c45",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Model implementation based on the OData protocol. See chapter OData V2 Model for a general introduction.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Model implementation based on the OData protocol. See chapter OData V2 Model for a general introduction.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "SAP 백엔드의 OData V2 서비스에서 데이터를 조회·생성·수정·삭제할 때.",
+   "textHash": "a5563ad6cf62",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "모든 검토자가 공식 근거 없음"
+  },
+  "members.method:read": {
+   "text": "서버에 읽기(GET) 요청을 보냅니다.",
+   "textHash": "33f069482731",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#method:read",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Trigger a GET request to the OData service that was specified in the model constructor.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#method:read",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Trigger a GET request to the OData service that was specified in the model constructor.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:create": {
+   "text": "서버에 생성(POST) 요청을 보냅니다.",
+   "textHash": "db547496bed1",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#method:create",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Trigger a POST request to the OData service that was specified in the model constructor",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#method:create",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Trigger a POST request to the OData service that was specified in the model constructor;",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:update": {
+   "text": "서버에 수정 요청을 보냅니다.",
+   "textHash": "801e3e979455",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#method:update",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Trigger a PUT/MERGE request to the OData service that was specified in the model constructor.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#method:update",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Trigger a PUT/MERGE request to the OData service that was specified in the model constructor.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:remove": {
+   "text": "서버에 삭제 요청을 보냅니다.",
+   "textHash": "5b0f2a59cebd",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#method:remove",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Trigger a DELETE request to the OData service that was specified in the model constructor.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#method:remove",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Trigger a DELETE request to the OData service that was specified in the model constructor.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:callFunction": {
+   "text": "지정한 function import 를 호출하는 요청을 보냅니다.",
+   "textHash": "7d6dd9512c99",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#method:callFunction",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Triggers a request for the given function import.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#method:callFunction",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Triggers a request for the given function import.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:submitChanges": {
+   "text": "대기 중인 변경 사항을 서버로 보냅니다.",
+   "textHash": "11dc3af58f61",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#method:submitChanges",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Submits the collected changes which were collected by the #setProperty method and other deferred requests.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#method:submitChanges",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Submits the collected changes which were collected by the #setProperty method and other deferred requests.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.method:resetChanges": {
+   "text": "대기 중인 변경 사항을 되돌립니다.",
+   "textHash": "b9c845e6d220",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#method:resetChanges",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Resets pending changes and aborts corresponding requests.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#method:resetChanges",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Resets pending changes and aborts corresponding requests.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:metadataLoaded": {
+   "text": "메타데이터 문서를 성공적으로 불러왔을 때 발생합니다.",
+   "textHash": "c6e75f137dd6",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#event:metadataLoaded",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Fired, when the metadata document was successfully loaded.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#event:metadataLoaded",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Fired, when the metadata document was successfully loaded.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:metadataFailed": {
+   "text": "메타데이터 문서를 불러오지 못했을 때 발생합니다.",
+   "textHash": "84af317e6891",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#event:metadataFailed",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Fired, when the metadata document has failed to load.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#event:metadataFailed",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Fired, when the metadata document has failed to load.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:requestCompleted": {
+   "text": "요청이 끝났을 때(응답 수신 포함) 발생합니다.",
+   "textHash": "4b4e1ec9bc70",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#event:requestCompleted",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Fired, after a request has been completed (includes receiving a response), no matter whether the request succeeded or not.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#event:requestCompleted",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Fired, after a request has been completed (includes receiving a response), no matter whether the request succeeded or not.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.event:requestFailed": {
+   "text": "백엔드에서 데이터를 가져오지 못했을 때 발생합니다.",
+   "textHash": "f02b027299f6",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#event:requestFailed",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Fired, when data retrieval from a backend failed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:54.167Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.model.odata.v2.ODataModel#event:requestFailed",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "quote": "Fired, when data retrieval from a backend failed.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:04:49.107Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

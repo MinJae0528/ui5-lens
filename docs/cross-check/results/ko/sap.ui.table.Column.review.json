@@ -1,0 +1,239 @@
+{
+ "target": "data/ko/sap.ui.table.Column.json",
+ "officialHash": "cdf4e0897ba2",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.472Z",
+ "items": {
+  "overview.summary": {
+   "text": "sap.ui.table.Table 의 열 하나. 제목, 칸을 그리는 틀(template), 정렬·필터 대상을 정합니다.",
+   "textHash": "5112f5fbd658",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.Column",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "The column allows you to define column specific properties that will be applied when rendering the table.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:58.532Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.Column",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "The column allows you to define column specific properties that will be applied when rendering the table.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:22.790Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "sap.ui.table.Table 의 열 제목과 칸 내용을 정할 때.",
+   "textHash": "eedffc9f2037",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:58.532Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.Table#aggregation:rows",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Table",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "The cells of rows can be defined with the template aggregation of the columns in the columns aggregation of the table.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:22.790Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
+  },
+  "members.aggregation:label": {
+   "text": "열 제목.",
+   "textHash": "f61fb65be9c2",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.Column#aggregation:label",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Label of the column which is displayed in the column header.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:58.532Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.Column#aggregation:label",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Label of the column which is displayed in the column header.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:22.790Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.aggregation:template": {
+   "text": "각 줄의 칸을 그리는 틀 컨트롤.",
+   "textHash": "98ce6afe26d2",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.Column#aggregation:template",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Template (cell renderer) of this column.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:58.532Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.Column#aggregation:template",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Template (cell renderer) of this column.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:22.790Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:sortProperty": {
+   "text": "이 열로 정렬할 때 쓰는 바인딩 속성.",
+   "textHash": "1d7d968816e4",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.Column#property:sortProperty",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Specifies the binding property on which the column will sort.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:58.532Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.Column#property:sortProperty",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Specifies the binding property on which the column will sort.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:22.790Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:filterProperty": {
+   "text": "이 열로 거를 때 쓰는 바인딩 속성.",
+   "textHash": "d5e45f4a782b",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.Column#property:filterProperty",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Specifies the binding property on which the column shall be filtered.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:58.532Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.Column#property:filterProperty",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Specifies the binding property on which the column shall be filtered.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:22.790Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:width": {
+   "text": "열 너비.",
+   "textHash": "508dc080ca73",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.Column#property:width",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Width of the column in CSS units.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:02:58.532Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.ui.table.Column#property:width",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+     "quote": "Width of the column in CSS units.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:05:22.790Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}

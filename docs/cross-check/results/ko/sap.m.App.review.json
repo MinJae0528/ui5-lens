@@ -1,0 +1,206 @@
+{
+ "target": "data/ko/sap.m.App.json",
+ "officialHash": "dbb557bb39e5",
+ "rules": "docs/cross-check/design.md 2-4절 (교차 검증됨 = 맞음 2+ · 인용 원문 확인 · 작성자 아닌 모델 1+ · 틀림 없음)",
+ "generatedAt": "2026-12-08T15:13:58.450Z",
+ "items": {
+  "overview.summary": {
+   "text": "UI5 모바일 앱의 최상위 요소. NavContainer 를 확장해 화면 사이 이동 기능을 제공합니다.",
+   "textHash": "5524b46ee042",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.App"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.App",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.App",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The App inherits from sap.m.NavContainer and thus provides its navigation capabilities.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.App",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.App",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The root element of a UI5 mobile app. Overview The App inherits from sap.m.NavContainer and thus provides its navigation capabilities.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "overview.whenToUse[0].text": {
+   "text": "sap.m 기반 앱의 최상위 컨테이너가 필요할 때(페이지들을 담고 이동).",
+   "textHash": "58bf868e35a1",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.App"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "no_evidence",
+     "evidenceId": null,
+     "url": null,
+     "source": null,
+     "quote": null,
+     "evidenceFound": false,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.App",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.App",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The root element of a UI5 mobile app. Overview The App inherits from sap.m.NavContainer and thus provides its navigation capabilities.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "needs-check",
+   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
+  },
+  "members.property:backgroundColor": {
+   "text": "앱의 배경색. 지정하면 테마의 기본 배경을 덮어씁니다.",
+   "textHash": "3d2fb3099896",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.App"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.App#property:backgroundColor",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.App",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "If set, this color will override the default background defined by the theme.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.App#property:backgroundColor",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.App",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Background color of the App. If set, this color will override the default background defined by the theme.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:backgroundImage": {
+   "text": "앱의 배경 이미지. 지정하면 테마의 기본 배경을 덮어씁니다.",
+   "textHash": "f89054d45963",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.App"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.App#property:backgroundImage",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.App",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "If set, this image will override the default background defined by the theme.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.App#property:backgroundImage",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.App",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Background image of the App. If set, this image will override the default background defined by the theme.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:isTopLevel": {
+   "text": "sap.m.App 을 최상위 컨트롤로 쓰는지 정합니다.",
+   "textHash": "212558ca6830",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.App"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.App#property:isTopLevel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.App",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines whether sap.m.App is used as a top level control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.App#property:isTopLevel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.App",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "Determines whether sap.m.App is used as a top level control.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  },
+  "members.property:homeIcon": {
+   "text": "iOS 기기에서 홈 화면에 추가했을 때 보일 아이콘.",
+   "textHash": "4b51a758b9bf",
+   "evidenceCandidates": [
+    "https://ui5.sap.com/1.154.0/#/api/sap.m.App"
+   ],
+   "reviews": {
+    "claude": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.App#property:homeIcon",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.App",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The icon to be displayed on the home screen of iOS devices after the user does \"add to home screen\".",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:07.390Z",
+     "model": "claude-sonnet (claude -p --model sonnet)"
+    },
+    "codex": {
+     "verdict": "correct",
+     "evidenceId": "api:sap.m.App#property:homeIcon",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.App",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "quote": "The icon to be displayed on the home screen of iOS devices after the user does \"add to home screen\".",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-08T15:01:24.385Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    }
+   },
+   "status": "cross-checked",
+   "statusReason": "맞음+인용 확인: claude, codex"
+  }
+ }
+}
