@@ -38,37 +38,73 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "overview.whenToUse[0].text": {
-   "text": "가로·세로 방향과 정렬을 속성으로 정해 컨트롤을 줄 세우고 싶을 때.",
-   "textHash": "cbca64892d5f",
+   "text": "direction 속성(sap.m.FlexDirection): 자식 요소의 배치 방향을 정합니다.",
+   "textHash": "00b3bf0e3ad7",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.m.FlexBox"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:01:24.584Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:02.779Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "- property direction (sap.m.FlexDirection): Determines the direction of the layout of child elements.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.FlexBox",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+    "evidenceId": "rfull:sap.m.FlexBox",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "의미가 동일하며 API 이름과 코드 식별자도 유지되었습니다.",
+      "ranAt": "2026-12-10",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "direction 속성(sap.m.FlexDirection): 자식 요소의 배치 방향을 정합니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "가로·세로 방향과 정렬을 속성으로 정해 컨트롤을 줄 세우고 싶을 때.",
+    "textHash": "cbca64892d5f",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:01:24.584Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:02:02.779Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "correct",
+      "evidenceId": "rfull:sap.m.FlexBox",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.FlexBox",
+      "source": "https://ui5.sap.com/1.154.0/#/api/sap.m.FlexBox",
+      "quote": "property direction (sap.m.FlexDirection): Determines the direction of the layout of child elements.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T10:45:01.416Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   },
   "members.property:direction": {
    "text": "자식을 놓는 방향(가로·세로).",

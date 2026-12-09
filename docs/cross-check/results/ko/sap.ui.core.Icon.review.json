@@ -37,39 +37,6 @@
    "status": "cross-checked",
    "statusReason": "맞음+인용 확인: claude, codex"
   },
-  "overview.whenToUse[0].text": {
-   "text": "버튼·목록 항목 옆에 크기 조절과 색 변경이 쉬운 아이콘을 둘 때.",
-   "textHash": "3411e3d5431e",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Icon"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:26.398Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:10.243Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
-  },
   "members.property:src": {
    "text": "아이콘을 지정하는 값(아이콘 URI, 예: sap-icon://add).",
    "textHash": "18d70b1bb828",

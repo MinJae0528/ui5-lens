@@ -38,37 +38,73 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "overview.whenToUse[0].text": {
-   "text": "맛집·상품처럼 점수를 아이콘으로 보여 주거나 매기게 할 때.",
-   "textHash": "4d3c838893c9",
+   "text": "별점 표시기(rating indicator)는 항목을 평가하는 데 쓰는 아이콘을 정해진 개수만큼 보여 주는 데 사용합니다.",
+   "textHash": "199fe110ed0d",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:01:50.569Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:46.253Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "The rating indicator is used to display a specific number of icons that are used to rate an item.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+    "evidenceId": "rfull:sap.m.RatingIndicator",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "항목 평가에 쓰이는 아이콘을 정해진 개수만큼 표시한다는 의미가 같습니다.",
+      "ranAt": "2026-12-10",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "별점 표시기(rating indicator)는 항목을 평가하는 데 쓰는 아이콘을 정해진 개수만큼 보여 주는 데 사용합니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "맛집·상품처럼 점수를 아이콘으로 보여 주거나 매기게 할 때.",
+    "textHash": "4d3c838893c9",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:01:50.569Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:02:46.253Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "correct",
+      "evidenceId": "rfull:sap.m.RatingIndicator",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+      "source": "https://ui5.sap.com/1.154.0/#/api/sap.m.RatingIndicator",
+      "quote": "The rating indicator is used to display a specific number of icons that are used to rate an item.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T10:45:26.605Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   },
   "members.property:value": {
    "text": "현재 평점.",

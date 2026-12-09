@@ -1,5 +1,17 @@
 # 개발 변경 기록
 
+## 2026-12-10 · 교차 검증: 공식 근거 재확인, 근거 없는 문장 제거
+
+- 결정: 2026-12-09 사용자 결정. 공식 근거가 없는 문장은 공식 문서만으로 한 번 더 확인하고, 그래도 없으면 화면에서 뺀다.
+- 재확인: `docs/cross-check/recheck/` 파이프라인(대상 추리기, 주제 URL, 공식 페이지 수집, 근거 묶음, Codex 판정, 합치기). UI5 API 전체(상속·열거형·deprecated·이벤트)와 ABAP help.sap.com 키워드 페이지만 근거로 썼다. 블로그·StackOverflow·SAP Community·learning.sap.com 은 쓰지 않았다. ABAP 치트시트는 공식 문서인지 불명확해 쓰지 않았다. Gemini 는 한도 소진으로 쓰지 않았다.
+- 찾은 것: 재확인에서 공식 원문을 찾은 문장은 쉬운 한국어 번역으로 교체(번역 54건, 구조화 필드 3건, mt-sample 2건). 번역마다 Codex 뜻 검사. 구조화 수정 2건(compare rows[3], concepts filter.code[1])은 Codex 가 "different" 로 답해 원장에 표시했고 사람 확인이 필요하다.
+- 제거: 418건(abap-basics 316, abap-tcodes 67, concepts 14, ko 21). 원문·사유·검토 시각·모델 판정을 `docs/cross-check/removed.json` 에 보관해 복구할 수 있다. `scripts/remove-unsourced.mjs` 는 배열 제거 뒤 리뷰 키·번역·원장 인덱스를 다시 매긴다.
+- 못 빼는 것(보고만): 앱이 반드시 쓰는 필드(ko 개요 요약 1, recipes why 등 3), 점검 규칙상 마지막 하나는 남겨야 하는 목록(tcodes does 17, concepts notes 1). 268건은 `removal-kept.json`.
+- 새 스크립트: `refresh-reviews.mjs`(리뷰 파일 갱신, 재실행 안전), `apply-mt-fixes.mjs`, `apply-structured-fixes.mjs`, `remove-unsourced.mjs`. `apply-official-fixes.mjs` 에 `--scope=recheck` 추가.
+- 시험 수정: `test/ko-check.test.ts` 기대 수 708문장(교차 검증됨 620·확인 필요 21·AI 번역 67), `test/tcode.test.ts` 에서 SE80/SE84 설명 문장이 빠진 결과 반영, E2E 의 "테이블 보기" 검색은 SE11·SE16.
+- 시험: typecheck, 단위, 빌드(데이터 점검 포함), E2E 254/254(이 워크트리 dev 서버 5291).
+- 실행한 SQL: 없음.
+
 ## 2026-12-09 · 교차 검증: 확인 필요 문장 54건을 공식 원문의 AI 번역으로 교체
 
 - 무엇을: `scripts/apply-official-fixes.mjs` 에 "확인 필요" 경로를 더했다. 상태가 needs-check 이고 모델 하나 이상의 인용이 공식 원문(`cross-check-run/evidence.json`, 공식 도메인)에 문자열로 있는 문장을, 그 원문 범위를 AI 가 옮긴 번역으로 바꾼다(원장 `official-fixes.json` 의 `mode: needs-check`). 교체: UI5 API 설명 36, recipes 9, ABAP basics 9 (합 54). 공식 근거가 없는 문장은 손대지 않았다(ko 64, recipes 8, ABAP basics 68, tcodes 7 은 근거 보강 재시도 뒤 숨김 후보).

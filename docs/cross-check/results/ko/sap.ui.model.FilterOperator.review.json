@@ -89,6 +89,18 @@
      "fix": null,
      "ranAt": "2026-12-08T15:04:49.107Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rfull:sap.ui.model.Filter",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Filter",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Filter",
+     "quote": "Returns the filter operator used for this filter, see sap.ui.model.Filter#constructor, parameter vFilterInfo.operator or vOperator .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T15:31:20.555Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",

@@ -19,9 +19,28 @@
     "summaryBasis": "공식 클래스 설명: “Fragments support the definition of light-weight stand-alone UI control trees.”",
     "whenToUse": [
       {
-        "text": "대화상자나 목록 항목 템플릿처럼 뷰 밖에서 재사용할 UI 조각을 따로 정의할 때.",
+        "text": "Fragment 의 사용 사례는 예를 들어 다음과 같습니다. - 컨트롤러 구조를 쪼개지 않고 UI 를 모듈화 - UI 부분의 재사용 - 뷰를 100% 선언형으로 정의",
         "kind": "service",
-        "basis": "공식 설명: 가벼운 독립 UI 컨트롤 트리를 정의."
+        "basis": "공식 설명: 가벼운 독립 UI 컨트롤 트리를 정의.",
+        "textOfficial": {
+          "en": "Use-cases for Fragments are e.g.: - Modularization of UIs without fragmenting the controller structure - Re-use of UI parts - 100%-declarative definition of Views",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Fragment",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+          "evidenceId": "rfull:sap.ui.core.Fragment",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "세 가지 사용 사례가 추가나 누락 없이 동일한 의미로 번역되었습니다.",
+              "ranAt": "2026-12-10",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "Fragment 의 사용 사례는 예를 들어 다음과 같습니다. - 컨트롤러 구조를 쪼개지 않고 UI 를 모듈화 - UI 부분의 재사용 - 뷰를 100% 선언형으로 정의"
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       }
     ],
     "compare": [],
@@ -38,9 +57,6 @@
     },
     "method:byId": {
       "text": "프래그먼트 범위에서 ID 로 컨트롤을 찾습니다."
-    },
-    "method:createId": {
-      "text": "프래그먼트 범위의 ID 를 전역에서 유일한 ID 로 바꿉니다."
     }
   },
   "usage": {

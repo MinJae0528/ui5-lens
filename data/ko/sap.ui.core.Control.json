@@ -19,9 +19,28 @@
     "summaryBasis": "공식 클래스 설명: “Base Class for Controls.”",
     "whenToUse": [
       {
-        "text": "버튼·입력창 등 모든 컨트롤이 공통으로 가진 기능(visible, busy, 스타일 클래스)을 쓰려고 할 때.",
+        "text": "사용자 정의 스타일 클래스: 모든 컨트롤은 렌더러 코드를 수정하지 않고도 렌더링된 DOM 에 사용자 정의 CSS 클래스를 추가할 수 있습니다.",
         "kind": "service",
-        "basis": "공식 설명: 컨트롤의 공통 기능(렌더링 등)을 제공하는 기반 클래스."
+        "basis": "공식 설명: 컨트롤의 공통 기능(렌더링 등)을 제공하는 기반 클래스.",
+        "textOfficial": {
+          "en": "custom style classes: all controls allow to add custom CSS classes to their rendered DOM without modifying their renderer code.",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+          "evidenceId": "rfull:sap.ui.core.Control",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "의미의 추가나 누락 없이 원문과 일치합니다.",
+              "ranAt": "2026-12-10",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "사용자 정의 스타일 클래스: 모든 컨트롤은 렌더러 코드를 수정하지 않고도 렌더링된 DOM 에 사용자 정의 CSS 클래스를 추가할 수 있습니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       }
     ],
     "compare": [],

@@ -38,37 +38,73 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "overview.whenToUse[0].text": {
-   "text": "앱 전체를 잠깐 막고 로딩 중임을 알릴 때.",
-   "textHash": "49ea46e6f5ee",
+   "text": "페이지 전체를 덮고 사용자 조작을 막는 대기 애니메이션을 보여 주거나 숨기는 메서드를 제공합니다.",
+   "textHash": "0b481552827f",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:26.379Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:01.384Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "Provides methods to show or hide a waiting animation covering the whole page and blocking user interaction.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+    "evidenceId": "rfull:sap.ui.core.BusyIndicator",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "의미의 추가나 누락 없이 원문과 일치합니다.",
+      "ranAt": "2026-12-10",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "페이지 전체를 덮고 사용자 조작을 막는 대기 애니메이션을 보여 주거나 숨기는 메서드를 제공합니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "앱 전체를 잠깐 막고 로딩 중임을 알릴 때.",
+    "textHash": "49ea46e6f5ee",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:02:26.379Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:04:01.384Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "correct",
+      "evidenceId": "rfull:sap.ui.core.BusyIndicator",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator",
+      "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.BusyIndicator",
+      "quote": "Provides methods to show or hide a waiting animation covering the whole page and blocking user interaction.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T10:45:38.353Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   },
   "members.method:show": {
    "text": "로딩 표시를 보이고 모든 사용자 입력을 막기 시작합니다.",

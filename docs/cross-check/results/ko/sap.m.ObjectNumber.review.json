@@ -37,39 +37,6 @@
    "status": "cross-checked",
    "statusReason": "맞음+인용 확인: claude, codex"
   },
-  "overview.whenToUse[0].text": {
-   "text": "금액·수량처럼 단위가 붙는 값을 표의 칸이나 머리글에 보일 때.",
-   "textHash": "33bd88a11ca8",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectNumber"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:01:45.438Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:25.527Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
-  },
   "members.property:number": {
    "text": "보여 줄 숫자.",
    "textHash": "9abfd5cfc25a",

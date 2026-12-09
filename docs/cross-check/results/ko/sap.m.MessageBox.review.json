@@ -38,37 +38,73 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "overview.whenToUse[0].text": {
-   "text": "삭제 전에 “정말 삭제할까요?” 같은 확인창이나 오류 알림을 띄울 때.",
-   "textHash": "14c65f2deb39",
+   "text": "alert(), confirm(), error(), information(), success(), warning() - 미리 정의된 메시지 대화상자 템플릿입니다.",
+   "textHash": "d1d7dd6e6ce7",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageBox"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:01:38.208Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:16.450Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "alert(), confirm(), error(), information(), success() and warning() - predefined templates of message dialogs.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageBox",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+    "evidenceId": "rfull:sap.m.MessageBox",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "API 이름이 모두 유지되었고, 의미의 추가나 누락 없이 동일하게 번역되었습니다.",
+      "ranAt": "2026-12-10",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "alert(), confirm(), error(), information(), success(), warning() - 미리 정의된 메시지 대화상자 템플릿입니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "삭제 전에 “정말 삭제할까요?” 같은 확인창이나 오류 알림을 띄울 때.",
+    "textHash": "14c65f2deb39",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:01:38.208Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:02:16.450Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "correct",
+      "evidenceId": "rfull:sap.m.MessageBox",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageBox",
+      "source": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageBox",
+      "quote": "alert() , confirm() , error() , information() , success() and warning() - predefined templates of message dialogs.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T10:45:12.105Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   },
   "members.method:alert": {
    "text": "메시지와 OK 버튼이 있는 알림창을 띄웁니다.",

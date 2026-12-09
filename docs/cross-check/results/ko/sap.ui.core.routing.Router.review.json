@@ -32,6 +32,18 @@
      "fix": null,
      "ranAt": "2026-12-08T15:04:27.046Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rfull:sap.ui.core.routing.Router",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "quote": "This method excecutes following steps: 1. Interpolates the pattern with the given parameters 2. Sets the interpolated pattern to the browser's hash 3. Reacts to the browser's hashchange event to find out the route which matches the hash",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T15:30:59.972Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",
@@ -65,6 +77,18 @@
      "fix": null,
      "ranAt": "2026-12-08T15:04:27.046Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rfull:sap.ui.core.routing.Router",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "quote": "method parse: Will trigger routing events + place targets for routes matching the string. Parameters: sNewHash (string): A new hash",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T15:30:59.972Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",

@@ -38,37 +38,73 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "overview.whenToUse[0].text": {
-   "text": "사용자가 PC 의 파일을 선택해 서버로 업로드하게 할 때.",
-   "textHash": "773e51b8bdf0",
+   "text": "이 API 는 파일을 고르면 바로 업로드가 시작되는 변경 시 업로드, 명시적 호출로 하는 파일 업로드, 조절할 수 있는 컨트롤 크기, 업로드 뒤 텍스트 표시, 전체 파일 경로를 담은 툴팁 같은 기능을 지원합니다.",
+   "textHash": "c851739a77c4",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:52.343Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:05:27.088Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "The API supports features such as on change uploads (the upload starts immediately after a file has been selected), file uploads with explicit calls, adjustable control sizes, text display after uploads, or tooltips containing complete file paths.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/unified/designtime/api.json",
+    "evidenceId": "rfull:sap.ui.unified.FileUploader",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-10",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "모든 기능과 설명이 추가나 누락 없이 동일하게 번역되었습니다.",
+      "ranAt": "2026-12-10",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "이 API 는 파일을 고르면 바로 업로드가 시작되는 변경 시 업로드, 명시적 호출로 하는 파일 업로드, 조절할 수 있는 컨트롤 크기, 업로드 뒤 텍스트 표시, 전체 파일 경로를 담은 툴팁 같은 기능을 지원합니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "사용자가 PC 의 파일을 선택해 서버로 업로드하게 할 때.",
+    "textHash": "773e51b8bdf0",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:02:52.343Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:05:27.088Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "correct",
+      "evidenceId": "rfull:sap.ui.unified.FileUploader",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+      "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.unified.FileUploader",
+      "quote": "The API supports features such as on change uploads (the upload starts immediately after a file has been selected), file uploads with explicit calls",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T15:31:32.257Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   },
   "members.property:uploadUrl": {
    "text": "업로드할 서버 주소.",

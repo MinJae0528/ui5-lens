@@ -22,11 +22,11 @@ test('명령 해석: /nse38 은 명령 /n + tcode se38, /n 은 명령만, 그냥
 test('이름으로 찾기: 정확히 같은 tcode 를 맨 위로 올린다', () => {
   assert.equal(ids('se11')[0], 'se11');
   assert.equal(ids('SE38')[0], 'se38');
-  assert.ok(ids('se11').includes('se80')); // SE80 설명에 "SE11 같은 다른 도구"가 있어 함께 나오되 뒤에
+  // (SE80 설명의 "SE11 같은 다른 도구" 문장은 공식 근거를 못 찾아 데이터에서 뺐으므로, 더는 se11 검색에 se80 이 나오지 않는다)
 });
 
 test('하고 싶은 일로 찾기: 띄어 쓴 낱말은 각각 들어 있으면 맞는다', () => {
-  assert.deepEqual(ids('테이블 보기').sort(), ['se11', 'se16', 'se84'].sort());
+  assert.deepEqual(ids('테이블 보기').sort(), ['se11', 'se16'].sort()); // se84 설명 문장이 근거 없음으로 빠져 더는 안 맞는다
   for (const id of ['se09', 'se10', 'stms']) assert.ok(ids('이관').includes(id), id);
   assert.ok(ids('tcode 만들기').includes('se93'));
   assert.deepEqual(ids('존재하지않는말'), []);

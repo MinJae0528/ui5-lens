@@ -1592,7 +1592,26 @@
     },
     {
      "ref": "sap.ui.model.type.Date",
-     "why": "바인딩에서 날짜 형식을 지정합니다."
+     "why": "단순 타입(simple type)은 주어진 포맷 옵션에 따라 원시 모델 값을 서식화하고, 포맷 옵션에 따라 외부 값을 파싱하며, 주어진 제약에 따라 원시 모델 값을 검증할 수 있습니다.",
+     "whyOfficial": {
+      "en": "A simple type can format a raw model value based on the given format options, parse an external value based on the given format options and validate the raw model value based on the given constraints.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Date",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "evidenceId": "rfull:sap.ui.model.type.Date",
+      "kind": "AI 번역(공식 원문)",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+       "codex": {
+        "verdict": "same",
+        "note": "서식화·파싱·검증의 대상과 기준이 모두 동일합니다.",
+        "ranAt": "2026-12-10",
+        "model": "codex exec (ChatGPT 로그인 기본 모델)",
+        "checkedKo": "단순 타입(simple type)은 주어진 포맷 옵션에 따라 원시 모델 값을 서식화하고, 포맷 옵션에 따라 외부 값을 파싱하며, 주어진 제약에 따라 원시 모델 값을 검증할 수 있습니다."
+       }
+      },
+      "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+     }
     }
    ]
   },
@@ -1610,7 +1629,26 @@
     },
     {
      "ref": "sap.ui.model.type.Currency",
-     "why": "바인딩에서 통화 형식을 지정합니다."
+     "why": "이 클래스는 \"amount\"(number 또는 string 타입)와 \"currency\"(string 타입) 두 부분으로 이루어진 복합 타입 Currency 를 나타냅니다.",
+     "whyOfficial": {
+      "en": "This class represents the composite type Currency, which consists of the parts \"amount\" (of type number or string) and \"currency\" (of type string).",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "evidenceId": "rfull:sap.ui.model.type.Currency",
+      "kind": "AI 번역(공식 원문)",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+       "codex": {
+        "verdict": "same",
+        "note": "의미와 구성 요소의 타입이 모두 일치하며 식별자도 그대로 유지되었습니다.",
+        "ranAt": "2026-12-10",
+        "model": "codex exec (ChatGPT 로그인 기본 모델)",
+        "checkedKo": "이 클래스는 \"amount\"(number 또는 string 타입)와 \"currency\"(string 타입) 두 부분으로 이루어진 복합 타입 Currency 를 나타냅니다."
+       }
+      },
+      "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+     }
     }
    ]
   },
@@ -1730,7 +1768,26 @@
     },
     {
      "ref": "sap.chart.Chart",
-     "why": "스마트 차트 컨트롤입니다."
+     "why": "UI 에서 SmartChart 컨트롤은 툴바와 차트 영역으로 이루어집니다. 이 컨트롤은 차트 영역에 표시되는 sap.chart.Chart 컨트롤을 사용합니다.",
+     "whyOfficial": {
+      "en": "On the UI, the SmartChart control consists of a toolbar and a chart\n area. The control uses the sap.chart.Chart control, which is shown\n in the chart area.",
+      "url": "https://ui5.sap.com/1.154.0/docs/topics/7a32157697474864b041fa739fcc51ba.html",
+      "source": "https://ui5.sap.com/1.154.0/docs/topics/7a32157697474864b041fa739fcc51ba.html",
+      "evidenceId": "rpage:078cfd8424",
+      "kind": "AI 번역(공식 원문)",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-10",
+      "check": {
+       "codex": {
+        "verdict": "same",
+        "note": "의미의 추가나 누락이 없고 API 이름과 코드 식별자도 동일합니다.",
+        "ranAt": "2026-12-10",
+        "model": "codex exec (ChatGPT 로그인 기본 모델)",
+        "checkedKo": "UI 에서 SmartChart 컨트롤은 툴바와 차트 영역으로 이루어집니다. 이 컨트롤은 차트 영역에 표시되는 sap.chart.Chart 컨트롤을 사용합니다."
+       }
+      },
+      "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:wrong)였고, 그 인용이 공식 원문에 있음을 확인"
+     }
     }
    ]
   },

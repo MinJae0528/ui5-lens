@@ -65,6 +65,18 @@
      "fix": null,
      "ranAt": "2026-12-08T15:02:46.253Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rfull:sap.m.RadioButton",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.m.RadioButton",
+     "quote": "When the default value is recommended for most users in most situations. Use a drop-down instead as is saves space by not showing all the alternatives. You want have more than 8 options. Use a drop-down instead.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T10:45:25.006Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",

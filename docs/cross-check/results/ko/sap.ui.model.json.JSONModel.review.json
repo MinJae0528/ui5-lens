@@ -89,6 +89,18 @@
      "fix": null,
      "ranAt": "2026-12-08T15:04:49.107Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rfull:sap.ui.model.json.JSONModel",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+     "quote": "Sets the data, passed as a JS object tree, to the model. Parameters: oData (object): the data to set on the model; bMerge (boolean): whether to merge the data instead of replacing it",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T15:31:20.555Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",

@@ -89,6 +89,18 @@
      "fix": null,
      "ranAt": "2026-12-08T15:04:17.516Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rpage:26eed80e62",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/121b8e6337d147af9819129e428f1f75.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/121b8e6337d147af9819129e428f1f75.html",
+     "quote": "In addition to lifecycle hooks, a controller can define additional methods that serve\n as event handlers or additional functionality offered by the controller.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T15:30:52.367Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",

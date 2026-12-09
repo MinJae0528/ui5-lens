@@ -19,9 +19,28 @@
     "summaryBasis": "공식 클래스 설명: “The ColumnLayout control renders a Form control in a column-based responsive way.”",
     "whenToUse": [
       {
-        "text": "넓은 화면에서 폼을 2열 이상으로 보이고 싶을 때.",
+        "text": "크기에 따라 Form 컨트롤은 하나 이상의 열로 나뉩니다. (XL - 최대 6열, L - 최대 4열, M - 최대 3열, S - 1열.) FormContainer 요소는 FormContainer 요소의 수와 크기에 따라 열에 나뉘어 배치됩니다.",
         "kind": "service",
-        "basis": "공식 설명: 크기에 따라 하나 이상의 열로 나눔."
+        "basis": "공식 설명: 크기에 따라 하나 이상의 열로 나눔.",
+        "textOfficial": {
+          "en": "Depending on its size, the Form control is divided into one or more columns. (XL - max. 6 columns, L - max. 4 columns, M - max. 3 columns and S - 1 column.) The FormContainer elements are spread out to the columns depending on the number of FormContainer elements and their size.",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.ColumnLayout",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+          "evidenceId": "rfull:sap.ui.layout.form.ColumnLayout",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-10",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "크기별 열 수와 FormContainer 요소의 배치 조건이 동일하며 식별자도 유지되었습니다.",
+              "ranAt": "2026-12-10",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "크기에 따라 Form 컨트롤은 하나 이상의 열로 나뉩니다. (XL - 최대 6열, L - 최대 4열, M - 최대 3열, S - 1열.) FormContainer 요소는 FormContainer 요소의 수와 크기에 따라 열에 나뉘어 배치됩니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       }
     ],
     "compare": [],

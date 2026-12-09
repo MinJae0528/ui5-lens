@@ -107,7 +107,6 @@
     }
    ],
    "notes": [
-    "press=\".onGreet\"의 점은 이 View의 Controller에서 함수를 찾으라는 뜻입니다.",
     "this.byId는 이 View 안의 ID 만 찾습니다."
    ],
    "apis": [
@@ -202,9 +201,7 @@
     }
    ],
    "notes": [
-    "값은 setProperty로 바꿉니다. 원래 객체를 직접 고치면 화면이 바로 따라오지 않을 수 있습니다.",
-    "모델의 크기 제한 기본값이 100이라, 나눠 불러오지 않는 목록(예: ComboBox)은 100개까지만 보일 수 있습니다. 더 필요하면 setSizeLimit를 씁니다.",
-    "setModel(oModel, \"view\")처럼 이름을 붙이면 {view>/경로}로 읽습니다."
+    "모델의 크기 제한 기본값이 100이라, 나눠 불러오지 않는 목록(예: ComboBox)은 100개까지만 보일 수 있습니다. 더 필요하면 setSizeLimit를 씁니다."
    ],
    "apis": [
     {
@@ -273,7 +270,6 @@
    ],
    "notes": [
     "/로 시작하면 절대 경로, 아니면 바깥 바인딩 기준의 상대 경로입니다.",
-    "이름 있는 모델은 {이름>/경로}로 씁니다.",
     "i18n(ResourceModel)은 예외로, 키 앞에 /를 붙이지 않고 {i18n>키}로 씁니다."
    ],
    "apis": [
@@ -331,7 +327,7 @@
    "notes": [
     "OneWay는 모델에서 화면으로, TwoWay는 양쪽으로, OneTime은 처음 한 번만 전달합니다.",
     "기본값은 모델 종류마다 다릅니다. JSONModel은 TwoWay, OData V2 모델은 OneWay 입니다.",
-    "Input의 값은 보통 입력을 마쳤을 때 모델에 들어갑니다. 글자를 칠 때마다 필요하면 valueLiveUpdate를 켭니다."
+    "valueLiveUpdate 속성(boolean): 사용자가 바꾼 값이 갱신되는 시점을 나타냅니다. 키를 누를 때마다(true), 또는 Enter 를 누르거나 탭으로 벗어날 때 처음으로(false)."
    ],
    "apis": [
     {
@@ -352,7 +348,28 @@
      "label": "데이터 바인딩 (바인딩 모드 설명 포함)",
      "topic": "68b9644a253741e8a4b9e4279a35c247"
     }
-   ]
+   ],
+   "notesOfficial": {
+    "2": {
+     "en": "- property valueLiveUpdate (boolean): Indicates when the value gets updated with the user changes: At each keystroke (true) or first when the user presses enter or tabs out (false).",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Input",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "evidenceId": "rfull:sap.m.Input",
+     "kind": "AI 번역(공식 원문)",
+     "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+     "translatedAt": "2026-12-09",
+     "check": {
+      "codex": {
+       "verdict": "same",
+       "note": "값 갱신 시점과 true·false 조건이 일치하며 식별자도 유지되었습니다.",
+       "ranAt": "2026-12-10",
+       "model": "codex exec (ChatGPT 로그인 기본 모델)",
+       "checkedKo": "valueLiveUpdate 속성(boolean): 사용자가 바꾼 값이 갱신되는 시점을 나타냅니다. 키를 누를 때마다(true), 또는 Enter 를 누르거나 탭으로 벗어날 때 처음으로(false)."
+      }
+     },
+     "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+    }
+   }
   },
   {
    "id": "i18n",
@@ -378,9 +395,7 @@
     }
    ],
    "notes": [
-    "키 이름이 틀리면 글 대신 키 이름이 보일 수 있습니다.",
-    "언어별 파일은 i18n_ko.properties처럼 언어 코드를 붙입니다.",
-    "모델을 비동기로 불러오게 설정했다면 getResourceBundle()이 Promise를 돌려줄 수 있습니다."
+    "언어별 파일은 i18n_ko.properties처럼 언어 코드를 붙입니다."
    ],
    "apis": [
     {
@@ -424,8 +439,7 @@
     }
    ],
    "notes": [
-    "같은 Fragment를 매번 새로 만들면 ID가 겹칩니다. 한 번 만든 것을 다시 씁니다.",
-    "loadFragment는 최신 UI5 방식입니다. 선택한 버전에 있는지 API 상세에서 확인합니다."
+    "같은 Fragment를 매번 새로 만들면 ID가 겹칩니다. 한 번 만든 것을 다시 씁니다."
    ],
    "apis": [
     {
@@ -481,10 +495,8 @@
     }
    ],
    "notes": [
-    "Component에서 getRouter().initialize()를 불러야 라우팅이 시작됩니다.",
-    "routes의 target과 targets의 이름이 같아야 합니다.",
-    "같은 View는 다시 쓰이므로, 주소의 값은 onInit이 아니라 patternMatched에서 읽습니다.",
-    "controlId의 app은 루트 View에 둔 <App id=\"app\" />의 ID 입니다."
+    "initialize 메서드: 라우터를 해시 변경기(hash changer)에 연결합니다.",
+    "routes의 target과 targets의 이름이 같아야 합니다."
    ],
    "apis": [
     {
@@ -509,7 +521,28 @@
      "label": "라우팅 설정",
      "topic": "902313063d6f45aeaa3388cc4c13c34e"
     }
-   ]
+   ],
+   "notesOfficial": {
+    "0": {
+     "en": "- method initialize: Attaches the router to the hash changer.",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
+     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+     "evidenceId": "rfull:sap.ui.core.routing.Router",
+     "kind": "AI 번역(공식 원문)",
+     "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+     "translatedAt": "2026-12-09",
+     "check": {
+      "codex": {
+       "verdict": "same",
+       "note": "initialize 식별자를 유지하며 원문의 의미를 빠짐없이 전달합니다.",
+       "ranAt": "2026-12-10",
+       "model": "codex exec (ChatGPT 로그인 기본 모델)",
+       "checkedKo": "initialize 메서드: 라우터를 해시 변경기(hash changer)에 연결합니다."
+      }
+     },
+     "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+    }
+   }
   },
   {
    "id": "formatter",
@@ -531,7 +564,6 @@
     }
    ],
    "notes": [
-    "데이터가 아직 오기 전에는 값이 비어 있을 수 있으니 그 경우를 먼저 처리합니다.",
     "숫자·날짜·통화 모양은 직접 만들기 전에 UI5의 형식(type, format)을 확인합니다.",
     "formatter를 거친 값은 화면에서 모델로 되돌아가지 않습니다. 입력까지 필요하면 type을 씁니다."
    ],
@@ -568,13 +600,11 @@
     },
     {
      "label": "Controller",
-     "text": "// Filter, FilterOperator, Sorter 는 sap/ui/model/... 에서 불러옵니다\nonSearch: function (oEvent) {\n  var sQuery = oEvent.getParameter(\"query\");\n  var aFilters = sQuery\n    ? [new Filter(\"name\", FilterOperator.Contains, sQuery)]\n    : [];\n  this.byId(\"productList\").getBinding(\"items\").filter(aFilters);\n},\nonSort: function () {\n  this.byId(\"productList\").getBinding(\"items\").sort(new Sorter(\"name\"));\n}"
+     "text": "// Filter, FilterOperator, FilterType, Sorter 는 sap/ui/model/... 에서 불러옵니다\nonSearch: function (oEvent) {\n  var sQuery = oEvent.getParameter(\"query\");\n  var aFilters = sQuery\n    ? [new Filter(\"name\", FilterOperator.Contains, sQuery)]\n    : [];\n  this.byId(\"productList\").getBinding(\"items\").filter(aFilters, FilterType.Application);\n},\nonSort: function () {\n  this.byId(\"productList\").getBinding(\"items\").sort(new Sorter(\"name\"));\n}"
     }
    ],
    "notes": [
-    "getBinding(\"items\")의 이름은 바인딩한 목록 속성(aggregation) 이름과 같아야 합니다.",
-    "빈 배열로 filter를 부르면 조건이 풀립니다.",
-    "원본 데이터는 바뀌지 않고 화면에 보이는 목록만 달라집니다."
+    "getBinding(\"items\")의 이름은 바인딩한 목록 속성(aggregation) 이름과 같아야 합니다."
    ],
    "apis": [
     {
@@ -617,9 +647,7 @@
     }
    ],
    "notes": [
-    "브라우저 개발자 도구(F12)의 콘솔에서 가장 먼저 난 오류부터 읽습니다.",
-    "UI5 진단 창은 Ctrl+Alt+Shift+S로 엽니다.",
-    "이 표는 흔한 원인을 모은 것이라 다른 원인일 수 있습니다."
+    "브라우저 개발자 도구(F12)의 콘솔에서 가장 먼저 난 오류부터 읽습니다."
    ],
    "apis": [
     {

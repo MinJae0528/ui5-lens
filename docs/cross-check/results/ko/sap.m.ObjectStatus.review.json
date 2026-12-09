@@ -65,6 +65,18 @@
      "fix": null,
      "ranAt": "2026-12-08T15:02:32.889Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rfull:sap.m.ObjectStatus",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus",
+     "quote": "Defines the text value state. The allowed values are from the enum type sap.ui.core.ValueState .",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T10:45:15.263Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",

@@ -61,39 +61,6 @@
     }
    }
   },
-  "overview.whenToUse[0].text": {
-   "text": "앱의 진입점(Component.js)을 만들고 라우팅·모델을 설정할 때.",
-   "textHash": "67c541e4cd41",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.UIComponent"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:27.779Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:12.195Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
-  },
   "members.method:init": {
    "text": "컴포넌트 인스턴스가 만들어진 뒤 호출되는 초기화 함수.",
    "textHash": "f04d655b824d",

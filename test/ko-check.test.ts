@@ -101,7 +101,7 @@ test('실제 Controller: 교차 검증됨 4 · 확인 필요 1 · AI 번역 4 ·
   assert.deepEqual(checkSummary(k).counts, { ok: 4, warn: 1, tr: 4, draft: 0 });
 });
 
-test('실제 결과 전체: 버려지는 문장 없이 모두 반영, 문장 수는 결과 요약(729)과 같음', () => {
+test('실제 결과 전체: 버려지는 문장 없이 모두 반영, 문장 수는 결과 요약(708)과 같음', () => {
   let n = 0, dropped = 0;
   const counts = { ok: 0, warn: 0, tr: 0, draft: 0 };
   for (const f of readdirSync('data/ko')) {
@@ -115,8 +115,8 @@ test('실제 결과 전체: 버려지는 문장 없이 모두 반영, 문장 수
     for (const { id } of koSentences(k)) if (id in m.check!) counts[checkOf(k, id).s]++;
   }
   assert.equal(dropped, 0);
-  assert.equal(n, 729);
-  assert.deepEqual(counts, { ok: 620, warn: 68, tr: 41, draft: 0 });
+  assert.equal(n, 708);
+  assert.deepEqual(counts, { ok: 620, warn: 21, tr: 67, draft: 0 });
 });
 
 test('화면 문구에 판정 모델 수 부풀리기·사람 검토 주장이 없음', () => {

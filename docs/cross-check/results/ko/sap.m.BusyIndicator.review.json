@@ -65,6 +65,18 @@
      "fix": null,
      "ranAt": "2026-12-08T15:01:26.931Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rpage:9591b54b86",
+     "url": "https://ui5.sap.com/1.154.0/docs/topics/0dd211065c714c0d8a35cecb5fea8557.html",
+     "source": "https://ui5.sap.com/1.154.0/docs/topics/0dd211065c714c0d8a35cecb5fea8557.html",
+     "quote": "for example, some data is being fetched from the back end and the user has to wait.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T10:44:52.776Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",

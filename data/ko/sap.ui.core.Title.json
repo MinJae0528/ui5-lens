@@ -17,13 +17,7 @@
   "overview": {
     "summary": "Form 묶음처럼 다른 컨트롤의 제목 자리에 넣는 제목 요소.",
     "summaryBasis": "공식 클래스 설명: “Represents a title element that can be used for aggregation with other controls.”",
-    "whenToUse": [
-      {
-        "text": "FormContainer 나 SimpleForm 안에서 구역 제목을 둘 때.",
-        "kind": "service",
-        "basis": "공식 설명: 다른 컨트롤의 aggregation 에 쓰는 제목."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

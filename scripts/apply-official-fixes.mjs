@@ -26,6 +26,8 @@ const RUN = process.env.CROSS_CHECK_RUN ?? join(process.env.LOCALAPPDATA ?? join
 const DRY = process.argv.includes('--dry');
 const CODEX = process.argv.includes('--codex-check');
 const GEMINI = process.argv.includes('--gemini-fallback');
+// --scope recheck: 확인 필요 중 재확인(docs/cross-check/recheck)에서 근거를 찾은 문장만 번역 교체 후보로 삼는다
+const RECHECK_ONLY = process.argv.includes('--scope=recheck');
 const OFFICIAL = /^https:\/\/(ui5\.sap\.com|sapui5\.hana\.ondemand\.com|help\.sap\.com)\//;
 
 const sha = (s, n = 12) => createHash('sha1').update(s).digest('hex').slice(0, n);
@@ -45,6 +47,9 @@ if (!existsSync(join(RUN, 'evidence.json'))) {
   process.exit(1);
 }
 const evidence = readJson(join(RUN, 'evidence.json'));
+// 근거를 넓혀 다시 찾은 결과(docs/cross-check/recheck)의 근거 원문. 아이디가 rpage:/rfull: 로 시작해 1단계와 겹치지 않는다
+const RECHECK_RUN = process.env.RECHECK_RUN ?? join(process.env.LOCALAPPDATA ?? join(homedir(), '.cache'), 'ui5-lens-cache', 'recheck-run');
+if (existsSync(join(RECHECK_RUN, 'evidence.json'))) Object.assign(evidence, readJson(join(RECHECK_RUN, 'evidence.json')));
 
 // ---------- 필드 주소 → 데이터 위치 ----------
 // 지원하는 범주와 "문장 하나가 그대로 들어 있는" 필드만. 나머지는 교체하지 않는다.
@@ -139,6 +144,7 @@ function unionSpan(evId, quotes) {
 function considerNeedsCheck(cat, rf, path, field, it) {
   const key = `${rf.target}#${field}`;
   const good = Object.entries(it.reviews || {}).filter(([, r]) => verifiedQuote(r));
+  if (RECHECK_ONLY && !it.reviews?.['codex-recheck']) return;
   if (!good.length) return; // 공식 근거 없음: 기존 결정대로 근거 보강 재시도 후 숨김 후보. 여기서는 손대지 않는다
   const by = good.map(([m, r]) => `${m}:${r.verdict}`);
   const short = { cat, target: rf.target, field, text: it.text, wrongBy: by, mode: 'needs-check' };
@@ -161,7 +167,7 @@ function considerNeedsCheck(cat, rf, path, field, it) {
   }
   if (loc.reviewText(loc.holder[loc.key]) !== it.text) { skipped.push({ ...short, reason: '리뷰 뒤에 데이터 문장이 바뀜 → 다시 검토 필요' }); return; }
   const evText = norm(evidence[evIds[0]].text);
-  const okEn = tr && (tr.en === en || (evText.includes(norm(tr.en)) && quotes.every((q) => norm(tr.en).includes(norm(q)))));
+  const okEn = tr && (tidy(tr.en) === tidy(en) || (evText.includes(norm(tr.en)) && quotes.every((q) => norm(tr.en).includes(norm(q)))));
   if (!okEn) { pending.push({ key, cat, en, before: loc.holder[loc.key], url: evidence[evIds[0]].url }); return; }
   plan.push({ key, cat, rf, path, field, it, loc, en: tr.en, tr, ev: evidence[evIds[0]], evId: evIds[0], wrongBy: by, mode: 'needs-check' });
 }
@@ -184,6 +190,7 @@ for (const { cat, path } of reviewFiles) {
     if (!quotes.every((q) => norm(quotes[0]).includes(norm(q)))) { skipped.push({ ...short, reason: '모델마다 다른 문장을 인용함' }); continue; }
     const en = sourceSpan(evIds[0], quotes[0]);
     if (!en) { skipped.push({ ...short, reason: '인용 위치를 원문에서 정확히 찾지 못함' }); continue; }
+    if (!(cat === 'ko' || cat === 'recipes' || ENTRY_FIELDS[cat])) { skipped.push({ ...short, reason: `범주 ${cat} 는 자동 교체를 지원하지 않음` }); continue; }
     const data = loadData(rf.target);
     const loc = locate(cat, data, field);
     if (typeof loc === 'string') { skipped.push({ ...short, reason: loc }); continue; }
@@ -196,7 +203,7 @@ for (const { cat, path } of reviewFiles) {
     }
     if (loc.reviewText(loc.holder[loc.key]) !== it.text) { skipped.push({ ...short, reason: '리뷰 뒤에 데이터 문장이 바뀜 → 다시 검토 필요' }); continue; }
     const tr = translations.items[key];
-    if (!tr || tr.en !== en) { pending.push({ key, cat, en, before: loc.holder[loc.key], url: evidence[evIds[0]].url }); continue; }
+    if (!tr || tidy(tr.en) !== tidy(en)) { pending.push({ key, cat, en, before: loc.holder[loc.key], url: evidence[evIds[0]].url }); continue; }
     plan.push({ key, cat, rf, path, field, it, loc, en, tr, ev: evidence[evIds[0]], evId: evIds[0], wrongBy: short.wrongBy });
   }
 }

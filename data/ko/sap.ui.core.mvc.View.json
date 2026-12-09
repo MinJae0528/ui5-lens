@@ -19,9 +19,28 @@
     "summaryBasis": "공식 클래스 설명: “A base class for Views.”",
     "whenToUse": [
       {
-        "text": "Controller 에서 this.getView() 로 화면의 컨트롤을 찾을 때.",
+        "text": "#byId 메서드로 view 안에서 정한 ID(view-local ID)를 써서 요소나 컨트롤을 찾을 수 있습니다.",
         "kind": "service",
-        "basis": "공식 설명: Controller 와의 관계를 정하고 ID 범위를 가짐."
+        "basis": "공식 설명: Controller 와의 관계를 정하고 ID 범위를 가짐.",
+        "textOfficial": {
+          "en": "With method #byId, elements or controls can be found with their view-local ID.",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.View",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+          "evidenceId": "rfull:sap.ui.core.mvc.View",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-10",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "view-local ID로 요소나 컨트롤을 찾을 수 있다는 의미가 같고, #byId도 그대로 유지되었습니다.",
+              "ranAt": "2026-12-10",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "#byId 메서드로 view 안에서 정한 ID(view-local ID)를 써서 요소나 컨트롤을 찾을 수 있습니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       }
     ],
     "compare": [],

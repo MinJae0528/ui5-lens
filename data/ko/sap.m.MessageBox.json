@@ -19,9 +19,28 @@
     "summaryBasis": "공식 클래스 설명: “Provides easier methods to create sap.m.Dialog with type sap.m.DialogType.Message, such as standard alerts, confirmation dialogs, or arbitrary message dialogs.”",
     "whenToUse": [
       {
-        "text": "삭제 전에 “정말 삭제할까요?” 같은 확인창이나 오류 알림을 띄울 때.",
+        "text": "alert(), confirm(), error(), information(), success(), warning() - 미리 정의된 메시지 대화상자 템플릿입니다.",
         "kind": "service",
-        "basis": "공식 설명: 표준 알림·확인·임의 메시지 대화상자를 쉽게 만든다."
+        "basis": "공식 설명: 표준 알림·확인·임의 메시지 대화상자를 쉽게 만든다.",
+        "textOfficial": {
+          "en": "alert(), confirm(), error(), information(), success() and warning() - predefined templates of message dialogs.",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageBox",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+          "evidenceId": "rfull:sap.m.MessageBox",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "API 이름이 모두 유지되었고, 의미의 추가나 누락 없이 동일하게 번역되었습니다.",
+              "ranAt": "2026-12-10",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "alert(), confirm(), error(), information(), success(), warning() - 미리 정의된 메시지 대화상자 템플릿입니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       }
     ],
     "compare": [],

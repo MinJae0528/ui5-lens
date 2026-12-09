@@ -38,37 +38,73 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "overview.whenToUse[0].text": {
-   "text": "버튼·입력창 등 모든 컨트롤이 공통으로 가진 기능(visible, busy, 스타일 클래스)을 쓰려고 할 때.",
-   "textHash": "c1add6702d1b",
+   "text": "사용자 정의 스타일 클래스: 모든 컨트롤은 렌더러 코드를 수정하지 않고도 렌더링된 DOM 에 사용자 정의 CSS 클래스를 추가할 수 있습니다.",
+   "textHash": "3550258e828f",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:26.379Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:01.384Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "custom style classes: all controls allow to add custom CSS classes to their rendered DOM without modifying their renderer code.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+    "evidenceId": "rfull:sap.ui.core.Control",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "의미의 추가나 누락 없이 원문과 일치합니다.",
+      "ranAt": "2026-12-10",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "사용자 정의 스타일 클래스: 모든 컨트롤은 렌더러 코드를 수정하지 않고도 렌더링된 DOM 에 사용자 정의 CSS 클래스를 추가할 수 있습니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "버튼·입력창 등 모든 컨트롤이 공통으로 가진 기능(visible, busy, 스타일 클래스)을 쓰려고 할 때.",
+    "textHash": "c1add6702d1b",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:02:26.379Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:04:01.384Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "correct",
+      "evidenceId": "rfull:sap.ui.core.Control",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+      "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.Control",
+      "quote": "custom style classes : all controls allow to add custom CSS classes to their rendered DOM without modifying their renderer code.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T10:45:38.263Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   },
   "members.property:visible": {
    "text": "컨트롤을 화면에 보이게 할지 정합니다. false 이면 보이지 않습니다.",

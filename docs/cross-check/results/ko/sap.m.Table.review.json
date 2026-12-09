@@ -519,6 +519,18 @@
      "fix": null,
      "ranAt": "2026-12-08T15:03:31.550Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rfull:sap.m.Table",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "quote": "Fires event beforeOpenContextMenu to attached listeners. Listeners may prevent the default action of this event by calling the preventDefault method on the event object.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T10:45:28.630Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",
@@ -552,6 +564,18 @@
      "fix": null,
      "ranAt": "2026-12-08T15:03:31.550Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rfull:sap.m.Table",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+     "quote": "Fires event paste to attached listeners. Listeners may prevent the default action of this event by calling the preventDefault method on the event object.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T10:45:28.630Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",

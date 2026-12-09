@@ -17,13 +17,7 @@
   "overview": {
     "summary": "Tree 컨트롤은 데이터를 계층 구조로 보여 주는 트리 구조를 제공합니다. 참고: Tree 는 growing 기능을 지원하지 않습니다.",
     "summaryBasis": "공식 클래스 설명: “The Tree control provides a tree structure for displaying data in a hierarchy.”",
-    "whenToUse": [
-      {
-        "text": "열 없이 계층 구조(폴더 등)를 접고 펼치며 보여 줄 때.",
-        "kind": "service",
-        "basis": "공식 설명: 계층 구조로 데이터를 표시하는 트리."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

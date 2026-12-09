@@ -38,37 +38,73 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "overview.whenToUse[0].text": {
-   "text": "입력 항목을 주제별 묶음으로 나눌 때.",
-   "textHash": "94ea1524f9e2",
+   "text": "FormContainer 는 Form 안의 그룹을 나타냅니다. FormContainer 는 FormElements 로 이루어집니다.",
+   "textHash": "2ca747f4d180",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.FormContainer"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:38.450Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:35.176Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "A FormContainer represents a group inside a Form. It consists of FormElements.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.FormContainer",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+    "evidenceId": "rfull:sap.ui.layout.form.FormContainer",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-10",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "의미의 추가나 누락이 없고 API 식별자도 그대로 유지되었습니다.",
+      "ranAt": "2026-12-10",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "FormContainer 는 Form 안의 그룹을 나타냅니다. FormContainer 는 FormElements 로 이루어집니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "입력 항목을 주제별 묶음으로 나눌 때.",
+    "textHash": "94ea1524f9e2",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:02:38.450Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:04:35.176Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "correct",
+      "evidenceId": "rfull:sap.ui.layout.form.FormContainer",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.FormContainer",
+      "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.FormContainer",
+      "quote": "A FormContainer represents a group inside a Form. It consists of FormElements.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T15:31:04.511Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   },
   "members.aggregation:formElements": {
    "text": "이 묶음의 줄들.",

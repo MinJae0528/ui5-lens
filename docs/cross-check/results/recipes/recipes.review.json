@@ -6057,6 +6057,18 @@
      "fix": null,
      "ranAt": "2026-12-08T14:41:34.187Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rfull:sap.ui.core.message.MessageManager",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.message.MessageManager",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.message.MessageManager",
+     "quote": "Update Messages by providing two arrays of old and new messages. The old ones will be removed, the new ones will be added.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T15:31:36.973Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",
@@ -6096,37 +6108,73 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "format-date.answers[1].why": {
-   "text": "질문 \"날짜를 원하는 모양으로 포맷\" 에 대한 답 sap.ui.model.type.Date: 바인딩에서 날짜 형식을 지정합니다.",
-   "textHash": "ea88c6fad8ce",
+   "text": "질문 \"날짜를 원하는 모양으로 포맷\" 에 대한 답 sap.ui.model.type.Date: 단순 타입(simple type)은 주어진 포맷 옵션에 따라 원시 모델 값을 서식화하고, 포맷 옵션에 따라 외부 값을 파싱하며, 주어진 제약에 따라 원시 모델 값을 검증할 수 있습니다.",
+   "textHash": "22d3a66e402d",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Date"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T14:41:02.008Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T14:41:34.187Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "A simple type can format a raw model value based on the given format options, parse an external value based on the given format options and validate the raw model value based on the given constraints.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Date",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+    "evidenceId": "rfull:sap.ui.model.type.Date",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-10",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "서식화·파싱·검증의 대상과 기준이 모두 동일합니다.",
+      "ranAt": "2026-12-10",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "단순 타입(simple type)은 주어진 포맷 옵션에 따라 원시 모델 값을 서식화하고, 포맷 옵션에 따라 외부 값을 파싱하며, 주어진 제약에 따라 원시 모델 값을 검증할 수 있습니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "질문 \"날짜를 원하는 모양으로 포맷\" 에 대한 답 sap.ui.model.type.Date: 바인딩에서 날짜 형식을 지정합니다.",
+    "textHash": "ea88c6fad8ce",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T14:41:02.008Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T14:41:34.187Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "correct",
+      "evidenceId": "rfull:sap.ui.model.type.Date",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Date",
+      "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Date",
+      "quote": "A simple type can format a raw model value based on the given format options, parse an external value based on the given format options and validate the raw model value based on the given constraints.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T15:31:41.330Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   },
   "format-currency.answers[0].why": {
    "text": "질문 \"금액을 통화 형식으로\" 에 대한 답 sap.ui.core.format.NumberFormat: 숫자·통화 포맷을 만드는 클래스입니다.",
@@ -6156,43 +6204,91 @@
      "fix": null,
      "ranAt": "2026-12-08T14:41:34.187Z",
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+    },
+    "codex-recheck": {
+     "verdict": "correct",
+     "evidenceId": "rfull:sap.ui.core.format.NumberFormat",
+     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.NumberFormat",
+     "quote": "Get a currency instance of the NumberFormat, which can be used for formatting.",
+     "evidenceFound": true,
+     "fix": null,
+     "ranAt": "2026-12-09T15:31:41.330Z",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
     }
    },
    "status": "needs-check",
    "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "format-currency.answers[1].why": {
-   "text": "질문 \"금액을 통화 형식으로\" 에 대한 답 sap.ui.model.type.Currency: 바인딩에서 통화 형식을 지정합니다.",
-   "textHash": "f14fe775a08a",
+   "text": "질문 \"금액을 통화 형식으로\" 에 대한 답 sap.ui.model.type.Currency: 이 클래스는 \"amount\"(number 또는 string 타입)와 \"currency\"(string 타입) 두 부분으로 이루어진 복합 타입 Currency 를 나타냅니다.",
+   "textHash": "e56f3349dc84",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T14:41:02.008Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T14:41:34.187Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "This class represents the composite type Currency, which consists of the parts \"amount\" (of type number or string) and \"currency\" (of type string).",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+    "evidenceId": "rfull:sap.ui.model.type.Currency",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-10",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "의미와 구성 요소의 타입이 모두 일치하며 식별자도 그대로 유지되었습니다.",
+      "ranAt": "2026-12-10",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "이 클래스는 \"amount\"(number 또는 string 타입)와 \"currency\"(string 타입) 두 부분으로 이루어진 복합 타입 Currency 를 나타냅니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "질문 \"금액을 통화 형식으로\" 에 대한 답 sap.ui.model.type.Currency: 바인딩에서 통화 형식을 지정합니다.",
+    "textHash": "f14fe775a08a",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T14:41:02.008Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T14:41:34.187Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "correct",
+      "evidenceId": "rfull:sap.ui.model.type.Currency",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency",
+      "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.type.Currency",
+      "quote": "This class represents the composite type Currency , which consists of the parts \"amount\" (of type number or string ) and \"currency\" (of type string ).",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T15:31:41.330Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   },
   "progress.answers[0].why": {
    "text": "질문 \"진행 퍼센트 막대\" 에 대한 답 sap.m.ProgressIndicator: 진행률 막대 컨트롤입니다.",
@@ -6558,37 +6654,73 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "chart.answers[1].why": {
-   "text": "질문 \"막대 그래프 차트\" 에 대한 답 sap.chart.Chart: 스마트 차트 컨트롤입니다.",
-   "textHash": "c62370bb672a",
+   "text": "질문 \"막대 그래프 차트\" 에 대한 답 sap.chart.Chart: UI 에서 SmartChart 컨트롤은 툴바와 차트 영역으로 이루어집니다. 이 컨트롤은 차트 영역에 표시되는 sap.chart.Chart 컨트롤을 사용합니다.",
+   "textHash": "939e5dd6aca5",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.chart.Chart"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T14:41:02.008Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T14:41:34.187Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "On the UI, the SmartChart control consists of a toolbar and a chart\n area. The control uses the sap.chart.Chart control, which is shown\n in the chart area.",
+    "url": "https://ui5.sap.com/1.154.0/docs/topics/7a32157697474864b041fa739fcc51ba.html",
+    "source": "https://ui5.sap.com/1.154.0/docs/topics/7a32157697474864b041fa739fcc51ba.html",
+    "evidenceId": "rpage:078cfd8424",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-10",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "의미의 추가나 누락이 없고 API 이름과 코드 식별자도 동일합니다.",
+      "ranAt": "2026-12-10",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "UI 에서 SmartChart 컨트롤은 툴바와 차트 영역으로 이루어집니다. 이 컨트롤은 차트 영역에 표시되는 sap.chart.Chart 컨트롤을 사용합니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "질문 \"막대 그래프 차트\" 에 대한 답 sap.chart.Chart: 스마트 차트 컨트롤입니다.",
+    "textHash": "c62370bb672a",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T14:41:02.008Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T14:41:34.187Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "wrong",
+      "evidenceId": "rpage:078cfd8424",
+      "url": "https://ui5.sap.com/1.154.0/docs/topics/7a32157697474864b041fa739fcc51ba.html",
+      "source": "https://ui5.sap.com/1.154.0/docs/topics/7a32157697474864b041fa739fcc51ba.html",
+      "quote": "On the UI, the SmartChart control consists of a toolbar and a chart\n area. The control uses the sap.chart.Chart control, which is shown\n in the chart area.",
+      "evidenceFound": true,
+      "fix": "sap.chart.Chart는 차트 컨트롤이며, 스마트 차트 컨트롤은 sap.ui.comp.smartchart.SmartChart입니다.",
+      "ranAt": "2026-12-09T15:31:42.387Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   },
   "refresh-binding.answers[0].why": {
    "text": "질문 \"목록을 새로고침\" 에 대한 답 sap.ui.model.Binding#method:refresh: 바인딩 데이터를 다시 읽습니다.",
