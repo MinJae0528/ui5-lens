@@ -84,6 +84,350 @@
           "model": "codex exec (ChatGPT 로그인 기본 모델)"
         }
       }
+    },
+    "data/abap/basics.json#data-inline.notes[0]": {
+      "en": "If a data object called data already exists in the current context, DATA(var) is interpreted as a substring access and not as an inline declaration.",
+      "ko": "현재 컨텍스트에 data 라는 이름의 데이터 객체가 이미 있으면, DATA(var) 는 인라인 선언이 아니라 부분 문자열 접근으로 해석됩니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#domain-data-element.notes[7]": {
+      "en": "ABAP data objects declared with reference to a data element ignore the semantic properties of the data element.",
+      "ko": "Data Element 를 참조해 선언한 ABAP 데이터 객체는 그 Data Element 의 의미(semantic) 속성을 무시합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#read-table.notes[3]": {
+      "en": "The line must be specified by specifying values for either\ntable_key for a table key\nfree_key for a free search key\nwhere_cond for an arbitrary condition\nindex for a table index. This is possible only for index tables and when using a sorted secondary key.",
+      "ko": "읽을 줄은 table_key(테이블 키), free_key(자유 검색 키), where_cond(임의의 조건), index(테이블 인덱스) 중 하나의 값을 지정해 정합니다. index 로 지정하는 것은 인덱스 테이블이거나 정렬된 보조 키를 쓸 때만 가능합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#select-into-variants.notes[4]": {
+      "en": "If data has to be accessed in a different client, USING should be used instead of the obsolete addition CLIENT SPECIFIED, since all necessary conditions are set implicitly and accessing client-dependent CDS entities is also easier.",
+      "ko": "다른 클라이언트의 데이터에 접근해야 하면, 더 이상 쓰지 않는(obsolete) 추가 구문 CLIENT SPECIFIED 대신 USING 을 써야 합니다. 필요한 조건이 모두 암묵적으로 설정되고, 클라이언트 종속 CDS 엔티티에 접근하기도 더 쉽기 때문입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#select-order-distinct.notes[0]": {
+      "en": "If the addition DISTINCT is used, only those columns can be specified after ORDER BY that are also listed after SELECT. The exception to this rule is the client column when PRIMARY KEY is specified. If not, other columns can also be used, as long as there are no restrictions by other additions such as GROUP BY.",
+      "ko": "DISTINCT 를 쓰면 ORDER BY 뒤에는 SELECT 뒤에도 나열한 열만 지정할 수 있습니다. 단, PRIMARY KEY 를 지정할 때의 클라이언트 열은 예외입니다. DISTINCT 를 쓰지 않으면, GROUP BY 같은 다른 추가 구문의 제한이 없는 한 다른 열도 쓸 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#select-order-distinct.notes[1]": {
+      "en": "If ORDER BY PRIMARY KEY is used with the addition FOR ALL ENTRIES in front of the WHERE condition, all fields of the primary key, except for the client column in client-dependent table, must be in the SELECT list.",
+      "ko": "WHERE 조건 앞에 FOR ALL ENTRIES 를 붙여 ORDER BY PRIMARY KEY 를 쓰면, 기본 키의 모든 필드가 SELECT 목록에 있어야 합니다. 단, 클라이언트 종속 테이블의 클라이언트 열은 빼도 됩니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#sort.notes[0]": {
+      "en": "itab expects a standard table or a hashed table.",
+      "ko": "itab 에는 표준(standard) 테이블이나 해시(hashed) 테이블이 와야 합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#subroutine.summary": {
+      "en": "Before the introduction of ABAP Objects, subroutines were mainly used for the local modularization of an ABAP program, however, they can also be called externally. Their functions are implemented between the statements FORM and ENDFORM.",
+      "ko": "ABAP Objects 가 도입되기 전에는 서브루틴을 주로 ABAP 프로그램 안의 로컬 모듈화에 썼지만, 외부에서 호출할 수도 있습니다. 서브루틴의 기능은 FORM 문과 ENDFORM 문 사이에 구현합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/abap/basics.json#write.notes[4]": {
+      "en": "The output length is determined by specifying len, *, or ** in parentheses. len can be used to specify an absolute value.",
+      "ko": "출력 길이는 괄호 안에 len, *, ** 중 하나를 지정해 정합니다. len 으로는 길이를 절대값으로 지정할 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.f.DynamicPage.json#overview.whenToUse[0].text": {
+      "en": "Use the DynamicPage if you need to have a title, that is always visible and a header, that has configurable Expanding/Snapping functionality.",
+      "ko": "항상 보이는 제목과, 펼침/접힘(Expanding/Snapping) 기능을 설정할 수 있는 헤더가 필요하면 DynamicPage 를 사용합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.App.json#overview.whenToUse[0].text": {
+      "en": "The root element of a UI5 mobile app. Overview The App inherits from sap.m.NavContainer and thus provides its navigation capabilities.",
+      "ko": "UI5 모바일 앱의 최상위(root) 요소입니다. App 은 sap.m.NavContainer 를 상속하므로 그 내비게이션 기능을 제공합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Avatar.json#members.property:initials": {
+      "en": "Defines the displayed initials. They should consist of only 1,2 or 3 latin letters.",
+      "ko": "표시할 이니셜을 정합니다. 이니셜은 라틴 문자 1자, 2자 또는 3자로만 이루어져야 합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Avatar.json#overview.whenToUse[0].text": {
+      "en": "The Avatar control allows the usage of different content, shapes, and sizes depending on the use case. The content types that can be displayed are either images, icons, or initials. The shape can be circular or square.",
+      "ko": "Avatar 컨트롤은 사용 상황에 따라 서로 다른 내용·모양·크기를 쓸 수 있게 해 줍니다. 표시할 수 있는 내용은 이미지, 아이콘, 이니셜 중 하나입니다. 모양은 원형이나 사각형일 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Carousel.json#overview.whenToUse[0].text": {
+      "en": "The control is mostly used for showing a gallery of images, but can hold any sap.m control.",
+      "ko": "이 컨트롤은 주로 이미지 갤러리를 보여 줄 때 쓰지만, 어떤 sap.m 컨트롤이든 담을 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Column.json#members.property:demandPopin": {
+      "en": "According to your minScreenWidth settings, the column can be hidden in different screen sizes. Setting this property to true, shows this column as pop-in instead of hiding it.",
+      "ko": "minScreenWidth 설정에 따라 이 열은 화면 크기에 따라 숨겨질 수 있습니다. 이 속성을 true 로 하면 이 열을 숨기는 대신 팝인(pop-in)으로 보여 줍니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.ColumnListItem.json#overview.whenToUse[0].text": {
+      "en": "sap.m.ColumnListItem can be used with the cells aggregation to create rows for the sap.m.Table control.",
+      "ko": "sap.m.ColumnListItem 은 cells 집계(aggregation)와 함께 써서 sap.m.Table 컨트롤의 행을 만드는 데 쓸 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Dialog.json#members.aggregation:endButton": {
+      "en": "The button which is rendered to the right side (left side in RTL mode) of the beginButton in the footer area inside the Dialog.",
+      "ko": "Dialog 안의 푸터 영역에서 beginButton 의 오른쪽(RTL 모드에서는 왼쪽)에 렌더링되는 버튼.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Image.json#overview.whenToUse[0].text": {
+      "en": "A wrapper around the <img> tag; the image can be loaded from a remote or local server.",
+      "ko": "<img> 태그를 감싼 컨트롤입니다. 이미지는 원격 서버나 로컬 서버에서 불러올 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.List.json#overview.summary": {
+      "en": "class sap.m.List extends sap.m.ListBase. The List control provides a container for all types of list items.",
+      "ko": "sap.m.List 는 sap.m.ListBase 를 상속하는 클래스입니다. List 컨트롤은 모든 종류의 목록 항목을 담는 컨테이너를 제공합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.MessageBox.json#members.method:show": {
+      "en": "Creates and displays an sap.m.Dialog with type sap.m.DialogType.Message with the given text and buttons, and optionally other parts.",
+      "ko": "주어진 텍스트와 버튼으로, 그리고 선택적으로 다른 요소도 넣어, 유형이 sap.m.DialogType.Message 인 sap.m.Dialog 를 만들어 표시합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.ObjectStatus.json#members.property:state": {
+      "en": "Defines the text value state. The allowed values are from the enum type sap.ui.core.ValueState .",
+      "ko": "텍스트의 값 상태를 정합니다. 허용되는 값은 enum 타입 sap.ui.core.ValueState 의 값입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.ObjectStatus.json#members.property:title": {
+      "en": "Defines the ObjectStatus title. Type: string.",
+      "ko": "ObjectStatus 의 제목을 정합니다. 타입: string.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Page.json#members.event:navButtonPress": {
+      "en": "this event is fired when Nav Button is pressed",
+      "ko": "Nav 버튼을 누르면 발생하는 이벤트입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Page.json#members.property:showNavButton": {
+      "en": "A nav button will be rendered on the left area of header bar if this property is set to true.",
+      "ko": "이 속성을 true 로 하면 헤더 바의 왼쪽 영역에 nav 버튼이 렌더링됩니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Page.json#overview.whenToUse[0].text": {
+      "en": "A container control that holds one whole screen of an application.",
+      "ko": "애플리케이션의 한 화면 전체를 담는 컨테이너 컨트롤입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Popover.json#overview.summary": {
+      "en": "The popover displays additional information for an object in a compact way and without leaving the page.",
+      "ko": "Popover 는 페이지를 벗어나지 않고, 어떤 객체의 추가 정보를 간결하게 보여 줍니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.ResponsivePopover.json#members.method:openBy": {
+      "en": "Opens the ResponsivePopover. The ResponsivePopover is positioned relatively to the control parameter on tablet or desktop and is full screen on phone. Therefore the control parameter is only used on tablet or desktop and is ignored on phone. Parameters: oParent (sap.ui.core.Control|HTMLElement): When this control is displayed on tablet or desktop, the ResponsivePopover is positioned relative to this UI5 control or DOM element.",
+      "ko": "ResponsivePopover 를 엽니다. 태블릿이나 데스크톱에서는 control 파라미터를 기준으로 위치가 정해지고, 휴대폰에서는 전체 화면으로 표시됩니다. 그래서 control 파라미터는 태블릿이나 데스크톱에서만 쓰이고 휴대폰에서는 무시됩니다. 파라미터 oParent (sap.ui.core.Control|HTMLElement): 태블릿이나 데스크톱에서 표시될 때 ResponsivePopover 는 이 UI5 컨트롤이나 DOM 요소를 기준으로 배치됩니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Select.json#members.event:change": {
+      "en": "This event is fired when the value in the selection field is changed in combination with one of the following actions: The focus leaves the selection field The Enter key is pressed The item is pressed",
+      "ko": "선택 필드의 값이 바뀌면서 다음 동작 중 하나가 함께 일어날 때 발생하는 이벤트입니다: 포커스가 선택 필드를 벗어날 때, Enter 키를 누를 때, 항목을 누를 때.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Select.json#overview.summary": {
+      "en": "The sap.m.Select control provides a list of items that allows users to select an item.",
+      "ko": "sap.m.Select 컨트롤은 사용자가 항목 하나를 고를 수 있는 항목 목록을 제공합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Select.json#overview.whenToUse[0].text": {
+      "en": "The sap.m.Select control provides a list of items that allows users to select an item.",
+      "ko": "sap.m.Select 컨트롤은 사용자가 항목 하나를 고를 수 있는 항목 목록을 제공합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Slider.json#members.property:step": {
+      "en": "Define the amount of units to change the slider when adjusting by drag and drop.",
+      "ko": "드래그 앤 드롭으로 조정할 때 슬라이더 값이 바뀌는 단위의 양을 정합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.SplitApp.json#overview.summary": {
+      "en": "A container control that is used to display a master-detail view, suitable for mobile applications.",
+      "ko": "master-detail 화면을 보여 주는 데 쓰는 컨테이너 컨트롤로, 모바일 애플리케이션에 알맞습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Table.json#overview.whenToUse[0].text": {
+      "en": "The sap.m.Table control provides a set of sophisticated and easy-to-use functions for responsive table design.",
+      "ko": "sap.m.Table 컨트롤은 반응형(responsive) 테이블 디자인을 위한, 정교하면서도 쓰기 쉬운 기능들을 제공합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.core.format.DateFormat.json#overview.whenToUse[0].text": {
+      "en": "The DateFormat is a static class for formatting and parsing single date and time values or date and time intervals according to a set of format options. Important: Every Date is converted with the timezone taken from Localization.getTimezone. The timezone falls back to the browser's local timezone. Supported format options are pattern based on Unicode LDML Date Format notation. Please note that only a subset of the LDML date symbols is supported. If no pattern is specified a default pattern according to the locale settings is used.",
+      "ko": "DateFormat 은 여러 서식 옵션에 따라 하나의 날짜·시간 값이나 날짜·시간 구간을 서식화(format)하고 해석(parse)하는 정적 클래스입니다. 중요: 모든 Date 는 Localization.getTimezone 에서 가져온 시간대로 변환됩니다. 이 시간대가 없으면 브라우저의 로컬 시간대를 씁니다. 지원하는 서식 옵션은 Unicode LDML 날짜 형식 표기에 기반한 pattern 입니다. LDML 날짜 기호 중 일부만 지원한다는 점에 주의하세요. pattern 을 지정하지 않으면 로케일 설정에 따른 기본 pattern 을 씁니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.core.format.NumberFormat.json#overview.whenToUse[0].text": {
+      "skip": "인용이 getFloatInstance 메서드 설명 속 예제 코드 한 줄이라, 이 칸(언제 쓰나)에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.core.ListItem.json#members.property:additionalText": {
+      "en": "Some additional text of type string, optionally to be displayed along with this item.",
+      "ko": "이 항목과 함께 선택적으로 표시할 수 있는, string 타입의 추가 텍스트.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.core.mvc.Controller.json#members.method:onAfterRendering": {
+      "en": "This method is called every time the View is rendered, after the HTML is placed in the DOM-Tree.",
+      "ko": "View 가 렌더링될 때마다, HTML 이 DOM 트리에 놓인 뒤에 호출되는 메서드입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.core.mvc.Controller.json#overview.summary": {
+      "en": "A generic controller implementation for the UI5 Model-View-Controller concept. Can be used as a base class for typed controllers.",
+      "ko": "UI5 의 Model-View-Controller 개념을 위한 범용(generic) 컨트롤러 구현입니다. 타입을 정한(typed) 컨트롤러의 기본 클래스로 쓸 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.core.mvc.XMLView.json#overview.whenToUse[0].text": {
+      "skip": "인용이 XMLView.create 메서드의 controller 옵션 설명이라, 이 칸(언제 쓰나)에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.core.routing.Route.json#members.method:attachPatternMatched": {
+      "en": "Attaches event handler fnFunction to the patternMatched event of this sap.ui.core.routing.Route",
+      "ko": "이 sap.ui.core.routing.Route 의 patternMatched 이벤트에 이벤트 핸들러 fnFunction 을 붙입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.core.UIComponent.json#overview.summary": {
+      "en": "class sap.ui.core.UIComponent extends sap.ui.core.Component. Base Class for UIComponent.",
+      "ko": "sap.ui.core.UIComponent 는 sap.ui.core.Component 를 상속하는 클래스입니다. UIComponent 의 기본 클래스입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.layout.HorizontalLayout.json#overview.whenToUse[0].text": {
+      "en": "A layout that provides support for horizontal alignment of controls",
+      "ko": "컨트롤을 가로로 정렬할 수 있게 해 주는 레이아웃입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.model.Filter.json#overview.summary": {
+      "en": "Filter for the list binding.",
+      "ko": "목록 바인딩(list binding)에 쓰는 필터입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.model.FilterOperator.json#overview.summary": {
+      "en": "enum sap.ui.model.FilterOperator. Operators for the Filter.",
+      "ko": "sap.ui.model.FilterOperator 는 enum 입니다. Filter 에 쓰는 연산자들입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.model.json.JSONModel.json#overview.summary": {
+      "en": "class sap.ui.model.json.JSONModel extends sap.ui.model.ClientModel. Model implementation for the JSON format.",
+      "ko": "sap.ui.model.json.JSONModel 은 sap.ui.model.ClientModel 을 상속하는 클래스입니다. JSON 형식을 위한 모델 구현입니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.table.Column.json#overview.whenToUse[0].text": {
+      "skip": "인용이 다른 API(sap.ui.table.Table 의 rows 집계) 설명이라, 이 칸(Column 을 언제 쓰나)에 옮길 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.table.Table.json#overview.whenToUse[1].text": {
+      "skip": "인용이 fixedColumnCount 속성 설명 하나뿐이라, 여러 기능을 묶은 이 칸(언제 쓰나)을 대신할 공식 문장이 아님",
+      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "decidedAt": "2026-12-09"
+    },
+    "data/ko/sap.ui.table.Table.json#members.aggregation:rowMode": {
+      "en": "Defines how the table handles the rows. By default, the table operates in Fixed mode.",
+      "ko": "테이블이 행을 다루는 방식을 정합니다. 기본적으로 테이블은 Fixed 모드로 동작합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/recipes.json#back.answers[0].why": {
+      "en": "Gets the previous hash in the history. If the last direction was Unknown or there was no navigation yet, undefined will be returned.",
+      "ko": "히스토리에서 이전 해시를 가져옵니다. 마지막 이동 방향이 Unknown 이었거나 아직 이동한 적이 없으면 undefined 를 돌려줍니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/recipes.json#dialog-button.answers[1].why": {
+      "en": "Sets the aggregated beginButton.",
+      "ko": "집계(aggregation) beginButton 을 설정합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/recipes.json#dialog-button.answers[2].why": {
+      "en": "Sets the aggregated endButton.",
+      "ko": "집계(aggregation) endButton 을 설정합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/recipes.json#form.answers[1].why": {
+      "en": "If a more complex form is needed, use the Form control instead.",
+      "ko": "더 복잡한 폼이 필요하면 대신 Form 컨트롤을 사용합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/recipes.json#hbox-vbox.answers[2].why": {
+      "en": "The sap.m.FlexBox control builds the container for a flexible box layout.",
+      "ko": "sap.m.FlexBox 컨트롤은 유연한 박스 레이아웃(flexible box layout)의 컨테이너를 만듭니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/recipes.json#list-deselect.answers[0].why": {
+      "en": "Removes visible selections of the current selection mode.",
+      "ko": "현재 선택 모드에서 보이는 선택을 해제합니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/recipes.json#table-column.answers[0].why": {
+      "en": "Adds some column to the aggregation columns. Parameters: oColumn (sap.m.Column): The column to add; if empty, nothing is inserted",
+      "ko": "columns 집계에 열을 추가합니다. 파라미터 oColumn (sap.m.Column): 추가할 열이며, 비어 있으면 아무것도 넣지 않습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/recipes.json#table-column.answers[1].why": {
+      "en": "Adds some column to the aggregation columns. Parameters: oColumn (sap.ui.table.Column): The column to add; if empty, nothing is inserted",
+      "ko": "columns 집계에 열을 추가합니다. 파라미터 oColumn (sap.ui.table.Column): 추가할 열이며, 비어 있으면 아무것도 넣지 않습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/recipes.json#toast.answers[0].why": {
+      "en": "Creates and displays a simple message toast notification message with the given text, and optionally other options.",
+      "ko": "주어진 텍스트로 간단한 메시지 토스트 알림을 만들어 표시합니다. 선택적으로 다른 옵션도 줄 수 있습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
+    },
+    "data/ko/sap.m.Tree.json#overview.summary": {
+      "en": "The Tree control provides a tree structure for displaying data in a hierarchy. Note: Growing feature is not supported by Tree",
+      "ko": "Tree 컨트롤은 데이터를 계층 구조로 보여 주는 트리 구조를 제공합니다. 참고: Tree 는 growing 기능을 지원하지 않습니다.",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09"
     }
   }
 }
