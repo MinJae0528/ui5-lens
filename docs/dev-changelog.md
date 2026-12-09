@@ -1,5 +1,18 @@
 # 개발 변경 기록
 
+## 2026-12-09 · 교차 검증: 확인 필요 문장 54건을 공식 원문의 AI 번역으로 교체
+
+- 무엇을: `scripts/apply-official-fixes.mjs` 에 "확인 필요" 경로를 더했다. 상태가 needs-check 이고 모델 하나 이상의 인용이 공식 원문(`cross-check-run/evidence.json`, 공식 도메인)에 문자열로 있는 문장을, 그 원문 범위를 AI 가 옮긴 번역으로 바꾼다(원장 `official-fixes.json` 의 `mode: needs-check`). 교체: UI5 API 설명 36, recipes 9, ABAP basics 9 (합 54). 공식 근거가 없는 문장은 손대지 않았다(ko 64, recipes 8, ABAP basics 68, tcodes 7 은 근거 보강 재시도 뒤 숨김 후보).
+- 번역 범위: 기본은 인용이 모두 들어가는 문장 범위. 앞 문장이 있어야 뜻이 통하면 번역 파일(`official-fix-translations.json`)의 `en` 을 같은 근거 원문의 더 넓은 일부로 둘 수 있다(검증: 근거 원문의 부분 문자열 + 확인된 인용 모두 포함). 번역 항목에 `skip` 이 있으면 사람이 보고 "이 칸에 맞지 않는 근거"라고 정한 것이라 바꾸지 않고 이유를 `notReplaced` 에 남긴다.
+- 안 바꾼 11건: 코드·표 행 등 문장이 아닌 필드 7(ABAP syntax 1, compare rows 2, 개념 code 2, mt-sample 2), 인용이 이 칸과 다른 대상이라 뺀 "언제 쓰나" 4(NumberFormat 예제 코드 한 줄, XMLView.create 의 controller 옵션, Table 의 rows 집계, fixedColumnCount).
+- 뜻 검사: 번역문마다 Codex(`codex exec`) "same". 처음 "different" 4건(read-table 의 and→이거나, App 의 Overview 제목 누락, Avatar 의 square→사각형, Image 의 '컨트롤' 추가)은 번역을 고쳐 다시 검사해 모두 통과. Codex 한도(12:26 초기화)와 Gemini 한도(약 156시간)로 막혀 있어 초기화 뒤에 돌렸다. 검사는 번역문이 바뀌면(`checkedKo`) 다시 하고, Codex 가 막히면 `--gemini-fallback` 으로 Gemini 를 시도하며 연속 3번 응답이 없으면 멈춘다(남은 문장은 그대로 대기).
+- 원문에 "언제 쓰는지"가 없는 `whenToUse` 칸(공식 원문 번역만 들어감): App, Avatar, Image, Page, Select, Table, HorizontalLayout, DateFormat. 있는 것은 DynamicPage, Carousel, ColumnListItem, recipes form(Form 컨트롤).
+- 데이터·상태: 바뀐 문자열 옆에 `<필드>Official` 근거(영어 원문·공식 URL·번역 모델·검사 결과·`replacedBecause`), 리뷰 항목은 `ai-translation`(옛 문장·판정은 `replacedFrom`). UI5 API 문장 상태 수: 교차 검증됨 620 · 확인 필요 104→68 · AI 번역 5→41. 화면 코드는 바꾸지 않았다(빌드가 `check` 필드로 배지를 만든다).
+- 시험 수정: `test/ko-check.test.ts` 의 기대 수(Controller 확인 필요 3→1, AI 번역 2→4, 전체 104→68·5→41)와 E2E 의 Controller 요약·한 줄 설명 배지 기대(확인 필요 → AI 번역). 확인 필요 배지의 근거 패널은 E2E 에서 쓰던 문장이 번역으로 바뀌어 E2E 확인이 빠졌고(단위 시험의 상태·이유 매핑은 그대로), 따로 한 문장을 골라 다시 넣지는 않았다.
+- 다시 돌리기: 두 번째 실행 diff 0 확인. 번역 초안은 작업자가 `근거 원문 시작·끝 문구 → 한국어` 표로 만들어 번역 파일에 넣었고(그 표는 저장소에 두지 않음), 파일의 `en` 이 근거 원문과 어긋나면 적용되지 않는다.
+- 시험: typecheck, 단위 135, 빌드(ABAP 135·개념 12 점검 포함), E2E 255/255(이 워크트리 `vite preview` 4391 포트; 4173·5173 은 다른 작업 폴더 서버라 피함), 화면 캡처 `docs/cross-check/needs-check-translations/`.
+- 실행한 SQL: 없음.
+
 ## 2026-12-09 · 교차 검증 배지 A안: 문장별 4단 배지와 헤더 요약
 
 - 무엇을: 빌드(`scripts/build-data.mjs`)가 `docs/cross-check/results/ko/<api>.review.json` 을 새 `scripts/cross-check-merge.mjs` 로 줄여 `public/data/ko/<api>.json` 의 `check` 필드(문장 경로 → 상태·판정·인용·공식 URL·번역 정보)로 붙인다. 화면은 새 `src/detail/Check.tsx`(배지 버튼+근거 패널, 목록용 표, 머리 요약)와 `src/domain/check.ts`(상태·문구 계산, URL 정화)를 쓴다. 붙인 곳: 개요의 한 줄 설명·언제 쓰나요·비교, 멤버 목록(누를 수 없는 표)·멤버 펼침·멤버 상세 페이지(누르는 배지), 쓰기 전 확인. 상세 머리의 "한국어 · AI 초안 · 사람이 검토하지 않음" 배지는 상태가 AI 초안일 때 문장 배지 요약으로 바꿨다(기준 버전과 원문이 달라진 stale, 번역만 있는 API 는 기존 배지 그대로). 멤버 설명 아래 "AI 초안 · 사람이 검토하지 않음" 줄은 배지로 대체.

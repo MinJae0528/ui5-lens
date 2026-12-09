@@ -38,7 +38,26 @@
   },
   "members": {
     "method:openBy": {
-      "text": "지정한 컨트롤을 기준으로 엽니다."
+      "text": "ResponsivePopover 를 엽니다. 태블릿이나 데스크톱에서는 control 파라미터를 기준으로 위치가 정해지고, 휴대폰에서는 전체 화면으로 표시됩니다. 그래서 control 파라미터는 태블릿이나 데스크톱에서만 쓰이고 휴대폰에서는 무시됩니다. 파라미터 oParent (sap.ui.core.Control|HTMLElement): 태블릿이나 데스크톱에서 표시될 때 ResponsivePopover 는 이 UI5 컨트롤이나 DOM 요소를 기준으로 배치됩니다.",
+      "textOfficial": {
+        "en": "Opens the ResponsivePopover. The ResponsivePopover is positioned relatively to the control parameter on tablet or desktop and is full screen on phone. Therefore the control parameter is only used on tablet or desktop and is ignored on phone. Parameters: oParent (sap.ui.core.Control|HTMLElement): When this control is displayed on tablet or desktop, the ResponsivePopover is positioned relative to this UI5 control or DOM element.",
+        "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+        "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+        "evidenceId": "api:sap.m.ResponsivePopover#method:openBy",
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-09",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "note": "의미의 추가나 누락이 없으며 API 이름과 코드 식별자도 유지되었습니다.",
+            "ranAt": "2026-12-09",
+            "model": "codex exec (ChatGPT 로그인 기본 모델)",
+            "checkedKo": "ResponsivePopover 를 엽니다. 태블릿이나 데스크톱에서는 control 파라미터를 기준으로 위치가 정해지고, 휴대폰에서는 전체 화면으로 표시됩니다. 그래서 control 파라미터는 태블릿이나 데스크톱에서만 쓰이고 휴대폰에서는 무시됩니다. 파라미터 oParent (sap.ui.core.Control|HTMLElement): 태블릿이나 데스크톱에서 표시될 때 ResponsivePopover 는 이 UI5 컨트롤이나 DOM 요소를 기준으로 배치됩니다."
+          }
+        },
+        "replacedBecause": "교차 검증 결과가 확인 필요(claude:correct, codex:wrong)였고, 그 인용이 공식 원문에 있음을 확인"
+      }
     },
     "method:close": {
       "text": "닫습니다."

@@ -38,37 +38,61 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "overview.whenToUse[0].text": {
-   "text": "이미지·카드를 한 장씩 넘겨 보게 하는 갤러리를 만들 때.",
-   "textHash": "93deaa7b29ed",
+   "text": "이 컨트롤은 주로 이미지 갤러리를 보여 줄 때 쓰지만, 어떤 sap.m 컨트롤이든 담을 수 있습니다.",
+   "textHash": "c524e6dae804",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "correct",
-     "evidenceId": "api:sap.m.Carousel",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
-     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
-     "quote": "The control is mostly used for showing a gallery of images, but can hold any sap.m control.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:01:09.936Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:01:26.931Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "The control is mostly used for showing a gallery of images, but can hold any sap.m control.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+    "evidenceId": "api:sap.m.Carousel",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "의미의 추가나 누락이 없고 sap.m 식별자도 그대로 유지되었습니다.",
+      "ranAt": "2026-12-09",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "이 컨트롤은 주로 이미지 갤러리를 보여 줄 때 쓰지만, 어떤 sap.m 컨트롤이든 담을 수 있습니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+   "replacedFrom": {
+    "text": "이미지·카드를 한 장씩 넘겨 보게 하는 갤러리를 만들 때.",
+    "textHash": "93deaa7b29ed",
+    "status": "needs-check",
+    "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)",
+    "reviews": {
+     "claude": {
+      "verdict": "correct",
+      "evidenceId": "api:sap.m.Carousel",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "quote": "The control is mostly used for showing a gallery of images, but can hold any sap.m control.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T15:01:09.936Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:01:26.931Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    }
+   }
   },
   "members.aggregation:pages": {
    "text": "캐러셀이 보여 주는 내용(페이지).",

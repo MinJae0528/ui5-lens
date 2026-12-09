@@ -38,37 +38,61 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "overview.whenToUse[0].text": {
-   "text": "컨트롤 몇 개를 단순히 옆으로 놓을 때.",
-   "textHash": "1a6c2e7eb555",
+   "text": "컨트롤을 가로로 정렬할 수 있게 해 주는 레이아웃입니다.",
+   "textHash": "014bb91c2514",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:36.120Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "correct",
-     "evidenceId": "api:sap.ui.layout.HorizontalLayout",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout",
-     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
-     "quote": "A layout that provides support for horizontal alignment of controls",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:27.046Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "A layout that provides support for horizontal alignment of controls",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+    "evidenceId": "api:sap.ui.layout.HorizontalLayout",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "컨트롤의 가로 정렬을 지원하는 레이아웃이라는 의미가 동일합니다.",
+      "ranAt": "2026-12-09",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "컨트롤을 가로로 정렬할 수 있게 해 주는 레이아웃입니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
+   "replacedFrom": {
+    "text": "컨트롤 몇 개를 단순히 옆으로 놓을 때.",
+    "textHash": "1a6c2e7eb555",
+    "status": "needs-check",
+    "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:02:36.120Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "correct",
+      "evidenceId": "api:sap.ui.layout.HorizontalLayout",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+      "quote": "A layout that provides support for horizontal alignment of controls",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T15:04:27.046Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    }
+   }
   },
   "members.property:allowWrapping": {
    "text": "공간이 모자라면 줄바꿈할지 정합니다.",

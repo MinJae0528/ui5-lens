@@ -38,37 +38,61 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "overview.whenToUse[0].text": {
-   "text": "화면에 이미지를 표시할 때.",
-   "textHash": "b37cad2b44f1",
+   "text": "<img> 태그를 감싸는 래퍼(wrapper)입니다. 이미지는 원격 서버나 로컬 서버에서 불러올 수 있습니다.",
+   "textHash": "799304d9e4a6",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.m.Image"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:01:24.584Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "correct",
-     "evidenceId": "api:sap.m.Image",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Image",
-     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
-     "quote": "A wrapper around the <img> tag; the image can be loaded from a remote or local server.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:02.779Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "A wrapper around the <img> tag; the image can be loaded from a remote or local server.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Image",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+    "evidenceId": "api:sap.m.Image",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "의미의 추가나 누락이 없으며 <img> 태그도 그대로 유지되었습니다.",
+      "ranAt": "2026-12-09",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "<img> 태그를 감싸는 래퍼(wrapper)입니다. 이미지는 원격 서버나 로컬 서버에서 불러올 수 있습니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
+   "replacedFrom": {
+    "text": "화면에 이미지를 표시할 때.",
+    "textHash": "b37cad2b44f1",
+    "status": "needs-check",
+    "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:01:24.584Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "correct",
+      "evidenceId": "api:sap.m.Image",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Image",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "quote": "A wrapper around the <img> tag; the image can be loaded from a remote or local server.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T15:02:02.779Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    }
+   }
   },
   "members.property:src": {
    "text": "이미지 파일 주소(상대 또는 절대 경로).",

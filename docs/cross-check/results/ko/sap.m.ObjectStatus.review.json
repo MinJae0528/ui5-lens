@@ -104,70 +104,118 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "members.property:title": {
-   "text": "글자 앞에 붙는 제목.",
-   "textHash": "8a4e59e4154a",
+   "text": "ObjectStatus 의 제목을 정합니다. 타입: string.",
+   "textHash": "077c43ac749d",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "correct",
-     "evidenceId": "api:sap.m.ObjectStatus#property:title",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus",
-     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
-     "quote": "Defines the ObjectStatus title. Type: string.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:01:41.664Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:32.889Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "Defines the ObjectStatus title. Type: string.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+    "evidenceId": "api:sap.m.ObjectStatus#property:title",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "의미가 같고 ObjectStatus와 string도 그대로 유지되었습니다.",
+      "ranAt": "2026-12-09",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "ObjectStatus 의 제목을 정합니다. 타입: string."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+   "replacedFrom": {
+    "text": "글자 앞에 붙는 제목.",
+    "textHash": "8a4e59e4154a",
+    "status": "needs-check",
+    "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)",
+    "reviews": {
+     "claude": {
+      "verdict": "correct",
+      "evidenceId": "api:sap.m.ObjectStatus#property:title",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "quote": "Defines the ObjectStatus title. Type: string.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T15:01:41.664Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:02:32.889Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    }
+   }
   },
   "members.property:state": {
-   "text": "글자의 값 상태(None, Success, Warning, Error 등).",
-   "textHash": "95c61000825f",
+   "text": "텍스트의 값 상태를 정합니다. 허용되는 값은 enum 타입 sap.ui.core.ValueState 의 값입니다.",
+   "textHash": "90e760399e71",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "correct",
-     "evidenceId": "api:sap.m.ObjectStatus#property:state",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus",
-     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
-     "quote": "Defines the text value state. The allowed values are from the enum type sap.ui.core.ValueState .",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:01:41.664Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:32.889Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "Defines the text value state. The allowed values are from the enum type sap.ui.core.ValueState.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+    "evidenceId": "api:sap.m.ObjectStatus#property:state",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "의미의 추가나 누락이 없고 API 식별자도 그대로 유지되었습니다.",
+      "ranAt": "2026-12-09",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "텍스트의 값 상태를 정합니다. 허용되는 값은 enum 타입 sap.ui.core.ValueState 의 값입니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+   "replacedFrom": {
+    "text": "글자의 값 상태(None, Success, Warning, Error 등).",
+    "textHash": "95c61000825f",
+    "status": "needs-check",
+    "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)",
+    "reviews": {
+     "claude": {
+      "verdict": "correct",
+      "evidenceId": "api:sap.m.ObjectStatus#property:state",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "quote": "Defines the text value state. The allowed values are from the enum type sap.ui.core.ValueState .",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T15:01:41.664Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:02:32.889Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    }
+   }
   },
   "members.property:icon": {
    "text": "아이콘 URI(아이콘 글꼴 또는 이미지 경로).",

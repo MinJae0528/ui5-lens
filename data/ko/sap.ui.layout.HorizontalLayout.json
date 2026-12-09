@@ -19,9 +19,28 @@
     "summaryBasis": "공식 클래스 설명: “A layout that provides support for horizontal alignment of controls.”",
     "whenToUse": [
       {
-        "text": "컨트롤 몇 개를 단순히 옆으로 놓을 때.",
+        "text": "컨트롤을 가로로 정렬할 수 있게 해 주는 레이아웃입니다.",
         "kind": "service",
-        "basis": "공식 설명: 컨트롤의 가로 정렬을 지원."
+        "basis": "공식 설명: 컨트롤의 가로 정렬을 지원.",
+        "textOfficial": {
+          "en": "A layout that provides support for horizontal alignment of controls",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+          "evidenceId": "api:sap.ui.layout.HorizontalLayout",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "컨트롤의 가로 정렬을 지원하는 레이아웃이라는 의미가 동일합니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "컨트롤을 가로로 정렬할 수 있게 해 주는 레이아웃입니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(codex:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       }
     ],
     "compare": [],

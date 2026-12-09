@@ -3,24 +3,24 @@
   "ko": {
    "items": 729,
    "cross-checked": 620,
-   "needs-check": 104,
+   "needs-check": 68,
    "draft": 0,
    "wrongAny": 10,
    "wrongVerified": 10,
    "wrongBoth": 5,
    "noEvidenceData": 0,
-   "ai-translation": 5
+   "ai-translation": 41
   },
   "abap-basics": {
    "items": 757,
    "cross-checked": 0,
-   "needs-check": 78,
+   "needs-check": 69,
    "draft": 679,
    "wrongAny": 10,
    "wrongVerified": 10,
    "wrongBoth": 0,
    "noEvidenceData": 68,
-   "ai-translation": 0
+   "ai-translation": 9
   },
   "abap-tcodes": {
    "items": 161,
@@ -58,13 +58,13 @@
   "recipes": {
    "items": 181,
    "cross-checked": 163,
-   "needs-check": 17,
+   "needs-check": 8,
    "draft": 0,
    "wrongAny": 2,
    "wrongVerified": 2,
    "wrongBoth": 1,
    "noEvidenceData": 0,
-   "ai-translation": 1
+   "ai-translation": 10
   },
   "mt-sample": {
    "items": 1000,

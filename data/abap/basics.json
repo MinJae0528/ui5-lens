@@ -45,7 +45,7 @@
       "whenToUse": "짧은 코드에서 별도 DATA 줄 없이 변수를 만들고 싶을 때(최신 ABAP 문법).",
       "syntax": "DATA(lv_sum) = 1 + 2.\nSELECT * FROM sflight INTO TABLE @DATA(lt_flights).\nLOOP AT lt_flights INTO DATA(ls_flight).\n  ...\nENDLOOP.",
       "notes": [
-        "같은 이름이 이미 있으면 선언이 아니라 다른 의미로 해석될 수 있습니다.",
+        "현재 컨텍스트에 data 라는 이름의 데이터 객체가 이미 있으면, DATA(var) 는 인라인 선언이 아니라 부분 문자열 접근으로 해석됩니다.",
         "오래된 시스템(7.40 미만)에서는 쓸 수 없습니다.",
         "계산 결과의 타입을 맞추고 싶으면 DATA(lv_result) = CONV zassets( pa_activ - pa_liabs ). 처럼 CONV 로 Data Element 타입을 지정할 수 있습니다. 수업 범위 밖이라 참고용입니다(정리노트 11-23 기준 AI 보충)."
       ],
@@ -55,7 +55,28 @@
           "site": "cloud",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/data-inline-declaration-for-variables"
         }
-      ]
+      ],
+      "notesOfficial": {
+        "0": {
+          "en": "If a data object called data already exists in the current context, DATA(var) is interpreted as a substring access and not as an inline declaration.",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/data-inline-declaration-for-variables",
+          "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/data-inline-declaration-for-variables?locale=en-US",
+          "evidenceId": "page:78568fc8b5",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "의미가 정확히 일치하며 data와 DATA(var)도 그대로 유지되었습니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "현재 컨텍스트에 data 라는 이름의 데이터 객체가 이미 있으면, DATA(var) 는 인라인 선언이 아니라 부분 문자열 접근으로 해석됩니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(claude:wrong)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
+      }
     },
     {
       "id": "types",
@@ -340,7 +361,7 @@
         "성공 여부는 sy-subrc 가 0 인지로 확인합니다. 확인을 빠뜨리면 못 찾았는데도 이전 값이 남아 있을 수 있습니다.",
         "최신 문법으로는 lt_flights[ carrid = 'LH' ] 형태의 테이블 식도 있습니다(없으면 예외가 발생).",
         "WITH TABLE KEY 는 테이블에 정의한 키 필드를 전부 적어야 하고, WITH KEY 는 아무 필드나 골라 조회할 수 있습니다(키가 아닌 필드도 가능). 조건에 맞는 줄이 둘 이상이면 인덱스가 앞선 줄을 가져옵니다.",
-        "없는 줄을 읽으면(예: INDEX 8 인데 줄이 3개) 오류가 아니라 sy-subrc = 4 입니다. Hashed 테이블은 INDEX 로 읽을 수 없습니다.",
+        "줄은 table_key(테이블 키), free_key(자유 검색 키), where_cond(임의의 조건), index(테이블 인덱스) 중 하나의 값을 지정해서 특정해야 합니다. index 로 지정하는 것은 인덱스 테이블에서, 그리고 정렬된 보조 키를 사용할 때에만 가능합니다.",
         "“키로 읽으면 빠르다”는 주로 Sorted·Hashed 이야기이고 Standard 는 처음부터 훑습니다. 여러 건을 얻으려면 READ TABLE 이 아니라 LOOP ... WHERE 를 씁니다."
       ],
       "links": [
@@ -349,7 +370,28 @@
           "site": "cloud",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/read-table-itab"
         }
-      ]
+      ],
+      "notesOfficial": {
+        "3": {
+          "en": "The line must be specified by specifying values for either\ntable_key for a table key\nfree_key for a free search key\nwhere_cond for an arbitrary condition\nindex for a table index. This is possible only for index tables and when using a sorted secondary key.",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/read-table-itab",
+          "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/read-table-itab?locale=en-US",
+          "evidenceId": "page:daf388c403",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "지정 방식과 index 사용 제한을 빠짐없이 옮겼으며 식별자도 그대로 유지했습니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "줄은 table_key(테이블 키), free_key(자유 검색 키), where_cond(임의의 조건), index(테이블 인덱스) 중 하나의 값을 지정해서 특정해야 합니다. index 로 지정하는 것은 인덱스 테이블에서, 그리고 정렬된 보조 키를 사용할 때에만 가능합니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(claude:wrong)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
+      }
     },
     {
       "id": "modify-itab",
@@ -400,7 +442,7 @@
       "whenToUse": "출력 순서를 정하거나 중복 제거 전에 줄을 정리할 때.",
       "syntax": "SORT lt_flights BY carrid ASCENDING price DESCENDING.",
       "notes": [
-        "표준 테이블에서만 의미가 큽니다. 정렬 테이블(SORTED)은 항상 키 순서로 유지됩니다.",
+        "itab 에는 표준(standard) 테이블이나 해시(hashed) 테이블이 와야 합니다.",
         "SORT itab BY f1 ASCENDING f2 DESCENDING 은 f1 오름차순으로 정렬하고 f1 이 같은 줄끼리는 f2 내림차순으로 정렬합니다. 방향을 안 쓰면 ASCENDING 입니다.",
         "DELETE ADJACENT DUPLICATES FROM itab COMPARING 필드 로 이웃한 같은 값 줄을 지울 수 있고, 먼저 SORT 로 같은 값이 이웃하게 해야 합니다. 다만 DB 에서 DISTINCT 로 거르는 쪽이 데이터가 많을 때 더 빠릅니다."
       ],
@@ -410,7 +452,28 @@
           "site": "cloud",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/sort-itab"
         }
-      ]
+      ],
+      "notesOfficial": {
+        "0": {
+          "en": "itab expects a standard table or a hashed table.",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/sort-itab",
+          "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/sort-itab?locale=en-US",
+          "evidenceId": "page:f989d7335a",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "itab에 표준 테이블 또는 해시 테이블이 필요하다는 의미가 동일합니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "itab 에는 표준(standard) 테이블이나 해시(hashed) 테이블이 와야 합니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(claude:wrong)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
+      }
     },
     {
       "id": "select",
@@ -635,7 +698,7 @@
         "공식 링크는 Standard ABAP 문서입니다.",
         "같은 키워드를 이어 쓰면 콜론(:)으로 묶고 쉼표로 나눕니다: WRITE: / lv_a, / lv_b. (/ 는 줄바꿈)",
         "문구를 코드 밖에 두는 Text Symbol 은 text-001 처럼 씁니다. 자세한 내용은 \"Text Symbol\" 항목을 보세요.",
-        "WRITE:/10(2) 변수 는 화면의 10번째 칸부터 2자리를 써서 값을 출력합니다. WRITE 앞에 붙인 숫자는 출력 자릿수입니다.",
+        "출력 길이는 괄호 안에 len, *, ** 중 하나를 지정해 정합니다. len 으로는 길이를 절대값으로 지정할 수 있습니다.",
         "ULINE 은 가로줄을 긋고 NEW-LINE 은 줄바꿈을 합니다. 구구단 실습에서는 DO 9 TIMES 안에서 sy-index 를 곱해 출력하고 줄마다 NEW-LINE 을 썼습니다.",
         "출력 위치·너비 지정(22(15) 값), ULINE, SKIP, NO-ZERO 는 “WRITE 위치(길이)” 항목을 보세요."
       ],
@@ -645,7 +708,28 @@
           "site": "standard",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapwrite-.html"
         }
-      ]
+      ],
+      "notesOfficial": {
+        "4": {
+          "en": "The output length is determined by specifying len, *, or ** in parentheses. len can be used to specify an absolute value.",
+          "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapwrite-.html",
+          "source": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/write?locale=en-US",
+          "evidenceId": "page:e66135fae1",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "의미가 빠짐없이 일치하며 len, *, ** 식별자도 그대로 유지되었습니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "출력 길이는 괄호 안에 len, *, ** 중 하나를 지정해 정합니다. len 으로는 길이를 절대값으로 지정할 수 있습니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(claude:wrong)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
+      }
     },
     {
       "id": "message",
@@ -1373,7 +1457,7 @@
       "id": "subroutine",
       "term": "FORM · PERFORM (서브루틴)",
       "group": "모듈화",
-      "summary": "FORM ~ ENDFORM 으로 코드 덩어리를 만들고 PERFORM 으로 부릅니다. 프로그램 안에서만 쓰는 로컬 모듈화입니다.",
+      "summary": "ABAP Objects 가 도입되기 전에는 서브루틴을 주로 ABAP 프로그램 안의 로컬 모듈화에 썼지만, 외부에서 호출할 수도 있습니다. 서브루틴의 기능은 FORM 문과 ENDFORM 문 사이에 구현합니다.",
       "whenToUse": "한 프로그램 안에서 같은 처리를 여러 번 쓰거나 긴 코드를 이름 붙은 덩어리로 나눌 때.",
       "syntax": "PARAMETERS: pa_a TYPE i, pa_b TYPE i.\nDATA gv_sum TYPE i.\n\nPERFORM add_numbers USING pa_a pa_b CHANGING gv_sum.   \"호출: 넘기는 것이 Actual Parameter\nWRITE / gv_sum.\n\nFORM add_numbers USING    VALUE(pv_a) TYPE i           \"정의: 받는 이름이 Formal Parameter\n                          VALUE(pv_b) TYPE i\n                 CHANGING VALUE(cv_sum) TYPE i.\n  cv_sum = pv_a + pv_b.\nENDFORM.",
       "notes": [
@@ -1397,7 +1481,26 @@
           "site": "standard",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenabap_subroutines.html"
         }
-      ]
+      ],
+      "summaryOfficial": {
+        "en": "Before the introduction of ABAP Objects, subroutines were mainly used for the local modularization of an ABAP program, however, they can also be called externally. Their functions are implemented between the statements FORM and ENDFORM.",
+        "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenabap_subroutines.html",
+        "source": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/subroutines?locale=en-US",
+        "evidenceId": "page:c5f09ed64c",
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-09",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "note": "의미의 추가나 누락이 없고, ABAP Objects와 FORM, ENDFORM 식별자도 그대로 유지되었습니다.",
+            "ranAt": "2026-12-09",
+            "model": "codex exec (ChatGPT 로그인 기본 모델)",
+            "checkedKo": "ABAP Objects 가 도입되기 전에는 서브루틴을 주로 ABAP 프로그램 안의 로컬 모듈화에 썼지만, 외부에서 호출할 수도 있습니다. 서브루틴의 기능은 FORM 문과 ENDFORM 문 사이에 구현합니다."
+          }
+        },
+        "replacedBecause": "교차 검증 결과가 확인 필요(claude:wrong)였고, 그 인용이 공식 원문에 있음을 확인"
+      }
     },
     {
       "id": "parameter-passing",
@@ -1593,7 +1696,7 @@
         "값이 원하는 칸에 안 들어가면 ① 조회 필드와 같은 모양의 구조를 TYPES 로 만들어 순서를 맞추거나 ② INTO CORRESPONDING FIELDS OF 를 씁니다.",
         "INTO TABLE 은 받는 내부 테이블의 기존 내용을 지우고 채웁니다. APPENDING TABLE 은 기존 줄을 두고 그 밑에 붙입니다.",
         "Open SQL 에 새 문법 요소(쉼표로 필드 구분, FIELDS, 인라인 DATA( ) 등)가 하나라도 있으면 그 SELECT 전체가 엄격(Strict) 모드가 되어 모든 ABAP 변수에 @ 가 필요합니다. 빠뜨리면 “must be escaped using @” 오류가 납니다. 구 문법(쉼표 없음)으로 통일하면 @ 없이도 됩니다. 섞어 쓰지 않습니다.",
-        "Open SQL 은 로그인한 클라이언트(MANDT)로 자동 조회하므로 WHERE 에 mandt 를 쓰지 않습니다. 다른 클라이언트를 읽어야 할 때만 CLIENT SPECIFIED 를 쓰는데 값이 꼬일 수 있어 권장하지 않습니다."
+        "다른 클라이언트의 데이터에 접근해야 하면, 더 이상 쓰지 않는(obsolete) 추가 구문 CLIENT SPECIFIED 대신 USING 을 써야 합니다. 필요한 조건이 모두 암묵적으로 설정되고, 클라이언트 종속 CDS 엔티티에 접근하기도 더 쉽기 때문입니다."
       ],
       "links": [
         {
@@ -1611,7 +1714,28 @@
           "site": "standard",
           "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect_client.html"
         }
-      ]
+      ],
+      "notesOfficial": {
+        "4": {
+          "en": "If data has to be accessed in a different client, USING should be used instead of the obsolete addition CLIENT SPECIFIED, since all necessary conditions are set implicitly and accessing client-dependent CDS entities is also easier.",
+          "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect_client.html",
+          "source": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/select-using-client-clients?locale=en-US",
+          "evidenceId": "page:0813f985c6",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "원문의 조건, 권고 및 이유가 빠짐없이 전달되며 API 이름과 코드 식별자도 유지되었습니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "다른 클라이언트의 데이터에 접근해야 하면, 더 이상 쓰지 않는(obsolete) 추가 구문 CLIENT SPECIFIED 대신 USING 을 써야 합니다. 필요한 조건이 모두 암묵적으로 설정되고, 클라이언트 종속 CDS 엔티티에 접근하기도 더 쉽기 때문입니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(claude:wrong)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
+      }
     },
     {
       "id": "select-order-distinct",
@@ -1621,8 +1745,8 @@
       "whenToUse": "ABAP 에서 다시 SORT·DELETE ADJACENT DUPLICATES 하지 않고 DB 가 정리해서 필요한 만큼만 가져오게 할 때.",
       "syntax": "\"정렬: WHERE 뒤에 쓴다\nSELECT * INTO TABLE gt_flight FROM sflight\n  WHERE carrid = 'AA'\n  ORDER BY PRIMARY KEY.\n\nSELECT * INTO TABLE gt_flight FROM sflight\n  WHERE carrid = 'AZ'\n  ORDER BY seatsmax ASCENDING seatsocc DESCENDING.\n\n\"중복 제거 + 정렬\nSELECT DISTINCT carrid connid\n  INTO CORRESPONDING FIELDS OF TABLE gt_flight\n  FROM sflight WHERE carrid = 'AZ'\n  ORDER BY carrid connid.\n\n\"최대 10건\nSELECT * FROM sflight INTO TABLE itab1 UP TO 10 ROWS\n  WHERE carrid = 'AA' AND connid = '0017'.",
       "notes": [
-        "ORDER BY 는 WHERE 뒤에 씁니다. 필드를 쓴 순서가 정렬 우선순위이고, 필드마다 ASCENDING(생략 시 기본)·DESCENDING 을 줍니다. 정렬 필드는 SELECT 목록에 있어야 합니다.",
-        "ORDER BY PRIMARY KEY 는 기본 키 오름차순입니다. 필드를 골라 조회하면서 이 방식을 쓸 때는 MANDT 를 포함한 모든 키 필드가 SELECT 목록에 있어야 한다고 교재가 설명합니다.",
+        "DISTINCT 를 쓰면 ORDER BY 뒤에는 SELECT 뒤에도 나열한 열만 지정할 수 있습니다. 단, PRIMARY KEY 를 지정할 때의 클라이언트 열은 예외입니다. DISTINCT 를 쓰지 않으면, GROUP BY 같은 다른 추가 구문의 제한이 없는 한 다른 열도 쓸 수 있습니다.",
+        "WHERE 조건 앞에 FOR ALL ENTRIES 를 붙여 ORDER BY PRIMARY KEY 를 쓰면, 기본 키의 모든 필드가 SELECT 목록에 있어야 합니다. 단, 클라이언트 종속 테이블의 클라이언트 열은 빼도 됩니다.",
         "DISTINCT 는 조회한 필드 값이 모두 같은 줄만 하나로 합칩니다. 조회 필드를 많이 쓸수록 중복으로 보는 기준이 엄격해집니다. 예: WHERE seatsocc > 200 으로 거른 뒤 DISTINCT carrid connid 면 8건이 3건이 됩니다(교재 예시).",
         "DISTINCT 를 쓰면서 INTO 로 구조체에 순서대로 담으면 위치가 밀려 타입 불일치가 나기 쉬우니 INTO CORRESPONDING FIELDS OF 를 쓰거나 TYPES 로 모양을 맞춥니다.",
         "전부 읽어 온 뒤 SORT 와 DELETE ADJACENT DUPLICATES 로 정리하는 것은 동작은 하지만 필요 없는 줄까지 DB 에서 가져오므로 데이터가 많으면 느립니다.",
@@ -1644,7 +1768,47 @@
           "site": "cloud",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-up-to-offset"
         }
-      ]
+      ],
+      "notesOfficial": {
+        "0": {
+          "en": "If the addition DISTINCT is used, only those columns can be specified after ORDER BY that are also listed after SELECT. The exception to this rule is the client column when PRIMARY KEY is specified. If not, other columns can also be used, as long as there are no restrictions by other additions such as GROUP BY.",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-order-by",
+          "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/select-order-by?locale=en-US",
+          "evidenceId": "page:ccd0248a60",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "조건과 예외, 다른 열의 사용 제한이 모두 동일하며 코드 식별자도 유지되었습니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "DISTINCT 를 쓰면 ORDER BY 뒤에는 SELECT 뒤에도 나열한 열만 지정할 수 있습니다. 단, PRIMARY KEY 를 지정할 때의 클라이언트 열은 예외입니다. DISTINCT 를 쓰지 않으면, GROUP BY 같은 다른 추가 구문의 제한이 없는 한 다른 열도 쓸 수 있습니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(claude:wrong)였고, 그 인용이 공식 원문에 있음을 확인"
+        },
+        "1": {
+          "en": "If ORDER BY PRIMARY KEY is used with the addition FOR ALL ENTRIES in front of the WHERE condition, all fields of the primary key, except for the client column in client-dependent table, must be in the SELECT list.",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-order-by",
+          "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/select-order-by?locale=en-US",
+          "evidenceId": "page:ccd0248a60",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "기본 키 필드의 SELECT 목록 포함 의무와 클라이언트 열의 예외가 동일하며, 코드 식별자도 유지되었습니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "WHERE 조건 앞에 FOR ALL ENTRIES 를 붙여 ORDER BY PRIMARY KEY 를 쓰면, 기본 키의 모든 필드가 SELECT 목록에 있어야 합니다. 단, 클라이언트 종속 테이블의 클라이언트 열은 빼도 됩니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(claude:wrong)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
+      }
     },
     {
       "id": "select-aggregate",
@@ -2042,7 +2206,7 @@
         "Lower Case 를 체크하지 않으면 입력값이 자동으로 대문자로 바뀝니다. 숫자 Domain 에는 Sign(음수 허용), 문자 Domain 에는 Lower Case 가 활성화됩니다. Sign 을 체크하지 않으면 음수를 쓸 수 없습니다.",
         "Output Length: DEC 10(소수 2)의 기본은 13(숫자 10 + 소수점 1 + 천 단위 구분 기호 2)이고 Sign 을 체크하면 부호 1자리가 더해져 14 입니다. INT4 는 숫자 10자리에 부호까지 11 입니다.",
         "Field Label 은 Short 10자 · Medium 20자 · Long 40자 · Heading 55자까지입니다(예: Liabilities 는 11자라 Short 에 안 들어갑니다). 라벨 4종은 출력 화면에서 필드가 차지하는 칸 크기에 맞춰 자동으로 골라집니다. Heading 은 리스트·ALV 열 제목입니다. Short Description 은 연습 번호보다 Assets 처럼 의미가 드러나게 씁니다.",
-        "변수 타입은 웬만하면 Data Element 로 씁니다. 프로그램에서 이 타입을 쓰면 라벨·F1·길이가 따라오고, 길이를 바꿔야 할 때 Dictionary 한 곳만 고치면 됩니다."
+        "Data Element 를 참조해 선언한 ABAP 데이터 객체는 그 Data Element 의 의미(semantic) 속성을 무시합니다."
       ],
       "links": [
         {
@@ -2056,7 +2220,28 @@
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements"
         }
       ],
-      "basis": "수업 정리노트(교재 BC400·BC430·TAW10, 2026-11-19~11-23)와 수업 노션 필기를 정리한 것입니다. 공식 문서로 직접 확인한 문장이 아니라 AI 요약입니다."
+      "basis": "수업 정리노트(교재 BC400·BC430·TAW10, 2026-11-19~11-23)와 수업 노션 필기를 정리한 것입니다. 공식 문서로 직접 확인한 문장이 아니라 AI 요약입니다.",
+      "notesOfficial": {
+        "7": {
+          "en": "ABAP data objects declared with reference to a data element ignore the semantic properties of the data element.",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
+          "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/ddic-semantic-properties-of-data-elements?locale=en-US",
+          "evidenceId": "page:57d5d6216b",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "원문의 의미가 추가나 누락 없이 동일하게 전달됩니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "Data Element 를 참조해 선언한 ABAP 데이터 객체는 그 Data Element 의 의미(semantic) 속성을 무시합니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(claude:wrong)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
+      }
     },
     {
       "id": "ddic-structure-table-type",

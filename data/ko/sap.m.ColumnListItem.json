@@ -19,9 +19,28 @@
     "summaryBasis": "공식 클래스 설명: “can be used with the cells aggregation to create rows for the sap.m.Table control.”",
     "whenToUse": [
       {
-        "text": "sap.m.Table 에 행 템플릿을 정의할 때.",
+        "text": "sap.m.ColumnListItem 은 cells 집계(aggregation)와 함께 써서 sap.m.Table 컨트롤의 행을 만드는 데 쓸 수 있습니다.",
         "kind": "service",
-        "basis": "공식 설명: cells 로 sap.m.Table 의 행을 만든다."
+        "basis": "공식 설명: cells 로 sap.m.Table 의 행을 만든다.",
+        "textOfficial": {
+          "en": "sap.m.ColumnListItem can be used with the cells aggregation to create rows for the sap.m.Table control.",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ColumnListItem",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+          "evidenceId": "api:sap.m.ColumnListItem",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "의미의 추가나 누락이 없고 API 이름과 코드 식별자가 그대로 유지되었습니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "sap.m.ColumnListItem 은 cells 집계(aggregation)와 함께 써서 sap.m.Table 컨트롤의 행을 만드는 데 쓸 수 있습니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(claude:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       }
     ],
     "compare": [],

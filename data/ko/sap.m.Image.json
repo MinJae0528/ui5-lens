@@ -19,9 +19,28 @@
     "summaryBasis": "공식 클래스 설명: “A wrapper around the <img> tag; the image can be loaded from a remote or local server.”",
     "whenToUse": [
       {
-        "text": "화면에 이미지를 표시할 때.",
+        "text": "<img> 태그를 감싸는 래퍼(wrapper)입니다. 이미지는 원격 서버나 로컬 서버에서 불러올 수 있습니다.",
         "kind": "service",
-        "basis": "공식 설명: img 태그를 감싸는 이미지 컨트롤."
+        "basis": "공식 설명: img 태그를 감싸는 이미지 컨트롤.",
+        "textOfficial": {
+          "en": "A wrapper around the <img> tag; the image can be loaded from a remote or local server.",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Image",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+          "evidenceId": "api:sap.m.Image",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "의미의 추가나 누락이 없으며 <img> 태그도 그대로 유지되었습니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "<img> 태그를 감싸는 래퍼(wrapper)입니다. 이미지는 원격 서버나 로컬 서버에서 불러올 수 있습니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(codex:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       }
     ],
     "compare": [],

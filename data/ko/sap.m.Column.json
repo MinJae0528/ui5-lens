@@ -47,7 +47,26 @@
       "text": "열을 보이거나 숨기는 기준 화면 너비."
     },
     "property:demandPopin": {
-      "text": "좁은 화면에서 숨기는 대신 줄 아래로 내려 보여 줄지 정합니다."
+      "text": "minScreenWidth 설정에 따라 이 열은 화면 크기에 따라 숨겨질 수 있습니다. 이 속성을 true 로 하면 이 열을 숨기는 대신 팝인(pop-in)으로 보여 줍니다.",
+      "textOfficial": {
+        "en": "According to your minScreenWidth settings, the column can be hidden in different screen sizes. Setting this property to true, shows this column as pop-in instead of hiding it.",
+        "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Column",
+        "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+        "evidenceId": "api:sap.m.Column#property:demandPopin",
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-09",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "note": "의미의 추가나 누락 없이 번역되었으며 minScreenWidth와 true도 유지되었습니다.",
+            "ranAt": "2026-12-09",
+            "model": "codex exec (ChatGPT 로그인 기본 모델)",
+            "checkedKo": "minScreenWidth 설정에 따라 이 열은 화면 크기에 따라 숨겨질 수 있습니다. 이 속성을 true 로 하면 이 열을 숨기는 대신 팝인(pop-in)으로 보여 줍니다."
+          }
+        },
+        "replacedBecause": "교차 검증 결과가 확인 필요(claude:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+      }
     },
     "aggregation:header": {
       "text": "열 제목 자리에 놓는 컨트롤."
