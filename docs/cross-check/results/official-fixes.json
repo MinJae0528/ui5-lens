@@ -1,6 +1,439 @@
 {
-  "rule": "모델 2개 이상 틀림 + 인용이 공식 원문(evidence.json)에 문자열로 있음 + 공식 도메인 + 데이터 문장이 리뷰한 문장과 같음 + 번역 뜻 검사 통과 → 공식 원문의 AI 번역으로 교체. scripts/apply-official-fixes.mjs",
+  "rule": "(1) 모델 2개 이상 틀림, 또는 (2) 상태가 확인 필요이고 모델 하나 이상의 인용이 확인됨(mode: needs-check) + 인용이 공식 원문(evidence.json)에 문자열로 있음 + 공식 도메인 + 데이터 문장이 리뷰한 문장과 같음 + 번역 뜻 검사 통과 → 공식 원문의 AI 번역으로 교체. scripts/apply-official-fixes.mjs",
   "fixes": [
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "data-inline.notes[0]",
+      "before": "같은 이름이 이미 있으면 선언이 아니라 다른 의미로 해석될 수 있습니다.",
+      "after": "현재 컨텍스트에 data 라는 이름의 데이터 객체가 이미 있으면, DATA(var) 는 인라인 선언이 아니라 부분 문자열 접근으로 해석됩니다.",
+      "beforeTextHash": "ebc7c8d6c277",
+      "afterTextHash": "65502676bcbd",
+      "en": "If a data object called data already exists in the current context, DATA(var) is interpreted as a substring access and not as an inline declaration.",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/data-inline-declaration-for-variables",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/data-inline-declaration-for-variables?locale=en-US",
+      "wrongBy": [
+        "claude:wrong"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미가 정확히 일치하며 data와 DATA(var)도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "현재 컨텍스트에 data 라는 이름의 데이터 객체가 이미 있으면, DATA(var) 는 인라인 선언이 아니라 부분 문자열 접근으로 해석됩니다."
+        }
+      }
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "domain-data-element.notes[7]",
+      "before": "변수 타입은 웬만하면 Data Element 로 씁니다. 프로그램에서 이 타입을 쓰면 라벨·F1·길이가 따라오고, 길이를 바꿔야 할 때 Dictionary 한 곳만 고치면 됩니다.",
+      "after": "Data Element 를 참조해 선언한 ABAP 데이터 객체는 그 Data Element 의 의미(semantic) 속성을 무시합니다.",
+      "beforeTextHash": "85961bf60c38",
+      "afterTextHash": "3ff0a0f4e6ed",
+      "en": "ABAP data objects declared with reference to a data element ignore the semantic properties of the data element.",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-semantic-properties-of-data-elements",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/ddic-semantic-properties-of-data-elements?locale=en-US",
+      "wrongBy": [
+        "claude:wrong"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "원문의 의미가 추가나 누락 없이 동일하게 전달됩니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "Data Element 를 참조해 선언한 ABAP 데이터 객체는 그 Data Element 의 의미(semantic) 속성을 무시합니다."
+        }
+      }
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "read-table.notes[3]",
+      "before": "없는 줄을 읽으면(예: INDEX 8 인데 줄이 3개) 오류가 아니라 sy-subrc = 4 입니다. Hashed 테이블은 INDEX 로 읽을 수 없습니다.",
+      "after": "줄은 table_key(테이블 키), free_key(자유 검색 키), where_cond(임의의 조건), index(테이블 인덱스) 중 하나의 값을 지정해서 특정해야 합니다. index 로 지정하는 것은 인덱스 테이블에서, 그리고 정렬된 보조 키를 사용할 때에만 가능합니다.",
+      "beforeTextHash": "109a382d59d5",
+      "afterTextHash": "7c47fbb1c465",
+      "en": "The line must be specified by specifying values for either\ntable_key for a table key\nfree_key for a free search key\nwhere_cond for an arbitrary condition\nindex for a table index. This is possible only for index tables and when using a sorted secondary key.",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/read-table-itab",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/read-table-itab?locale=en-US",
+      "wrongBy": [
+        "claude:wrong"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "지정 방식과 index 사용 제한을 빠짐없이 옮겼으며 식별자도 그대로 유지했습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "줄은 table_key(테이블 키), free_key(자유 검색 키), where_cond(임의의 조건), index(테이블 인덱스) 중 하나의 값을 지정해서 특정해야 합니다. index 로 지정하는 것은 인덱스 테이블에서, 그리고 정렬된 보조 키를 사용할 때에만 가능합니다."
+        }
+      }
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "select-into-variants.notes[4]",
+      "before": "Open SQL 은 로그인한 클라이언트(MANDT)로 자동 조회하므로 WHERE 에 mandt 를 쓰지 않습니다. 다른 클라이언트를 읽어야 할 때만 CLIENT SPECIFIED 를 쓰는데 값이 꼬일 수 있어 권장하지 않습니다.",
+      "after": "다른 클라이언트의 데이터에 접근해야 하면, 더 이상 쓰지 않는(obsolete) 추가 구문 CLIENT SPECIFIED 대신 USING 을 써야 합니다. 필요한 조건이 모두 암묵적으로 설정되고, 클라이언트 종속 CDS 엔티티에 접근하기도 더 쉽기 때문입니다.",
+      "beforeTextHash": "32caa11fc87e",
+      "afterTextHash": "5fab04c43836",
+      "en": "If data has to be accessed in a different client, USING should be used instead of the obsolete addition CLIENT SPECIFIED, since all necessary conditions are set implicitly and accessing client-dependent CDS entities is also easier.",
+      "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect_client.html",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/select-using-client-clients?locale=en-US",
+      "wrongBy": [
+        "claude:wrong"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "원문의 조건, 권고 및 이유가 빠짐없이 전달되며 API 이름과 코드 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "다른 클라이언트의 데이터에 접근해야 하면, 더 이상 쓰지 않는(obsolete) 추가 구문 CLIENT SPECIFIED 대신 USING 을 써야 합니다. 필요한 조건이 모두 암묵적으로 설정되고, 클라이언트 종속 CDS 엔티티에 접근하기도 더 쉽기 때문입니다."
+        }
+      }
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "select-order-distinct.notes[0]",
+      "before": "ORDER BY 는 WHERE 뒤에 씁니다. 필드를 쓴 순서가 정렬 우선순위이고, 필드마다 ASCENDING(생략 시 기본)·DESCENDING 을 줍니다. 정렬 필드는 SELECT 목록에 있어야 합니다.",
+      "after": "DISTINCT 를 쓰면 ORDER BY 뒤에는 SELECT 뒤에도 나열한 열만 지정할 수 있습니다. 단, PRIMARY KEY 를 지정할 때의 클라이언트 열은 예외입니다. DISTINCT 를 쓰지 않으면, GROUP BY 같은 다른 추가 구문의 제한이 없는 한 다른 열도 쓸 수 있습니다.",
+      "beforeTextHash": "7893fbcf7261",
+      "afterTextHash": "b327d1bd17ba",
+      "en": "If the addition DISTINCT is used, only those columns can be specified after ORDER BY that are also listed after SELECT. The exception to this rule is the client column when PRIMARY KEY is specified. If not, other columns can also be used, as long as there are no restrictions by other additions such as GROUP BY.",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-order-by",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/select-order-by?locale=en-US",
+      "wrongBy": [
+        "claude:wrong"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "조건과 예외, 다른 열의 사용 제한이 모두 동일하며 코드 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "DISTINCT 를 쓰면 ORDER BY 뒤에는 SELECT 뒤에도 나열한 열만 지정할 수 있습니다. 단, PRIMARY KEY 를 지정할 때의 클라이언트 열은 예외입니다. DISTINCT 를 쓰지 않으면, GROUP BY 같은 다른 추가 구문의 제한이 없는 한 다른 열도 쓸 수 있습니다."
+        }
+      }
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "select-order-distinct.notes[1]",
+      "before": "ORDER BY PRIMARY KEY 는 기본 키 오름차순입니다. 필드를 골라 조회하면서 이 방식을 쓸 때는 MANDT 를 포함한 모든 키 필드가 SELECT 목록에 있어야 한다고 교재가 설명합니다.",
+      "after": "WHERE 조건 앞에 FOR ALL ENTRIES 를 붙여 ORDER BY PRIMARY KEY 를 쓰면, 기본 키의 모든 필드가 SELECT 목록에 있어야 합니다. 단, 클라이언트 종속 테이블의 클라이언트 열은 빼도 됩니다.",
+      "beforeTextHash": "73f7fd7aad8c",
+      "afterTextHash": "45a4501b7f3c",
+      "en": "If ORDER BY PRIMARY KEY is used with the addition FOR ALL ENTRIES in front of the WHERE condition, all fields of the primary key, except for the client column in client-dependent table, must be in the SELECT list.",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-order-by",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/select-order-by?locale=en-US",
+      "wrongBy": [
+        "claude:wrong"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "기본 키 필드의 SELECT 목록 포함 의무와 클라이언트 열의 예외가 동일하며, 코드 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "WHERE 조건 앞에 FOR ALL ENTRIES 를 붙여 ORDER BY PRIMARY KEY 를 쓰면, 기본 키의 모든 필드가 SELECT 목록에 있어야 합니다. 단, 클라이언트 종속 테이블의 클라이언트 열은 빼도 됩니다."
+        }
+      }
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "sort.notes[0]",
+      "before": "표준 테이블에서만 의미가 큽니다. 정렬 테이블(SORTED)은 항상 키 순서로 유지됩니다.",
+      "after": "itab 에는 표준(standard) 테이블이나 해시(hashed) 테이블이 와야 합니다.",
+      "beforeTextHash": "95a7d59ee4f4",
+      "afterTextHash": "a5f43cd8b072",
+      "en": "itab expects a standard table or a hashed table.",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/sort-itab",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/sort-itab?locale=en-US",
+      "wrongBy": [
+        "claude:wrong"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "itab에 표준 테이블 또는 해시 테이블이 필요하다는 의미가 동일합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "itab 에는 표준(standard) 테이블이나 해시(hashed) 테이블이 와야 합니다."
+        }
+      }
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "subroutine.summary",
+      "before": "FORM ~ ENDFORM 으로 코드 덩어리를 만들고 PERFORM 으로 부릅니다. 프로그램 안에서만 쓰는 로컬 모듈화입니다.",
+      "after": "ABAP Objects 가 도입되기 전에는 서브루틴을 주로 ABAP 프로그램 안의 로컬 모듈화에 썼지만, 외부에서 호출할 수도 있습니다. 서브루틴의 기능은 FORM 문과 ENDFORM 문 사이에 구현합니다.",
+      "beforeTextHash": "f7db41e621a7",
+      "afterTextHash": "522cc4822481",
+      "en": "Before the introduction of ABAP Objects, subroutines were mainly used for the local modularization of an ABAP program, however, they can also be called externally. Their functions are implemented between the statements FORM and ENDFORM.",
+      "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenabap_subroutines.html",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/subroutines?locale=en-US",
+      "wrongBy": [
+        "claude:wrong"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고, ABAP Objects와 FORM, ENDFORM 식별자도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "ABAP Objects 가 도입되기 전에는 서브루틴을 주로 ABAP 프로그램 안의 로컬 모듈화에 썼지만, 외부에서 호출할 수도 있습니다. 서브루틴의 기능은 FORM 문과 ENDFORM 문 사이에 구현합니다."
+        }
+      }
+    },
+    {
+      "cat": "abap-basics",
+      "target": "data/abap/basics.json",
+      "field": "write.notes[4]",
+      "before": "WRITE:/10(2) 변수 는 화면의 10번째 칸부터 2자리를 써서 값을 출력합니다. WRITE 앞에 붙인 숫자는 출력 자릿수입니다.",
+      "after": "출력 길이는 괄호 안에 len, *, ** 중 하나를 지정해 정합니다. len 으로는 길이를 절대값으로 지정할 수 있습니다.",
+      "beforeTextHash": "8e68dda6ddd8",
+      "afterTextHash": "38113a117193",
+      "en": "The output length is determined by specifying len, *, or ** in parentheses. len can be used to specify an absolute value.",
+      "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapwrite-.html",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords-standard-abap/write?locale=en-US",
+      "wrongBy": [
+        "claude:wrong"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미가 빠짐없이 일치하며 len, *, ** 식별자도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "출력 길이는 괄호 안에 len, *, ** 중 하나를 지정해 정합니다. len 으로는 길이를 절대값으로 지정할 수 있습니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.f.DynamicPage.json",
+      "field": "overview.whenToUse[0].text",
+      "before": "제목과 요약 헤더가 스크롤에 따라 접히는 상세·목록 페이지를 만들 때.",
+      "after": "항상 보이는 제목과, 펼침/접힘(Expanding/Snapping) 기능을 설정할 수 있는 헤더가 필요하면 DynamicPage 를 사용합니다.",
+      "beforeTextHash": "08ad3539f95c",
+      "afterTextHash": "da589b4c2a40",
+      "en": "Use the DynamicPage if you need to have a title, that is always visible and a header, that has configurable Expanding/Snapping functionality.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "항상 보이는 제목과 펼침/접힘 기능을 설정할 수 있는 헤더라는 조건이 동일하며, DynamicPage도 그대로 유지했습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "항상 보이는 제목과, 펼침/접힘(Expanding/Snapping) 기능을 설정할 수 있는 헤더가 필요하면 DynamicPage 를 사용합니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.App.json",
+      "field": "overview.whenToUse[0].text",
+      "before": "sap.m 기반 앱의 최상위 컨테이너가 필요할 때(페이지들을 담고 이동).",
+      "after": "UI5 모바일 앱의 최상위(root) 요소입니다. 개요(Overview): App 은 sap.m.NavContainer 를 상속하므로 그 내비게이션 기능을 제공합니다.",
+      "beforeTextHash": "58bf868e35a1",
+      "afterTextHash": "2193c84ff5e6",
+      "en": "The root element of a UI5 mobile app. Overview The App inherits from sap.m.NavContainer and thus provides its navigation capabilities.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.App",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "codex:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없으며 API 이름과 코드 식별자가 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "UI5 모바일 앱의 최상위(root) 요소입니다. 개요(Overview): App 은 sap.m.NavContainer 를 상속하므로 그 내비게이션 기능을 제공합니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Avatar.json",
+      "field": "members.property:initials",
+      "before": "표시할 이니셜. 1~3자의 글자여야 합니다.",
+      "after": "표시할 이니셜을 정합니다. 이니셜은 라틴 문자 1자, 2자 또는 3자로만 이루어져야 합니다.",
+      "beforeTextHash": "a35affa00641",
+      "afterTextHash": "a073c207ba4e",
+      "en": "Defines the displayed initials. They should consist of only 1,2 or 3 latin letters.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct",
+        "codex:wrong"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "표시할 이니셜의 정의와 라틴 문자 1~3자로만 구성해야 한다는 조건이 일치합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "표시할 이니셜을 정합니다. 이니셜은 라틴 문자 1자, 2자 또는 3자로만 이루어져야 합니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Avatar.json",
+      "field": "overview.whenToUse[0].text",
+      "before": "사용자 프로필처럼 이미지·이니셜·아이콘을 동그라미나 사각형으로 보여 줄 때.",
+      "after": "Avatar 컨트롤은 사용 상황에 따라 서로 다른 내용·모양·크기를 쓸 수 있게 해 줍니다. 표시할 수 있는 내용은 이미지, 아이콘, 이니셜 중 하나입니다. 모양은 원형이나 정사각형일 수 있습니다.",
+      "beforeTextHash": "338bfe98eb34",
+      "afterTextHash": "3f71485492fc",
+      "en": "The Avatar control allows the usage of different content, shapes, and sizes depending on the use case. The content types that can be displayed are either images, icons, or initials. The shape can be circular or square.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Avatar",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "내용 유형, 모양, 크기와 사용 상황에 따른 선택을 빠짐없이 동일하게 전달하며 Avatar 명칭도 유지했습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "Avatar 컨트롤은 사용 상황에 따라 서로 다른 내용·모양·크기를 쓸 수 있게 해 줍니다. 표시할 수 있는 내용은 이미지, 아이콘, 이니셜 중 하나입니다. 모양은 원형이나 정사각형일 수 있습니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Carousel.json",
+      "field": "overview.whenToUse[0].text",
+      "before": "이미지·카드를 한 장씩 넘겨 보게 하는 갤러리를 만들 때.",
+      "after": "이 컨트롤은 주로 이미지 갤러리를 보여 줄 때 쓰지만, 어떤 sap.m 컨트롤이든 담을 수 있습니다.",
+      "beforeTextHash": "93deaa7b29ed",
+      "afterTextHash": "c524e6dae804",
+      "en": "The control is mostly used for showing a gallery of images, but can hold any sap.m control.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 sap.m 식별자도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "이 컨트롤은 주로 이미지 갤러리를 보여 줄 때 쓰지만, 어떤 sap.m 컨트롤이든 담을 수 있습니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Column.json",
+      "field": "members.property:demandPopin",
+      "before": "좁은 화면에서 숨기는 대신 줄 아래로 내려 보여 줄지 정합니다.",
+      "after": "minScreenWidth 설정에 따라 이 열은 화면 크기에 따라 숨겨질 수 있습니다. 이 속성을 true 로 하면 이 열을 숨기는 대신 팝인(pop-in)으로 보여 줍니다.",
+      "beforeTextHash": "75ae11b4e3f1",
+      "afterTextHash": "065df306ecd2",
+      "en": "According to your minScreenWidth settings, the column can be hidden in different screen sizes. Setting this property to true, shows this column as pop-in instead of hiding it.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Column",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락 없이 번역되었으며 minScreenWidth와 true도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "minScreenWidth 설정에 따라 이 열은 화면 크기에 따라 숨겨질 수 있습니다. 이 속성을 true 로 하면 이 열을 숨기는 대신 팝인(pop-in)으로 보여 줍니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.ColumnListItem.json",
+      "field": "overview.whenToUse[0].text",
+      "before": "sap.m.Table 에 행 템플릿을 정의할 때.",
+      "after": "sap.m.ColumnListItem 은 cells 집계(aggregation)와 함께 써서 sap.m.Table 컨트롤의 행을 만드는 데 쓸 수 있습니다.",
+      "beforeTextHash": "20d5870a7f72",
+      "afterTextHash": "442af8ca437d",
+      "en": "sap.m.ColumnListItem can be used with the cells aggregation to create rows for the sap.m.Table control.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ColumnListItem",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 API 이름과 코드 식별자가 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "sap.m.ColumnListItem 은 cells 집계(aggregation)와 함께 써서 sap.m.Table 컨트롤의 행을 만드는 데 쓸 수 있습니다."
+        }
+      }
+    },
     {
       "cat": "ko",
       "target": "data/ko/sap.m.Dialog.json",
@@ -24,6 +457,441 @@
           "note": "위치와 RTL 모드 조건이 정확히 일치하며 API 식별자도 유지되었습니다.",
           "ranAt": "2026-12-09",
           "model": "codex exec (ChatGPT 로그인 기본 모델)"
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Dialog.json",
+      "field": "members.aggregation:endButton",
+      "before": "푸터 오른쪽(RTL 에서는 왼쪽)에 놓이는 버튼.",
+      "after": "Dialog 안의 푸터 영역에서 beginButton 의 오른쪽(RTL 모드에서는 왼쪽)에 렌더링되는 버튼.",
+      "beforeTextHash": "d363ab63c084",
+      "afterTextHash": "2e1f21213bc3",
+      "en": "The button which is rendered to the right side (left side in RTL mode) of the beginButton in the footer area inside the Dialog.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct",
+        "codex:wrong"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 API 이름과 코드 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "Dialog 안의 푸터 영역에서 beginButton 의 오른쪽(RTL 모드에서는 왼쪽)에 렌더링되는 버튼."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Image.json",
+      "field": "overview.whenToUse[0].text",
+      "before": "화면에 이미지를 표시할 때.",
+      "after": "<img> 태그를 감싸는 래퍼(wrapper)입니다. 이미지는 원격 서버나 로컬 서버에서 불러올 수 있습니다.",
+      "beforeTextHash": "b37cad2b44f1",
+      "afterTextHash": "799304d9e4a6",
+      "en": "A wrapper around the <img> tag; the image can be loaded from a remote or local server.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Image",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "codex:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없으며 <img> 태그도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "<img> 태그를 감싸는 래퍼(wrapper)입니다. 이미지는 원격 서버나 로컬 서버에서 불러올 수 있습니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.List.json",
+      "field": "overview.summary",
+      "before": "모든 종류의 목록 항목을 담는 컨테이너. 항목·선택 모드·이벤트 대부분은 부모 클래스(ListBase)에서 상속받습니다.",
+      "after": "sap.m.List 는 sap.m.ListBase 를 상속하는 클래스입니다. List 컨트롤은 모든 종류의 목록 항목을 담는 컨테이너를 제공합니다.",
+      "beforeTextHash": "21bdeac7fb7c",
+      "afterTextHash": "52d37f6eec21",
+      "en": "class sap.m.List extends sap.m.ListBase. The List control provides a container for all types of list items.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.List",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락 없이 일치하며 API 이름도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "sap.m.List 는 sap.m.ListBase 를 상속하는 클래스입니다. List 컨트롤은 모든 종류의 목록 항목을 담는 컨테이너를 제공합니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.MessageBox.json",
+      "field": "members.method:show",
+      "before": "메시지 유형의 Dialog 를 만들어 보여 줍니다(다른 메서드의 바탕).",
+      "after": "주어진 텍스트와 버튼으로, 그리고 선택적으로 다른 요소도 넣어, 유형이 sap.m.DialogType.Message 인 sap.m.Dialog 를 만들어 표시합니다.",
+      "beforeTextHash": "691c20b0a971",
+      "afterTextHash": "63770d640ee3",
+      "en": "Creates and displays an sap.m.Dialog with type sap.m.DialogType.Message with the given text and buttons, and optionally other parts.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageBox",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 API 식별자도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "주어진 텍스트와 버튼으로, 그리고 선택적으로 다른 요소도 넣어, 유형이 sap.m.DialogType.Message 인 sap.m.Dialog 를 만들어 표시합니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.ObjectStatus.json",
+      "field": "members.property:state",
+      "before": "글자의 값 상태(None, Success, Warning, Error 등).",
+      "after": "텍스트의 값 상태를 정합니다. 허용되는 값은 enum 타입 sap.ui.core.ValueState 의 값입니다.",
+      "beforeTextHash": "95c61000825f",
+      "afterTextHash": "90e760399e71",
+      "en": "Defines the text value state. The allowed values are from the enum type sap.ui.core.ValueState.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 API 식별자도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "텍스트의 값 상태를 정합니다. 허용되는 값은 enum 타입 sap.ui.core.ValueState 의 값입니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.ObjectStatus.json",
+      "field": "members.property:title",
+      "before": "글자 앞에 붙는 제목.",
+      "after": "ObjectStatus 의 제목을 정합니다. 타입: string.",
+      "beforeTextHash": "8a4e59e4154a",
+      "afterTextHash": "077c43ac749d",
+      "en": "Defines the ObjectStatus title. Type: string.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미가 같고 ObjectStatus와 string도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "ObjectStatus 의 제목을 정합니다. 타입: string."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Page.json",
+      "field": "members.event:navButtonPress",
+      "before": "뒤로 가기 버튼을 누르면 발생합니다.",
+      "after": "Nav 버튼을 누르면 발생하는 이벤트입니다.",
+      "beforeTextHash": "b7931a015ce0",
+      "afterTextHash": "95455a1a9887",
+      "en": "this event is fired when Nav Button is pressed",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "Nav 버튼을 누를 때 이벤트가 발생한다는 의미가 동일합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "Nav 버튼을 누르면 발생하는 이벤트입니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Page.json",
+      "field": "members.property:showNavButton",
+      "before": "true 이면 머리글 왼쪽에 뒤로 가기 버튼이 표시됩니다.",
+      "after": "이 속성을 true 로 하면 헤더 바의 왼쪽 영역에 nav 버튼이 렌더링됩니다.",
+      "beforeTextHash": "4c6ed3d91d5d",
+      "afterTextHash": "b42e4fe8c714",
+      "en": "A nav button will be rendered on the left area of header bar if this property is set to true.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "조건과 렌더링 위치가 동일하며 true와 nav도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "이 속성을 true 로 하면 헤더 바의 왼쪽 영역에 nav 버튼이 렌더링됩니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Page.json",
+      "field": "overview.whenToUse[0].text",
+      "before": "앱의 한 화면(제목 바 + 내용 + 아래 버튼 영역)을 구성할 때.",
+      "after": "애플리케이션의 한 화면 전체를 담는 컨테이너 컨트롤입니다.",
+      "beforeTextHash": "11538c753344",
+      "afterTextHash": "c97e80cfd1a4",
+      "en": "A container control that holds one whole screen of an application.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Page",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락 없이 원문과 일치합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "애플리케이션의 한 화면 전체를 담는 컨테이너 컨트롤입니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Popover.json",
+      "field": "overview.summary",
+      "before": "대상 컨트롤 옆에 추가 정보를 작게 보여 주는 팝업(말풍선 형태).",
+      "after": "Popover 는 페이지를 벗어나지 않고, 어떤 객체의 추가 정보를 간결하게 보여 줍니다.",
+      "beforeTextHash": "bd160837de5e",
+      "afterTextHash": "c30c7a32120f",
+      "en": "The popover displays additional information for an object in a compact way and without leaving the page.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Popover",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "페이지를 벗어나지 않고 객체의 추가 정보를 간결하게 표시한다는 의미가 동일합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "Popover 는 페이지를 벗어나지 않고, 어떤 객체의 추가 정보를 간결하게 보여 줍니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.ResponsivePopover.json",
+      "field": "members.method:openBy",
+      "before": "지정한 컨트롤을 기준으로 엽니다.",
+      "after": "ResponsivePopover 를 엽니다. 태블릿이나 데스크톱에서는 control 파라미터를 기준으로 위치가 정해지고, 휴대폰에서는 전체 화면으로 표시됩니다. 그래서 control 파라미터는 태블릿이나 데스크톱에서만 쓰이고 휴대폰에서는 무시됩니다. 파라미터 oParent (sap.ui.core.Control|HTMLElement): 태블릿이나 데스크톱에서 표시될 때 ResponsivePopover 는 이 UI5 컨트롤이나 DOM 요소를 기준으로 배치됩니다.",
+      "beforeTextHash": "21dd7d5e26c9",
+      "afterTextHash": "5e7bb9b09c26",
+      "en": "Opens the ResponsivePopover. The ResponsivePopover is positioned relatively to the control parameter on tablet or desktop and is full screen on phone. Therefore the control parameter is only used on tablet or desktop and is ignored on phone. Parameters: oParent (sap.ui.core.Control|HTMLElement): When this control is displayed on tablet or desktop, the ResponsivePopover is positioned relative to this UI5 control or DOM element.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ResponsivePopover",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct",
+        "codex:wrong"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없으며 API 이름과 코드 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "ResponsivePopover 를 엽니다. 태블릿이나 데스크톱에서는 control 파라미터를 기준으로 위치가 정해지고, 휴대폰에서는 전체 화면으로 표시됩니다. 그래서 control 파라미터는 태블릿이나 데스크톱에서만 쓰이고 휴대폰에서는 무시됩니다. 파라미터 oParent (sap.ui.core.Control|HTMLElement): 태블릿이나 데스크톱에서 표시될 때 ResponsivePopover 는 이 UI5 컨트롤이나 DOM 요소를 기준으로 배치됩니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Select.json",
+      "field": "members.event:change",
+      "before": "선택 필드의 값이 바뀔 때 발생합니다.",
+      "after": "선택 필드의 값이 바뀌면서 다음 동작 중 하나가 함께 일어날 때 발생하는 이벤트입니다: 포커스가 선택 필드를 벗어날 때, Enter 키를 누를 때, 항목을 누를 때.",
+      "beforeTextHash": "93ec2edbe62e",
+      "afterTextHash": "9728880eac65",
+      "en": "This event is fired when the value in the selection field is changed in combination with one of the following actions: The focus leaves the selection field The Enter key is pressed The item is pressed",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct",
+        "codex:wrong"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "이벤트 발생 조건과 세 가지 동작이 빠짐없이 동일하게 전달됩니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "선택 필드의 값이 바뀌면서 다음 동작 중 하나가 함께 일어날 때 발생하는 이벤트입니다: 포커스가 선택 필드를 벗어날 때, Enter 키를 누를 때, 항목을 누를 때."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Select.json",
+      "field": "overview.summary",
+      "before": "목록에서 항목 하나를 고르는 드롭다운 컨트롤. 직접 글자를 입력하지는 않습니다.",
+      "after": "sap.m.Select 컨트롤은 사용자가 항목 하나를 고를 수 있는 항목 목록을 제공합니다.",
+      "beforeTextHash": "e2022d25b632",
+      "afterTextHash": "62498789eb71",
+      "en": "The sap.m.Select control provides a list of items that allows users to select an item.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 API 이름도 동일합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "sap.m.Select 컨트롤은 사용자가 항목 하나를 고를 수 있는 항목 목록을 제공합니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Select.json",
+      "field": "overview.whenToUse[0].text",
+      "before": "정해진 항목 중 하나만 고르게 할 때(직접 입력은 필요 없을 때).",
+      "after": "sap.m.Select 컨트롤은 사용자가 항목 하나를 고를 수 있는 항목 목록을 제공합니다.",
+      "beforeTextHash": "d3f3eae2b978",
+      "afterTextHash": "62498789eb71",
+      "en": "The sap.m.Select control provides a list of items that allows users to select an item.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 API 이름도 동일합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "sap.m.Select 컨트롤은 사용자가 항목 하나를 고를 수 있는 항목 목록을 제공합니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Slider.json",
+      "field": "members.property:step",
+      "before": "드래그나 키보드로 값을 바꿀 때 한 번에 바뀌는 양.",
+      "after": "드래그 앤 드롭으로 조정할 때 슬라이더 값이 바뀌는 단위의 양을 정합니다.",
+      "beforeTextHash": "c012e7d898e4",
+      "afterTextHash": "f15ed453910f",
+      "en": "Define the amount of units to change the slider when adjusting by drag and drop.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Slider",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "드래그 앤 드롭으로 조정할 때 슬라이더의 변경 단위량을 정한다는 의미가 같습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "드래그 앤 드롭으로 조정할 때 슬라이더 값이 바뀌는 단위의 양을 정합니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.SplitApp.json",
+      "field": "overview.summary",
+      "before": "목록(master)과 상세(detail)를 나란히 보이는 앱 컨테이너.",
+      "after": "master-detail 화면을 보여 주는 데 쓰는 컨테이너 컨트롤로, 모바일 애플리케이션에 알맞습니다.",
+      "beforeTextHash": "df6aa56b5be3",
+      "afterTextHash": "3278c1146dfc",
+      "en": "A container control that is used to display a master-detail view, suitable for mobile applications.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SplitApp",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락 없이 원문과 일치합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "master-detail 화면을 보여 주는 데 쓰는 컨테이너 컨트롤로, 모바일 애플리케이션에 알맞습니다."
         }
       }
     },
@@ -55,6 +923,33 @@
     },
     {
       "cat": "ko",
+      "target": "data/ko/sap.m.Table.json",
+      "field": "overview.whenToUse[0].text",
+      "before": "화면 폭이 달라지는 환경(모바일 포함)에서 목록형 데이터를 표로 보여 줄 때.",
+      "after": "sap.m.Table 컨트롤은 반응형(responsive) 테이블 디자인을 위한, 정교하면서도 쓰기 쉬운 기능들을 제공합니다.",
+      "beforeTextHash": "3165572f1f1b",
+      "afterTextHash": "66cd88f8d7a0",
+      "en": "The sap.m.Table control provides a set of sophisticated and easy-to-use functions for responsive table design.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "codex:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 API 이름도 동일합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "sap.m.Table 컨트롤은 반응형(responsive) 테이블 디자인을 위한, 정교하면서도 쓰기 쉬운 기능들을 제공합니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
       "target": "data/ko/sap.m.Title.json",
       "field": "members.property:titleStyle",
       "before": "제목의 시각 스타일. Auto 이면 level 에 따라 정해집니다.",
@@ -76,6 +971,115 @@
           "note": "의미의 추가나 누락이 없고 Auto와 Toolbar도 그대로 유지되었습니다.",
           "ranAt": "2026-12-09",
           "model": "codex exec (ChatGPT 로그인 기본 모델)"
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.m.Tree.json",
+      "field": "overview.summary",
+      "before": "데이터를 계층 구조로 보여 주는 트리 컨트롤. 모바일용 sap.m 목록 계열이며 growing 기능은 지원하지 않습니다.",
+      "after": "Tree 컨트롤은 데이터를 계층 구조로 보여 주는 트리 구조를 제공합니다. 참고: Tree 는 growing 기능을 지원하지 않습니다.",
+      "beforeTextHash": "0724f20cbf66",
+      "afterTextHash": "bf78a5c38069",
+      "en": "The Tree control provides a tree structure for displaying data in a hierarchy. Note: Growing feature is not supported by Tree",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Tree",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 API 이름 Tree도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "Tree 컨트롤은 데이터를 계층 구조로 보여 주는 트리 구조를 제공합니다. 참고: Tree 는 growing 기능을 지원하지 않습니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.ui.core.format.DateFormat.json",
+      "field": "overview.whenToUse[0].text",
+      "before": "날짜를 “2026-11-09”나 지역 형식 글자로 보여 주거나, 입력 글자를 날짜로 해석할 때.",
+      "after": "DateFormat 은 여러 서식 옵션에 따라 하나의 날짜·시간 값이나 날짜·시간 구간을 서식화(format)하고 해석(parse)하는 정적 클래스입니다. 중요: 모든 Date 는 Localization.getTimezone 에서 가져온 시간대로 변환됩니다. 이 시간대가 없으면 브라우저의 로컬 시간대를 씁니다. 지원하는 서식 옵션은 Unicode LDML 날짜 형식 표기에 기반한 pattern 입니다. LDML 날짜 기호 중 일부만 지원한다는 점에 주의하세요. pattern 을 지정하지 않으면 로케일 설정에 따른 기본 pattern 을 씁니다.",
+      "beforeTextHash": "b89708e8579f",
+      "afterTextHash": "c43d1d9d5cfd",
+      "en": "The DateFormat is a static class for formatting and parsing single date and time values or date and time intervals according to a set of format options. Important: Every Date is converted with the timezone taken from Localization.getTimezone. The timezone falls back to the browser's local timezone. Supported format options are pattern based on Unicode LDML Date Format notation. Please note that only a subset of the LDML date symbols is supported. If no pattern is specified a default pattern according to the locale settings is used.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.format.DateFormat",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "wrongBy": [
+        "codex:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락 없이 원문을 옮겼으며 API 이름과 코드 식별자도 유지했습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "DateFormat 은 여러 서식 옵션에 따라 하나의 날짜·시간 값이나 날짜·시간 구간을 서식화(format)하고 해석(parse)하는 정적 클래스입니다. 중요: 모든 Date 는 Localization.getTimezone 에서 가져온 시간대로 변환됩니다. 이 시간대가 없으면 브라우저의 로컬 시간대를 씁니다. 지원하는 서식 옵션은 Unicode LDML 날짜 형식 표기에 기반한 pattern 입니다. LDML 날짜 기호 중 일부만 지원한다는 점에 주의하세요. pattern 을 지정하지 않으면 로케일 설정에 따른 기본 pattern 을 씁니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.ui.core.ListItem.json",
+      "field": "members.property:additionalText",
+      "before": "오른쪽에 함께 보여 줄 보조 글.",
+      "after": "이 항목과 함께 선택적으로 표시할 수 있는, string 타입의 추가 텍스트.",
+      "beforeTextHash": "ba199c45cbc6",
+      "afterTextHash": "4d3352cfa1cc",
+      "en": "Some additional text of type string, optionally to be displayed along with this item.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.ListItem",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "string 타입의 추가 텍스트를 이 항목과 함께 선택적으로 표시한다는 의미가 동일합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "이 항목과 함께 선택적으로 표시할 수 있는, string 타입의 추가 텍스트."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.ui.core.mvc.Controller.json",
+      "field": "members.method:onAfterRendering",
+      "before": "뷰가 렌더링될 때마다 HTML 이 만들어진 후에 호출됩니다.",
+      "after": "View 가 렌더링될 때마다, HTML 이 DOM 트리에 놓인 뒤에 호출되는 메서드입니다.",
+      "beforeTextHash": "83cc9f26b518",
+      "afterTextHash": "5f01be9cf2a8",
+      "en": "This method is called every time the View is rendered, after the HTML is placed in the DOM-Tree.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.Controller",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "wrongBy": [
+        "claude:wrong",
+        "codex:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "호출 시점과 조건이 모두 일치하며, 추가되거나 누락된 의미가 없습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "View 가 렌더링될 때마다, HTML 이 DOM 트리에 놓인 뒤에 호출되는 메서드입니다."
         }
       }
     },
@@ -132,6 +1136,249 @@
       }
     },
     {
+      "cat": "ko",
+      "target": "data/ko/sap.ui.core.mvc.Controller.json",
+      "field": "overview.summary",
+      "before": "UI5 의 MVC(모델-뷰-컨트롤러) 개념에서 컨트롤러의 바탕이 되는 클래스. 뷰의 이벤트를 처리하는 코드를 담습니다.",
+      "after": "UI5 의 Model-View-Controller 개념을 위한 범용(generic) 컨트롤러 구현입니다. 타입을 정한(typed) 컨트롤러의 기본 클래스로 쓸 수 있습니다.",
+      "beforeTextHash": "cb6a6c46201d",
+      "afterTextHash": "d539df48b7e7",
+      "en": "A generic controller implementation for the UI5 Model-View-Controller concept. Can be used as a base class for typed controllers.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.mvc.Controller",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "원문의 의미가 추가나 누락 없이 전달되며 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "UI5 의 Model-View-Controller 개념을 위한 범용(generic) 컨트롤러 구현입니다. 타입을 정한(typed) 컨트롤러의 기본 클래스로 쓸 수 있습니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.ui.core.routing.Route.json",
+      "field": "members.method:attachPatternMatched",
+      "before": "주소가 이 경로와 맞았을 때 실행할 함수를 붙입니다.",
+      "after": "이 sap.ui.core.routing.Route 의 patternMatched 이벤트에 이벤트 핸들러 fnFunction 을 붙입니다.",
+      "beforeTextHash": "3ffc59259ac3",
+      "afterTextHash": "ba0df11f7a3b",
+      "en": "Attaches event handler fnFunction to the patternMatched event of this sap.ui.core.routing.Route",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Route",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 API 이름과 코드 식별자도 동일합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "이 sap.ui.core.routing.Route 의 patternMatched 이벤트에 이벤트 핸들러 fnFunction 을 붙입니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.ui.core.UIComponent.json",
+      "field": "overview.summary",
+      "before": "UI 를 가진 컴포넌트(앱 구성 단위)의 기반 클래스. 앱의 시작점과 라우터를 담당합니다.",
+      "after": "sap.ui.core.UIComponent 는 sap.ui.core.Component 를 상속하는 클래스입니다. UIComponent 의 기본 클래스입니다.",
+      "beforeTextHash": "9bf7ee9aef63",
+      "afterTextHash": "bc0ed85d3459",
+      "en": "class sap.ui.core.UIComponent extends sap.ui.core.Component. Base Class for UIComponent.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.UIComponent",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "상속 관계와 기본 클래스 설명이 동일하며 API 이름도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "sap.ui.core.UIComponent 는 sap.ui.core.Component 를 상속하는 클래스입니다. UIComponent 의 기본 클래스입니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.ui.layout.HorizontalLayout.json",
+      "field": "overview.whenToUse[0].text",
+      "before": "컨트롤 몇 개를 단순히 옆으로 놓을 때.",
+      "after": "컨트롤을 가로로 정렬할 수 있게 해 주는 레이아웃입니다.",
+      "beforeTextHash": "1a6c2e7eb555",
+      "afterTextHash": "014bb91c2514",
+      "en": "A layout that provides support for horizontal alignment of controls",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.HorizontalLayout",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+      "wrongBy": [
+        "codex:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "컨트롤의 가로 정렬을 지원하는 레이아웃이라는 의미가 동일합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "컨트롤을 가로로 정렬할 수 있게 해 주는 레이아웃입니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.ui.model.Filter.json",
+      "field": "overview.summary",
+      "before": "목록 바인딩에 쓰는 필터. 어떤 항목만 보여 줄지 조건을 정의합니다.",
+      "after": "목록 바인딩(list binding)에 쓰는 필터입니다.",
+      "beforeTextHash": "9001127e3b3f",
+      "afterTextHash": "89b6ffa2da3c",
+      "en": "Filter for the list binding.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Filter",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "목록 바인딩에 사용하는 필터라는 의미가 동일합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "목록 바인딩(list binding)에 쓰는 필터입니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.ui.model.FilterOperator.json",
+      "field": "overview.summary",
+      "before": "Filter 의 비교 방식(같음, 포함, 범위 등)을 고르는 값 목록.",
+      "after": "sap.ui.model.FilterOperator 는 enum 입니다. Filter 에 쓰는 연산자들입니다.",
+      "beforeTextHash": "2538224208ff",
+      "afterTextHash": "6df1a27192e5",
+      "en": "enum sap.ui.model.FilterOperator. Operators for the Filter.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.FilterOperator",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미가 동일하며 API 이름과 코드 식별자도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "sap.ui.model.FilterOperator 는 enum 입니다. Filter 에 쓰는 연산자들입니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.ui.model.json.JSONModel.json",
+      "field": "overview.summary",
+      "before": "JSON 형식 데이터를 위한 모델. 브라우저 안의 데이터를 화면 컨트롤에 바인딩할 때 씁니다.",
+      "after": "sap.ui.model.json.JSONModel 은 sap.ui.model.ClientModel 을 상속하는 클래스입니다. JSON 형식을 위한 모델 구현입니다.",
+      "beforeTextHash": "d9f59e19872b",
+      "afterTextHash": "0c416abc0b81",
+      "en": "class sap.ui.model.json.JSONModel extends sap.ui.model.ClientModel. Model implementation for the JSON format.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "클래스의 상속 관계와 JSON 형식의 모델 구현이라는 의미가 같고, API 이름도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "sap.ui.model.json.JSONModel 은 sap.ui.model.ClientModel 을 상속하는 클래스입니다. JSON 형식을 위한 모델 구현입니다."
+        }
+      }
+    },
+    {
+      "cat": "ko",
+      "target": "data/ko/sap.ui.table.Table.json",
+      "field": "members.aggregation:rowMode",
+      "before": "테이블이 행을 다루는 방식. 기본은 Fixed 모드(sap.ui.table.rowmodes.Type)입니다.",
+      "after": "테이블이 행을 다루는 방식을 정합니다. 기본적으로 테이블은 Fixed 모드로 동작합니다.",
+      "beforeTextHash": "dcf8b09cd151",
+      "afterTextHash": "9e81fbe54fed",
+      "en": "Defines how the table handles the rows. By default, the table operates in Fixed mode.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Table",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락 없이 일치하며 Fixed 식별자도 유지됩니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "테이블이 행을 다루는 방식을 정합니다. 기본적으로 테이블은 Fixed 모드로 동작합니다."
+        }
+      }
+    },
+    {
+      "cat": "recipes",
+      "target": "data/recipes.json",
+      "field": "back.answers[0].why",
+      "before": "이전 해시가 있는지 확인해 뒤로 갈지 정합니다.",
+      "after": "히스토리에서 이전 해시를 가져옵니다. 마지막 이동 방향이 Unknown 이었거나 아직 이동한 적이 없으면 undefined 를 돌려줍니다.",
+      "beforeTextHash": "a6b2121c2d99",
+      "afterTextHash": "bb6011df4e63",
+      "en": "Gets the previous hash in the history. If the last direction was Unknown or there was no navigation yet, undefined will be returned.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.History",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 Unknown과 undefined도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "히스토리에서 이전 해시를 가져옵니다. 마지막 이동 방향이 Unknown 이었거나 아직 이동한 적이 없으면 undefined 를 돌려줍니다."
+        }
+      }
+    },
+    {
       "cat": "recipes",
       "target": "data/recipes.json",
       "field": "date-get.answers[1].why",
@@ -156,6 +1403,223 @@
           "model": "codex exec (ChatGPT 로그인 기본 모델)"
         }
       }
+    },
+    {
+      "cat": "recipes",
+      "target": "data/recipes.json",
+      "field": "dialog-button.answers[1].why",
+      "before": "왼쪽(시작) 버튼을 지정합니다.",
+      "after": "집계(aggregation) beginButton 을 설정합니다.",
+      "beforeTextHash": "1884e395f631",
+      "afterTextHash": "e2687834bc1b",
+      "en": "Sets the aggregated beginButton.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "집계된 beginButton을 설정한다는 의미가 같고 API 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "집계(aggregation) beginButton 을 설정합니다."
+        }
+      }
+    },
+    {
+      "cat": "recipes",
+      "target": "data/recipes.json",
+      "field": "dialog-button.answers[2].why",
+      "before": "오른쪽(끝) 버튼을 지정합니다.",
+      "after": "집계(aggregation) endButton 을 설정합니다.",
+      "beforeTextHash": "7166a3b73db3",
+      "afterTextHash": "fd2daa7d5b08",
+      "en": "Sets the aggregated endButton.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Dialog",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "집계된 endButton을 설정한다는 의미가 같고 식별자도 유지됩니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "집계(aggregation) endButton 을 설정합니다."
+        }
+      }
+    },
+    {
+      "cat": "recipes",
+      "target": "data/recipes.json",
+      "field": "form.answers[1].why",
+      "before": "세밀하게 제어하는 폼입니다.",
+      "after": "더 복잡한 폼이 필요하면 대신 Form 컨트롤을 사용합니다.",
+      "beforeTextHash": "a1368c23622c",
+      "afterTextHash": "6c357097add1",
+      "en": "If a more complex form is needed, use the Form control instead.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.SimpleForm",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "조건과 지시의 의미가 동일하며 Form 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "더 복잡한 폼이 필요하면 대신 Form 컨트롤을 사용합니다."
+        }
+      }
+    },
+    {
+      "cat": "recipes",
+      "target": "data/recipes.json",
+      "field": "hbox-vbox.answers[2].why",
+      "before": "방향을 정하는 범용 배치 상자입니다.",
+      "after": "sap.m.FlexBox 컨트롤은 유연한 박스 레이아웃(flexible box layout)의 컨테이너를 만듭니다.",
+      "beforeTextHash": "0245dba6ceb4",
+      "afterTextHash": "c4b6cf7771dc",
+      "en": "The sap.m.FlexBox control builds the container for a flexible box layout.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.FlexBox",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "원문의 의미와 API 이름이 그대로 유지되며, 괄호는 번역한 용어의 원문 병기입니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "sap.m.FlexBox 컨트롤은 유연한 박스 레이아웃(flexible box layout)의 컨테이너를 만듭니다."
+        }
+      }
+    },
+    {
+      "cat": "recipes",
+      "target": "data/recipes.json",
+      "field": "list-deselect.answers[0].why",
+      "before": "목록의 선택을 모두 해제합니다.",
+      "after": "현재 선택 모드에서 보이는 선택을 해제합니다.",
+      "beforeTextHash": "d98fecd9cd72",
+      "afterTextHash": "08290bd85b82",
+      "en": "Removes visible selections of the current selection mode.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ListBase",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct",
+        "codex:wrong"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "현재 선택 모드의 보이는 선택을 해제한다는 의미가 동일합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "현재 선택 모드에서 보이는 선택을 해제합니다."
+        }
+      }
+    },
+    {
+      "cat": "recipes",
+      "target": "data/recipes.json",
+      "field": "table-column.answers[0].why",
+      "before": "반응형 테이블에 열을 추가합니다.",
+      "after": "columns 집계에 열을 추가합니다. 파라미터 oColumn (sap.m.Column): 추가할 열이며, 비어 있으면 아무것도 넣지 않습니다.",
+      "beforeTextHash": "6d7f1e78ac8a",
+      "afterTextHash": "6e50a7e5bbdd",
+      "en": "Adds some column to the aggregation columns. Parameters: oColumn (sap.m.Column): The column to add; if empty, nothing is inserted",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없으며 API 이름과 코드 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "columns 집계에 열을 추가합니다. 파라미터 oColumn (sap.m.Column): 추가할 열이며, 비어 있으면 아무것도 넣지 않습니다."
+        }
+      }
+    },
+    {
+      "cat": "recipes",
+      "target": "data/recipes.json",
+      "field": "table-column.answers[1].why",
+      "before": "그리드 테이블에 열을 추가합니다.",
+      "after": "columns 집계에 열을 추가합니다. 파라미터 oColumn (sap.ui.table.Column): 추가할 열이며, 비어 있으면 아무것도 넣지 않습니다.",
+      "beforeTextHash": "fca7bbdee368",
+      "afterTextHash": "138563b9bb72",
+      "en": "Adds some column to the aggregation columns. Parameters: oColumn (sap.ui.table.Column): The column to add; if empty, nothing is inserted",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Table",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없으며 API 이름과 코드 식별자도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "columns 집계에 열을 추가합니다. 파라미터 oColumn (sap.ui.table.Column): 추가할 열이며, 비어 있으면 아무것도 넣지 않습니다."
+        }
+      }
+    },
+    {
+      "cat": "recipes",
+      "target": "data/recipes.json",
+      "field": "toast.answers[0].why",
+      "before": "잠깐 나타났다 사라지는 알림을 보여줍니다.",
+      "after": "주어진 텍스트로 간단한 메시지 토스트 알림을 만들어 표시합니다. 선택적으로 다른 옵션도 줄 수 있습니다.",
+      "beforeTextHash": "8d0f20aa901a",
+      "afterTextHash": "69d87adfdfee",
+      "en": "Creates and displays a simple message toast notification message with the given text, and optionally other options.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessageToast",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "wrongBy": [
+        "claude:correct"
+      ],
+      "mode": "needs-check",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "주어진 텍스트로 토스트 알림을 생성·표시하고 다른 옵션을 선택적으로 지정할 수 있다는 의미가 같습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "주어진 텍스트로 간단한 메시지 토스트 알림을 만들어 표시합니다. 선택적으로 다른 옵션도 줄 수 있습니다."
+        }
+      }
     }
   ],
   "notReplaced": [
@@ -165,99 +1629,10 @@
       "field": "call-transaction-submit.syntax",
       "text": "CALL TRANSACTION 'SE38'.\nSUBMIT zreport WITH p_carr = 'LH' AND RETURN.",
       "wrongBy": [
-        "claude"
+        "claude:wrong"
       ],
-      "reason": "한 모델만 틀림"
-    },
-    {
-      "cat": "abap-basics",
-      "target": "data/abap/basics.json",
-      "field": "data-inline.notes[0]",
-      "text": "같은 이름이 이미 있으면 선언이 아니라 다른 의미로 해석될 수 있습니다.",
-      "wrongBy": [
-        "claude"
-      ],
-      "reason": "한 모델만 틀림"
-    },
-    {
-      "cat": "abap-basics",
-      "target": "data/abap/basics.json",
-      "field": "domain-data-element.notes[7]",
-      "text": "변수 타입은 웬만하면 Data Element 로 씁니다. 프로그램에서 이 타입을 쓰면 라벨·F1·길이가 따라오고, 길이를 바꿔야 할 때 Dictionary 한 곳만 고치면 됩니다.",
-      "wrongBy": [
-        "claude"
-      ],
-      "reason": "한 모델만 틀림"
-    },
-    {
-      "cat": "abap-basics",
-      "target": "data/abap/basics.json",
-      "field": "read-table.notes[3]",
-      "text": "없는 줄을 읽으면(예: INDEX 8 인데 줄이 3개) 오류가 아니라 sy-subrc = 4 입니다. Hashed 테이블은 INDEX 로 읽을 수 없습니다.",
-      "wrongBy": [
-        "claude"
-      ],
-      "reason": "한 모델만 틀림"
-    },
-    {
-      "cat": "abap-basics",
-      "target": "data/abap/basics.json",
-      "field": "select-into-variants.notes[4]",
-      "text": "Open SQL 은 로그인한 클라이언트(MANDT)로 자동 조회하므로 WHERE 에 mandt 를 쓰지 않습니다. 다른 클라이언트를 읽어야 할 때만 CLIENT SPECIFIED 를 쓰는데 값이 꼬일 수 있어 권장하지 않습니다.",
-      "wrongBy": [
-        "claude"
-      ],
-      "reason": "한 모델만 틀림"
-    },
-    {
-      "cat": "abap-basics",
-      "target": "data/abap/basics.json",
-      "field": "select-order-distinct.notes[0]",
-      "text": "ORDER BY 는 WHERE 뒤에 씁니다. 필드를 쓴 순서가 정렬 우선순위이고, 필드마다 ASCENDING(생략 시 기본)·DESCENDING 을 줍니다. 정렬 필드는 SELECT 목록에 있어야 합니다.",
-      "wrongBy": [
-        "claude"
-      ],
-      "reason": "한 모델만 틀림"
-    },
-    {
-      "cat": "abap-basics",
-      "target": "data/abap/basics.json",
-      "field": "select-order-distinct.notes[1]",
-      "text": "ORDER BY PRIMARY KEY 는 기본 키 오름차순입니다. 필드를 골라 조회하면서 이 방식을 쓸 때는 MANDT 를 포함한 모든 키 필드가 SELECT 목록에 있어야 한다고 교재가 설명합니다.",
-      "wrongBy": [
-        "claude"
-      ],
-      "reason": "한 모델만 틀림"
-    },
-    {
-      "cat": "abap-basics",
-      "target": "data/abap/basics.json",
-      "field": "sort.notes[0]",
-      "text": "표준 테이블에서만 의미가 큽니다. 정렬 테이블(SORTED)은 항상 키 순서로 유지됩니다.",
-      "wrongBy": [
-        "claude"
-      ],
-      "reason": "한 모델만 틀림"
-    },
-    {
-      "cat": "abap-basics",
-      "target": "data/abap/basics.json",
-      "field": "subroutine.summary",
-      "text": "FORM ~ ENDFORM 으로 코드 덩어리를 만들고 PERFORM 으로 부릅니다. 프로그램 안에서만 쓰는 로컬 모듈화입니다.",
-      "wrongBy": [
-        "claude"
-      ],
-      "reason": "한 모델만 틀림"
-    },
-    {
-      "cat": "abap-basics",
-      "target": "data/abap/basics.json",
-      "field": "write.notes[4]",
-      "text": "WRITE:/10(2) 변수 는 화면의 10번째 칸부터 2자리를 써서 값을 출력합니다. WRITE 앞에 붙인 숫자는 출력 자릿수입니다.",
-      "wrongBy": [
-        "claude"
-      ],
-      "reason": "한 모델만 틀림"
+      "mode": "needs-check",
+      "reason": "이 필드(syntax)는 문장 그대로가 아니거나 코드라 자동 교체 대상이 아님"
     },
     {
       "cat": "abap-compare",
@@ -265,9 +1640,10 @@
       "field": "domain-vs-data-element.rows[1]",
       "text": "관계: Domain = 하나를 여러 Data Element 가 공유 (1) / Data Element = Domain 을 딱 하나만 가짐 (N)",
       "wrongBy": [
-        "claude"
+        "claude:wrong"
       ],
-      "reason": "한 모델만 틀림"
+      "mode": "needs-check",
+      "reason": "이 필드(rows[1])는 문장 그대로가 아니거나 코드라 자동 교체 대상이 아님"
     },
     {
       "cat": "abap-compare",
@@ -275,59 +1651,54 @@
       "field": "domain-vs-data-element.rows[3]",
       "text": "프로그램에서: Domain = TYPE 으로 직접 쓰지 않음 / Data Element = TYPE 으로 씀 (라벨·길이가 따라옴)",
       "wrongBy": [
-        "claude"
+        "claude:wrong"
       ],
-      "reason": "한 모델만 틀림"
+      "mode": "needs-check",
+      "reason": "이 필드(rows[3])는 문장 그대로가 아니거나 코드라 자동 교체 대상이 아님"
     },
     {
       "cat": "ko",
-      "target": "data/ko/sap.m.Avatar.json",
-      "field": "members.property:initials",
-      "text": "표시할 이니셜. 1~3자의 글자여야 합니다.",
+      "target": "data/ko/sap.ui.core.format.NumberFormat.json",
+      "field": "overview.whenToUse[0].text",
+      "text": "금액·소수를 천 단위 구분이나 소수 자릿수에 맞춰 보여 줄 때.",
       "wrongBy": [
-        "codex"
+        "codex:correct"
       ],
-      "reason": "한 모델만 틀림"
+      "mode": "needs-check",
+      "reason": "인용이 getFloatInstance 메서드 설명 속 예제 코드 한 줄이라, 이 칸(언제 쓰나)에 옮길 공식 문장이 아님"
     },
     {
       "cat": "ko",
-      "target": "data/ko/sap.m.Dialog.json",
-      "field": "members.aggregation:endButton",
-      "text": "푸터 오른쪽(RTL 에서는 왼쪽)에 놓이는 버튼.",
+      "target": "data/ko/sap.ui.core.mvc.XMLView.json",
+      "field": "overview.whenToUse[0].text",
+      "text": "화면을 XML 로 선언하고 컨트롤러와 연결할 때.",
       "wrongBy": [
-        "codex"
+        "codex:correct"
       ],
-      "reason": "한 모델만 틀림"
+      "mode": "needs-check",
+      "reason": "인용이 XMLView.create 메서드의 controller 옵션 설명이라, 이 칸(언제 쓰나)에 옮길 공식 문장이 아님"
     },
     {
       "cat": "ko",
-      "target": "data/ko/sap.m.ResponsivePopover.json",
-      "field": "members.method:openBy",
-      "text": "지정한 컨트롤을 기준으로 엽니다.",
+      "target": "data/ko/sap.ui.table.Column.json",
+      "field": "overview.whenToUse[0].text",
+      "text": "sap.ui.table.Table 의 열 제목과 칸 내용을 정할 때.",
       "wrongBy": [
-        "codex"
+        "codex:correct"
       ],
-      "reason": "한 모델만 틀림"
+      "mode": "needs-check",
+      "reason": "인용이 다른 API(sap.ui.table.Table 의 rows 집계) 설명이라, 이 칸(Column 을 언제 쓰나)에 옮길 공식 문장이 아님"
     },
     {
       "cat": "ko",
-      "target": "data/ko/sap.m.Select.json",
-      "field": "members.event:change",
-      "text": "선택 필드의 값이 바뀔 때 발생합니다.",
+      "target": "data/ko/sap.ui.table.Table.json",
+      "field": "overview.whenToUse[1].text",
+      "text": "열 고정(fixedColumnCount), 열 순서 변경, 열 크기·정렬·필터 등 그리드형 기능이 필요할 때.",
       "wrongBy": [
-        "codex"
+        "codex:correct"
       ],
-      "reason": "한 모델만 틀림"
-    },
-    {
-      "cat": "ko",
-      "target": "data/ko/sap.ui.core.mvc.Controller.json",
-      "field": "members.method:onAfterRendering",
-      "text": "뷰가 렌더링될 때마다 HTML 이 만들어진 후에 호출됩니다.",
-      "wrongBy": [
-        "claude"
-      ],
-      "reason": "한 모델만 틀림"
+      "mode": "needs-check",
+      "reason": "인용이 fixedColumnCount 속성 설명 하나뿐이라, 여러 기능을 묶은 이 칸(언제 쓰나)을 대신할 공식 문장이 아님"
     },
     {
       "cat": "mt-sample",
@@ -335,9 +1706,10 @@
       "field": "343637085669fe19",
       "text": "이 알고리즘은 결정적(deterministic) 변형인 힘 기반 레이아웃 알고리즘 sap.suite.ui.commons.networkgraph.layout.ForceBasedLayout 을 사용하여 네트워크 그래프에 포함된 노드를 배치합니다.",
       "wrongBy": [
-        "claude"
+        "claude:wrong"
       ],
-      "reason": "한 모델만 틀림"
+      "mode": "needs-check",
+      "reason": "범주 mt-sample 는 자동 교체를 지원하지 않음"
     },
     {
       "cat": "mt-sample",
@@ -345,19 +1717,10 @@
       "field": "c9da77f303f30b39",
       "text": "REST 콜백을 실행하기 전에 메시지로 표시되는 경고 텍스트입니다.",
       "wrongBy": [
-        "claude"
+        "claude:wrong"
       ],
-      "reason": "한 모델만 틀림"
-    },
-    {
-      "cat": "recipes",
-      "target": "data/recipes.json",
-      "field": "list-deselect.answers[0].why",
-      "text": "질문 \"선택 해제하기\" 에 대한 답 sap.m.ListBase#method:removeSelections: 목록의 선택을 모두 해제합니다.",
-      "wrongBy": [
-        "codex"
-      ],
-      "reason": "한 모델만 틀림"
+      "mode": "needs-check",
+      "reason": "범주 mt-sample 는 자동 교체를 지원하지 않음"
     },
     {
       "cat": "concepts",
@@ -365,9 +1728,10 @@
       "field": "binding-mode.code[0]",
       "text": "Main.view.xml\n<!-- 이 속성만 모델 → 화면 한 방향 -->\n<Input value=\"{path: '/user/name', mode: 'sap.ui.model.BindingMode.OneWay'}\" />",
       "wrongBy": [
-        "claude"
+        "claude:wrong"
       ],
-      "reason": "한 모델만 틀림"
+      "mode": "needs-check",
+      "reason": "이 필드(code[0])는 문장 그대로가 아니거나 코드라 자동 교체 대상이 아님"
     },
     {
       "cat": "concepts",
@@ -375,9 +1739,10 @@
       "field": "filter.code[1]",
       "text": "Controller\n// Filter, FilterOperator, Sorter 는 sap/ui/model/... 에서 불러옵니다\nonSearch: function (oEvent) {\n  var sQuery = oEvent.getParameter(\"query\");\n  var aFilters = sQuery\n    ? [new Filter(\"name\", FilterOperator.Contains, sQuery)]\n    : [];\n  this.byId(\"productList\").getBinding(\"items\").filter(aFilters);\n},\nonSort: function () {\n  this.byId(\"productList\").getBinding(\"items\").sort(new Sorter(\"name\"));\n}",
       "wrongBy": [
-        "claude"
+        "claude:wrong"
       ],
-      "reason": "한 모델만 틀림"
+      "mode": "needs-check",
+      "reason": "이 필드(code[1])는 문장 그대로가 아니거나 코드라 자동 교체 대상이 아님"
     }
   ],
   "needsTranslation": []

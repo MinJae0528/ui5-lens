@@ -15,7 +15,7 @@
     "stampedAt": "2026-11-09"
   },
   "overview": {
-    "summary": "JSON 형식 데이터를 위한 모델. 브라우저 안의 데이터를 화면 컨트롤에 바인딩할 때 씁니다.",
+    "summary": "sap.ui.model.json.JSONModel 은 sap.ui.model.ClientModel 을 상속하는 클래스입니다. JSON 형식을 위한 모델 구현입니다.",
     "summaryBasis": "공식 클래스 설명: “Model implementation for the JSON format.”",
     "whenToUse": [
       {
@@ -30,7 +30,26 @@
         "api": "sap.ui.model.odata.v2.ODataModel",
         "role": "서버의 OData 서비스를 쓰는 모델"
       }
-    ]
+    ],
+    "summaryOfficial": {
+      "en": "class sap.ui.model.json.JSONModel extends sap.ui.model.ClientModel. Model implementation for the JSON format.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "evidenceId": "api:sap.ui.model.json.JSONModel",
+      "kind": "AI 번역(공식 원문)",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "클래스의 상속 관계와 JSON 형식의 모델 구현이라는 의미가 같고, API 이름도 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "sap.ui.model.json.JSONModel 은 sap.ui.model.ClientModel 을 상속하는 클래스입니다. JSON 형식을 위한 모델 구현입니다."
+        }
+      },
+      "replacedBecause": "교차 검증 결과가 확인 필요(claude:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+    }
   },
   "members": {
     "method:loadData": {

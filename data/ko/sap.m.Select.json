@@ -15,13 +15,32 @@
     "stampedAt": "2026-11-09"
   },
   "overview": {
-    "summary": "목록에서 항목 하나를 고르는 드롭다운 컨트롤. 직접 글자를 입력하지는 않습니다.",
+    "summary": "sap.m.Select 컨트롤은 사용자가 항목 하나를 고를 수 있는 항목 목록을 제공합니다.",
     "summaryBasis": "공식 클래스 설명: “provides a list of items that allows users to select an item.”",
     "whenToUse": [
       {
-        "text": "정해진 항목 중 하나만 고르게 할 때(직접 입력은 필요 없을 때).",
+        "text": "sap.m.Select 컨트롤은 사용자가 항목 하나를 고를 수 있는 항목 목록을 제공합니다.",
         "kind": "service",
-        "basis": "공식 설명: 항목 목록에서 하나를 선택하게 하는 컨트롤."
+        "basis": "공식 설명: 항목 목록에서 하나를 선택하게 하는 컨트롤.",
+        "textOfficial": {
+          "en": "The sap.m.Select control provides a list of items that allows users to select an item.",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+          "evidenceId": "api:sap.m.Select",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "의미의 추가나 누락이 없고 API 이름도 동일합니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "sap.m.Select 컨트롤은 사용자가 항목 하나를 고를 수 있는 항목 목록을 제공합니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(claude:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       }
     ],
     "compare": [],
@@ -34,7 +53,26 @@
         "api": "sap.m.RadioButton",
         "role": "항목이 적을 때 모두 보이게"
       }
-    ]
+    ],
+    "summaryOfficial": {
+      "en": "The sap.m.Select control provides a list of items that allows users to select an item.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "evidenceId": "api:sap.m.Select",
+      "kind": "AI 번역(공식 원문)",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락이 없고 API 이름도 동일합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "sap.m.Select 컨트롤은 사용자가 항목 하나를 고를 수 있는 항목 목록을 제공합니다."
+        }
+      },
+      "replacedBecause": "교차 검증 결과가 확인 필요(claude:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+    }
   },
   "members": {
     "aggregation:items": {
@@ -53,7 +91,26 @@
       "text": "항목의 additionalText 도 함께 보여 줄지 정합니다."
     },
     "event:change": {
-      "text": "선택 필드의 값이 바뀔 때 발생합니다."
+      "text": "선택 필드의 값이 바뀌면서 다음 동작 중 하나가 함께 일어날 때 발생하는 이벤트입니다: 포커스가 선택 필드를 벗어날 때, Enter 키를 누를 때, 항목을 누를 때.",
+      "textOfficial": {
+        "en": "This event is fired when the value in the selection field is changed in combination with one of the following actions: The focus leaves the selection field The Enter key is pressed The item is pressed",
+        "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Select",
+        "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+        "evidenceId": "api:sap.m.Select#event:change",
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-09",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "note": "이벤트 발생 조건과 세 가지 동작이 빠짐없이 동일하게 전달됩니다.",
+            "ranAt": "2026-12-09",
+            "model": "codex exec (ChatGPT 로그인 기본 모델)",
+            "checkedKo": "선택 필드의 값이 바뀌면서 다음 동작 중 하나가 함께 일어날 때 발생하는 이벤트입니다: 포커스가 선택 필드를 벗어날 때, Enter 키를 누를 때, 항목을 누를 때."
+          }
+        },
+        "replacedBecause": "교차 검증 결과가 확인 필요(claude:correct, codex:wrong)였고, 그 인용이 공식 원문에 있음을 확인"
+      }
     },
     "event:liveChange": {
       "text": "사용자가 항목 사이를 이동할 때 발생합니다."

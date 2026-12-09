@@ -19,9 +19,28 @@
     "summaryBasis": "공식 클래스 설명: “A layout control, representing a web page, consisting of a title, header with dynamic behavior, a content area, and an optional footer.”",
     "whenToUse": [
       {
-        "text": "제목과 요약 헤더가 스크롤에 따라 접히는 상세·목록 페이지를 만들 때.",
+        "text": "항상 보이는 제목과, 펼침/접힘(Expanding/Snapping) 기능을 설정할 수 있는 헤더가 필요하면 DynamicPage 를 사용합니다.",
         "kind": "service",
-        "basis": "공식 설명: 동적으로 동작하는 헤더가 있는 웹 페이지 레이아웃."
+        "basis": "공식 설명: 동적으로 동작하는 헤더가 있는 웹 페이지 레이아웃.",
+        "textOfficial": {
+          "en": "Use the DynamicPage if you need to have a title, that is always visible and a header, that has configurable Expanding/Snapping functionality.",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+          "evidenceId": "api:sap.f.DynamicPage",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "항상 보이는 제목과 펼침/접힘 기능을 설정할 수 있는 헤더라는 조건이 동일하며, DynamicPage도 그대로 유지했습니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "항상 보이는 제목과, 펼침/접힘(Expanding/Snapping) 기능을 설정할 수 있는 헤더가 필요하면 DynamicPage 를 사용합니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(claude:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       }
     ],
     "compare": [],

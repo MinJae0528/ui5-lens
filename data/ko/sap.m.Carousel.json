@@ -19,9 +19,28 @@
     "summaryBasis": "공식 클래스 설명: “The carousel allows the user to browse through a set of items by swiping right or left.”",
     "whenToUse": [
       {
-        "text": "이미지·카드를 한 장씩 넘겨 보게 하는 갤러리를 만들 때.",
+        "text": "이 컨트롤은 주로 이미지 갤러리를 보여 줄 때 쓰지만, 어떤 sap.m 컨트롤이든 담을 수 있습니다.",
         "kind": "service",
-        "basis": "공식 설명: 좌우로 스와이프하며 항목 모음을 둘러봄."
+        "basis": "공식 설명: 좌우로 스와이프하며 항목 모음을 둘러봄.",
+        "textOfficial": {
+          "en": "The control is mostly used for showing a gallery of images, but can hold any sap.m control.",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Carousel",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+          "evidenceId": "api:sap.m.Carousel",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "의미의 추가나 누락이 없고 sap.m 식별자도 그대로 유지되었습니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "이 컨트롤은 주로 이미지 갤러리를 보여 줄 때 쓰지만, 어떤 sap.m 컨트롤이든 담을 수 있습니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(claude:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       }
     ],
     "compare": [],

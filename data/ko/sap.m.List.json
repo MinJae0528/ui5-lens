@@ -15,7 +15,7 @@
     "stampedAt": "2026-11-09"
   },
   "overview": {
-    "summary": "모든 종류의 목록 항목을 담는 컨테이너. 항목·선택 모드·이벤트 대부분은 부모 클래스(ListBase)에서 상속받습니다.",
+    "summary": "sap.m.List 는 sap.m.ListBase 를 상속하는 클래스입니다. List 컨트롤은 모든 종류의 목록 항목을 담는 컨테이너를 제공합니다.",
     "summaryBasis": "공식 클래스 설명: “The List control provides a container for all types of list items.”",
     "whenToUse": [
       {
@@ -38,7 +38,26 @@
         "api": "sap.m.Tree",
         "role": "계층 구조"
       }
-    ]
+    ],
+    "summaryOfficial": {
+      "en": "class sap.m.List extends sap.m.ListBase. The List control provides a container for all types of list items.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.List",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "evidenceId": "api:sap.m.List",
+      "kind": "AI 번역(공식 원문)",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락 없이 일치하며 API 이름도 그대로 유지되었습니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "sap.m.List 는 sap.m.ListBase 를 상속하는 클래스입니다. List 컨트롤은 모든 종류의 목록 항목을 담는 컨테이너를 제공합니다."
+        }
+      },
+      "replacedBecause": "교차 검증 결과가 확인 필요(claude:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+    }
   },
   "members": {
     "property:backgroundDesign": {

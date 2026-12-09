@@ -38,7 +38,26 @@
   },
   "members": {
     "property:additionalText": {
-      "text": "오른쪽에 함께 보여 줄 보조 글."
+      "text": "이 항목과 함께 선택적으로 표시할 수 있는, string 타입의 추가 텍스트.",
+      "textOfficial": {
+        "en": "Some additional text of type string, optionally to be displayed along with this item.",
+        "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.ListItem",
+        "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+        "evidenceId": "api:sap.ui.core.ListItem#property:additionalText",
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-09",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "note": "string 타입의 추가 텍스트를 이 항목과 함께 선택적으로 표시한다는 의미가 동일합니다.",
+            "ranAt": "2026-12-09",
+            "model": "codex exec (ChatGPT 로그인 기본 모델)",
+            "checkedKo": "이 항목과 함께 선택적으로 표시할 수 있는, string 타입의 추가 텍스트."
+          }
+        },
+        "replacedBecause": "교차 검증 결과가 확인 필요(claude:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+      }
     },
     "property:icon": {
       "text": "항목 아이콘."

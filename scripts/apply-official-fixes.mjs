@@ -4,6 +4,7 @@
 //   node scripts/apply-official-fixes.mjs                 # 조건 맞는 항목을 고르고, 번역이 준비된 것만 교체
 //   node scripts/apply-official-fixes.mjs --dry           # 파일을 고치지 않고 무엇을 할지만 출력
 //   node scripts/apply-official-fixes.mjs --codex-check   # 번역문과 영어 원문의 뜻이 같은지 Codex 로 검사해 기록
+//   ... --codex-check --gemini-fallback                   # Codex 가 막히면 Gemini(agy)로 검사. 둘 다 막힌 문장은 바꾸지 않고 대기
 //
 // 교체 조건 (모두 만족해야 함):
 //   1. 리뷰 파일(docs/cross-check/results/**/*.review.json)에서 모델 2개 이상이 "wrong" 판정
@@ -24,6 +25,7 @@ const TRANSLATIONS = RESULTS + 'official-fix-translations.json';
 const RUN = process.env.CROSS_CHECK_RUN ?? join(process.env.LOCALAPPDATA ?? join(homedir(), '.cache'), 'ui5-lens-cache', 'cross-check-run');
 const DRY = process.argv.includes('--dry');
 const CODEX = process.argv.includes('--codex-check');
+const GEMINI = process.argv.includes('--gemini-fallback');
 const OFFICIAL = /^https:\/\/(ui5\.sap\.com|sapui5\.hana\.ondemand\.com|help\.sap\.com)\//;
 
 const sha = (s, n = 12) => createHash('sha1').update(s).digest('hex').slice(0, n);
@@ -119,12 +121,58 @@ const dataCache = new Map();
 const loadData = (p) => dataCache.get(p) ?? dataCache.set(p, readJson(p)).get(p);
 const reviewCache = new Map();
 
+const verifiedQuote = (r) => r.evidenceId && evidence[r.evidenceId] && r.quote && r.quote.length >= 10 && norm(evidence[r.evidenceId].text).includes(norm(r.quote)) && OFFICIAL.test(evidence[r.evidenceId].url);
+/** 확인 필요 항목의 기본 번역 범위: 확인된 인용들이 모두 들어가는 문장 범위 (api 근거는 멤버 설명 처음부터) */
+function unionSpan(evId, quotes) {
+  const text = evidence[evId].text; const low = text.toLowerCase();
+  const pos = quotes.map((q) => [low.indexOf(q.toLowerCase()), q.length]);
+  if (pos.some(([p]) => p < 0)) return null;
+  const end = sentenceEnd(text, Math.max(...pos.map(([p, n]) => p + n)) - 1);
+  const start = evId.startsWith('api:') ? (text.match(API_PREFIX)?.[0].length ?? 0) : sentenceStart(text, Math.min(...pos.map(([p]) => p)));
+  return text.slice(start, end).trim();
+}
+/**
+ * 상태가 "확인 필요"인 문장 중, 모델 하나 이상이 공식 원문 인용을 찾았고 그 인용이 근거 원문에 문자열로 있는 것.
+ * 번역 파일의 en 은 기본 범위와 같거나, 같은 근거 원문의 일부이면서 확인된 인용을 모두 담아야 한다(앞 문장이 있어야 뜻이 통할 때 넓힌 경우).
+ * 번역 파일 항목에 skip 이 있으면 사람이 보고 이 칸에 맞지 않는 근거라고 정한 것이라 바꾸지 않는다.
+ */
+function considerNeedsCheck(cat, rf, path, field, it) {
+  const key = `${rf.target}#${field}`;
+  const good = Object.entries(it.reviews || {}).filter(([, r]) => verifiedQuote(r));
+  if (!good.length) return; // 공식 근거 없음: 기존 결정대로 근거 보강 재시도 후 숨김 후보. 여기서는 손대지 않는다
+  const by = good.map(([m, r]) => `${m}:${r.verdict}`);
+  const short = { cat, target: rf.target, field, text: it.text, wrongBy: by, mode: 'needs-check' };
+  const evIds = [...new Set(good.map(([, r]) => r.evidenceId))];
+  if (evIds.length !== 1) { skipped.push({ ...short, reason: '모델마다 다른 근거를 인용함' }); return; }
+  const quotes = good.map(([, r]) => r.quote);
+  const en = unionSpan(evIds[0], quotes);
+  if (!en) { skipped.push({ ...short, reason: '인용 위치를 원문에서 정확히 찾지 못함' }); return; }
+  if (!(cat === 'ko' || cat === 'recipes' || ENTRY_FIELDS[cat])) { skipped.push({ ...short, reason: `범주 ${cat} 는 자동 교체를 지원하지 않음` }); return; }
+  const data = loadData(rf.target);
+  const loc = locate(cat, data, field);
+  if (typeof loc === 'string') { skipped.push({ ...short, reason: loc }); return; }
+  const tr = translations.items[key];
+  if (tr?.skip) { skipped.push({ ...short, reason: tr.skip }); return; }
+  // merge.mjs 가 리뷰 파일을 옛 문장으로 되돌린 경우: 데이터는 이미 교체돼 있으니 표시만 다시 붙인다
+  const done = ledgerByKey.get(key);
+  if (done && tr && loc.holder[loc.key] === done.after && loc.reviewText(done.before) === it.text) {
+    plan.push({ key, cat, rf, path, field, it, loc, en: tr.en, tr, ev: evidence[evIds[0]], evId: evIds[0], wrongBy: by, mode: 'needs-check', annotateOnly: true });
+    return;
+  }
+  if (loc.reviewText(loc.holder[loc.key]) !== it.text) { skipped.push({ ...short, reason: '리뷰 뒤에 데이터 문장이 바뀜 → 다시 검토 필요' }); return; }
+  const evText = norm(evidence[evIds[0]].text);
+  const okEn = tr && (tr.en === en || (evText.includes(norm(tr.en)) && quotes.every((q) => norm(tr.en).includes(norm(q)))));
+  if (!okEn) { pending.push({ key, cat, en, before: loc.holder[loc.key], url: evidence[evIds[0]].url }); return; }
+  plan.push({ key, cat, rf, path, field, it, loc, en: tr.en, tr, ev: evidence[evIds[0]], evId: evIds[0], wrongBy: by, mode: 'needs-check' });
+}
+
 for (const { cat, path } of reviewFiles) {
   const rf = readJson(path); reviewCache.set(path, rf);
   for (const [field, it] of Object.entries(rf.items)) {
     const key = `${rf.target}#${field}`;
     if (it.status === 'ai-translation') continue;
     const wrong = Object.entries(it.reviews || {}).filter(([, r]) => r.verdict === 'wrong');
+    if (it.status === 'needs-check' && wrong.length < 2) { considerNeedsCheck(cat, rf, path, field, it); continue; }
     if (!wrong.length) continue;
     const short = { cat, target: rf.target, field, text: it.text, wrongBy: wrong.map(([m]) => m) };
     if (wrong.length < 2) { skipped.push({ ...short, reason: '한 모델만 틀림' }); continue; }
@@ -156,9 +204,15 @@ for (const { cat, path } of reviewFiles) {
 // ---------- Codex 로 번역 뜻 검사 ----------
 if (CODEX) {
   const dir = mkdtempSync(join(tmpdir(), 'official-fix-'));
+  let failures = 0;
   try {
     for (const [key, tr] of Object.entries(translations.items)) {
-      if (tr.check?.codex) continue;
+      if (tr.skip || !tr.ko) continue;
+      // 연속 3번 응답이 없으면 한도에 걸린 것으로 보고 멈춘다(남은 문장은 그대로 대기, 다시 돌리면 이어서 검사)
+      if (failures >= 3) { console.log(`검사 중단: 연속 ${failures}번 응답 없음 → 남은 문장은 대기`); break; }
+      // 이미 같은 번역문을 검사했으면 다시 하지 않는다. 번역을 고치면 checkedKo 가 달라져 다시 검사한다
+      const prev = Object.values(tr.check ?? {}).find((c) => c.verdict !== 'error');
+      if (prev && (prev.checkedKo ?? tr.ko) === tr.ko) continue;
       const prompt = [
         'You are checking a Korean translation of an official SAP documentation passage. Use only the two texts below; do not run commands or read files.',
         'Answer "same" only if the Korean says exactly what the English says: nothing added, nothing left out, no change in meaning. API names and code identifiers must stay unchanged.',
@@ -166,12 +220,29 @@ if (CODEX) {
         '', `English: ${tidy(tr.en)}`, `Korean: ${tr.ko}`,
       ].join('\n');
       const out = join(dir, 'out.txt');
-      // 명령에 들어가는 값은 고정 인자와 임시 폴더 경로뿐이다 (Windows 에서 codex.cmd 를 찾으려고 셸로 실행)
-      execSync(`codex exec --skip-git-repo-check --ephemeral -s read-only -o "${out}" -`, { input: prompt, cwd: dir, stdio: ['pipe', 'ignore', 'ignore'] });
-      const m = readFileSync(out, 'utf8').match(/\{[\s\S]*\}/);
-      const r = m ? JSON.parse(m[0]) : { verdict: 'error', note: '응답을 읽지 못함' };
-      tr.check = { ...tr.check, codex: { verdict: r.verdict, note: r.note, ranAt: today(), model: 'codex exec (ChatGPT 로그인 기본 모델)' } };
-      console.log(`Codex 검사 ${key}: ${r.verdict} ${r.note ?? ''}`);
+      let r = null; let by = 'codex';
+      try {
+        rmSync(out, { force: true });
+        // 명령에 들어가는 값은 고정 인자와 임시 폴더 경로뿐이다 (Windows 에서 codex.cmd 를 찾으려고 셸로 실행)
+        execSync(`codex exec --skip-git-repo-check --ephemeral -s read-only -o "${out}" -`, { input: prompt, cwd: dir, stdio: ['pipe', 'ignore', 'ignore'], timeout: 300000 });
+        const m = readFileSync(out, 'utf8').match(/\{[\s\S]*\}/);
+        r = m ? JSON.parse(m[0]) : null;
+      } catch { r = null; }
+      if (!r && GEMINI) {
+        // Codex 가 막히면(한도 등) Gemini 로. 프롬프트는 표준 입력으로만 넘긴다
+        by = 'gemini';
+        try {
+          const raw = execSync('agy -p "Follow the instructions given on standard input." --model gemini-4-hydrogen-high --output-format json', { input: prompt, cwd: dir, encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'], timeout: 300000 });
+          const body = (() => { try { const j = JSON.parse(raw); return j.response ?? j.text ?? raw; } catch { return raw; } })();
+          const m = String(body).match(/\{[^{}]*"verdict"[^{}]*\}/);
+          r = m ? JSON.parse(m[0]) : null;
+        } catch { r = null; }
+      }
+      if (!r || !['same', 'different'].includes(r.verdict)) { failures++; console.log(`검사 실패 ${key}: Codex${GEMINI ? '·Gemini' : ''} 응답 없음 → 대기`); continue; }
+      failures = 0;
+      tr.check = { ...tr.check, [by]: { verdict: r.verdict, note: r.note, ranAt: today(), model: by === 'codex' ? 'codex exec (ChatGPT 로그인 기본 모델)' : 'agy gemini-4-hydrogen-high', checkedKo: tr.ko } };
+      console.log(`${by} 검사 ${key}: ${r.verdict} ${r.note ?? ''}`);
+      if (!DRY) writeJson(TRANSLATIONS, translations); // 중간에 끊겨도 받은 결과는 남긴다
     }
   } finally { rmSync(dir, { recursive: true, force: true }); }
   if (!DRY) writeJson(TRANSLATIONS, translations);
@@ -181,12 +252,12 @@ if (CODEX) {
 const touchedData = new Set(); const touchedReview = new Set();
 let applied = 0; let reannotated = 0;
 for (const p of plan) {
-  const checks = p.tr.check || {};
+  const checks = Object.fromEntries(Object.entries(p.tr.check || {}).filter(([, c]) => (c.checkedKo ?? p.tr.ko) === p.tr.ko && c.verdict !== 'error'));
   const usable = Object.values(checks).some((c) => c.verdict === 'same') && !Object.values(checks).some((c) => c.verdict === 'different');
   if (!usable) { skipped.push({ cat: p.cat, target: p.rf.target, field: p.field, text: p.it.text, wrongBy: p.wrongBy, reason: '번역문 뜻 검사가 통과하지 않음(검사 없음 또는 "different")' }); continue; }
   const before = p.annotateOnly ? ledgerByKey.get(p.key).before : p.loc.holder[p.loc.key];
   const after = p.tr.ko;
-  const basis = { en: tidy(p.en), url: p.ev.url, source: p.ev.source, evidenceId: p.evId, kind: 'AI 번역(공식 원문)', translatedBy: p.tr.translatedBy, translatedAt: p.tr.translatedAt, check: checks, replacedBecause: `교차 검증에서 ${p.wrongBy.join('·')} 가 틀림으로 판정` };
+  const basis = { en: tidy(p.en), url: p.ev.url, source: p.ev.source, evidenceId: p.evId, kind: 'AI 번역(공식 원문)', translatedBy: p.tr.translatedBy, translatedAt: p.tr.translatedAt, check: checks, replacedBecause: p.mode === 'needs-check' ? `교차 검증 결과가 확인 필요(${p.wrongBy.join(', ')})였고, 그 인용이 공식 원문에 있음을 확인` : `교차 검증에서 ${p.wrongBy.join('·')} 가 틀림으로 판정` };
   if (!p.annotateOnly) {
     p.loc.holder[p.loc.key] = after;
     if (p.loc.arrName) ((p.loc.parent[`${p.loc.arrName}Official`] ??= {})[p.loc.key] = basis);
@@ -198,13 +269,13 @@ for (const p of plan) {
   const { text, textHash, status, statusReason, reviews, ...rest } = p.it;
   p.rf.items[p.field] = {
     text: newText, textHash: sha(newText), ...rest, reviews: {},
-    status: 'ai-translation', statusReason: '공식 원문을 AI 가 번역해 교체함 (틀림 2개 이상 + 인용 원문 확인). 새 문장은 아직 교차 검증 전',
+    status: 'ai-translation', statusReason: p.mode === 'needs-check' ? '확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전' : '공식 원문을 AI 가 번역해 교체함 (틀림 2개 이상 + 인용 원문 확인). 새 문장은 아직 교차 검증 전',
     officialFix: { en: basis.en, url: basis.url, source: basis.source, evidenceId: basis.evidenceId, translatedBy: basis.translatedBy, translatedAt: basis.translatedAt, check: checks },
     replacedFrom: { text, textHash, status, statusReason, reviews },
   };
   touchedReview.add(p.path);
   if (p.annotateOnly) reannotated++; else applied++;
-  ledgerByKey.set(p.key, { cat: p.cat, target: p.rf.target, field: p.field, before, after, beforeTextHash: textHash, afterTextHash: sha(newText), en: basis.en, url: basis.url, source: basis.source, wrongBy: p.wrongBy, translatedBy: basis.translatedBy, translatedAt: basis.translatedAt, check: checks });
+  ledgerByKey.set(p.key, { cat: p.cat, target: p.rf.target, field: p.field, before, after, beforeTextHash: textHash, afterTextHash: sha(newText), en: basis.en, url: basis.url, source: basis.source, wrongBy: p.wrongBy, ...(p.mode ? { mode: p.mode } : {}), translatedBy: basis.translatedBy, translatedAt: basis.translatedAt, check: checks });
 }
 
 const fixes = [...ledgerByKey.values()].sort((a, b) => `${a.target}#${a.field}`.localeCompare(`${b.target}#${b.field}`));
@@ -215,9 +286,9 @@ if (!DRY) {
   for (const t of touchedData) writeJson(t, loadData(t));
   for (const p of touchedReview) writeJson(p, reviewCache.get(p));
   writeJson(LEDGER, {
-    rule: '모델 2개 이상 틀림 + 인용이 공식 원문(evidence.json)에 문자열로 있음 + 공식 도메인 + 데이터 문장이 리뷰한 문장과 같음 + 번역 뜻 검사 통과 → 공식 원문의 AI 번역으로 교체. scripts/apply-official-fixes.mjs',
+    rule: '(1) 모델 2개 이상 틀림, 또는 (2) 상태가 확인 필요이고 모델 하나 이상의 인용이 확인됨(mode: needs-check) + 인용이 공식 원문(evidence.json)에 문자열로 있음 + 공식 도메인 + 데이터 문장이 리뷰한 문장과 같음 + 번역 뜻 검사 통과 → 공식 원문의 AI 번역으로 교체. scripts/apply-official-fixes.mjs',
     fixes,
-    notReplaced: skippedSorted.map(({ cat, target, field, text, wrongBy, reason }) => ({ cat, target, field, text, wrongBy, reason })),
+    notReplaced: skippedSorted.map(({ cat, target, field, text, wrongBy, reason, mode }) => ({ cat, target, field, text, wrongBy, ...(mode ? { mode } : {}), reason })),
     needsTranslation: pendingSorted.map(({ key, en }) => ({ key, en: tidy(en) })),
   });
   // 범주별 상태 수를 리뷰 파일에서 다시 센다 (merge.mjs 의 집계에 ai-translation 을 더함)

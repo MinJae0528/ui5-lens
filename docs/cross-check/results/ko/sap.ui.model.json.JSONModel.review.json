@@ -5,37 +5,61 @@
  "generatedAt": "2026-12-08T15:13:58.470Z",
  "items": {
   "overview.summary": {
-   "text": "JSON 형식 데이터를 위한 모델. 브라우저 안의 데이터를 화면 컨트롤에 바인딩할 때 씁니다.",
-   "textHash": "d9f59e19872b",
+   "text": "sap.ui.model.json.JSONModel 은 sap.ui.model.ClientModel 을 상속하는 클래스입니다. JSON 형식을 위한 모델 구현입니다.",
+   "textHash": "0c416abc0b81",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "correct",
-     "evidenceId": "api:sap.ui.model.json.JSONModel",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
-     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
-     "quote": "class sap.ui.model.json.JSONModel extends sap.ui.model.ClientModel. Model implementation for the JSON format.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:54.167Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:49.107Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "class sap.ui.model.json.JSONModel extends sap.ui.model.ClientModel. Model implementation for the JSON format.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+    "evidenceId": "api:sap.ui.model.json.JSONModel",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "클래스의 상속 관계와 JSON 형식의 모델 구현이라는 의미가 같고, API 이름도 유지되었습니다.",
+      "ranAt": "2026-12-09",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "sap.ui.model.json.JSONModel 은 sap.ui.model.ClientModel 을 상속하는 클래스입니다. JSON 형식을 위한 모델 구현입니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+   "replacedFrom": {
+    "text": "JSON 형식 데이터를 위한 모델. 브라우저 안의 데이터를 화면 컨트롤에 바인딩할 때 씁니다.",
+    "textHash": "d9f59e19872b",
+    "status": "needs-check",
+    "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)",
+    "reviews": {
+     "claude": {
+      "verdict": "correct",
+      "evidenceId": "api:sap.ui.model.json.JSONModel",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/core/designtime/api.json",
+      "quote": "class sap.ui.model.json.JSONModel extends sap.ui.model.ClientModel. Model implementation for the JSON format.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T15:02:54.167Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:04:49.107Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    }
+   }
   },
   "overview.whenToUse[0].text": {
    "text": "서버 없이 앱 안의 데이터나 JSON 파일 내용을 화면에 연결(바인딩)할 때.",

@@ -18,9 +18,28 @@
     "summaryBasis": "공식 클래스 설명: “set of sophisticated and easy-to-use functions for responsive table design”",
     "whenToUse": [
       {
-        "text": "화면 폭이 달라지는 환경(모바일 포함)에서 목록형 데이터를 표로 보여 줄 때.",
+        "text": "sap.m.Table 컨트롤은 반응형(responsive) 테이블 디자인을 위한, 정교하면서도 쓰기 쉬운 기능들을 제공합니다.",
         "kind": "service",
-        "basis": "공식 설명을 바탕으로 한 서비스 작성 요약 — 공식 설명: 반응형 테이블 설계를 위한 컨트롤이며, 모바일 기기 권장 행 수 기준(100행, 4열)이 명시됨."
+        "basis": "공식 설명을 바탕으로 한 서비스 작성 요약 — 공식 설명: 반응형 테이블 설계를 위한 컨트롤이며, 모바일 기기 권장 행 수 기준(100행, 4열)이 명시됨.",
+        "textOfficial": {
+          "en": "The sap.m.Table control provides a set of sophisticated and easy-to-use functions for responsive table design.",
+          "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.Table",
+          "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+          "evidenceId": "api:sap.m.Table",
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-09",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "note": "의미의 추가나 누락이 없고 API 이름도 동일합니다.",
+              "ranAt": "2026-12-09",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "sap.m.Table 컨트롤은 반응형(responsive) 테이블 디자인을 위한, 정교하면서도 쓰기 쉬운 기능들을 제공합니다."
+            }
+          },
+          "replacedBecause": "교차 검증 결과가 확인 필요(codex:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+        }
       },
       {
         "text": "열이 많을 때 중요도(importance)에 따라 열을 pop-in(행 아래로 접기)하거나 숨기고 싶을 때.",

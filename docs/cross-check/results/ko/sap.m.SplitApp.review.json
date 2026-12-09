@@ -5,37 +5,61 @@
  "generatedAt": "2026-12-08T15:13:58.460Z",
  "items": {
   "overview.summary": {
-   "text": "목록(master)과 상세(detail)를 나란히 보이는 앱 컨테이너.",
-   "textHash": "df6aa56b5be3",
+   "text": "master-detail 화면을 보여 주는 데 쓰는 컨테이너 컨트롤로, 모바일 애플리케이션에 알맞습니다.",
+   "textHash": "3278c1146dfc",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.m.SplitApp"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "correct",
-     "evidenceId": "api:sap.m.SplitApp",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SplitApp",
-     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
-     "quote": "A container control that is used to display a master-detail view, suitable for mobile applications.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:01:58.605Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:03:10.695Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "A container control that is used to display a master-detail view, suitable for mobile applications.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SplitApp",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+    "evidenceId": "api:sap.m.SplitApp",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "의미의 추가나 누락 없이 원문과 일치합니다.",
+      "ranAt": "2026-12-09",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "master-detail 화면을 보여 주는 데 쓰는 컨테이너 컨트롤로, 모바일 애플리케이션에 알맞습니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+   "replacedFrom": {
+    "text": "목록(master)과 상세(detail)를 나란히 보이는 앱 컨테이너.",
+    "textHash": "df6aa56b5be3",
+    "status": "needs-check",
+    "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)",
+    "reviews": {
+     "claude": {
+      "verdict": "correct",
+      "evidenceId": "api:sap.m.SplitApp",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SplitApp",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "quote": "A container control that is used to display a master-detail view, suitable for mobile applications.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T15:01:58.605Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:03:10.695Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    }
+   }
   },
   "overview.whenToUse[0].text": {
    "text": "왼쪽에서 고르고 오른쪽에서 보는 화면을 만들 때.",

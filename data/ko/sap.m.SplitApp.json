@@ -15,7 +15,7 @@
     "stampedAt": "2026-12-03"
   },
   "overview": {
-    "summary": "목록(master)과 상세(detail)를 나란히 보이는 앱 컨테이너.",
+    "summary": "master-detail 화면을 보여 주는 데 쓰는 컨테이너 컨트롤로, 모바일 애플리케이션에 알맞습니다.",
     "summaryBasis": "공식 클래스 설명: “A container control that is used to display a master-detail view”",
     "whenToUse": [
       {
@@ -30,7 +30,26 @@
         "api": "sap.f.FlexibleColumnLayout",
         "role": "열을 최대 3개까지 쓰는 배치"
       }
-    ]
+    ],
+    "summaryOfficial": {
+      "en": "A container control that is used to display a master-detail view, suitable for mobile applications.",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.SplitApp",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "evidenceId": "api:sap.m.SplitApp",
+      "kind": "AI 번역(공식 원문)",
+      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "translatedAt": "2026-12-09",
+      "check": {
+        "codex": {
+          "verdict": "same",
+          "note": "의미의 추가나 누락 없이 원문과 일치합니다.",
+          "ranAt": "2026-12-09",
+          "model": "codex exec (ChatGPT 로그인 기본 모델)",
+          "checkedKo": "master-detail 화면을 보여 주는 데 쓰는 컨테이너 컨트롤로, 모바일 애플리케이션에 알맞습니다."
+        }
+      },
+      "replacedBecause": "교차 검증 결과가 확인 필요(claude:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+    }
   },
   "members": {},
   "usage": {

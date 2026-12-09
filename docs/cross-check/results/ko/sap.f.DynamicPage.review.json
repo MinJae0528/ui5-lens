@@ -38,37 +38,61 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "overview.whenToUse[0].text": {
-   "text": "제목과 요약 헤더가 스크롤에 따라 접히는 상세·목록 페이지를 만들 때.",
-   "textHash": "08ad3539f95c",
+   "text": "항상 보이는 제목과, 펼침/접힘(Expanding/Snapping) 기능을 설정할 수 있는 헤더가 필요하면 DynamicPage 를 사용합니다.",
+   "textHash": "da589b4c2a40",
    "evidenceCandidates": [
     "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "correct",
-     "evidenceId": "api:sap.f.DynamicPage",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
-     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
-     "quote": "Use the DynamicPage if you need to have a title, that is always visible and a header, that has configurable Expanding/Snapping functionality.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:01:19.377Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:01:38.458Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "확인 필요였던 문장을 공식 원문의 AI 번역으로 교체함 (모델 인용이 공식 원문에 있음을 확인). 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "Use the DynamicPage if you need to have a title, that is always visible and a header, that has configurable Expanding/Snapping functionality.",
+    "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+    "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+    "evidenceId": "api:sap.f.DynamicPage",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-09",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "note": "항상 보이는 제목과 펼침/접힘 기능을 설정할 수 있는 헤더라는 조건이 동일하며, DynamicPage도 그대로 유지했습니다.",
+      "ranAt": "2026-12-09",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "항상 보이는 제목과, 펼침/접힘(Expanding/Snapping) 기능을 설정할 수 있는 헤더가 필요하면 DynamicPage 를 사용합니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)"
+   "replacedFrom": {
+    "text": "제목과 요약 헤더가 스크롤에 따라 접히는 상세·목록 페이지를 만들 때.",
+    "textHash": "08ad3539f95c",
+    "status": "needs-check",
+    "statusReason": "검토자 판정이 엇갈림 (claude=correct, codex=no_evidence)",
+    "reviews": {
+     "claude": {
+      "verdict": "correct",
+      "evidenceId": "api:sap.f.DynamicPage",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.f.DynamicPage",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/f/designtime/api.json",
+      "quote": "Use the DynamicPage if you need to have a title, that is always visible and a header, that has configurable Expanding/Snapping functionality.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T15:01:19.377Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:01:38.458Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    }
+   }
   },
   "members.aggregation:title": {
    "text": "DynamicPage 의 제목.",
