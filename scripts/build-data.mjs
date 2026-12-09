@@ -9,6 +9,7 @@ import { mtKey, mtUnit } from './mt-unit.mjs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { CACHE_DIR } from './paths.mjs';
+import { mergeReview, REVIEW_DIR } from './cross-check-merge.mjs';
 
 const OUT = 'public/data';
 const BASE_MINOR = '1.154'; // 한국어 층을 작성·대조한 기준 버전
@@ -264,6 +265,7 @@ for (const v of versions) {
 }
 
 // ---------- 한국어 층 검증·출력 ----------
+let checkCount = 0; const checkDropped = [];
 for (const [name, ko] of koByApi) {
   const d = koBaseDoc.get(name);
   if (!d) { if (versions.some((v) => v.minor === BASE_MINOR)) errors.push(`${name}: 기준 버전 ${BASE_MINOR} 자료에 없는 API`); continue; }
@@ -275,8 +277,19 @@ for (const [name, ko] of koByApi) {
   for (const r of ko.overview?.related || []) if (!avail.has(r.api)) errors.push(`${name}: ko related ${r.api} 는 지원 범위에 없음`);
   if (!ko.basedOn?.officialHash) errors.push(`${name}: basedOn.officialHash 가 비어 있음 (npm run ko:stamp -- ${name})`);
   for (const ex of ko.examples || []) ex.verification = verification[name]?.[ex.id] ?? { status: 'unverified' };
-  writeFileSync(`${OUT}/ko/${enc(name)}.json`, JSON.stringify({ ...ko, baseMinor: BASE_MINOR, hashes: koHashes.get(name) ?? {} }));
+  // 교차 검증 결과(있을 때만). 문장·원문이 바뀐 항목은 화면에 "AI 초안"으로 남긴다.
+  let check;
+  const rf = `${REVIEW_DIR}/${name}.review.json`;
+  if (existsSync(rf)) {
+    const m = mergeReview(ko, JSON.parse(readFileSync(rf, 'utf8')));
+    check = m.check ?? undefined;
+    checkCount += check ? Object.keys(check).length : 0;
+    for (const w of m.dropped) checkDropped.push(`${name}: ${w}`);
+  }
+  writeFileSync(`${OUT}/ko/${enc(name)}.json`, JSON.stringify({ ...ko, baseMinor: BASE_MINOR, hashes: koHashes.get(name) ?? {}, ...(check ? { check } : {}) }));
 }
+console.log(`교차 검증 결과: 문장 ${checkCount}개 반영, 제외·강등 ${checkDropped.length}개`);
+for (const w of checkDropped.slice(0, 10)) console.log(`  ${w}`);
 
 // ---------- 버전 가용성 (심볼 × 버전: 0 없음 / 1 있음 / 2 deprecated) ----------
 const order = allVersions.map((v) => v.minor);

@@ -74,5 +74,17 @@ export interface KoDoc {
   members: Record<string, { text: string }>;
   usage: { prerequisites: Tagged[]; exampleFlow: (Tagged & { step: number })[]; recommended: Tagged[] };
   examples: KoExample[];
+  /** 문장별 교차 검증 결과(빌드 때 docs/cross-check/results/ko 에서 붙임). 키는 문장 경로(예: overview.summary, members.method:onInit). 없는 문장은 AI 초안. */
+  check?: Record<string, CheckItem>;
+}
+/** 문장 상태: ok 교차 검증됨 · warn 확인 필요 · tr AI 번역(공식 원문) · draft AI 초안 */
+export type CheckState = 'ok' | 'warn' | 'tr' | 'draft';
+export interface CheckVerdict { m: string; v: 'correct' | 'wrong' | 'no_evidence'; /** 공식 원문에서 프로그램으로 찾은 인용(있을 때만) */ q?: string }
+export interface CheckItem {
+  s: CheckState;
+  r?: CheckVerdict[];
+  /** 공식 근거 URL(https SAP 공식 사이트만) */ u?: string;
+  tr?: { en: string; at: string; by: string; chk: { m: string; v: 'same' | 'diff' }[]; old?: string; oldR?: CheckVerdict[] };
+  /** changed: 판정 뒤 문장이 바뀌어 이전 판정을 쓰지 않음 */ d?: 'changed';
 }
 export type MemberKind = 'property' | 'method' | 'event' | 'aggregation' | 'association';

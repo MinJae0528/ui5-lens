@@ -4,6 +4,7 @@ import { koStatusFor } from '../domain/ko';
 import { mergeMembers, MEMBER_SPECS, type MemberSpec } from '../domain/members';
 import type { MemberKind } from '../types';
 import { CopyButton, DepBadge, KoBadge } from '../ui';
+import { CheckSummaryBar } from './Check';
 import { Constructor } from './Constructor';
 import { DetailTabs } from './DetailTabs';
 import { Examples } from './Examples';
@@ -74,7 +75,8 @@ export function Detail(p: DetailProps) {
         <div className="badges">
           <span className="badge b-sel">UI5 {p.vd.meta.version}</span>
           <DepBadge long since={doc.deprecated ? doc.deprecated.since ?? true : null} />
-          <KoBadge status={koStatus} mt={!!doc.kd} />
+          {/* AI 초안(대조 기준 버전과 같음)일 때는 배지 대신 아래 문장 배지 요약을 보인다 */}
+          {koStatus !== 'draft' && <KoBadge status={koStatus} mt={!!doc.kd} />}
           {doc.abstract && <span className="badge" title="직접 만들 수 없고 상속해서 쓰는 클래스">abstract</span>}
           {doc.final && <span className="badge">final</span>}
           {doc.experimental && <span className="badge b-warn" title="공식 자료에 실험적 기능으로 표시됨">experimental</span>}
@@ -88,6 +90,7 @@ export function Detail(p: DetailProps) {
             <a href={`${p.vd.meta.docBase}/#/entity/${encodeURIComponent(doc.name)}`} target="_blank" rel="noreferrer noopener" title="ui5.sap.com의 이 컨트롤 예제 목록">예제</a>
           </span>
         </div>
+        {ko && <CheckSummaryBar ko={ko} />}
         <VersionGlance name={doc.name} g={p.g} current={p.vd.meta.minor} deprecated={doc.deprecated} since={doc.since} onVersion={p.onVersion} onMore={() => goTab('versions')} />
         {others.length > 0 && (
           <div className="siblings" aria-label="같은 검색어의 다른 검색 결과">

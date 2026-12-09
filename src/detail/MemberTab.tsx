@@ -9,6 +9,7 @@ import { OfficialExamples, RefList } from './Refs';
 import type { Route } from '../controller/route';
 import type { Setter } from './props';
 import { MemberLifeView } from './Life';
+import { CheckTag, Sentence } from './Check';
 
 export interface Shared { onApi: (n: string) => void; known: Set<string>; g: Global; minor: string; onVersion: (m: string) => void; docBase: string; onRef: (api: string, member: string | null) => void }
 
@@ -55,9 +56,9 @@ export function MemberTab({ spec, chain, ko, route, setRoute, ...sh }: { spec: M
                   <DepBadge since={it.m.deprecated ? it.m.deprecated.since ?? true : null} />
                   {it.m.since && <span className="badge">since {it.m.since}</span>}
                 </span>
-                <span className="m-sum">{k ?? (it.m.kd ? <>{it.m.kd} <span className="badge" title="AI 번역 · 첫 문장만. 전체는 영어 원문">AI 번역</span></> : <span className="muted">{cutWords(plain(it.m.description), 160) || '(공식 설명 없음)'} <span className="badge">영문</span></span>)}</span>
+                <span className="m-sum">{k != null ? <>{k} <CheckTag ko={ko} id={`members.${memberKeyKo(spec.id, it.m.name)}`} /></> : (it.m.kd ? <>{it.m.kd} <span className="badge" title="AI 번역 · 첫 문장만. 전체는 영어 원문">AI 번역</span></> : <span className="muted">{cutWords(plain(it.m.description), 160) || '(공식 설명 없음)'} <span className="badge">영문</span></span>)}</span>
               </button>
-              {isOpen && <MemberBody kind={spec.id} it={it} doc={doc} koText={k} onOpenPage={() => setRoute({ mem: `${spec.id}:${it.m.name}`, tab: 'mdesc' }, true)} {...sh} />}
+              {isOpen && <MemberBody kind={spec.id} it={it} doc={doc} koText={k} ko={ko} onOpenPage={() => setRoute({ mem: `${spec.id}:${it.m.name}`, tab: 'mdesc' }, true)} {...sh} />}
             </li>
           );
         })}
@@ -78,15 +79,14 @@ export function snippetFor(kind: MemberKind, doc: ApiDoc, m: AnyMember): string 
 }
 
 /** 설명 조각: 한국어·영어 원문, 사실 표(자료형·기본값·인자·반환), deprecated·experimental 안내, 공식 참고. 인라인 펼침과 멤버 상세 페이지가 함께 쓴다. */
-export function MemberDescription({ kind, it, koText, onApi, known, docBase, onRef }: { kind: MemberKind; it: Item; koText?: string } & Pick<Shared, 'onApi' | 'known' | 'docBase' | 'onRef'>) {
+export function MemberDescription({ kind, it, koText, ko, onApi, known, docBase, onRef }: { kind: MemberKind; it: Item; koText?: string; ko?: KoDoc | null } & Pick<Shared, 'onApi' | 'known' | 'docBase' | 'onRef'>) {
   const m = it.m;
   return (
     <>
       <div className="two">
         <div>
           <h5>한국어</h5>
-          {koText ? <p>{koText}</p> : m.kd ? <p>{m.kd}</p> : <p className="muted">한국어 설명이 아직 준비되지 않았습니다.</p>}
-          {koText && <p className="muted small">AI 초안 · 사람이 검토하지 않음 (공식 영어 원문을 보고 작성)</p>}
+          {koText ? <Sentence ko={ko ?? null} id={`members.${memberKeyKo(kind, m.name)}`} text={koText} as="p" /> : m.kd ? <p>{m.kd}</p> : <p className="muted">한국어 설명이 아직 준비되지 않았습니다.</p>}
           {!koText && m.kd && <p className="muted small">AI 번역 · 첫 문장만. 전체는 오른쪽 영어 원문</p>}
         </div>
         <div>
@@ -151,11 +151,11 @@ export function MemberUsage({ kind, it, doc }: { kind: MemberKind; it: Item; doc
   );
 }
 
-function MemberBody({ kind, it, doc, koText, onApi, known, g, minor, onVersion, docBase, onRef, onOpenPage }: { kind: MemberKind; it: Item; doc: ApiDoc; koText?: string; onOpenPage: () => void } & Shared) {
+function MemberBody({ kind, it, doc, koText, ko, onApi, known, g, minor, onVersion, docBase, onRef, onOpenPage }: { kind: MemberKind; it: Item; doc: ApiDoc; koText?: string; ko: KoDoc | null; onOpenPage: () => void } & Shared) {
   return (
     <div className="member-body">
       <p className="row"><button className="btn small primary" onClick={onOpenPage}>자세히 보기 →</button> <span className="muted small">설명·사용법·버전·쓸 수 있는 클래스를 탭으로 봅니다</span> <a className="btn small" href={officialMemberUrl(docBase, it.definedIn, kind, it.m.name)} target="_blank" rel="noreferrer noopener">공식 설명 전체<span className="sr-only"> (새 탭에서 열림)</span></a></p>
-      <MemberDescription kind={kind} it={it} koText={koText} onApi={onApi} known={known} docBase={docBase} onRef={onRef} />
+      <MemberDescription kind={kind} it={it} koText={koText} ko={ko} onApi={onApi} known={known} docBase={docBase} onRef={onRef} />
       <MemberLifeView symbol={it.definedIn} memberKey={memberKey(kind, it.m.name)} since={it.m.since} g={g} minor={minor} onVersion={onVersion} />
       <MemberUsage kind={kind} it={it} doc={doc} />
     </div>
