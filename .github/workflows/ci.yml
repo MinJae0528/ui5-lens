@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - name: 타입 검사(앱 + 테스트)
         run: npm run typecheck
       - name: 단위 테스트(도메인 로직, 보안 설정 일치)
@@ -30,5 +30,13 @@ jobs:
           npx vite --port 5173 --strictPort > vite.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:5173/ > /dev/null && break; sleep 1; done
           node scripts/test-sanitize.mjs http://localhost:5173/
+      - name: HTML 정화기 공격 시험(빌드 결과물을 vite preview 로 서빙, 페이로드 30종)
+        env:
+          BROWSER_CHANNEL: chrome
+        run: |
+          npx vite build -c vite.sanitize-test.config.ts
+          npx vite preview --port 4173 --strictPort > preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:4173/ > /dev/null && break; sleep 1; done
+          node scripts/test-sanitize.mjs http://localhost:4173/ /sanitize-test.js
       - name: 의존성 취약점(높음 이상이면 실패)
         run: npm audit --audit-level=high

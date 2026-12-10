@@ -6,8 +6,9 @@ import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { CACHE_DIR } from './paths.mjs';
+import { assertSafeVersions } from './version-guard.mjs';
 
-const vs = JSON.parse(await readFile('data/versions.json', 'utf8')).versions.filter((v) => v.hosted);
+const vs = assertSafeVersions(JSON.parse(await readFile('data/versions.json', 'utf8')).versions.filter((v) => v.hosted));
 const only = process.argv.slice(2);
 const targets = only.length ? vs.filter((v) => only.includes(v.minor)) : vs;
 const exists = (p) => access(p).then(() => true, () => false);

@@ -1,6 +1,7 @@
 // ui5.sap.com 에 실제로 호스팅된 UI5 버전을 찾아 data/versions.json 에 기록한다.
 // versionoverview.json 의 마이너 112개 중, 별칭(/1.108/) 또는 패치 번호로 응답하는 것만 남긴다.
 import { writeFileSync, mkdirSync } from 'node:fs';
+import { assertSafeVersions } from './version-guard.mjs';
 const vo = await (await fetch('https://ui5.sap.com/versionoverview.json')).json();
 const by = new Map();
 for (const p of vo.patches) { const m = p.version.match(/^(\d+\.\d+)\./); if (m) (by.get(m[1]) ?? by.set(m[1], []).get(m[1])).push(p.version); }
@@ -21,6 +22,7 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: 10 }, worker));
 out.sort((a, b) => b.minor.localeCompare(a.minor, undefined, { numeric: true }));
+assertSafeVersions(out); // 원격이 준 값이 이상하면 파일에 쓰기 전에 멈춘다
 mkdirSync('data', { recursive: true });
 writeFileSync('data/versions.json', JSON.stringify({ discoveredAt: new Date().toISOString(), versions: out }, null, 1));
 const hosted = out.filter((o) => o.hosted);
