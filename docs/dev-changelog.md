@@ -1,5 +1,12 @@
 # 개발 변경 기록
 
+## 2026-12-11 · 화면 3문제 수정
+
+- 왼쪽 목록(`Browse.tsx`)이 `kz ?? tk ?? 영어` 순서(`src/domain/listView.ts` 의 `listSummary`, Card.tsx 와 같은 순서)로 설명을 보이고 `KoBadge` 에 `mt` 를 넘긴다. 영어 원문일 때만 "영어 원문" 표시.
+- `KoBadge` draft 문구를 "한국어 · AI 작성"으로 바꾸고 title 에 상세 안내(`DRAFT_HINT`)를 둔다. 사용처 5곳(Browse·Card·Ask·Scope·Versions)이 한 정의를 같이 쓴다. 범위 밖이라 안 바꾼 옛 문구: Overview.tsx:113, Landing, Scope.tsx:19, 개념, ABAP.
+- 상세 머리 링크 "예제" → "공식 예제 보기(영어)". 예제 탭 이름 옆 있음/없음(`examplesMark`, 한국어 자료 로드 실패 때는 표시 안 함), 예제가 없으면 탭 안에 공식 예제 링크 안내(`Examples.tsx`). 탭 순서는 그대로.
+- 시험: 단위 140→144(test/list-view.test.ts 4개), E2E 254→259(19c 신규 5개, 옛 문구 기대 2곳 수정). 정화기 시험 2종 통과.
+
 ## 2026-12-10 · 보안 점검 낮음 5건 수정
 
 - 1) `cleanHtml`(빌드 단계 HTML 정리)을 `scripts/clean-html.mjs` 로 분리하고, 금지 태그를 지운 뒤 새 태그가 다시 조립되는 입력(`<<x>img src=x onerror=alert(1)>`)을 더 안 바뀔 때까지 반복해 정리한다. 생성 데이터: 이전 코드와 새 코드로 전 버전(2079개 파일)을 빌드해 비교, 생성 시각(builtAt)만 빼고 완전히 같았다.

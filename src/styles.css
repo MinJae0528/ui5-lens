@@ -100,6 +100,8 @@ ul { margin: 0; padding: 0; } ul.plain { padding-left: 1.1em; } ul.plain li { ma
 .lead { font-size: 1.1rem; margin: .2em 0; }
 .notice { background: var(--accent-bg); border-radius: 8px; padding: 9px 12px; font-size: .88rem; }
 .notice.warn { background: var(--warn-bg); color: var(--warn); }
+.no-examples .big { font-size: 1.1rem; margin: 8px 0; }
+.no-examples .big a { font-weight: 700; }
 details { margin: 8px 0; } summary { cursor: pointer; color: var(--muted); font-size: .88rem; }
 .rich { font-size: .92rem; } .rich p { margin: .3em 0; } .rich pre { background: var(--code-bg); color: var(--code-ink); padding: 8px; border-radius: 6px; overflow: auto; }
 .rich code { background: var(--bg); padding: 0 4px; border-radius: 4px; }

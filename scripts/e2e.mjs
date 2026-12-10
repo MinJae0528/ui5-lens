@@ -49,7 +49,7 @@ check('Table: sap.m.Table 과 sap.ui.table.Table 이 각각 후보로 표시', l
 check('Table: 이름이 정확히 일치하는 두 후보가 상단 2개', new Set(list.slice(0, 2)).has('sap.m.Table') && new Set(list.slice(0, 2)).has('sap.ui.table.Table'));
 check('후보 중복 없음', new Set(list).size === list.length);
 const card0 = await page.textContent('#cands .card');
-check('후보 카드: 라이브러리·종류·한국어 상태·용도 표시', /sap\.(m|ui\.table)/.test(card0) && card0.includes('class') && card0.includes('이럴 때 씁니다') && /AI 초안/.test(card0));
+check('후보 카드: 라이브러리·종류·한국어 상태·용도 표시', /sap\.(m|ui\.table)/.test(card0) && card0.includes('class') && card0.includes('이럴 때 씁니다') && /AI 작성/.test(card0));
 await shot(page, '02-table-candidates');
 
 // ---- 3. 전체 이름/대소문자/별칭
@@ -631,7 +631,7 @@ await page.context().close();
   }
   await p.emulateMedia({ colorScheme: 'light' });
   check('장식: 상세 화면에도 눈에 보이는 ↗ 0개', (await arrows()) === 0, String(await arrows()));
-  check('장식: 상세 머리의 공식 링크 2개(문서·예제)는 묶음 하나, 각 링크에 ↗ 없음', (await p.$$eval('.head-actions .ext-group a', (a) => a.map((x) => x.textContent).join('|'))) === '문서(영어)|예제' && (await p.$$eval('.head-actions .ext-group a', (a) => a.every((x) => x.target === '_blank' && /noopener/.test(x.rel)))));
+  check('장식: 상세 머리의 공식 링크 2개(문서·예제)는 묶음 하나, 각 링크에 ↗ 없음', (await p.$$eval('.head-actions .ext-group a', (a) => a.map((x) => x.textContent).join('|'))) === '문서(영어)|공식 예제 보기(영어)' && (await p.$$eval('.head-actions .ext-group a', (a) => a.every((x) => x.target === '_blank' && /noopener/.test(x.rel)))));
   check('장식: 모양=기능 — 다른 검색 결과는 글자 링크, 필터는 붙은 분할 버튼, 상태 배지는 각진 표', await p.evaluate(() => {
     const sib = document.querySelector('.siblings button'), pill = document.querySelector('.pills .pill'), badge = document.querySelector('.detail-head .badge');
     return !!sib && sib.classList.contains('link') && getComputedStyle(pill).borderTopRightRadius === '0px' && parseFloat(getComputedStyle(badge).borderTopLeftRadius) <= 4;
@@ -1091,6 +1091,31 @@ await page.context().close();
   check('390px: 요약·근거 펼침에서 가로 넘침 없음', !wide);
   await shot(m, '19b-check-390');
   await m.context().close();
+}
+
+// ---- 19c. 화면 3문제: 목록 한국어(AI 번역), 새 배지 문구, 예제 탭 안내
+{
+  const p = await fresh();
+  await p.goto(URL_ + '#?m=browse&lib=sap.f');
+  await p.waitForSelector('.class-list .class-row');
+  const row = '.class-row:has(.cname:text-is("CardBadgeCustomData"))';
+  await p.waitForSelector(row);
+  const rowText = await p.textContent(row);
+  check('목록: 직접 쓴 한국어가 없고 번역이 있는 항목은 영어 원문 대신 한국어 번역 + AI 번역 배지', rowText.includes('AI 번역') && !rowText.includes('Holds a single key/value') && /[가-힣]/.test(await p.textContent(`${row} .csum`)), rowText.slice(0, 160));
+  await shot(p, '19c-list-ko');
+  const draft = await p.$$eval('.class-list .badge.b-draft', (e) => e.map((x) => ({ t: x.textContent, title: x.title })).filter((x) => x.t.startsWith('한국어')));
+  check('목록: AI 작성 배지는 “한국어 · AI 작성”, 마우스 안내 문장 포함, 옛 문구 없음', draft.length > 0 && draft.every((x) => x.t === '한국어 · AI 작성' && x.title === '문장별 교차 검증 결과와 사람 검토 여부는 상세 화면에서 확인할 수 있습니다.') && !(await p.textContent('.class-list')).includes('사람이 검토하지 않음'), JSON.stringify(draft[0]));
+  await p.goto(URL_ + '#?api=sap.f.cards.CardBadgeCustomData&tab=examples');
+  await p.waitForSelector('.no-examples');
+  const tab = await p.textContent('role=tab[name=/^예제/]');
+  check('예제 없는 API: 탭 이름에 없음 표시, 탭 안에 공식 예제 링크 안내', tab.replace(/\s/g, '') === '예제없음' && (await p.textContent('.no-examples .big a')) === '공식 예제 보기(영어)' && /\/#\/entity\/sap\.f\.cards\.CardBadgeCustomData$/.test(await p.getAttribute('.no-examples .big a', 'href')) && (await p.getAttribute('.no-examples .big a', 'target')) === '_blank', tab);
+  check('상세 머리 링크 이름: 공식 예제 보기(영어), 화살표 없음', (await p.$$eval('.head-actions .ext-group a', (a) => a.map((x) => x.textContent).join('|'))) === '문서(영어)|공식 예제 보기(영어)' && !(await p.textContent('.head-actions')).includes('↗'));
+  await shot(p, '19c-examples-empty');
+  await p.goto(URL_ + '#?api=sap.m.Table&tab=examples');
+  await p.waitForSelector('.example');
+  check('예제 있는 API(sap.m.Table): 탭 이름에 있음 표시, 안내 상자는 없음', (await p.textContent('role=tab[name=/^예제/]')).replace(/\s/g, '') === '예제있음' && (await p.$('.no-examples')) === null);
+  await shot(p, '19c-examples-present');
+  await p.context().close();
 }
 
 // ---- 20. 보안: CSP 가 적용된 빌드(preview)에서 위반이 없어야 한다
