@@ -16,7 +16,7 @@ export function Scope({ g, vd, onVersion, onPick }: { g: Global; vd: VersionData
             <li><b>UI5</b> {meta.version} (마이너 {meta.minor}) · 공식 <code>api.json</code> 기준{apiVers && apiVers !== meta.version ? <span className="muted small"> · 파일 안에 적힌 버전: {apiVers} (공식 서버 표기 그대로)</span> : null}</li>
             <li><b>자료를 받은 날</b>: {meta.fetchedAt.slice(0, 16).replace('T', ' ')} (UTC)</li>
             <li><b>① 검색할 수 있는 범위</b>: {meta.counts.searchable.toLocaleString()}개 · 라이브러리 {Object.keys(meta.libraries).length}개</li>
-            <li><b>② 한국어 설명이 있는 범위</b>: {ko.length}개 (검토 완료 {meta.counts.reviewedKo}개, 나머지 AI 초안)</li>
+            <li><b>② 한국어 설명이 있는 범위</b>: {ko.length}개 (검토 완료 {meta.counts.reviewedKo}개, 나머지 AI 작성)</li>
             <li><b>데이터 종류</b>: {meta.dataKind === 'official' ? '공식 자료만 (데모 데이터 없음)' : '⚠ 데모 데이터'}</li>
           </ul>
           <p className="muted small">한국어 상세 대상</p>
