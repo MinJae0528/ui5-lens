@@ -35,7 +35,7 @@ test('예제 러너는 부모 창·같은 출처에서 온 메시지만 받는�
 test('public/_headers 의 CSP·보안 헤더가 단일 출처 값과 같다', () => {
   const h = read('public/_headers');
   assert.ok(h.includes(`Content-Security-Policy: ${APP_CSP}; frame-ancestors 'none'`));
-  assert.ok(h.includes(`Content-Security-Policy: ${RUNNER_CSP}; frame-ancestors 'self'`));
+  assert.ok(h.includes(`Content-Security-Policy: ${RUNNER_CSP}; frame-ancestors 'self'; sandbox allow-scripts`));
   assert.ok(h.includes(`Permissions-Policy: ${PERMISSIONS_POLICY}`));
   assert.match(h, /X-Content-Type-Options: nosniff/);
   assert.match(h, /X-Frame-Options: DENY/);
@@ -46,7 +46,7 @@ test('vercel.json 의 헤더가 단일 출처 값과 같고, 러너만 같은 �
   const get = (src: string, key: string) => v.headers.find((x) => x.source === src)?.headers.find((x) => x.key === key)?.value;
   assert.equal(get('/', 'Content-Security-Policy'), `${APP_CSP}; frame-ancestors 'none'`);
   assert.equal(get('/index.html', 'Content-Security-Policy'), `${APP_CSP}; frame-ancestors 'none'`);
-  assert.equal(get('/example-runner.html', 'Content-Security-Policy'), `${RUNNER_CSP}; frame-ancestors 'self'`);
+  assert.equal(get('/example-runner.html', 'Content-Security-Policy'), `${RUNNER_CSP}; frame-ancestors 'self'; sandbox allow-scripts`);
   assert.equal(get('/', 'X-Frame-Options'), 'DENY');
   assert.equal(get('/example-runner.html', 'X-Frame-Options'), undefined); // 러너는 앱 안에서 열려야 하므로 DENY 를 걸면 안 된다
 });

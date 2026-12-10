@@ -1,10 +1,13 @@
-// HTML 정화기(src/security/sanitize.ts) 공격 페이로드 시험. dev 서버(npm run dev 또는 vite)가 떠 있어야 한다.
-//   node scripts/test-sanitize.mjs [http://localhost:5173/]
+// HTML 정화기(src/security/sanitize.ts) 공격 페이로드 시험. 서버가 떠 있어야 한다.
+//   node scripts/test-sanitize.mjs [http://localhost:5173/]                                  # 개발 서버의 소스를 시험
+//   node scripts/test-sanitize.mjs http://localhost:4173/ /sanitize-test.js                   # 빌드 결과물(vite preview)을 시험
+//     (빌드 결과물 준비: npx vite build && npx vite build -c vite.sanitize-test.config.ts)
 //   브라우저는 기본 Edge. CI(리눅스)처럼 Edge 가 없으면 BROWSER_CHANNEL=chrome 으로 바꾼다.
 // 방식: 정화 결과를 "실제 DOM 에 넣어" 스크립트가 실행되는지(window.__xss)까지 확인한다.
 import { chromium } from 'playwright-core';
 
 const URL_ = process.argv[2] ?? 'http://localhost:5173/';
+const MODULE = process.argv[3] ?? '/src/security/sanitize.ts'; // 개발 서버면 소스, 빌드 시험이면 빌드된 모듈
 const X = 'window.__xss=1';
 const ATTACKS = [
   `<img src=x onerror="${X}">`,
@@ -52,8 +55,8 @@ await page.goto(URL_);
 let failed = 0;
 const pass = (ok, msg, extra = '') => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${msg}${ok ? '' : '  ' + extra}`); };
 
-const results = await page.evaluate(async ({ attacks, keep }) => {
-  const { sanitizeHtml } = await import('/src/security/sanitize.ts');
+const results = await page.evaluate(async ({ attacks, keep, mod }) => {
+  const { sanitizeHtml } = await import(mod);
   const ALLOWED = new Set(['code', 'b', 'strong', 'i', 'em', 'ul', 'ol', 'li', 'p', 'br', 'pre', 'a', 'h3', 'h4', 'table', 'tr', 'td', 'th', 'thead', 'tbody']);
   const out = [];
   for (const a of attacks) {
@@ -84,7 +87,7 @@ const results = await page.evaluate(async ({ attacks, keep }) => {
   }
   const kept = keep.map(([i, exp]) => ({ i, exp, got: sanitizeHtml(i) }));
   return { out, kept, empty: [sanitizeHtml(''), sanitizeHtml('plain text')] };
-}, { attacks: ATTACKS, keep: KEEP });
+}, { attacks: ATTACKS, keep: KEEP, mod: MODULE });
 
 for (const r of results.out) {
   const ok = !r.executed && r.bad.length === 0 && r.stable;
@@ -93,11 +96,14 @@ for (const r of results.out) {
 for (const k of results.kept) pass(k.got === k.exp, `보존: ${k.i}`, `→ ${k.got}`);
 pass(results.empty[0] === '' && results.empty[1] === 'plain text', '빈 문자열·평문 처리');
 // 링크 보강: 정상 http 링크는 target/rel 이 강제된다
-const link = await page.evaluate(async () => (await import('/src/security/sanitize.ts')).sanitizeHtml('<a href="https://ui5.sap.com/x">u</a>'));
+const link = await page.evaluate(async (mod) => (await import(mod)).sanitizeHtml('<a href="https://ui5.sap.com/x">u</a>'), MODULE);
 pass(/target="_blank"/.test(link) && /rel="noreferrer noopener"/.test(link), '정상 링크에 target=_blank, rel=noreferrer noopener 강제', link);
 
 // 대조 실험: 정화하지 않은 원본을 넣으면 실제로 실행이 감지되는지(= 이 테스트가 공격을 볼 수 있는지)
-const control = await page.evaluate(async (attacks) => {
+// 빌드된 앱은 CSP 가 인라인 이벤트를 막아 원본도 실행되지 않으므로(그것도 방어), CSP 없는 빈 페이지에서 확인한다.
+const blank = await browser.newPage();
+await blank.setContent('<!doctype html><html><body></body></html>');
+const control = await blank.evaluate(async (attacks) => {
   let ran = 0;
   for (const a of attacks.slice(0, 5)) {
     delete window.__xss;

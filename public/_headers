@@ -17,8 +17,9 @@
   Cross-Origin-Opener-Policy: same-origin
 
 # 예제 실행 전용 문서: 앱(같은 출처)만 iframe 으로 열 수 있고, UI5 CDN·eval 은 이 문서에서만 허용한다.
+# sandbox allow-scripts: 부모 iframe 의 sandbox 속성과 별개로 이 문서 스스로 격리(불투명 출처). 어떻게 열려도 앱 출처의 권한을 갖지 못한다.
 /example-runner.html
-  Content-Security-Policy: default-src 'none'; script-src https://ui5.sap.com 'unsafe-inline' 'unsafe-eval'; style-src https://ui5.sap.com 'unsafe-inline'; img-src https://ui5.sap.com data: blob:; font-src https://ui5.sap.com data:; connect-src https://ui5.sap.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'none'; script-src https://ui5.sap.com 'unsafe-inline' 'unsafe-eval'; style-src https://ui5.sap.com 'unsafe-inline'; img-src https://ui5.sap.com data: blob:; font-src https://ui5.sap.com data:; connect-src https://ui5.sap.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; sandbox allow-scripts
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
 

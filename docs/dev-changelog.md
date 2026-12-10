@@ -1,5 +1,15 @@
 # 개발 변경 기록
 
+## 2026-12-10 · 보안 점검 낮음 5건 수정
+
+- 1) `cleanHtml`(빌드 단계 HTML 정리)을 `scripts/clean-html.mjs` 로 분리하고, 금지 태그를 지운 뒤 새 태그가 다시 조립되는 입력(`<<x>img src=x onerror=alert(1)>`)을 더 안 바뀔 때까지 반복해 정리한다. 생성 데이터: 이전 코드와 새 코드로 전 버전(2079개 파일)을 빌드해 비교, 생성 시각(builtAt)만 빼고 완전히 같았다.
+- 2) `scripts/version-guard.mjs`: `data/versions.json` 의 minor 는 `숫자.숫자`, path 는 `숫자.숫자.숫자`(또는 호스팅 별칭 `숫자.숫자`)만 허용, 아니면 오류. fetch-api·fetch-topics·discover-versions·build-data 에 적용. 요청서는 path 를 3단계만 허용하라고 했으나 실제 데이터에 별칭 7개(1.148, 1.136, 1.120, 1.108, 1.96, 1.84, 1.71)가 있어 2단계도 허용(제안).
+- 3) CI: 정화기 공격 시험을 개발 서버 외에 빌드 결과물(`vite preview` + `vite build -c vite.sanitize-test.config.ts` 로 만든 `dist/sanitize-test.js`)로도 실행. `test-sanitize.mjs` 는 두 번째 인자로 모듈 주소를 받고, 대조 실험은 CSP 없는 빈 페이지에서 한다(빌드된 앱은 CSP 가 인라인 이벤트를 막아 원본도 실행되지 않기 때문). 시험 대상은 앱 번들 자체가 아니라 같은 번들러·설정으로 따로 빌드한 정화기 모듈이다.
+- 4) 예제 러너(`/example-runner.html`) 응답 헤더 CSP 끝에 `sandbox allow-scripts` 추가(`public/_headers`, `vercel.json`). iframe 속성과 별개로 문서 자체가 불투명 출처가 된다. 예제 실행 E2E 통과.
+- 5) CI 의 `npm ci` 를 `npm ci --ignore-scripts` 로. 로컬에서 같은 방식으로 설치해 타입 검사·테스트·빌드·정화기 시험이 통과함을 확인.
+- 시험: 단위 135 → 140(새 5), typecheck 통과.
+- 실행한 SQL: 없음.
+
 ## 2026-12-10 · 교차 검증: 공식 근거 재확인, 근거 없는 문장 제거
 
 - 결정: 2026-12-09 사용자 결정. 공식 근거가 없는 문장은 공식 문서만으로 한 번 더 확인하고, 그래도 없으면 화면에서 뺀다.

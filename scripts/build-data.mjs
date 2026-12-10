@@ -9,6 +9,8 @@ import { mtKey, mtUnit } from './mt-unit.mjs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { CACHE_DIR } from './paths.mjs';
+import { cleanHtml } from './clean-html.mjs';
+import { assertSafeVersions } from './version-guard.mjs';
 import { mergeReview, REVIEW_DIR } from './cross-check-merge.mjs';
 
 const OUT = 'public/data';
@@ -16,7 +18,7 @@ const BASE_MINOR = '1.154'; // 한국어 층을 작성·대조한 기준 버전
 const enc = (n) => encodeURIComponent(n);
 const sha = (o) => createHash('sha256').update(JSON.stringify(o)).digest('hex').slice(0, 12);
 
-const allVersions = JSON.parse(readFileSync('data/versions.json', 'utf8')).versions.filter((v) => v.hosted);
+const allVersions = assertSafeVersions(JSON.parse(readFileSync('data/versions.json', 'utf8')).versions.filter((v) => v.hosted));
 const only = process.argv.slice(2);
 const versions = allVersions.filter((v) => (!only.length || only.includes(v.minor)) && existsSync(join(CACHE_DIR, v.minor, 'manifest.json')));
 if (!versions.length) { console.error(`캐시(${CACHE_DIR})에 받아 둔 버전이 없습니다. 먼저 npm run fetch:api`); process.exit(1); }
@@ -25,28 +27,6 @@ mkdirSync(`${OUT}/ko`, { recursive: true });
 const errors = [];
 
 // ---------- 설명 HTML 정리 ----------
-const ALLOWED = new Set(['code', 'b', 'strong', 'i', 'em', 'ul', 'ol', 'li', 'p', 'br', 'pre', 'a', 'h3', 'h4', 'table', 'tr', 'td', 'th', 'thead', 'tbody']);
-function cleanHtml(s, known) {
-  if (!s) return '';
-  s = s.replace(/\{@link\s+([^\s}]+)(?:\s+([^}]*))?\}/g, (_, target, label) => {
-    const text = (label || target).replace(/^#/, '');
-    const t = target.replace(/^module:/, '').replace(/\//g, '.');
-    return known.has(t) ? `<a data-api="${t}">${text}</a>` : `<code>${text}</code>`;
-  });
-  s = s.replace(/<(\/?)([a-zA-Z][a-zA-Z0-9]*)([^>]*)>/g, (m, slash, tag, attrs) => {
-    tag = tag.toLowerCase();
-    if (!ALLOWED.has(tag)) return '';
-    if (tag === 'a') {
-      if (slash) return '</a>';
-      const da = /data-api="([^"]+)"/.exec(attrs);
-      if (da) return `<a data-api="${da[1]}">`;
-      const href = /href="(https?:\/\/[^"]+)"/.exec(attrs);
-      return href ? `<a href="${href[1]}" target="_blank" rel="noreferrer noopener">` : '<a>';
-    }
-    return `<${slash}${tag}>`;
-  });
-  return s.trim();
-}
 function plainFirstSentence(html) {
   const t = (html || '').replace(/<[^>]+>/g, ' ').replace(/\{@link\s+[^\s}]+(?:\s+([^}]*))?\}/g, '$1').replace(/\s+/g, ' ').trim();
   const m = /^(.{20,260}?[.!?])(\s|$)/.exec(t);
