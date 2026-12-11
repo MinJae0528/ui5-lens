@@ -17,13 +17,7 @@
   "overview": {
     "summary": "sap.ui.model.FilterOperator 는 enum 입니다. Filter 에 쓰는 연산자들입니다.",
     "summaryBasis": "공식 설명: “Operators for the Filter.”",
-    "whenToUse": [
-      {
-        "text": "new Filter 에 어떤 비교를 할지 지정할 때.",
-        "kind": "service",
-        "basis": "공식 설명: Filter 에 쓰는 연산자."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

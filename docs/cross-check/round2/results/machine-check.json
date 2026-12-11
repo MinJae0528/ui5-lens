@@ -1,0 +1,493 @@
+{
+ "checkedSentences": 945,
+ "flagged": 34,
+ "byType": {
+  "name-not-in-official": 34
+ },
+ "flags": [
+  {
+   "id": "ko|data/ko/sap.m.Table.json|overview.whenToUse[1].text",
+   "cat": "ko",
+   "status1": "cross-checked",
+   "text": "열이 많을 때 중요도(importance)에 따라 열을 pop-in(행 아래로 접기)하거나 숨기고 싶을 때.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "importance"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.m.Table.json|members.property:popinLayout",
+   "cat": "ko",
+   "status1": "cross-checked",
+   "text": "pop-in(접힌) 행이 그려지는 레이아웃. 주의: sap.m.Column 의 demandPopin, minScreenWidth 속성이 적절히 설정돼 있어야 합니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "sap.m.Column"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.m.Table.json|members.aggregation:columns",
+   "cat": "ko",
+   "status1": "cross-checked",
+   "text": "테이블의 열(sap.m.Column) 목록. 공식 설명상 보이는 열이 최소 1개 필요하며, 모든 열이 pop-in 되도록 설정하면 안 됩니다(충돌 시 테이블이 한 열은 pop-in 하지 않게 막습니다). columns 의 순서는 sap.m.ColumnListItem 의 cells 순서와 같아야 합니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "pop",
+      "sap.m.ColumnListItem",
+      "cells"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.ui.core.Element.json|overview.summary",
+   "cat": "ko",
+   "status1": "cross-checked",
+   "text": "모든 UI 요소의 바탕 클래스. ID, 바인딩 context, 부속 객체를 다룹니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "context"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.ui.core.format.DateFormat.json|overview.summary",
+   "cat": "ko",
+   "status1": "cross-checked",
+   "text": "날짜·시간 값을 형식 옵션에 맞춰 글자로 바꾸거나(format) 글자에서 읽어(parse) 오는 정적 클래스.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "parse"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.ui.core.format.DateFormat.json|overview.whenToUse[0].text",
+   "cat": "ko",
+   "status1": "ai-translation",
+   "text": "DateFormat 은 여러 서식 옵션에 따라 하나의 날짜·시간 값이나 날짜·시간 구간을 서식화(format)하고 해석(parse)하는 정적 클래스입니다. 중요: 모든 Date 는 Localization.getTimezone 에서 가져온 시간대로 변환됩니다. 이 시간대가 없으면 브라우저의 로컬 시간대를 씁니다. 지원하는 서식 옵션은 Unicode LDML 날짜 형식 표기에 기반한 pattern 입니다. LDML 날짜 기호 중 일부만 지원한다는 점에 주의하세요. pattern 을 지정하지 않으면 로케일 설정에 따른 기본 pattern 을 씁니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "parse"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.ui.core.format.NumberFormat.json|overview.summary",
+   "cat": "ko",
+   "status1": "cross-checked",
+   "text": "숫자 값을 형식 옵션에 맞춰 글자로 바꾸거나(format) 글자에서 읽어(parse) 오는 정적 클래스.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "parse"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.ui.core.Icon.json|members.property:src",
+   "cat": "ko",
+   "status1": "cross-checked",
+   "text": "아이콘을 지정하는 값(아이콘 URI, 예: sap-icon://add).",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "add"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.ui.core.Item.json|overview.summary",
+   "cat": "ko",
+   "status1": "needs-check",
+   "text": "Select·ComboBox 같은 목록형 컨트롤의 선택지 하나(key 와 text).",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "ComboBox"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.ui.core.ListItem.json|overview.summary",
+   "cat": "ko",
+   "status1": "cross-checked",
+   "text": "Item 에 보조 글(additionalText)과 아이콘을 더한 목록 항목.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "additionalText"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.ui.core.Title.json|overview.summary",
+   "cat": "ko",
+   "status1": "cross-checked",
+   "text": "Form 묶음처럼 다른 컨트롤의 제목 자리에 넣는 제목 요소.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "Form"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.ui.model.FilterOperator.json|overview.whenToUse[0].text",
+   "cat": "ko",
+   "status1": "needs-check",
+   "text": "new Filter 에 어떤 비교를 할지 지정할 때.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "new"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.ui.table.Column.json|overview.summary",
+   "cat": "ko",
+   "status1": "cross-checked",
+   "text": "sap.ui.table.Table 의 열 하나. 제목, 칸을 그리는 틀(template), 정렬·필터 대상을 정합니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "sap.ui.table.Table",
+      "template"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.ui.table.Column.json|overview.whenToUse[0].text",
+   "cat": "ko",
+   "status1": "needs-check",
+   "text": "sap.ui.table.Table 의 열 제목과 칸 내용을 정할 때.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "sap.ui.table.Table"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.ui.table.Table.json|overview.whenToUse[1].text",
+   "cat": "ko",
+   "status1": "needs-check",
+   "text": "열 고정(fixedColumnCount), 열 순서 변경, 열 크기·정렬·필터 등 그리드형 기능이 필요할 때.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "fixedColumnCount"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko|data/ko/sap.ui.table.Table.json|members.aggregation:rows",
+   "cat": "ko",
+   "status1": "cross-checked",
+   "text": "테이블이 직접 관리하는 행 집합입니다. 데이터 바인딩으로만 쓸 수 있고, 읽기 전용이며 template/factory 를 지원하지 않습니다. 행은 보이는 일부 데이터에 대해서만 만들어져 재사용되므로, 행과 그 자식을 코드로 바꾸거나 속성을 정적 값으로 지정하면 안 됩니다. 셀은 각 열(Column)의 template 로 정의합니다. 주의: 행 바인딩 시 정확한 건수(count)가 필요하며, 요청하지 않으면 스크롤·접근성·키보드 문제가 생길 수 있습니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "factory"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts|data/ui5/concepts.json|mvc.text",
+   "cat": "concepts",
+   "status1": "cross-checked",
+   "text": "화면 파일과 동작 파일을 나눈 뒤에는 XML View와 Controller를 서로 이어 줍니다. Controller 파일의 첫 부분은 sap.ui.define입니다. 화면에 보일 데이터는 JSONModel 같은 Model에 담습니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "sap.ui.define",
+      "JSONModel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts|data/ui5/concepts.json|mvc.notes[0]",
+   "cat": "concepts",
+   "status1": "needs-check",
+   "text": "View의 controllerName과 Controller의 이름이 글자까지 같아야 연결됩니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "controllerName"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts|data/ui5/concepts.json|view-controller.notes[0]",
+   "cat": "concepts",
+   "status1": "needs-check",
+   "text": "this.byId는 이 View 안의 ID 만 찾습니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "this.byId"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts|data/ui5/concepts.json|define.text",
+   "cat": "concepts",
+   "status1": "needs-check",
+   "text": "sap.ui.define은 파일에 필요한 모듈을 먼저 불러옵니다. 값을 꾸미는 함수를 따로 둔 formatter 파일도 같은 방법으로 불러와 씁니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "formatter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts|data/ui5/concepts.json|jsonmodel.notes[0]",
+   "cat": "concepts",
+   "status1": "needs-check",
+   "text": "모델의 크기 제한 기본값이 100이라, 나눠 불러오지 않는 목록(예: ComboBox)은 100개까지만 보일 수 있습니다. 더 필요하면 setSizeLimit를 씁니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "ComboBox"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts|data/ui5/concepts.json|binding.text",
+   "cat": "concepts",
+   "status1": "needs-check",
+   "text": "값이 화면에서 모델로도 돌아가는지는 바인딩 모드가 정합니다. 화면의 글자도 같은 중괄호 문법으로 i18n 모델에서 가져옵니다. 보이기 전에 값을 바꿔야 하면 formatter를 붙입니다. 목록 바인딩은 Filter와 Sorter로 거르고 정렬합니다. 상세 화면에서는 라우팅으로 넘겨받은 값으로 요소 바인딩을 겁니다. 화면에 값이 비어 있으면 자주 나는 오류에서 경로 오타부터 확인합니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "i18n"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts|data/ui5/concepts.json|binding.whenToUse",
+   "cat": "concepts",
+   "status1": "needs-check",
+   "text": "setText를 여러 곳에서 부르고 있을 때, 데이터 개수만큼 목록을 그려야 할 때.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "setText"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts|data/ui5/concepts.json|binding.notes[1]",
+   "cat": "concepts",
+   "status1": "needs-check",
+   "text": "i18n(ResourceModel)은 예외로, 키 앞에 /를 붙이지 않고 {i18n>키}로 씁니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "i18n",
+      "ResourceModel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts|data/ui5/concepts.json|binding-mode.text",
+   "cat": "concepts",
+   "status1": "cross-checked",
+   "text": "TwoWay, OneWay, OneTime 같은 모드로 값이 흐르는 방향을 정합니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "TwoWay"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts|data/ui5/concepts.json|binding-mode.notes[0]",
+   "cat": "concepts",
+   "status1": "cross-checked",
+   "text": "OneWay는 모델에서 화면으로, TwoWay는 양쪽으로, OneTime은 처음 한 번만 전달합니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "TwoWay"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts|data/ui5/concepts.json|binding-mode.notes[1]",
+   "cat": "concepts",
+   "status1": "cross-checked",
+   "text": "기본값은 모델 종류마다 다릅니다. JSONModel은 TwoWay, OData V2 모델은 OneWay 입니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "TwoWay"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts|data/ui5/concepts.json|i18n.notes[0]",
+   "cat": "concepts",
+   "status1": "cross-checked",
+   "text": "언어별 파일은 i18n_ko.properties처럼 언어 코드를 붙입니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "i18n_ko.properties"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts|data/ui5/concepts.json|errors.notes[0]",
+   "cat": "concepts",
+   "status1": "needs-check",
+   "text": "브라우저 개발자 도구(F12)의 콘솔에서 가장 먼저 난 오류부터 읽습니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "F12"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recipes|data/recipes.json|dialog-button.answers[1].why",
+   "cat": "recipes",
+   "status1": "ai-translation",
+   "text": "질문 \"대화상자에 버튼 추가\" 에 대한 답 sap.m.Dialog#method:setBeginButton: 집계(aggregation) beginButton 을 설정합니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "aggregation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recipes|data/recipes.json|dialog-button.answers[2].why",
+   "cat": "recipes",
+   "status1": "ai-translation",
+   "text": "질문 \"대화상자에 버튼 추가\" 에 대한 답 sap.m.Dialog#method:setEndButton: 집계(aggregation) endButton 을 설정합니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "aggregation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recipes|data/recipes.json|model-get-prop.answers[0].why",
+   "cat": "recipes",
+   "status1": "cross-checked",
+   "text": "질문 \"모델에서 값 읽기\" 에 대한 답 sap.ui.model.Model#method:getProperty: 경로(예: /user/name)로 값을 읽습니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "user",
+      "name"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recipes|data/recipes.json|bind-aggregation.answers[0].why",
+   "cat": "recipes",
+   "status1": "cross-checked",
+   "text": "질문 \"목록에 데이터 바인딩\" 에 대한 답 sap.ui.base.ManagedObject#method:bindAggregation: 자식 목록(items·rows 등)을 모델 경로에 바인딩합니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "items",
+      "rows"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recipes|data/recipes.json|page-add.answers[1].why",
+   "cat": "recipes",
+   "status1": "cross-checked",
+   "text": "질문 \"페이지에 내용 추가\" 에 대한 답 sap.m.FlexBox#method:addItem: 세로·가로 배치 상자(VBox·HBox)가 공통으로 쓰는 FlexBox 의 addItem 으로 자식을 추가합니다.",
+   "problems": [
+    {
+     "type": "name-not-in-official",
+     "tokens": [
+      "VBox",
+      "HBox"
+     ]
+    }
+   ]
+  }
+ ]
+}

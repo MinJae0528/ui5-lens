@@ -17,13 +17,7 @@
   "overview": {
     "summary": "숫자 값을 형식 옵션에 맞춰 글자로 바꾸거나(format) 글자에서 읽어(parse) 오는 정적 클래스.",
     "summaryBasis": "공식 클래스 설명: “The NumberFormat is a static class for formatting and parsing numeric values according to a set of format options.”",
-    "whenToUse": [
-      {
-        "text": "금액·소수를 천 단위 구분이나 소수 자릿수에 맞춰 보여 줄 때.",
-        "kind": "service",
-        "basis": "공식 설명: 숫자 값의 형식화와 해석을 위한 정적 클래스."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

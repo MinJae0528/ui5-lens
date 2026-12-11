@@ -49,51 +49,6 @@
    "status": "needs-check",
    "statusReason": "모든 검토자가 공식 근거 없음"
   },
-  "overview.whenToUse[0].text": {
-   "text": "화면마다 주소(URL 해시)를 부여하고 주소로 화면을 이동하게 할 때.",
-   "textHash": "ae6ff3544266",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:36.120Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:27.046Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    },
-    "codex-recheck": {
-     "verdict": "correct",
-     "evidenceId": "rfull:sap.ui.core.routing.Router",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
-     "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.core.routing.Router",
-     "quote": "method parse: Will trigger routing events + place targets for routes matching the string. Parameters: sNewHash (string): A new hash",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-09T15:30:59.972Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)",
-     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
-  },
   "members.method:navTo": {
    "text": "이름이 정해진 경로(route)로 파라미터와 함께 이동합니다.",
    "textHash": "17e9f54be576",

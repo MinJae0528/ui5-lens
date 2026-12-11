@@ -70,39 +70,6 @@
    "status": "cross-checked",
    "statusReason": "맞음+인용 확인: claude, codex"
   },
-  "overview.whenToUse[1].text": {
-   "text": "열 고정(fixedColumnCount), 열 순서 변경, 열 크기·정렬·필터 등 그리드형 기능이 필요할 때.",
-   "textHash": "17dc29914151",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Table"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:58.532Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "correct",
-     "evidenceId": "api:sap.ui.table.Table#property:fixedColumnCount",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Table",
-     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
-     "quote": "Number of columns that are fixed on the left. Only columns which are not fixed can be scrolled horizontally.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:05:22.790Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
-  },
   "overview.compare[0].text": {
    "text": "sap.ui.table.Table 은 데이터 바인딩에 전적으로 의존하고, 스크롤할 때 행 컨트롤은 그대로 두고 바인딩 컨텍스트만 바꿔 많은 데이터를 처리합니다. 데스크톱·태블릿이 대상이며, 태블릿에서는 보이는 열·행 수를 신경 써야 합니다. 반면 sap.m.Table 은 반응형 테이블입니다.",
    "textHash": "6e619968c8ff",

@@ -1,5 +1,12 @@
 # 개발 변경 기록
 
+## 2026-12-11 · 교차 검증 2차 제안 반영
+
+- `scripts/apply-cross-check-round2.mjs`(다시 돌려도 같은 결과): A) 교체 2건 — ABAP insert-db notes[0], load-of-program-vs-initialization rows[0] 을 공식 원문(help.sap.com)의 AI 번역으로 교체(영어 원문이 근거 캐시에 문자열로 있음을 확인, Claude 가 뜻 대조, Codex 뜻 검사는 한도 때문에 `docs/cross-check/round2/codex-pending.json` 에 대기). B) 확인 필요 표시 5건 — Form layout, recipes message-list(MessagePopover), ABAP parameter-passing notes[0](ai-translation → needs-check), select-order-distinct 예시, 비교표 secondary index. 오경보 6건은 표시 안 함. C) 제거 — 1차 확인 필요 + 2차 두 모델 모두 근거 못 확인 16건 중 UI5 "언제 쓰나" 12건을 화면 데이터에서 빼 `removed.json` 에 보관(복구 가능), 필수 칸 4건(summary 2·recipes why 2)은 `removal-kept.json` 규칙대로 남김. D) 상향 참고 84건은 배지를 올리지 않음.
+- 리뷰 파일: 틀림으로 표시한 항목은 1차 판정을 `reviews.<모델>.round1` 에 보존하고 2차 판정과 사람 확인 결과를 `round2` 에 기록. `stats.json` 은 리뷰 파일에서 다시 센다.
+- 시험: ko-check.test.ts 의 숫자만 바꿈(확인 필요 21 → 10, 교차 검증됨 620 → 619, 문장 708 → 696, Controller 확인 필요 1 → 0). 단위 140 → 140(새 시험 없음).
+- 실행한 SQL: 없음.
+
 ## 2026-12-10 · 보안 점검 낮음 5건 수정
 
 - 1) `cleanHtml`(빌드 단계 HTML 정리)을 `scripts/clean-html.mjs` 로 분리하고, 금지 태그를 지운 뒤 새 태그가 다시 조립되는 입력(`<<x>img src=x onerror=alert(1)>`)을 더 안 바뀔 때까지 반복해 정리한다. 생성 데이터: 이전 코드와 새 코드로 전 버전(2079개 파일)을 빌드해 비교, 생성 시각(builtAt)만 빼고 완전히 같았다.

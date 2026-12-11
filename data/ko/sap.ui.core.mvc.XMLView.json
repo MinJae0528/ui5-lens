@@ -17,13 +17,7 @@
   "overview": {
     "summary": "XML(필요하면 순수 HTML 포함)로 정의한 뷰.",
     "summaryBasis": "공식 클래스 설명: “A View defined using XML and, optionally, pure HTML markup.”",
-    "whenToUse": [
-      {
-        "text": "화면을 XML 로 선언하고 컨트롤러와 연결할 때.",
-        "kind": "service",
-        "basis": "공식 설명: XML 로 정의되는 뷰."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

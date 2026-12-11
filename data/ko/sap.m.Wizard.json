@@ -17,13 +17,7 @@
   "overview": {
     "summary": "여러 단계로 이뤄진 하나의 목표를 순서대로 진행하게 하는 컨트롤.",
     "summaryBasis": "공식 클래스 설명: “Enables users to accomplish a single goal which consists of multiple dependable sub-tasks.”",
-    "whenToUse": [
-      {
-        "text": "가입·주문처럼 앞 단계에 따라 다음 단계가 이어지는 절차를 안내할 때.",
-        "kind": "service",
-        "basis": "공식 설명: 서로 의존하는 여러 하위 작업으로 이뤄진 하나의 목표."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

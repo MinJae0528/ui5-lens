@@ -61,51 +61,6 @@
     }
    }
   },
-  "overview.whenToUse[0].text": {
-   "text": "서버 없이 앱 안의 데이터나 JSON 파일 내용을 화면에 연결(바인딩)할 때.",
-   "textHash": "001e3955ed43",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:54.167Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:49.107Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    },
-    "codex-recheck": {
-     "verdict": "correct",
-     "evidenceId": "rfull:sap.ui.model.json.JSONModel",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
-     "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.json.JSONModel",
-     "quote": "Sets the data, passed as a JS object tree, to the model. Parameters: oData (object): the data to set on the model; bMerge (boolean): whether to merge the data instead of replacing it",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-09T15:31:20.555Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)",
-     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
-  },
   "members.method:loadData": {
    "text": "서버에서 JSON 데이터를 불러와 모델에 저장합니다.",
    "textHash": "00a070e16a26",

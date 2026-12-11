@@ -1,0 +1,107 @@
+{
+ "generatedAt": "2026-12-10T15:01:03.023Z",
+ "judgedItems": 1865,
+ "claimStats": {
+  "total": 3103,
+  "quoteOk": 3103,
+  "quoteBad": 0,
+  "tooLong": 0
+ },
+ "matrix": {
+  "unverifiable|ok": 13,
+  "ok|ok": 755,
+  "unverifiable|unverifiable": 48,
+  "ok|unverifiable": 61,
+  "ok|error": 7,
+  "unverifiable|error": 1,
+  "unverifiable|-": 503,
+  "ok|-": 468,
+  "error|-": 5,
+  "-|ok": 4
+ },
+ "byCat": {
+  "ko": {
+   "judged": 708,
+   "bothModels": 704,
+   "errorAny": 7,
+   "errorBoth": 0,
+   "okBoth": 599,
+   "status1": {
+    "needs-check": 21,
+    "cross-checked": 620,
+    "ai-translation": 67
+   }
+  },
+  "abap-basics": {
+   "judged": 441,
+   "bothModels": 0,
+   "errorAny": 3,
+   "errorBoth": 0,
+   "okBoth": 0,
+   "status1": {
+    "needs-check": 312,
+    "ai-translation": 29,
+    "cross-checked": 100
+   }
+  },
+  "abap-tcodes": {
+   "judged": 92,
+   "bothModels": 0,
+   "errorAny": 0,
+   "errorBoth": 0,
+   "okBoth": 0,
+   "status1": {
+    "needs-check": 83,
+    "cross-checked": 6,
+    "ai-translation": 3
+   }
+  },
+  "abap-compare": {
+   "judged": 66,
+   "bothModels": 0,
+   "errorAny": 2,
+   "errorBoth": 0,
+   "okBoth": 0,
+   "status1": {
+    "needs-check": 58,
+    "cross-checked": 6,
+    "ai-translation": 2
+   }
+  },
+  "concepts": {
+   "judged": 77,
+   "bothModels": 0,
+   "errorAny": 0,
+   "errorBoth": 0,
+   "okBoth": 0,
+   "status1": {
+    "cross-checked": 31,
+    "ai-translation": 3,
+    "needs-check": 43
+   }
+  },
+  "recipes": {
+   "judged": 181,
+   "bothModels": 181,
+   "errorAny": 1,
+   "errorBoth": 0,
+   "okBoth": 156,
+   "status1": {
+    "cross-checked": 163,
+    "ai-translation": 13,
+    "needs-check": 5
+   }
+  },
+  "mt-sample": {
+   "judged": 300,
+   "bothModels": 0,
+   "errorAny": 0,
+   "errorBoth": 0,
+   "okBoth": 0,
+   "status1": {
+    "cross-checked": 299,
+    "needs-check": 1
+   }
+  }
+ }
+}

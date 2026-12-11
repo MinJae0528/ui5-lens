@@ -1,0 +1,297 @@
+[
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.m.SelectDialog.json",
+  "field": "members.method:clearSelection",
+  "text": "선택한 항목을 모두 지웁니다.",
+  "status1": "cross-checked",
+  "verdict1": {
+   "claude": "correct",
+   "codex": "correct"
+  },
+  "claude2": {
+   "v": "ok",
+   "contradicted": []
+  },
+  "codex2": {
+   "v": "error",
+   "contradicted": [
+    {
+     "claim": "clearSelection removes all selected items.",
+     "quote": "Clears the selections in the sap.m.SelectDialog and its internally used sap.m.List control."
+    }
+   ]
+  }
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.core.Icon.json",
+  "field": "members.property:color",
+  "text": "아이콘 색. 지정하지 않으면 주변 글자색을 따릅니다.",
+  "status1": "cross-checked",
+  "verdict1": {
+   "claude": "correct",
+   "codex": "correct"
+  },
+  "claude2": {
+   "v": "ok",
+   "contradicted": []
+  },
+  "codex2": {
+   "v": "error",
+   "contradicted": [
+    {
+     "claim": "If color is unspecified, the icon inherits the surrounding text's color.",
+     "quote": "If color is not defined here, the Icon inherits the color from its DOM parent."
+    }
+   ]
+  }
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.m.VBox.json",
+  "field": "overview.summary",
+  "text": "자식들을 세로로 늘어놓는 유연한 박스 레이아웃 컨테이너. FlexBox 의 세로 방향 전용 버전입니다.",
+  "status1": "cross-checked",
+  "verdict1": {
+   "claude": "correct",
+   "codex": "correct"
+  },
+  "claude2": {
+   "v": "ok",
+   "contradicted": []
+  },
+  "codex2": {
+   "v": "error",
+   "contradicted": [
+    {
+     "claim": "VBox is restricted to vertical layout directions.",
+     "quote": "Row (Flex items are laid out along the direction of the inline axis (text direction).)"
+    }
+   ]
+  }
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.core.format.NumberFormat.json",
+  "field": "members.method:parse",
+  "text": "형식 옵션에 맞는 글자를 숫자로 읽습니다.",
+  "status1": "cross-checked",
+  "verdict1": {
+   "claude": "correct",
+   "codex": "correct"
+  },
+  "claude2": {
+   "v": "ok",
+   "contradicted": []
+  },
+  "codex2": {
+   "v": "error",
+   "contradicted": [
+    {
+     "claim": "The parsed result is a number.",
+     "quote": "array which contains the parsed value and the currency code (symbol) or unit for currency and unit instances string when option \"parseAsString\" is true"
+    }
+   ]
+  }
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.m.Avatar.json",
+  "field": "members.property:displayShape",
+  "text": "아바타의 모양(원형, 사각형 등).",
+  "status1": "cross-checked",
+  "verdict1": {
+   "claude": "correct",
+   "codex": "correct"
+  },
+  "claude2": {
+   "v": "ok",
+   "contradicted": []
+  },
+  "codex2": {
+   "v": "error",
+   "contradicted": [
+    {
+     "claim": "Available Avatar shapes include circular, square, and additional shapes.",
+     "quote": "Enum sap.m.AvatarShape values: Circle (Circular shape.); Square (Square shape.)"
+    }
+   ]
+  }
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.layout.form.Form.json",
+  "field": "members.aggregation:layout",
+  "text": "폼을 그리는 레이아웃. 지정해야 합니다.",
+  "status1": "cross-checked",
+  "verdict1": {
+   "claude": "correct",
+   "codex": "correct"
+  },
+  "claude2": {
+   "v": "unverifiable",
+   "contradicted": []
+  },
+  "codex2": {
+   "v": "error",
+   "contradicted": [
+    {
+     "claim": "The layout aggregation must be assigned.",
+     "quote": "Cardinality: 0..1."
+    }
+   ]
+  }
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.f.DynamicPage.json",
+  "field": "overview.summary",
+  "text": "제목, 스크롤하면 접히는 헤더, 내용 영역, 선택 푸터로 구성된 웹 페이지형 레이아웃.",
+  "status1": "cross-checked",
+  "verdict1": {
+   "claude": "correct",
+   "codex": "correct"
+  },
+  "claude2": {
+   "v": "ok",
+   "contradicted": []
+  },
+  "codex2": {
+   "v": "error",
+   "contradicted": [
+    {
+     "claim": "Scrolling collapses the header.",
+     "quote": "However, when there is a scroll bar, but not enough content to reach the snapping point, the snapping is not possible using scrolling."
+    }
+   ]
+  }
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "parameter-passing.notes[0]",
+  "text": "프로시저가 오류 없이 끝나야만 바뀐 형식 파라미터가 실제 파라미터에 전달됩니다.",
+  "status1": "ai-translation",
+  "verdict1": {},
+  "claude2": {
+   "v": "error",
+   "contradicted": [
+    {
+     "claim": "This applies to all parameter passing generally (statement is unqualified, but source limits it to pass by value; pass by reference differs)",
+     "quote": "all actual parameters that are passed by reference are set to the value of the assigned formal parameter that the parameter was at when the program was terminated."
+    }
+   ]
+  },
+  "codex2": null
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "select-order-distinct.syntax",
+  "text": "\"정렬: WHERE 뒤에 쓴다\nSELECT * INTO TABLE gt_flight FROM sflight\n  WHERE carrid = 'AA'\n  ORDER BY PRIMARY KEY.\n\nSELECT * INTO TABLE gt_flight FROM sflight\n  WHERE carrid = 'AZ'\n  ORDER BY seatsmax ASCENDING seatsocc DESCENDING.\n\n\"중복 제거 + 정렬\nSELECT DISTINCT carrid connid\n  INTO CORRESPONDING FIELDS OF TABLE gt_flight\n  FROM sflight WHERE carrid = 'AZ'\n  ORDER BY carrid connid.\n\n\"최대 10건\nSELECT * FROM sflight INTO TABLE itab1 UP TO 10 ROWS\n  WHERE carrid = 'AA' AND connid = '0017'.",
+  "status1": "needs-check",
+  "verdict1": {
+   "claude": "no_evidence",
+   "codex": "no_evidence"
+  },
+  "claude2": {
+   "v": "error",
+   "contradicted": [
+    {
+     "claim": "Several sort columns can be listed after ORDER BY separated by spaces, without commas (ORDER BY seatsmax ASCENDING seatsocc DESCENDING).",
+     "quote": "columns or expressions can be specified in a comma-separated list as a sort criterion"
+    }
+   ]
+  },
+  "codex2": null
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "insert-db.notes[0]",
+  "text": "같은 키가 이미 있으면 sy-subrc 가 0 이 아닙니다(실패).",
+  "status1": "needs-check",
+  "verdict1": {
+   "claude": "correct",
+   "codex": "wrong"
+  },
+  "claude2": {
+   "v": "error",
+   "contradicted": [
+    {
+     "claim": "If a row with the same key already exists, INSERT always leaves sy-subrc non-zero (failure).",
+     "quote": "a catchable exception of the class CX_SY_OPEN_SQL_DB is always raised and the system field sy-subrc is not set."
+    }
+   ]
+  },
+  "codex2": null
+ },
+ {
+  "cat": "abap-compare",
+  "target": "data/abap/compare.json",
+  "field": "load-of-program-vs-initialization.rows[0]",
+  "text": "대상: LOAD-OF-PROGRAM = 모든 프로그램 타입 / INITIALIZATION = 리포트 전용",
+  "status1": "needs-check",
+  "verdict1": {
+   "claude": "no_evidence",
+   "codex": "no_evidence",
+   "codex-recheck": "wrong"
+  },
+  "claude2": {
+   "v": "error",
+   "contradicted": [
+    {
+     "claim": "LOAD-OF-PROGRAM applies to all program types.",
+     "quote": "which can be defined in every ABAP program except for type pools, class pools, and interface pools."
+    }
+   ]
+  },
+  "codex2": null
+ },
+ {
+  "cat": "abap-compare",
+  "target": "data/abap/compare.json",
+  "field": "primary-vs-secondary-index.rows[2]",
+  "text": "주의: Primary = 키 조건이 있어야 효과 / Secondary = 변경 때마다 갱신 비용",
+  "status1": "needs-check",
+  "verdict1": {
+   "claude": "no_evidence",
+   "codex": "no_evidence"
+  },
+  "claude2": {
+   "v": "error",
+   "contradicted": [
+    {
+     "claim": "A secondary index is updated (with a maintenance cost) on every change.",
+     "quote": "A secondary table index of a non-unique key is not updated immediately for each line insertion or deletion in an internal table"
+    }
+   ]
+  },
+  "codex2": null
+ },
+ {
+  "cat": "recipes",
+  "target": "data/recipes.json",
+  "field": "message-list.answers[0].why",
+  "text": "질문 \"오류 메시지 목록 보여주기\" 에 대한 답 sap.m.MessagePopover: 메시지 목록을 팝오버로 보여줍니다.",
+  "status1": "cross-checked",
+  "verdict1": {
+   "claude": "correct",
+   "codex": "correct"
+  },
+  "claude2": {
+   "v": "ok",
+   "contradicted": []
+  },
+  "codex2": {
+   "v": "error",
+   "contradicted": [
+    {
+     "claim": "MessagePopover presents its message list as a popover without a device qualification.",
+     "quote": "It renders as a dialog with a Close button in the header on phones, and as a popover on tablets and higher resolution devices."
+    }
+   ]
+  }
+ }
+]

@@ -21,11 +21,6 @@
         "text": "행이 매우 많은 데이터를 스크롤하며 보여 줄 때. 행의 DOM 요소를 재사용하므로 많은 데이터를 다룰 수 있습니다.",
         "kind": "service",
         "basis": "공식 설명을 바탕으로 한 서비스 작성 요약 — 공식 클래스 설명"
-      },
-      {
-        "text": "열 고정(fixedColumnCount), 열 순서 변경, 열 크기·정렬·필터 등 그리드형 기능이 필요할 때.",
-        "kind": "service",
-        "basis": "공식 설명을 바탕으로 한 서비스 작성 요약 — properties/events 목록(fixedColumnCount, enableColumnReordering, columnResize, sort, filter 등)"
       }
     ],
     "compare": [

@@ -497,7 +497,7 @@
       "whenToUse": "새 데이터를 저장할 때.",
       "syntax": "INSERT zflight FROM @ls_flight.\nINSERT zflight FROM TABLE @lt_flights.",
       "notes": [
-        "같은 키가 이미 있으면 sy-subrc 가 0 이 아닙니다(실패).",
+        "sy-subrc 4: 작업 영역 wa 에 지정한 줄이 삽입되지 않았습니다. 쓰기 가능한 데이터베이스 객체에 같은 기본 키 또는 유일한 보조 인덱스를 가진 줄이 이미 있기 때문입니다.",
         "실제로 확정하려면 COMMIT 이 필요한 환경이 많습니다. 학습 중인 과정의 규칙을 따르세요."
       ],
       "links": [
@@ -506,7 +506,29 @@
           "site": "cloud",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/insert-writable-obj"
         }
-      ]
+      ],
+      "notesOfficial": {
+        "0": {
+          "en": "4 The row specified in the work area in wa was not inserted, since a row with the same primary key or a unique secondary index already exists in the writable database object.",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/insert-writable-obj",
+          "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/insert-writable-obj?locale=en-US",
+          "evidenceId": "page:782bbb4021",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-11",
+          "check": {
+            "claude": {
+              "verdict": "same",
+              "note": "표의 sy-subrc 4 항목을 그대로 옮겼다. 작업 영역 wa 형식, 삽입되지 않음, 같은 기본 키 또는 유일한 보조 인덱스, 쓰기 가능한 데이터베이스 객체가 모두 원문과 같다. 원문에 없는 내용은 더하지 않았다.",
+              "ranAt": "2026-12-11",
+              "model": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+              "checkedKo": "sy-subrc 4: 작업 영역 wa 에 지정한 줄이 삽입되지 않았습니다. 쓰기 가능한 데이터베이스 객체에 같은 기본 키 또는 유일한 보조 인덱스를 가진 줄이 이미 있기 때문입니다.",
+              "checkedEn": "4 The row specified in the work area in wa was not inserted, since a row with the same primary key or a unique secondary index already exists in the writable database object."
+            }
+          },
+          "kind": "AI 번역(공식 원문)",
+          "replacedBecause": "2차 교차 검증: Claude 2차 틀림 + 1차 Codex 틀림(공식 원문 인용 확인). 원문 해당 변형은 작업 영역 wa 로 한 줄 삽입할 때의 sy-subrc 4 항목이다"
+        }
+      }
     },
     {
       "id": "update-db",

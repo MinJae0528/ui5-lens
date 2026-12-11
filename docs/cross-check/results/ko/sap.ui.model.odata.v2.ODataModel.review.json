@@ -37,51 +37,6 @@
    "status": "cross-checked",
    "statusReason": "맞음+인용 확인: claude, codex"
   },
-  "overview.whenToUse[0].text": {
-   "text": "SAP 백엔드의 OData V2 서비스에서 데이터를 조회·생성·수정·삭제할 때.",
-   "textHash": "a5563ad6cf62",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:54.167Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:49.107Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    },
-    "codex-recheck": {
-     "verdict": "correct",
-     "evidenceId": "rfull:sap.ui.model.odata.v2.ODataModel",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
-     "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.odata.v2.ODataModel",
-     "quote": "Trigger a PUT/MERGE request to the OData service that was specified in the model constructor.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-09T15:31:18.827Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)",
-     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
-  },
   "members.method:read": {
    "text": "서버에 읽기(GET) 요청을 보냅니다.",
    "textHash": "33f069482731",

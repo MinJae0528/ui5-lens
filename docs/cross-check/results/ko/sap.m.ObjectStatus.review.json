@@ -37,51 +37,6 @@
    "status": "cross-checked",
    "statusReason": "맞음+인용 확인: claude, codex"
   },
-  "overview.whenToUse[0].text": {
-   "text": "“승인됨”, “지연” 같은 상태를 색(성공·경고·오류)과 함께 보여 줄 때.",
-   "textHash": "1b478274fe49",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:01:41.664Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:32.889Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    },
-    "codex-recheck": {
-     "verdict": "correct",
-     "evidenceId": "rfull:sap.m.ObjectStatus",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus",
-     "source": "https://ui5.sap.com/1.154.0/#/api/sap.m.ObjectStatus",
-     "quote": "Defines the text value state. The allowed values are from the enum type sap.ui.core.ValueState .",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-09T10:45:15.263Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)",
-     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
-  },
   "members.property:text": {
    "text": "표시할 글자.",
    "textHash": "eae5746e24d3",

@@ -1,9 +1,9 @@
 {
  "stats": {
   "ko": {
-   "items": 729,
-   "cross-checked": 620,
-   "needs-check": 21,
+   "items": 696,
+   "cross-checked": 619,
+   "needs-check": 10,
    "draft": 0,
    "wrongAny": 10,
    "wrongVerified": 10,
@@ -12,7 +12,7 @@
    "ai-translation": 67
   },
   "abap-basics": {
-   "items": 757,
+   "items": 441,
    "cross-checked": 100,
    "needs-check": 312,
    "draft": 0,
@@ -23,7 +23,7 @@
    "ai-translation": 29
   },
   "abap-tcodes": {
-   "items": 161,
+   "items": 94,
    "cross-checked": 6,
    "needs-check": 85,
    "draft": 0,
@@ -36,16 +36,16 @@
   "abap-compare": {
    "items": 66,
    "cross-checked": 6,
-   "needs-check": 58,
+   "needs-check": 57,
    "draft": 0,
    "wrongAny": 2,
    "wrongVerified": 2,
    "wrongBoth": 0,
    "noEvidenceData": 0,
-   "ai-translation": 2
+   "ai-translation": 3
   },
   "concepts": {
-   "items": 91,
+   "items": 77,
    "cross-checked": 31,
    "needs-check": 43,
    "draft": 0,
@@ -57,8 +57,8 @@
   },
   "recipes": {
    "items": 181,
-   "cross-checked": 163,
-   "needs-check": 5,
+   "cross-checked": 162,
+   "needs-check": 6,
    "draft": 0,
    "wrongAny": 2,
    "wrongVerified": 2,
