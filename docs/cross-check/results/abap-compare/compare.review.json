@@ -391,6 +391,13 @@
       "model": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
       "checkedKo": "대상: LOAD-OF-PROGRAM = 실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀이 로드된 직후, 특별한 처리 블록을 정확히 한 번 실행할 수 있음 / INITIALIZATION = 실행 프로그램(리포트)을 실행할 때 런타임 환경이 이 이벤트를 만들고, 프로그램에 정의돼 있으면 해당 이벤트 블록을 호출함",
       "checkedEn": "Directly after an executable program, a module pool, a function group or a subroutine pool has been loaded, a special processing block can be executed exactly once. This processing block is defined as an event block using the event keyword LOAD-OF-PROGRAM. The runtime environment creates the INITIALIZATION event and calls the corresponding event block (if it has been defined in the ABAP program)."
+     },
+     "codex": {
+      "verdict": "different",
+      "note": "LOAD-OF-PROGRAM 키워드로 이벤트 블록을 정의한다는 설명과 INITIALIZATION 이름이 빠졌고, 실행 프로그램(리포트)을 실행할 때라는 조건이 추가됨.",
+      "ranAt": "2026-12-11",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀이 로드된 직후, 특별한 처리 블록을 정확히 한 번 실행할 수 있음 | 실행 프로그램(리포트)을 실행할 때 런타임 환경이 이 이벤트를 만들고, 프로그램에 정의돼 있으면 해당 이벤트 블록을 호출함"
      }
     }
    },

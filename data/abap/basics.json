@@ -523,6 +523,13 @@
               "model": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
               "checkedKo": "sy-subrc 4: 작업 영역 wa 에 지정한 줄이 삽입되지 않았습니다. 쓰기 가능한 데이터베이스 객체에 같은 기본 키 또는 유일한 보조 인덱스를 가진 줄이 이미 있기 때문입니다.",
               "checkedEn": "4 The row specified in the work area in wa was not inserted, since a row with the same primary key or a unique secondary index already exists in the writable database object."
+            },
+            "codex": {
+              "verdict": "same",
+              "note": "sy-subrc 값 4와 삽입 실패의 원인·조건을 동일하게 전달하며 wa도 그대로 유지했습니다.",
+              "ranAt": "2026-12-11",
+              "model": "codex exec (ChatGPT 로그인 기본 모델)",
+              "checkedKo": "sy-subrc 4: 작업 영역 wa 에 지정한 줄이 삽입되지 않았습니다. 쓰기 가능한 데이터베이스 객체에 같은 기본 키 또는 유일한 보조 인덱스를 가진 줄이 이미 있기 때문입니다."
             }
           },
           "kind": "AI 번역(공식 원문)",
