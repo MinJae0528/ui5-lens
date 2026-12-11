@@ -8,6 +8,7 @@ import { CheckSummaryBar } from './Check';
 import { Constructor } from './Constructor';
 import { DetailTabs } from './DetailTabs';
 import { Examples } from './Examples';
+import { examplesMark } from '../domain/listView';
 import { Inheritance } from './Inheritance';
 import { VersionGlance } from './Life';
 import { MemberPage } from './MemberPage';
@@ -87,7 +88,7 @@ export function Detail(p: DetailProps) {
           <span className="ext-group" role="group" aria-label="공식 사이트(새 탭)">
             <span className="ext-label">공식 사이트<span className="sr-only"> (새 탭에서 열림)</span></span>
             <a href={doc.sourceUrl} target="_blank" rel="noreferrer noopener">문서(영어)</a>
-            <a href={`${p.vd.meta.docBase}/#/entity/${encodeURIComponent(doc.name)}`} target="_blank" rel="noreferrer noopener" title="ui5.sap.com의 이 컨트롤 예제 목록">예제</a>
+            <a href={`${p.vd.meta.docBase}/#/entity/${encodeURIComponent(doc.name)}`} target="_blank" rel="noreferrer noopener" title="ui5.sap.com의 이 컨트롤 예제 목록">공식 예제 보기(영어)</a>
           </span>
         </div>
         {ko && <CheckSummaryBar ko={ko} />}
@@ -111,7 +112,7 @@ export function Detail(p: DetailProps) {
         }),
         { id: 'inheritance', label: '상속' },
         { id: 'usage', label: '쓰기 전 확인' },
-        { id: 'examples', label: '예제' },
+        { id: 'examples', label: <>예제{examplesMark(ko, !!koError) && <> <small>{examplesMark(ko, !!koError)}</small></>}</> },
         { id: 'versions', label: '버전·deprecated' },
       ]} />
 
@@ -123,7 +124,7 @@ export function Detail(p: DetailProps) {
         ))}
         {tab === 'inheritance' && <Inheritance chain={chain} p={p} />}
         {tab === 'usage' && <Usage ko={ko} />}
-        {tab === 'examples' && <Examples ko={ko} minor={p.vd.meta.minor} />}
+        {tab === 'examples' && <Examples ko={ko} minor={p.vd.meta.minor} officialUrl={`${p.vd.meta.docBase}/#/entity/${encodeURIComponent(doc.name)}`} />}
         {tab === 'versions' && <Versions chain={chain} ko={ko} koStatus={koStatus} p={p} />}
       </div>
     </div>

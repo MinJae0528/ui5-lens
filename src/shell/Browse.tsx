@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { entriesOf, KIND_KO, libraries } from '../domain/browse';
 import type { IndexEntry } from '../types';
+import { listSummary } from '../domain/listView';
 import { DepBadge, KoBadge } from '../ui';
 
 const KIND_PILLS: { id: string; label: string; kinds: ReadonlySet<string> | null }[] = [
@@ -60,17 +61,17 @@ export function Browse({ index, lib, selected, onLib, onPick }: { index: IndexEn
         <div className="search-status" role="status">{entries.length.toLocaleString()}개</div>
       </div>
       <ul className="class-list" aria-label={`${lib} 항목`}>
-        {entries.slice(0, limit).map((e) => (
+        {entries.slice(0, limit).map((e) => { const sum = listSummary(e); return (
           <li key={e.n}>
             <button className={`class-row ${selected === e.n ? 'sel' : ''}`} onClick={() => onPick(e.n)}>
               <span className="mono cname">{e.b}</span>
               <span className="badge">{KIND_KO[e.k] ?? e.k}</span>
               <DepBadge since={e.d} />
-              {e.ko !== 'none' && <KoBadge status={e.ko} />}
-              <span className="csum">{e.kz ?? e.t}</span>
+              {(e.ko !== 'none' || !!e.tk) && <KoBadge status={e.ko} mt={!!e.tk} />}
+              <span className="csum">{sum.source === 'en' && e.t && <span className="lang">영어 원문 </span>}{sum.text}</span>
             </button>
           </li>
-        ))}
+        ); })}
       </ul>
       {entries.length > limit && <button className="btn" onClick={() => setLimit((n) => n + 300)}>{(entries.length - limit).toLocaleString()}개 더 보기</button>}
     </div>
