@@ -37,7 +37,7 @@ async function inl(page, text) {
 
 // ---- 1. 검색 전 상태
 let page = await fresh();
-check('검색 전: 안내와 한국어 지원 범위 표시', (await page.textContent('.detail-empty .landing')).includes('한국어 설명(AI 초안)이 있습니다. 사람이 검토했는지는 각 설명에 표시합니다') && (await page.textContent('.detail-empty .landing')).includes('영어 원문과 공식 링크'));
+check('검색 전: 안내와 한국어 지원 범위 표시', (await page.textContent('.detail-empty .landing')).includes('한국어 설명(AI 작성)이 있습니다. 사람이 검토했는지는 각 설명에 표시합니다') && (await page.textContent('.detail-empty .landing')).includes('영어 원문과 공식 링크'));
 check('범위 칩에 버전·개수 표시', /1\.154/.test(await page.textContent('.scope-chip')));
 check('버전 선택: 호스팅된 31개 버전', (await page.$$eval('#ver option', (o) => o.length)) === 31);
 await shot(page, '01-initial');
@@ -940,7 +940,7 @@ await page.context().close();
   const hash = () => p.evaluate(() => location.hash);
   await p.click('#mode-concept');
   await p.waitForSelector('.cp-list .cp-row');
-  check('개념: 목록 12개, AI 초안·사람이 검토하지 않음과 비제휴 고지', (await p.$$('.list-pane .cp-row')).length === 12 && /AI 초안 · 사람이 검토하지 않음/.test(await p.textContent('.list-pane')) && (await p.textContent('.list-pane')).includes('SAP가 보증하거나 후원하지 않습니다'));
+  check('개념: 목록 12개, AI 작성 표시·옛 검토 문구 없음과 비제휴 고지', (await p.$$('.list-pane .cp-row')).length === 12 && /AI 작성/.test(await p.textContent('.list-pane')) && !(await p.textContent('.list-pane')).includes('사람이 검토하지 않음') && (await p.textContent('.list-pane')).includes('SAP가 보증하거나 후원하지 않습니다'));
   check('개념: 처음 화면에 시작 항목과 백링크 순 목록', (await p.textContent('.cp-home')).includes('처음이라면') && (await p.$$('.cp-home .cp-row')).length === 12);
   await p.fill('.cp-search', '팝업');
   check('개념 검색 “팝업” → Fragment 항목', (await p.$$eval('.list-pane .cp-row', (e) => e.map((x) => x.dataset.id))).includes('fragment'));
@@ -952,7 +952,7 @@ await page.context().close();
   await p.click('.list-pane .pill:has-text("전체")');
   await p.click('.list-pane .cp-row[data-id="binding"]');
   await p.waitForSelector('.cp-detail[data-cp="binding"]');
-  check('개념 상세: 주소 cp, AI 초안 표시, 읽기용 예제, 실행 버튼 없음', (await hash()).includes('cp=binding') && (await p.textContent('.cp-detail .badges')).includes('AI 초안 · 사람이 검토하지 않음') && (await p.textContent('.cp-detail')).includes('실행해 확인하지 않음') && (await p.$('.cp-detail iframe')) === null && !(await p.textContent('.cp-detail')).includes('실행해 보기'));
+  check('개념 상세: 주소 cp, AI 작성 표시, 읽기용 예제, 실행 버튼 없음', (await hash()).includes('cp=binding') && (await p.textContent('.cp-detail .badges')).includes('AI 작성') && !(await p.textContent('.cp-detail')).includes('사람이 검토하지 않음') && (await p.textContent('.cp-detail')).includes('실행해 확인하지 않음') && (await p.$('.cp-detail iframe')) === null && !(await p.textContent('.cp-detail')).includes('실행해 보기'));
   check('개념 상세: 가는 링크 6, 백링크 1(JSONModel 설명의 문장)', (await p.$$('.cp-out .cp-link')).length === 6 && (await p.$$('.cp-back .cp-link')).length === 1 && (await p.textContent('.cp-back .cp-quote')).includes('컨트롤의 속성과 이어 줍니다'));
   check('개념 상세: 공식 문서 링크는 UI5 1.154 문서 주제 주소', (await p.$$eval('.cp-detail a[href]', (e) => e.every((a) => /^https:\/\/ui5\.sap\.com\/1\.154\.0\/#\/topic\/[0-9a-f]{32}$/.test(a.href)) && e.length > 0)));
   await shot(p, 'concept-binding');

@@ -29,7 +29,7 @@ export function ConceptList({ res, cp, onPick }: { res: Res; cp: string; onPick:
   const list = (doc?.entries ?? []).filter((e) => (!group || e.group === group) && matchConcept(e, q));
   return (
     <div className="stack pad">
-      <div className="notice warn">개념 설명은 <b>AI 초안 · 사람이 검토하지 않음</b>입니다. 틀릴 수 있으니 공식 문서로 확인하세요.</div>
+      <div className="notice warn">개념 설명은 <b>AI 작성</b>입니다. 틀릴 수 있으니 공식 문서로 확인하세요.</div>
       <input type="search" className="cp-search" aria-label="개념 검색" placeholder="개념 검색 (예: 바인딩, 팝업)" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" spellCheck={false} />
       {doc && (
         <div className="pills" role="group" aria-label="개념 묶음">
@@ -62,7 +62,7 @@ function ConceptHome({ res, onPick }: { res: Res; onPick: (id: string) => void }
   return (
     <div className="detail cp-detail cp-home">
       <h2>연결로 읽는 개념</h2>
-      <span className="badge b-draft">연결 문장·순서·이름: AI 초안 · 사람이 검토하지 않음</span>
+      <span className="badge b-draft">연결 문장·순서·이름: AI 작성</span>
       <p>설명 속 파란 개념 이름을 누르면 그 개념으로 갑니다. 각 개념 아래에는 <b>가는 링크</b>와 <b>이 개념을 가리키는 곳(백링크)</b>이 나옵니다.</p>
       <h3>처음이라면</h3>
       <p><button className="btn primary" onClick={() => onPick(start.id)}>{start.term}</button></p>
@@ -137,7 +137,7 @@ export function ConceptDetail({ res, cp, vd, known, from, onPick, onList, onBack
         <button className="btn small cp-tolist" onClick={onList}>개념 목록</button>
       </nav>
       <h2>{e.term}</h2>
-      <div className="badges"><span className="badge b-draft">AI 초안 · 사람이 검토하지 않음</span><span className="badge">{e.layer}</span></div>
+      <div className="badges"><span className="badge b-draft">AI 작성</span><span className="badge">{e.layer}</span></div>
       <p className="lead">{e.summary}</p>
       <p className="cp-text"><Rich parts={segments(e.text)} onPick={onPick} /></p>
 

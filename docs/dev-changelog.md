@@ -104,3 +104,12 @@
 - 시험: `scripts/e2e.mjs` 에 "장식:" 시험 6개 추가, ABAP 안내 알약·탭 설명·다른 검색 결과 선택자·모바일 머리 높이(70 → 110px, 머리가 제품 탭과 버전까지 품게 됨) 시험 수정.
 - 실행한 SQL: 없음.
 - 버그 원인(작업 중 발견·수정): 탭 안 화면 낭독기용 숨김 글자(`.sr-only`, position:absolute)가 기준 위치 없이 놓여 휴대폰 폭에서 문서 가로 폭이 609px 로 늘었다. `.ptab, .mode-tab, .azone { position: relative }` 로 해결.
+
+## 2026-12-11 · "사람이 검토하지 않음" 문구 제거
+
+- 무엇을: 화면·자료·안내에서 "사람이 검토하지 않음", "사람 검토 안 함", "미검토" 문구를 뺐다. AI 작성 표시는 "AI 작성"으로 줄였고 "사람 검토 완료"(reviewed)는 그대로다. 상세 개요는 검토 완료일 때만 "사람 검토 완료"를 보이고, 상세 머리 요약의 "· 사람 검토 아님"은 뺐다.
+- 왜: 주인 결정(2026-12-11). 앞선 PR 의 목록 배지 정리를 앱 전체로 넓힘.
+- 고친 파일: `src/detail/Overview.tsx`·`Check.tsx`, `src/shell/Abap.tsx`·`Concepts.tsx`·`Landing.tsx`·`Scope.tsx`, `data/ko/*.json`(reviewNote), `data/ui5/concepts.json`, `data/recipes.json`, `scripts/make-ko-brief.mjs`, `README.md`.
+- 시험: `test/no-unreviewed-label.test.ts` 추가(화면·자료 원본에 옛 문구가 없는지 검사). `scripts/e2e.mjs` 개념 시험 2개의 기대값 변경.
+- 남긴 것: 옛 설계·검토 문서(`docs/ui-copy-review.md`, `docs/cross-check/review/*`, `docs/mockups/*`, `docs/ui-gestalt/*`)는 당시 기록이라 그대로 둠.
+- 실행한 SQL: 없음.

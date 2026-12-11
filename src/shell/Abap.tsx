@@ -116,7 +116,7 @@ export function AbapList({ res, ab, group, onPick }: { res: ReturnType<typeof us
   const total = res.doc?.entries.length ?? 0;
   return (
     <div className="stack pad">
-      <div className="notice">ABAP 문법 사전 · <b>AI 초안 · 사람이 검토하지 않음 · ABAP 시스템에서 실행해 보지 않음</b>. 틀린 부분이 있을 수 있으니 항목마다 있는 공식 링크로 확인하세요.</div>
+      <div className="notice">ABAP 문법 사전 · <b>AI 작성 · ABAP 시스템에서 실행해 보지 않음</b>. 틀린 부분이 있을 수 있으니 항목마다 있는 공식 링크로 확인하세요.</div>
       <label className="sr-only" htmlFor="abap-q">ABAP 항목 검색</label>
       <input id="abap-q" type="search" className="inline-search" placeholder="키워드 검색 (예: SELECT, 반복, 내부 테이블)" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" spellCheck={false} />
       {res.loading && <p className="muted" role="status">불러오는 중…</p>}
@@ -162,7 +162,7 @@ export function AbapDetail({ res, ab, onBack, tcodes, onTcode, compares, onCompa
       <header className="detail-head">
         <div className="eyebrow">ABAP · {e.group}</div>
         <h2 className="api-name">{e.term}</h2>
-        <div className="badges"><span className="badge b-draft">AI 초안 · 사람 검토 안 함 · 실행 안 해 봄</span></div>
+        <div className="badges"><span className="badge b-draft">AI 작성 · 실행 안 해 봄</span></div>
       </header>
       <section><h3>한 줄 설명</h3><p className="lead">{e.summary}</p></section>
       <section><h3>언제 쓰나요</h3><p>{e.whenToUse}</p></section>
@@ -203,7 +203,7 @@ export function TcodeList({ res, ab, group, onPick }: { res: ReturnType<typeof u
   const explain = useMemo(() => cmdExplain(entries, q), [entries, q]);
   return (
     <div className="stack pad">
-      <div className="notice">tcode 사전 · <b>AI 초안 · 사람이 검토하지 않음 · ABAP 시스템에서 실행해 보지 않음</b>. 수업 정리노트를 바탕으로 한 요약이라 실제 화면과 다를 수 있습니다.</div>
+      <div className="notice">tcode 사전 · <b>AI 작성 · ABAP 시스템에서 실행해 보지 않음</b>. 수업 정리노트를 바탕으로 한 요약이라 실제 화면과 다를 수 있습니다.</div>
       <label className="sr-only" htmlFor="tcode-q">tcode 검색</label>
       <input id="tcode-q" type="search" className="inline-search" placeholder="예: SE11, 테이블 보기, 이관, /nse38" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" spellCheck={false} />
       <p className="muted small">tcode 이름(se11)이나 하고 싶은 일(테이블 보기)로 찾습니다. /nse38처럼 명령까지 적어도 됩니다.</p>
@@ -249,7 +249,7 @@ export function TcodeDetail({ res, ab, onBack, onTcode, onConcept, syntax }: { r
       <header className="detail-head">
         <div className="eyebrow">ABAP · tcode 사전 · {e.group}</div>
         <h2 className="api-name">{e.kind === 'command' ? e.name : `${e.code} · ${e.name}`}</h2>
-        <div className="badges"><span className="badge b-draft">AI 초안 · 사람 검토 안 함 · 실행 안 해 봄</span></div>
+        <div className="badges"><span className="badge b-draft">AI 작성 · 실행 안 해 봄</span></div>
       </header>
       <section><h3>한 줄 설명</h3><p className="lead">{e.summary}</p></section>
       {e.routes.length > 0 && (
@@ -314,7 +314,7 @@ export function CompareList({ res, ab, onPick }: { res: ReturnType<typeof useCom
   const list = useMemo(() => entries.filter((c) => matchCompare(c, q)), [entries, q]);
   return (
     <div className="stack pad">
-      <div className="notice">헷갈리는 짝 · <b>AI 초안 · 사람이 검토하지 않음 · ABAP 시스템에서 실행해 보지 않음</b>. 문법 사전의 내용에서 차이만 골라 나란히 놓은 것입니다.</div>
+      <div className="notice">헷갈리는 짝 · <b>AI 작성 · ABAP 시스템에서 실행해 보지 않음</b>. 문법 사전의 내용에서 차이만 골라 나란히 놓은 것입니다.</div>
       <label className="sr-only" htmlFor="compare-q">헷갈리는 짝 검색</label>
       <input id="compare-q" type="search" className="inline-search" placeholder="검색 (예: INTO TABLE, 헤더 라인, Domain)" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" spellCheck={false} />
       {res.loading && <p className="muted" role="status">불러오는 중…</p>}
@@ -354,7 +354,7 @@ export function CompareDetail({ res, ab, onBack, onSyntax, syntax }: { res: Retu
       <header className="detail-head">
         <div className="eyebrow">ABAP · 헷갈리는 짝</div>
         <h2 className="api-name">{c.title}</h2>
-        <div className="badges"><span className="badge b-draft">AI 초안 · 사람 검토 안 함 · 실행 안 해 봄</span></div>
+        <div className="badges"><span className="badge b-draft">AI 작성 · 실행 안 해 봄</span></div>
       </header>
       <section><h3>한 줄 차이</h3><p className="lead">{c.diff}</p></section>
       <section>

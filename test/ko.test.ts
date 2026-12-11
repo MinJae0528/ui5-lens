@@ -10,7 +10,7 @@ const ko = (over: { review?: string; hashes?: Record<string, string>; base?: str
 }) as unknown as KoDoc;
 
 test('한국어가 없으면 none', () => assert.equal(koStatusFor(null, '1.154'), 'none'));
-test('기준 원문과 같으면 draft(미검토) 또는 reviewed', () => {
+test('기준 원문과 같으면 draft(AI 작성) 또는 reviewed', () => {
   assert.equal(koStatusFor(ko(), '1.154'), 'draft');
   assert.equal(koStatusFor(ko({ review: 'reviewed' }), '1.154'), 'reviewed');
 });

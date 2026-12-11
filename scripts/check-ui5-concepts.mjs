@@ -1,6 +1,6 @@
 // data/ui5/concepts.json 점검: 모양, 개념 사이의 링크(설명 속 [[id|글자]] 와 next 가 같은지, 순환이 없는지),
 // 관련 API 와 공식 문서 주제가 앱의 기준 버전 공식 자료에 실제로 있는지, 수업 서버 정보나 평가용 코드 틀의 흔적이 없는지.
-// 설명 내용이 맞는지까지는 검사하지 않는다(AI 초안이며 사람이 검토하지 않았다).
+// 설명 내용이 맞는지까지는 검사하지 않는다(AI가 작성했다).
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { resolve } from 'node:path';
