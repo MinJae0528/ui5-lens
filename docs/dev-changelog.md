@@ -1,5 +1,14 @@
 # 개발 변경 기록
 
+## 2026-12-11 · 화면 문구 정리 (주인 승인 목업 추천안)
+
+- `src/domain/check.ts`: `MODELS` 에서 gemini 제거(판정 패널 대기 줄·요약줄·번역 뜻 대조 줄이 모두 이 목록을 쓴다). `MODEL_NAME` 에서도 제거. `scripts/cross-check-merge.mjs` 는 같은 `MODELS` 를 가져오므로 Gemini 판정이 결과 파일에 있어도 병합에서 무시된다. 원본 검증 기록 파일은 지우지 않았다. `ok` 조건(정답+인용 2개 이상, 작성자 아닌 모델 1개 이상, 틀림 없음)은 그대로라 Claude·Codex 둘 다 통과한 문장만 "AI 검증 완료".
+- `CHECK_LABEL.ok` "✓ 교차 검증됨" → "✓ AI 검증 완료".
+- `src/ui.tsx` 의 `Origin` 컴포넌트 삭제(색 배지 "공식 문서에 명시"·"ERP Lens가 씀 (공식 아님)"). `Overview.tsx`·`Usage.tsx` 는 `basis` 가 있을 때 회색 "근거:" 줄만 남긴다. `Examples.tsx` 는 `ex.ai` 일 때만 "AI 초안" 배지. `Usage.tsx` 안내문·`Landing.tsx` 두 문장 수정. "사람이 검토" 계열 문구는 새로 넣지 않았다(목업 요약줄의 "사람이 검토한 것은 아님"도 지시에 따라 뺌).
+- 요약줄(`CheckSummaryBar`): "Claude·Codex 두 AI가 공식 문서와 대조 · 배지를 누르면 근거". 한 AI만 판정했으면 "Claude AI가 공식 문서와 대조 · Codex 대기".
+- ABAP·tcode·compare·개념·번역 샘플의 표시 상태는 건드리지 않음.
+- 시험: 단위 146→147(ko-check.test.ts 에 새 시험 1개 추가, 기대값 2곳 수정), E2E 260/260(기대 문구 수정). scripts/walk-demo.mjs 는 이 브랜치에 없어 otter 작업 폴더의 사본으로 15단계(00~14) 모두 OK.
+
 ## 2026-12-11 · 화면 3문제 수정
 
 - 왼쪽 목록(`Browse.tsx`)이 `kz ?? tk ?? 영어` 순서(`src/domain/listView.ts` 의 `listSummary`, Card.tsx 와 같은 순서)로 설명을 보이고 `KoBadge` 에 `mt` 를 넘긴다. 영어 원문일 때만 "영어 원문" 표시.

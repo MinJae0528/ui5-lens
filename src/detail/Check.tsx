@@ -78,7 +78,7 @@ export function CheckSummaryBar({ ko }: { ko: KoDoc }) {
     <div className="chk-sum" role="group" aria-label="이 API 한국어 문장 검증 요약">
       <span>한국어 문장 <b>{s.total}</b>개</span>
       {CHECK_ORDER.filter((k) => s.counts[k] > 0).map((k) => <span key={k} className={`badge s-${k}`}>{CHECK_LABEL[k]}<b className="n">{s.counts[k]}</b></span>)}
-      <span className="who">AI끼리 공식 문서와 대조 · {s.judged.length ? `판정 모델 ${s.judged.map(name).join('·')} ${s.judged.length}개` : '아직 판정한 모델 없음'}{s.pending.length ? ` · ${s.pending.map(name).join('·')} 대기` : ''} · 배지를 누르면 근거</span>
+      <span className="who">{s.judged.length ? `${s.judged.map(name).join('·')} ${s.judged.length === 2 ? '두 AI가' : 'AI가'} 공식 문서와 대조` : '아직 판정한 AI 없음'}{s.pending.length ? ` · ${s.pending.map(name).join('·')} 대기` : ''} · 배지를 누르면 근거</span>
     </div>
   );
 }

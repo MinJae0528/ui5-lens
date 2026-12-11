@@ -65,8 +65,4 @@ export function DepBadge({ since, long }: { since: string | true | null | undefi
   return <span className="badge b-dep" title="공식 자료에 deprecated(사용 권장 안 함)로 표시됨">deprecated{long ? '(사용 권장 안 함)' : ''}{since === true ? '' : ` ${since}`}</span>;
 }
 
-export function Origin({ kind }: { kind?: string }) {
-  if (kind === 'official') return <span className="badge b-off">공식 문서에 명시</span>;
-  return <span className="badge b-svc">ERP Lens가 씀 (공식 아님)</span>;
-}
 

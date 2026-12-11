@@ -37,7 +37,7 @@ async function inl(page, text) {
 
 // ---- 1. 검색 전 상태
 let page = await fresh();
-check('검색 전: 안내와 한국어 지원 범위 표시', (await page.textContent('.detail-empty .landing')).includes('한국어 설명(AI 작성)이 있습니다. 사람이 검토했는지는 각 설명에 표시합니다') && (await page.textContent('.detail-empty .landing')).includes('영어 원문과 공식 링크'));
+check('검색 전: 안내와 한국어 지원 범위 표시', (await page.textContent('.detail-empty .landing')).includes('한국어 설명(AI 작성)이 있습니다. AI 번역·AI 작성·AI 검증 완료 중 어느 것인지는 각 설명에 표시합니다') && (await page.textContent('.detail-empty .landing')).includes('영어 원문과 공식 링크'));
 check('범위 칩에 버전·개수 표시', /1\.154/.test(await page.textContent('.scope-chip')));
 check('버전 선택: 호스팅된 31개 버전', (await page.$$eval('#ver option', (o) => o.length)) === 31);
 await shot(page, '01-initial');
@@ -130,7 +130,7 @@ check('연결(Association) 탭 표시(항목이 없으면 안내)', (await page.
 await page.click('role=tab[name=/^쓰기 전 확인/]');
 const usage = await page.textContent('.tab-body');
 check('쓰기 전 확인: 먼저 갖춰야 할 것 / 대표 예제의 순서 / 이렇게 쓰기를 권합니다 구분', ['먼저 갖춰야 할 것', '대표 예제의 순서', '이렇게 쓰기를 권합니다'].every((t) => usage.includes(t)));
-check('쓰기 전 확인: 공식 명시와 ERP Lens가 쓴 것 구분 배지', usage.includes('공식 문서에 명시') && usage.includes('ERP Lens가 씀 (공식 아님)'));
+check('쓰기 전 확인: 색 배지(공식 문서에 명시·ERP Lens가 씀) 없이 회색 근거 줄만, 공식 아님·사람 검토 문구 없음', !usage.includes('공식 문서에 명시') && !usage.includes('ERP Lens가 씀') && !usage.includes('공식 아님') && !usage.includes('사람이 검토') && usage.includes('근거:'));
 await page.click('role=tab[name=/^예제/]');
 const ex = await page.textContent('.tab-body');
 check('예제: 지원 버전에서 실행 확인 배지(검증 기록 연동)', /UI5 1\.154\.\d+에서 실행 확인/.test(ex));
@@ -1043,25 +1043,25 @@ await page.context().close();
   await p.goto(CTRL);
   await p.waitForSelector('.detail-head .chk-sum');
   const sum = await p.$$eval('.chk-sum .badge', (e) => e.map((x) => x.textContent));
-  check('교차 검증 머리 요약: 교차 검증됨 4 · AI 번역 4 (0개인 확인 필요·AI 초안은 생략)', sum.join('|') === '✓ 교차 검증됨4|AI 번역(공식 원문)4', sum.join('|'));
+  check('교차 검증 머리 요약: AI 검증 완료 4 · AI 번역 4 (0개인 확인 필요·AI 초안은 생략)', sum.join('|') === '✓ AI 검증 완료4|AI 번역(공식 원문)4', sum.join('|'));
   const head = await p.textContent('.detail-head');
-  check('머리: “AI 초안 · 사람이 검토하지 않음” 배지 대신 요약, 판정 모델은 실제 2개·Gemini 대기', !head.includes('사람이 검토하지 않음') && /판정 모델 Claude·Codex 2개 · Gemini 대기/.test(head) && head.includes('한국어 문장 8개'), head.slice(0, 200));
+  check('머리: “AI 초안 · 사람이 검토하지 않음” 배지 대신 요약, Claude·Codex 두 AI, Gemini 없음', !head.includes('사람이 검토하지 않음') && /Claude·Codex 두 AI가 공식 문서와 대조/.test(head) && !head.includes('Gemini') && head.includes('한국어 문장 8개'), head.slice(0, 200));
   check('한 줄 설명 문장 배지: AI 번역(공식 원문), 닫혀 있음', (await p.textContent('.lead .cb')) === 'AI 번역(공식 원문)▾' && (await p.getAttribute('.lead .cb', 'aria-expanded')) === 'false' && !(await p.isVisible('.lead + .ev')));
   await shot(p, '19b-check-closed');
   await p.click('.lead .cb');
   const ev = await p.textContent('.lead + .ev');
-  check('배지 누름 → 근거: 공식 영어 원문·뜻 대조(Codex 같음)·Gemini 대기·교체 전 문장(확인 필요였음)', (await p.getAttribute('.lead .cb', 'aria-expanded')) === 'true' && ev.includes('A generic controller implementation') && /Codex\s*원문과 뜻이 같음/.test(ev) && /Gemini\s*대기/.test(ev) && ev.includes('아직 교차 검증 전'), ev.slice(0, 200));
+  check('배지 누름 → 근거: 공식 영어 원문·뜻 대조(Codex 같음)·Gemini 줄 없음·교체 전 문장(확인 필요였음)', (await p.getAttribute('.lead .cb', 'aria-expanded')) === 'true' && ev.includes('A generic controller implementation') && /Codex\s*원문과 뜻이 같음/.test(ev) && !ev.includes('Gemini') && ev.includes('아직 교차 검증 전'), ev.slice(0, 200));
   const links = await p.$$eval('.ev a', (a) => a.map((x) => ({ h: x.href, t: x.textContent, tg: x.target, rel: x.rel })));
   check('근거 링크: 공식 URL 하나뿐(글자 링크, 새 탭·noopener, ↗ 없음)', links.length === 1 && /^https:\/\/ui5\.sap\.com\/1\.154\.0\/#\/api\/sap\.ui\.core\.mvc\.Controller$/.test(links[0].h) && links[0].t.startsWith('ui5.sap.com API 참조') && !links[0].t.includes('↗') && links[0].tg === '_blank' && /noopener/.test(links[0].rel), JSON.stringify(links));
   await shot(p, '19b-check-open-light');
   await p.click('.detail .tabs [role=tab]:has-text("메서드")');
   await p.waitForSelector('.member-head');
   const tags = await p.$$eval('.member-head', (e) => e.map((x) => `${x.querySelector('.m-name')?.textContent}:${x.querySelector('.m-sum [class*="s-"]')?.textContent ?? '-'}`));
-  check('메서드 목록: 한국어 문장마다 상태 표시(누를 수 없는 표, 줄 버튼 안에 버튼 없음)', tags.includes('onInit:AI 번역(공식 원문)') && tags.includes('byId:✓ 교차 검증됨') && tags.includes('onAfterRendering:AI 번역(공식 원문)') && (await p.$$('.member-head button')).length === 0, tags.join(' '));
+  check('메서드 목록: 한국어 문장마다 상태 표시(누를 수 없는 표, 줄 버튼 안에 버튼 없음)', tags.includes('onInit:AI 번역(공식 원문)') && tags.includes('byId:✓ AI 검증 완료') && tags.includes('onAfterRendering:AI 번역(공식 원문)') && (await p.$$('.member-head button')).length === 0, tags.join(' '));
   await p.click('.member-head:has(.m-name:text-is("onInit"))');
   await p.click('.member-body .cb.s-tr');
   const tr = await p.textContent('.member-body .ev');
-  check('AI 번역 배지 근거: 공식 영어 원문·뜻 대조(Codex 같음)·Gemini 대기·교체 전 문장', tr.includes('This method is called upon initialization of the View') && /Codex\s*원문과 뜻이 같음/.test(tr) && /Gemini\s*대기/.test(tr) && tr.includes('아직 교차 검증 전') && tr.includes('컨트롤러가 만들어질 때'), tr.slice(0, 200));
+  check('AI 번역 배지 근거: 공식 영어 원문·뜻 대조(Codex 같음)·Gemini 줄 없음·교체 전 문장', tr.includes('This method is called upon initialization of the View') && /Codex\s*원문과 뜻이 같음/.test(tr) && !tr.includes('Gemini') && tr.includes('아직 교차 검증 전') && tr.includes('컨트롤러가 만들어질 때'), tr.slice(0, 200));
   const all = await p.textContent('body');
   check('화면 문구: “3모델”·“사람이 검토함” 없음', !/3\s*모델|3개 모델|사람이 검토함/.test(all));
   const lc = await p.evaluate(contrast);

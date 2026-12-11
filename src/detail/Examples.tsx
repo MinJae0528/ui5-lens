@@ -37,7 +37,7 @@ export function Examples({ ko, minor, officialUrl }: { ko: KoDoc | null; minor: 
           <article key={ex.id} className="example">
             <h3>{ex.title}</h3>
             <div className="badges">
-              <span className="badge b-svc">ERP Lens가 씀{ex.ai ? ' · AI 초안' : ''}</span>
+              {ex.ai && <span className="badge b-svc">AI 초안</span>}
               {v.status === 'passed' && <span className="badge b-ok" title={v.check}>✓ UI5 {v.actualVersion}에서 실행 확인 · {v.ranAt ? fmtDate(v.ranAt) : ''}</span>}
               {v.status === 'passed' && !String(v.actualVersion ?? '').startsWith(minor + '.') && <span className="badge b-warn">지금 보는 {minor}에서는 실행 확인 안 함</span>}
               {v.status === 'failed' && <span className="badge b-warn" title={v.detail}>✗ 실행 실패</span>}
