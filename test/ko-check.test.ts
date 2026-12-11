@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { mergeReview, textHash, officialUrl as mergeUrl } from '../scripts/cross-check-merge.mjs';
-import { CHECK_LABEL, checkOf, checkSummary, koSentences, officialUrl, reasonOf, tally, urlLabel } from '../src/domain/check.ts';
+import { CHECK_LABEL, MODELS, checkOf, checkSummary, koSentences, officialUrl, reasonOf, tally, urlLabel } from '../src/domain/check.ts';
 import type { KoDoc } from '../src/types.ts';
 
 const ko = (over: Partial<KoDoc> = {}): KoDoc => ({
@@ -39,7 +39,7 @@ test('상태 4종 매핑: 교차 검증됨·확인 필요·AI 번역·결과 없
   assert.deepEqual(s.counts, { ok: 1, warn: 1, tr: 1, draft: 2 });
   assert.equal(s.total, 5);
   assert.deepEqual(s.judged, ['claude', 'codex']);
-  assert.deepEqual(s.pending, ['gemini']);
+  assert.deepEqual(s.pending, []);
 });
 
 test('문장 해시가 다르면 이전 판정을 버리고 AI 초안(바뀜)', () => {
@@ -59,7 +59,7 @@ test('공식 원문 해시가 다르면 결과 전체를 버림', () => {
 test('교차 검증됨 조건을 다시 본다: 작성자(Claude)만 맞음이거나 인용이 확인 안 되면 확인 필요', () => {
   const d = ko();
   const { check } = mergeReview(d, { officialHash: 'H', items: {
-    'overview.summary': item('요약 문장', 'cross-checked', { claude: rev('correct'), gemini: { ...rev('correct'), evidenceFound: false } }),
+    'overview.summary': item('요약 문장', 'cross-checked', { claude: rev('correct'), codex: { ...rev('correct'), evidenceFound: false } }),
     'members.method:a': item('메서드 a', 'cross-checked', { claude: rev('correct') }),
   } });
   assert.equal(check!['overview.summary'].s, 'warn');
@@ -122,4 +122,15 @@ test('실제 결과 전체: 버려지는 문장 없이 모두 반영, 문장 수
 test('화면 문구에 판정 모델 수 부풀리기·사람 검토 주장이 없음', () => {
   const src = ['src/detail/Check.tsx', 'src/domain/check.ts'].map((f) => readFileSync(f, 'utf8')).join('\n') + Object.values(CHECK_LABEL).join(' ');
   for (const bad of [/3\s*모델/, /3개 모델/, /세 모델/, /사람이 검토함/, /사람 검토 완료/, /사람이 확인함/]) assert.doesNotMatch(src, bad);
+});
+
+test('판정 모델은 Claude·Codex 둘뿐이고 Gemini 는 화면 문구에 없음, 한 모델만 본 문장은 AI 검증 완료가 아님', () => {
+  assert.deepEqual([...MODELS], ['claude', 'codex']);
+  assert.equal(CHECK_LABEL.ok, '✓ AI 검증 완료');
+  const { check } = mergeReview(ko(), { officialHash: 'H', items: {
+    'overview.summary': item('요약 문장', 'cross-checked', { claude: rev('correct'), gemini: rev('correct') }),
+  } });
+  assert.notEqual(check!['overview.summary'].s, 'ok');
+  const src = ['src/detail/Check.tsx', 'src/domain/check.ts', 'src/shell/Landing.tsx', 'src/detail/Usage.tsx', 'src/detail/Examples.tsx'].map((f) => readFileSync(f, 'utf8')).join('\n');
+  for (const bad of [/gemini/i, /ERP Lens가 씀/, /공식 아님/, /사람이 검토하지/, /사람이 검토했는지/]) assert.doesNotMatch(src, bad);
 });

@@ -77,7 +77,7 @@ export interface KoDoc {
   /** 문장별 교차 검증 결과(빌드 때 docs/cross-check/results/ko 에서 붙임). 키는 문장 경로(예: overview.summary, members.method:onInit). 없는 문장은 AI 초안. */
   check?: Record<string, CheckItem>;
 }
-/** 문장 상태: ok 교차 검증됨 · warn 확인 필요 · tr AI 번역(공식 원문) · draft AI 초안 */
+/** 문장 상태: ok AI 검증 완료(Claude·Codex 모두 통과) · warn 확인 필요 · tr AI 번역(공식 원문) · draft AI 초안 */
 export type CheckState = 'ok' | 'warn' | 'tr' | 'draft';
 export interface CheckVerdict { m: string; v: 'correct' | 'wrong' | 'no_evidence'; /** 공식 원문에서 프로그램으로 찾은 인용(있을 때만) */ q?: string }
 export interface CheckItem {

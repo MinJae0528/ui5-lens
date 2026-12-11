@@ -1,10 +1,10 @@
 import type { CheckItem, CheckState, CheckVerdict, KoDoc } from '../types.ts';
 
 /** 판정 모델(표시 순서). 판정하지 않은 모델은 화면에 "대기"로 보인다. */
-export const MODELS = ['claude', 'codex', 'gemini'] as const;
-export const MODEL_NAME: Record<string, string> = { claude: 'Claude', codex: 'Codex', gemini: 'Gemini' };
+export const MODELS = ['claude', 'codex'] as const;
+export const MODEL_NAME: Record<string, string> = { claude: 'Claude', codex: 'Codex' };
 export const CHECK_ORDER: CheckState[] = ['ok', 'warn', 'tr', 'draft'];
-export const CHECK_LABEL: Record<CheckState, string> = { ok: '✓ 교차 검증됨', warn: '! 확인 필요', tr: 'AI 번역(공식 원문)', draft: 'AI 초안' };
+export const CHECK_LABEL: Record<CheckState, string> = { ok: '✓ AI 검증 완료', warn: '! 확인 필요', tr: 'AI 번역(공식 원문)', draft: 'AI 초안' };
 export const VERDICT_LABEL: Record<CheckVerdict['v'], string> = { correct: '맞음', wrong: '틀림', no_evidence: '공식 근거 없음' };
 
 const OFFICIAL_HOSTS = new Set(['ui5.sap.com', 'sapui5.hana.ondemand.com', 'help.sap.com']);
