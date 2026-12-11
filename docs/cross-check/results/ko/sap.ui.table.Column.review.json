@@ -37,39 +37,6 @@
    "status": "cross-checked",
    "statusReason": "맞음+인용 확인: claude, codex"
   },
-  "overview.whenToUse[0].text": {
-   "text": "sap.ui.table.Table 의 열 제목과 칸 내용을 정할 때.",
-   "textHash": "eedffc9f2037",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Column"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:58.532Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "correct",
-     "evidenceId": "api:sap.ui.table.Table#aggregation:rows",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.table.Table",
-     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/table/designtime/api.json",
-     "quote": "The cells of rows can be defined with the template aggregation of the columns in the columns aggregation of the table.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:05:22.790Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "검토자 판정이 엇갈림 (claude=no_evidence, codex=correct)"
-  },
   "members.aggregation:label": {
    "text": "열 제목.",
    "textHash": "f61fb65be9c2",

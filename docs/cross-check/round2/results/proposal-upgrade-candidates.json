@@ -1,0 +1,83 @@
+[
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.m.Table.json",
+  "field": "members.event:beforeOpenContextMenu",
+  "text": "컨텍스트 메뉴가 열릴 때 발생합니다. 열리는 동안 항목의 바인딩 컨텍스트가 contextMenu 에 설정됩니다. 리스너에서 preventDefault 를 호출하면 기본 동작을 막을 수 있습니다.",
+  "quotes": [
+   [
+    "Fired when the context menu is opened.",
+    "the binding context of the item is set to the given contextMenu",
+    "Listeners may prevent the default action of this event by calling the preventDefault method on the event object."
+   ],
+   [
+    "Fired when the context menu is opened.",
+    "When the context menu is opened, the binding context of the item is set to the given contextMenu .",
+    "Listeners may prevent the default action of this event by calling the preventDefault method on the event object."
+   ]
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.m.Table.json",
+  "field": "members.event:paste",
+  "text": "사용자가 클립보드 내용을 테이블에 붙여 넣을 때 발생합니다(컨텍스트 메뉴 또는 포커스가 테이블 안일 때의 표준 붙여넣기 단축키). preventDefault 로 기본 동작을 막을 수 있습니다.",
+  "quotes": [
+   [
+    "Pasting can be done via the context menu or the standard paste keyboard shortcut, if the focus is inside the table.",
+    "Listeners may prevent the default action of this event by calling the preventDefault method on the event object."
+   ],
+   [
+    "This event gets fired when the user pastes content from the clipboard to the table.",
+    "Pasting can be done via the context menu or the standard paste keyboard shortcut, if the focus is inside the table.",
+    "method firePaste: Fires event paste to attached listeners. Listeners may prevent the default action of this event by calling the preventDefault method on the event object."
+   ]
+  ]
+ },
+ {
+  "cat": "recipes",
+  "target": "data/recipes.json",
+  "field": "list-clear.answers[0].why",
+  "text": "질문 \"모든 항목 지우기\" 에 대한 답 sap.m.ListBase#method:removeAllItems: 모든 항목을 제거합니다(제거된 항목은 반환됩니다).",
+  "quotes": [
+   [
+    "Removes all the controls from the aggregation items.",
+    "An array of the removed elements (might be empty)"
+   ],
+   [
+    "Removes all the controls from the aggregation items.",
+    "Returns: sap.m.ListItemBase[] An array of the removed elements (might be empty)"
+   ]
+  ]
+ },
+ {
+  "cat": "recipes",
+  "target": "data/recipes.json",
+  "field": "format-currency.answers[0].why",
+  "text": "질문 \"금액을 통화 형식으로\" 에 대한 답 sap.ui.core.format.NumberFormat: 숫자·통화 포맷을 만드는 클래스입니다.",
+  "quotes": [
+   [
+    "The NumberFormat is a static class for formatting and parsing numeric values according to a set of format options.",
+    "Currency formatter: formats the number by using the parameters defined for the given currency code."
+   ],
+   [
+    "The NumberFormat is a static class for formatting and parsing numeric values according to a set of format options.",
+    "Get a currency instance of the NumberFormat, which can be used for formatting."
+   ]
+  ]
+ },
+ {
+  "cat": "recipes",
+  "target": "data/recipes.json",
+  "field": "message-list.answers[1].why",
+  "text": "질문 \"오류 메시지 목록 보여주기\" 에 대한 답 sap.ui.core.message.MessageManager: 메시지를 모아 관리합니다.",
+  "quotes": [
+   [
+    "method addMessages: Add messages to Messaging"
+   ],
+   [
+    "Update Messages by providing two arrays of old and new messages. The old ones will be removed, the new ones will be added."
+   ]
+  ]
+ }
+]

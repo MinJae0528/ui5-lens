@@ -6015,19 +6015,40 @@
      "model": "claude-sonnet (claude -p --model sonnet)"
     },
     "codex": {
-     "verdict": "correct",
+     "verdict": "wrong",
      "evidenceId": "api:sap.m.MessagePopover",
      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessagePopover",
-     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessagePopover",
      "quote": "It renders as a dialog with a Close button in the header on phones, and as a popover on tablets and higher resolution devices.",
      "evidenceFound": true,
      "fix": null,
-     "ranAt": "2026-12-08T14:41:34.187Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     "ranAt": "2026-12-10",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "2차 교차 검증(블라인드·주장 분해) 판정. 사람이 공식 원문으로 확인함",
+     "round1": {
+      "verdict": "correct",
+      "evidenceId": "api:sap.m.MessagePopover",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.m.MessagePopover",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json",
+      "quote": "It renders as a dialog with a Close button in the header on phones, and as a popover on tablets and higher resolution devices.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T14:41:34.187Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
     }
    },
-   "status": "cross-checked",
-   "statusReason": "맞음+인용 확인: claude, codex"
+   "status": "needs-check",
+   "statusReason": "2차 교차 검증에서 틀림 의견: codex (MessagePopover 가 항상 팝오버로 보인다(공식은 폰에서는 대화상자, 태블릿 이상에서 팝오버))",
+   "round2": {
+    "ranOn": "2026-12-10~11",
+    "source": "docs/cross-check/round2/results/new-errors.json",
+    "human": "일부 틀림·과장",
+    "claim": "MessagePopover 가 항상 팝오버로 보인다(공식은 폰에서는 대화상자, 태블릿 이상에서 팝오버)",
+    "quote": "It renders as a dialog with a Close button in the header on phones, and as a popover on tablets and higher resolution devices.",
+    "model": "codex",
+    "previousStatus": "cross-checked"
+   }
   },
   "message-list.answers[1].why": {
    "text": "질문 \"오류 메시지 목록 보여주기\" 에 대한 답 sap.ui.core.message.MessageManager: 메시지를 모아 관리합니다.",

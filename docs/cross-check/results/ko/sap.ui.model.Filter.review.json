@@ -60,51 +60,6 @@
      }
     }
    }
-  },
-  "overview.whenToUse[0].text": {
-   "text": "목록이나 표에서 조건에 맞는 항목만 보이게 거를 때.",
-   "textHash": "90b659484475",
-   "evidenceCandidates": [
-    "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Filter"
-   ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:02:45.830Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:40.839Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    },
-    "codex-recheck": {
-     "verdict": "correct",
-     "evidenceId": "rfull:sap.ui.model.Filter",
-     "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Filter",
-     "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.model.Filter",
-     "quote": "Returns the test function which is used to filter the items, see sap.ui.model.Filter#constructor, parameter vFilterInfo.test .",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-09T15:31:20.555Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)",
-     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
-    }
-   },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
   }
  }
 }

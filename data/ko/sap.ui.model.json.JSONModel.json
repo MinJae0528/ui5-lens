@@ -17,13 +17,7 @@
   "overview": {
     "summary": "sap.ui.model.json.JSONModel 은 sap.ui.model.ClientModel 을 상속하는 클래스입니다. JSON 형식을 위한 모델 구현입니다.",
     "summaryBasis": "공식 클래스 설명: “Model implementation for the JSON format.”",
-    "whenToUse": [
-      {
-        "text": "서버 없이 앱 안의 데이터나 JSON 파일 내용을 화면에 연결(바인딩)할 때.",
-        "kind": "service",
-        "basis": "공식 설명: JSON 형식을 위한 모델 구현."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

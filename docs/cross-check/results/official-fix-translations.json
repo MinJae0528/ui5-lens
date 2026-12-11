@@ -595,11 +595,6 @@
         }
       }
     },
-    "data/ko/sap.ui.core.format.NumberFormat.json#overview.whenToUse[0].text": {
-      "skip": "인용이 getFloatInstance 메서드 설명 속 예제 코드 한 줄이라, 이 칸(언제 쓰나)에 옮길 공식 문장이 아님",
-      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-      "decidedAt": "2026-12-09"
-    },
     "data/ko/sap.ui.core.ListItem.json#members.property:additionalText": {
       "en": "Some additional text of type string, optionally to be displayed along with this item.",
       "ko": "이 항목과 함께 선택적으로 표시할 수 있는, string 타입의 추가 텍스트.",
@@ -644,11 +639,6 @@
           "checkedKo": "UI5 의 Model-View-Controller 개념을 위한 범용(generic) 컨트롤러 구현입니다. 타입을 정한(typed) 컨트롤러의 기본 클래스로 쓸 수 있습니다."
         }
       }
-    },
-    "data/ko/sap.ui.core.mvc.XMLView.json#overview.whenToUse[0].text": {
-      "skip": "인용이 XMLView.create 메서드의 controller 옵션 설명이라, 이 칸(언제 쓰나)에 옮길 공식 문장이 아님",
-      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-      "decidedAt": "2026-12-09"
     },
     "data/ko/sap.ui.core.routing.Route.json#members.method:attachPatternMatched": {
       "en": "Attaches event handler fnFunction to the patternMatched event of this sap.ui.core.routing.Route",
@@ -739,16 +729,6 @@
           "checkedKo": "sap.ui.model.json.JSONModel 은 sap.ui.model.ClientModel 을 상속하는 클래스입니다. JSON 형식을 위한 모델 구현입니다."
         }
       }
-    },
-    "data/ko/sap.ui.table.Column.json#overview.whenToUse[0].text": {
-      "skip": "인용이 다른 API(sap.ui.table.Table 의 rows 집계) 설명이라, 이 칸(Column 을 언제 쓰나)에 옮길 공식 문장이 아님",
-      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-      "decidedAt": "2026-12-09"
-    },
-    "data/ko/sap.ui.table.Table.json#overview.whenToUse[1].text": {
-      "skip": "인용이 fixedColumnCount 속성 설명 하나뿐이라, 여러 기능을 묶은 이 칸(언제 쓰나)을 대신할 공식 문장이 아님",
-      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-      "decidedAt": "2026-12-09"
     },
     "data/ko/sap.ui.table.Table.json#members.aggregation:rowMode": {
       "en": "Defines how the table handles the rows. By default, the table operates in Fixed mode.",
@@ -1550,11 +1530,6 @@
         }
       }
     },
-    "data/ko/sap.m.ObjectStatus.json#overview.whenToUse[0].text": {
-      "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
-      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-      "decidedAt": "2026-12-09"
-    },
     "data/ko/sap.m.Popover.json#overview.whenToUse[0].text": {
       "en": "Overview The popover displays additional information for an object in a compact way and without leaving the page. The popover can contain various UI elements such as fields, tables, images, and charts. It can also include actions in the footer.",
       "ko": "개요 Popover 는 페이지를 벗어나지 않고 오브젝트의 추가 정보를 간결하게 보여 줍니다. Popover 에는 필드, 표, 이미지, 차트 같은 다양한 UI 요소를 담을 수 있고, 푸터에 액션을 넣을 수도 있습니다.",
@@ -1619,11 +1594,6 @@
       "skip": "재확인에서 찾은 인용이 제목·짧은 구절·코드·앞뒤 설명이 있어야 뜻이 통하는 문장이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
       "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
       "decidedAt": "2026-12-09"
-    },
-    "data/ko/sap.m.Wizard.json#overview.whenToUse[0].text": {
-      "skip": "원문의 dependable 을 뜻이 바뀌지 않게 한국어로 옮기기 어려워(Codex 뜻 검사 불통과) 교체하지 않음",
-      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-      "decidedAt": "2026-12-10"
     },
     "data/ko/sap.ui.core.BusyIndicator.json#overview.whenToUse[0].text": {
       "en": "Provides methods to show or hide a waiting animation covering the whole page and blocking user interaction.",
@@ -1705,11 +1675,6 @@
         }
       }
     },
-    "data/ko/sap.ui.core.mvc.Controller.json#overview.whenToUse[0].text": {
-      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
-      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-      "decidedAt": "2026-12-10"
-    },
     "data/ko/sap.ui.core.mvc.View.json#overview.whenToUse[0].text": {
       "en": "With method #byId, elements or controls can be found with their view-local ID.",
       "ko": "#byId 메서드로 view 안에서 정한 ID(view-local ID)를 써서 요소나 컨트롤을 찾을 수 있습니다.",
@@ -1731,11 +1696,6 @@
       "decidedAt": "2026-12-10"
     },
     "data/ko/sap.ui.core.routing.Router.json#overview.summary": {
-      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
-      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-      "decidedAt": "2026-12-10"
-    },
-    "data/ko/sap.ui.core.routing.Router.json#overview.whenToUse[0].text": {
       "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
       "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
       "decidedAt": "2026-12-10"
@@ -1816,26 +1776,6 @@
       }
     },
     "data/ko/sap.ui.model.Context.json#overview.whenToUse[0].text": {
-      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
-      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-      "decidedAt": "2026-12-10"
-    },
-    "data/ko/sap.ui.model.Filter.json#overview.whenToUse[0].text": {
-      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
-      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-      "decidedAt": "2026-12-10"
-    },
-    "data/ko/sap.ui.model.FilterOperator.json#overview.whenToUse[0].text": {
-      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
-      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-      "decidedAt": "2026-12-10"
-    },
-    "data/ko/sap.ui.model.json.JSONModel.json#overview.whenToUse[0].text": {
-      "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
-      "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-      "decidedAt": "2026-12-10"
-    },
-    "data/ko/sap.ui.model.odata.v2.ODataModel.json#overview.whenToUse[0].text": {
       "skip": "재확인에서 찾은 인용이 제목·코드·여러 메서드 설명이 섞인 덩어리이거나 문장의 주제와 달라, 이 칸에 옮길 공식 문장이 아님",
       "decidedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
       "decidedAt": "2026-12-10"

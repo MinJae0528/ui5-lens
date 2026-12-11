@@ -17,13 +17,7 @@
   "overview": {
     "summary": "상태 값 색을 가진 글자나 아이콘으로 상태 정보를 보여 주는 컨트롤.",
     "summaryBasis": "공식 클래스 설명: “Status information that can be either text with a value state, or an icon.”",
-    "whenToUse": [
-      {
-        "text": "“승인됨”, “지연” 같은 상태를 색(성공·경고·오류)과 함께 보여 줄 때.",
-        "kind": "service",
-        "basis": "공식 설명: 값 상태를 가진 글자 또는 아이콘으로 상태 정보를 표시."
-      }
-    ],
+    "whenToUse": [],
     "compare": [],
     "related": [
       {

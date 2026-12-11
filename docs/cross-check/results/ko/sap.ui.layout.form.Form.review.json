@@ -122,19 +122,40 @@
      "model": "claude-sonnet (claude -p --model sonnet)"
     },
     "codex": {
-     "verdict": "correct",
-     "evidenceId": "api:sap.ui.layout.form.Form",
+     "verdict": "wrong",
+     "evidenceId": "api:sap.ui.layout.form.Form#aggregation:layout",
      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form",
-     "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
-     "quote": "A Form doesn't render its content on its own. The rendering is done by the assigned FormLayout.",
+     "source": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form",
+     "quote": "Cardinality: 0..1.",
      "evidenceFound": true,
      "fix": null,
-     "ranAt": "2026-12-08T15:04:35.176Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     "ranAt": "2026-12-10",
+     "model": "codex exec (ChatGPT 로그인 기본 모델)",
+     "note": "2차 교차 검증(블라인드·주장 분해) 판정. 사람이 공식 원문으로 확인함",
+     "round1": {
+      "verdict": "correct",
+      "evidenceId": "api:sap.ui.layout.form.Form",
+      "url": "https://ui5.sap.com/1.154.0/#/api/sap.ui.layout.form.Form",
+      "source": "https://ui5.sap.com/1.154.0/test-resources/sap/ui/layout/designtime/api.json",
+      "quote": "A Form doesn't render its content on its own. The rendering is done by the assigned FormLayout.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T15:04:35.176Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
     }
    },
-   "status": "cross-checked",
-   "statusReason": "맞음+인용 확인: claude, codex"
+   "status": "needs-check",
+   "statusReason": "2차 교차 검증에서 틀림 의견: codex (layout 어그리게이션을 반드시 지정해야 한다(공식은 Cardinality 0..1, 즉 선택))",
+   "round2": {
+    "ranOn": "2026-12-10~11",
+    "source": "docs/cross-check/round2/results/new-errors.json",
+    "human": "일부 틀림·과장",
+    "claim": "layout 어그리게이션을 반드시 지정해야 한다(공식은 Cardinality 0..1, 즉 선택)",
+    "quote": "Cardinality: 0..1.",
+    "model": "codex",
+    "previousStatus": "cross-checked"
+   }
   },
   "members.property:editable": {
    "text": "편집 폼인지에 따라 줄 높이를 맞춥니다.",

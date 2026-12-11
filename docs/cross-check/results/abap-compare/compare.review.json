@@ -367,50 +367,82 @@
    "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "load-of-program-vs-initialization.rows[0]": {
-   "text": "대상: LOAD-OF-PROGRAM = 모든 프로그램 타입 / INITIALIZATION = 리포트 전용",
-   "textHash": "4ba0a644eeaa",
+   "text": "대상: LOAD-OF-PROGRAM = 실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀이 로드된 직후, 특별한 처리 블록을 정확히 한 번 실행할 수 있음 / INITIALIZATION = 실행 프로그램(리포트)을 실행할 때 런타임 환경이 이 이벤트를 만들고, 프로그램에 정의돼 있으면 해당 이벤트 블록을 호출함",
+   "textHash": "7e8458fcd9e8",
    "evidenceCandidates": [
     "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
     "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:05:47.055Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-09T06:30:59.846Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    },
-    "codex-recheck": {
-     "verdict": "wrong",
-     "evidenceId": "rpage:abd0050838",
-     "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
-     "source": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
-     "quote": "Processing block without local data area, which can be defined in every ABAP program except for type pools, class pools, and interface pools.",
-     "evidenceFound": true,
-     "fix": "LOAD-OF-PROGRAM을 모든 프로그램 타입에서 사용할 수 있는 것은 아니며, 타입 풀·클래스 풀·인터페이스 풀에는 이벤트 블록을 정의할 수 없습니다.",
-     "ranAt": "2026-12-09T10:45:41.273Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)",
-     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "2차 교차 검증에서 틀림이 확인돼(1차 Codex 재확인 틀림 + 2차 Claude 틀림) 공식 원문의 AI 번역으로 교체함. 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "Directly after an executable program, a module pool, a function group or a subroutine pool has been loaded, a special processing block can be executed exactly once. This processing block is defined as an event block using the event keyword LOAD-OF-PROGRAM. The runtime environment creates the INITIALIZATION event and calls the corresponding event block (if it has been defined in the ABAP program).",
+    "url": "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-us/fc/eb2d67358411d1829f0000e829fbfe/content.htm",
+    "source": "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-us/fc/eb2d67358411d1829f0000e829fbfe/content.htm",
+    "evidenceId": "rpage:63cf7f7935",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-11",
+    "check": {
+     "claude": {
+      "verdict": "same",
+      "note": "왼쪽 칸은 첫 문장(실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀 로드 직후, 정확히 한 번)과 같고, 오른쪽 칸은 두 번째 문장(런타임 환경이 INITIALIZATION 이벤트를 만들고 정의돼 있으면 이벤트 블록 호출)과 같다. \"모든 프로그램 타입\"·\"리포트 전용\" 같은 원문에 없는 범위 표현은 쓰지 않았다.",
+      "ranAt": "2026-12-11",
+      "model": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+      "checkedKo": "대상: LOAD-OF-PROGRAM = 실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀이 로드된 직후, 특별한 처리 블록을 정확히 한 번 실행할 수 있음 / INITIALIZATION = 실행 프로그램(리포트)을 실행할 때 런타임 환경이 이 이벤트를 만들고, 프로그램에 정의돼 있으면 해당 이벤트 블록을 호출함",
+      "checkedEn": "Directly after an executable program, a module pool, a function group or a subroutine pool has been loaded, a special processing block can be executed exactly once. This processing block is defined as an event block using the event keyword LOAD-OF-PROGRAM. The runtime environment creates the INITIALIZATION event and calls the corresponding event block (if it has been defined in the ABAP program)."
+     },
+     "codex": {
+      "verdict": "different",
+      "note": "LOAD-OF-PROGRAM 키워드로 이벤트 블록을 정의한다는 설명과 INITIALIZATION 이름이 빠졌고, 실행 프로그램(리포트)을 실행할 때라는 조건이 추가됨.",
+      "ranAt": "2026-12-11",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "checkedKo": "실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀이 로드된 직후, 특별한 처리 블록을 정확히 한 번 실행할 수 있음 | 실행 프로그램(리포트)을 실행할 때 런타임 환경이 이 이벤트를 만들고, 프로그램에 정의돼 있으면 해당 이벤트 블록을 호출함"
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "대상: LOAD-OF-PROGRAM = 모든 프로그램 타입 / INITIALIZATION = 리포트 전용",
+    "textHash": "4ba0a644eeaa",
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음",
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:05:47.055Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-09T06:30:59.846Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "wrong",
+      "evidenceId": "rpage:abd0050838",
+      "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
+      "source": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
+      "quote": "Processing block without local data area, which can be defined in every ABAP program except for type pools, class pools, and interface pools.",
+      "evidenceFound": true,
+      "fix": "LOAD-OF-PROGRAM을 모든 프로그램 타입에서 사용할 수 있는 것은 아니며, 타입 풀·클래스 풀·인터페이스 풀에는 이벤트 블록을 정의할 수 없습니다.",
+      "ranAt": "2026-12-09T10:45:41.273Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    }
+   }
   },
   "load-of-program-vs-initialization.rows[1]": {
    "text": "실행 시점: LOAD-OF-PROGRAM = 프로그램이 메모리에 올라올 때 (가장 먼저) / INITIALIZATION = 선택 화면이 뜨기 직전",
@@ -2211,7 +2243,14 @@
     }
    },
    "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "statusReason": "모든 검토자가 공식 근거 없음 / 2차 교차 검증에서 오류 의심(사람 확인: 불확실) — \"변경 때마다 갱신 비용\" (2차가 낸 인용은 내부 테이블의 보조 인덱스 이야기라 이 문장과 직접 맞지 않음)",
+   "round2": {
+    "ranOn": "2026-12-10~11",
+    "source": "docs/cross-check/round2/results/new-errors.json",
+    "human": "불확실",
+    "claim": "\"변경 때마다 갱신 비용\" (2차가 낸 인용은 내부 테이블의 보조 인덱스 이야기라 이 문장과 직접 맞지 않음)",
+    "previousStatus": "needs-check"
+   }
   },
   "buffering-types.diff": {
    "text": "Full 은 테이블 전체, Generic 은 앞쪽 키가 같은 묶음, Single-record 는 읽은 한 줄을 버퍼에 담습니다.",

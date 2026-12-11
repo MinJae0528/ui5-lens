@@ -1,0 +1,201 @@
+[
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.core.routing.Router.json",
+  "field": "overview.whenToUse[0].text",
+  "text": "화면마다 주소(URL 해시)를 부여하고 주소로 화면을 이동하게 할 때.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "Use the router when assigning a URL hash to each screen and navigating by address.",
+   "The Router should be used when assigning a URL hash to each screen and navigating between screens by address."
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.model.odata.v2.ODataModel.json",
+  "field": "overview.whenToUse[0].text",
+  "text": "SAP 백엔드의 OData V2 서비스에서 데이터를 조회·생성·수정·삭제할 때.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "It is used specifically for SAP backends to read, create, update and delete data.",
+   "The stated usage guidance is to use this model for CRUD operations on an SAP backend's OData V2 service."
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.core.mvc.Controller.json",
+  "field": "overview.whenToUse[0].text",
+  "text": "뷰(XML)의 버튼 누름 같은 이벤트를 처리하는 로직을 작성할 때.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "Controllers are where you write logic that handles view events such as button presses (usage advice)",
+   "A controller is recommended for implementing event logic such as button presses in XML views."
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.model.json.JSONModel.json",
+  "field": "overview.whenToUse[0].text",
+  "text": "서버 없이 앱 안의 데이터나 JSON 파일 내용을 화면에 연결(바인딩)할 때.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "JSONModel is used to bind in-app data or JSON file content to the UI without a server",
+   "JSONModel is intended for binding application-local data to the UI without a server.",
+   "JSONModel is intended for binding JSON file contents to the UI without a server."
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.table.Table.json",
+  "field": "overview.whenToUse[1].text",
+  "text": "열 고정(fixedColumnCount), 열 순서 변경, 열 크기·정렬·필터 등 그리드형 기능이 필요할 때.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "Use this table when grid-like features such as fixed columns, column reordering, resizing, sorting and filtering are needed (usage advice).",
+   "sap.ui.table.Table is recommended when column freezing through fixedColumnCount is needed.",
+   "sap.ui.table.Table is recommended when column reordering is needed.",
+   "sap.ui.table.Table is recommended when column resizing is needed.",
+   "sap.ui.table.Table is recommended when sorting and filtering are needed."
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.core.routing.Route.json",
+  "field": "overview.summary",
+  "text": "라우터의 경로 하나. 그 경로와 주소가 맞을 때의 처리를 연결합니다.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "A Route represents a single route of the router",
+   "It connects handling to when the URL/hash matches the route",
+   "Route represents one route in a router.",
+   "Route connects processing to be executed when an address matches that route."
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.core.format.NumberFormat.json",
+  "field": "overview.whenToUse[0].text",
+  "text": "금액·소수를 천 단위 구분이나 소수 자릿수에 맞춰 보여 줄 때.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "NumberFormat is used to display amounts/decimals with thousand grouping or decimal digits (usage scenario)",
+   "NumberFormat is recommended for displaying monetary or decimal values with thousands separators or specified decimal places."
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.table.Column.json",
+  "field": "overview.whenToUse[0].text",
+  "text": "sap.ui.table.Table 의 열 제목과 칸 내용을 정할 때.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "Column is used within sap.ui.table.Table",
+   "sap.ui.table.Column is used to configure columns specifically in sap.ui.table.Table."
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.core.Item.json",
+  "field": "overview.summary",
+  "text": "Select·ComboBox 같은 목록형 컨트롤의 선택지 하나(key 와 text).",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "Item is a single choice of list-type controls such as Select and ComboBox",
+   "sap.ui.core.Item represents an individual option in list-like controls such as Select and ComboBox."
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.m.ObjectStatus.json",
+  "field": "overview.whenToUse[0].text",
+  "text": "“승인됨”, “지연” 같은 상태를 색(성공·경고·오류)과 함께 보여 줄 때.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "ObjectStatus is used to show statuses like 'Approved' or 'Delayed' with colors (success, warning, error).",
+   "ObjectStatus is suitable for displaying statuses such as Approved and Delayed.",
+   "ObjectStatus can display those statuses with success, warning, and error colors."
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.model.FilterOperator.json",
+  "field": "overview.whenToUse[0].text",
+  "text": "new Filter 에 어떤 비교를 할지 지정할 때.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "FilterOperator is used to specify the comparison when creating a new Filter.",
+   "FilterOperator is used to specify which comparison to perform when constructing a Filter with new Filter."
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.model.Filter.json",
+  "field": "overview.whenToUse[0].text",
+  "text": "목록이나 표에서 조건에 맞는 항목만 보이게 거를 때.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "The Filter is used to filter a list or table so only items matching conditions are shown.",
+   "sap.ui.model.Filter is used to display only matching items in tables."
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.ui.core.mvc.XMLView.json",
+  "field": "overview.whenToUse[0].text",
+  "text": "화면을 XML 로 선언하고 컨트롤러와 연결할 때.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "Use XMLView when declaring the screen in XML and connecting it to a controller.",
+   "XMLView is recommended when declaring a screen in XML and connecting it to a controller."
+  ]
+ },
+ {
+  "cat": "ko",
+  "target": "data/ko/sap.m.Wizard.json",
+  "field": "overview.whenToUse[0].text",
+  "text": "가입·주문처럼 앞 단계에 따라 다음 단계가 이어지는 절차를 안내할 때.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "The Wizard is used to guide users through a procedure like signup/order where later steps follow from earlier ones",
+   "Registration and ordering are recommended use cases for Wizard."
+  ]
+ },
+ {
+  "cat": "recipes",
+  "target": "data/recipes.json",
+  "field": "route-matched.answers[1].why",
+  "text": "질문 \"라우트가 일치했을 때\" 에 대한 답 sap.ui.core.routing.Route#method:attachMatched: 라우트가 맞을 때(하위 포함) 실행할 함수를 연결합니다.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "The matched event also fires for sub-routes (including children)",
+   "The attached handler also runs when a subroute matches."
+  ]
+ },
+ {
+  "cat": "recipes",
+  "target": "data/recipes.json",
+  "field": "back.answers[1].why",
+  "text": "질문 \"뒤로 가기\" 에 대한 답 sap.ui.core.routing.Router#method:navTo: 이전 기록이 없으면 지정한 라우트로 이동합니다.",
+  "claude2": "unverifiable",
+  "codex2": "unverifiable",
+  "notStated": [
+   "navTo goes to the route only when there is no previous history",
+   "Router.navTo provides navigation to that route as a fallback when no previous history exists."
+  ]
+ }
+]
