@@ -44,17 +44,19 @@ export function Code({ code, label }: { code: string; label?: string }) {
   );
 }
 
+export const DRAFT_HINT = '문장별 교차 검증 결과와 사람 검토 여부는 상세 화면에서 확인할 수 있습니다.';
+
 /** mt: 손으로 쓴 한국어 문서는 없지만 자동 번역(첫 문장)이 있을 때 */
 export function KoBadge({ status, mt }: { status: KoStatus; mt?: boolean }) {
   if (status === 'none' && mt) return <span className="badge b-draft" title="AI 번역 · 첫 문장만. 전체는 영어 원문">AI 번역</span>;
   const map: Record<KoStatus, [string, string]> = {
     none: ['한국어 설명 없음', 'b-none'],
-    draft: ['한국어 · AI 초안 · 사람이 검토하지 않음', 'b-draft'],
+    draft: ['한국어 · AI 작성', 'b-draft'],
     reviewed: ['한국어 · 사람 검토 완료', 'b-ok'],
     stale: ['공식 원문이 바뀜 · 다시 확인 필요', 'b-warn'],
   };
   const [t, c] = map[status];
-  return <span className={`badge ${c}`}>{t}</span>;
+  return <span className={`badge ${c}`} title={status === 'draft' ? DRAFT_HINT : undefined}>{t}</span>;
 }
 
 /** long: 칸이 넓은 상세 화면에서는 뜻까지 보이고, 좁은 목록에서는 뜻을 title 에 둔다. */

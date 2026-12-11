@@ -20,9 +20,15 @@ function ExampleFrame({ code, title }: { code: string; title: string }) {
   );
 }
 
-export function Examples({ ko, minor }: { ko: KoDoc | null; minor: string }) {
+export function Examples({ ko, minor, officialUrl }: { ko: KoDoc | null; minor: string; officialUrl: string }) {
   const [run, setRun] = useState<string | null>(null);
-  if (!ko || !ko.examples?.length) return <div className="notice">이 API의 실행해 확인한 예제가 아직 없습니다. “속성/메서드/이벤트” 탭에는 공식 정보로 자동으로 만든 호출 모양이 있지만, 실행해 확인하지 않았습니다.</div>;
+  if (!ko || !ko.examples?.length) return (
+    <div className="notice no-examples">
+      <p><b>이 API는 ERP Lens에서 실행해 확인한 예제가 아직 없습니다.</b></p>
+      <p className="big"><a href={officialUrl} target="_blank" rel="noreferrer noopener">공식 예제 보기(영어)</a><span className="sr-only"> (새 탭에서 열림)</span></p>
+      <p className="muted small">ui5.sap.com 의 이 API 페이지로 이동합니다. “속성/메서드/이벤트” 탭에는 공식 정보로 자동으로 만든 호출 모양이 있지만, 실행해 확인하지 않았습니다.</p>
+    </div>
+  );
   return (
     <div className="stack">
       {ko.examples.map((ex) => {

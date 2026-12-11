@@ -6,7 +6,7 @@
     "generator": "AI(Claude) 번역·요약 초안",
     "ai": true,
     "review": "draft",
-    "reviewNote": "작성자(사용자)의 검토 전. 공식 원문과 대조해 작성했으나 사람이 확인하지 않음.",
+    "reviewNote": "공식 원문과 대조해 AI가 작성한 설명입니다.",
     "versionNote": "공식 api.json(1.154) 원문과 대조했고 예제는 실제 실행 sap.ui.version 1.154.0 에서 검증. 이전 기준 1.120 에서 바뀐 항목(alternateRowColors, threshold, enableColumnReordering 설명)은 1.154 원문에 맞춰 고침."
   },
   "basedOn": {

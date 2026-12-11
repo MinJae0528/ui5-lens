@@ -23,7 +23,7 @@ for (const b of BRIEF) {
     api: b.api,
     provenance: {
       ui5Version: '1.154.0', checkedAt: today, generator: 'AI(Claude) 간단 설명 초안', ai: true, review: 'draft', depth: 'brief',
-      reviewNote: '간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. 사람이 검토하지 않은 AI 초안입니다.',
+      reviewNote: '간단 설명: 요약·언제 쓰는가·핵심 항목만 있고 예제와 사용 순서는 없습니다. AI가 작성한 설명입니다.',
       versionNote: '공식 api.json(1.154) 설명을 바탕으로 작성했고 예제는 실행 검증을 하지 않았습니다(예제 없음).',
     },
     basedOn: { officialHash: cur.officialHash, stampedAt: today },

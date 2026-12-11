@@ -1,11 +1,20 @@
 # 개발 변경 기록
 
+<<<<<<< HEAD
 ## 2026-12-11 · 교차 검증 2차 제안 반영
 
 - `scripts/apply-cross-check-round2.mjs`(다시 돌려도 같은 결과): A) 교체 2건 — ABAP insert-db notes[0], load-of-program-vs-initialization rows[0] 을 공식 원문(help.sap.com)의 AI 번역으로 교체(영어 원문이 근거 캐시에 문자열로 있음을 확인, Claude 가 뜻 대조, Codex 뜻 검사는 한도 때문에 `docs/cross-check/round2/codex-pending.json` 에 대기). B) 확인 필요 표시 5건 — Form layout, recipes message-list(MessagePopover), ABAP parameter-passing notes[0](ai-translation → needs-check), select-order-distinct 예시, 비교표 secondary index. 오경보 6건은 표시 안 함. C) 제거 — 1차 확인 필요 + 2차 두 모델 모두 근거 못 확인 16건 중 UI5 "언제 쓰나" 12건을 화면 데이터에서 빼 `removed.json` 에 보관(복구 가능), 필수 칸 4건(summary 2·recipes why 2)은 `removal-kept.json` 규칙대로 남김. D) 상향 참고 84건은 배지를 올리지 않음.
 - 리뷰 파일: 틀림으로 표시한 항목은 1차 판정을 `reviews.<모델>.round1` 에 보존하고 2차 판정과 사람 확인 결과를 `round2` 에 기록. `stats.json` 은 리뷰 파일에서 다시 센다.
 - 시험: ko-check.test.ts 의 숫자만 바꿈(확인 필요 21 → 10, 교차 검증됨 620 → 619, 문장 708 → 696, Controller 확인 필요 1 → 0). 단위 140 → 140(새 시험 없음).
 - 실행한 SQL: 없음.
+=======
+## 2026-12-11 · 화면 3문제 수정
+
+- 왼쪽 목록(`Browse.tsx`)이 `kz ?? tk ?? 영어` 순서(`src/domain/listView.ts` 의 `listSummary`, Card.tsx 와 같은 순서)로 설명을 보이고 `KoBadge` 에 `mt` 를 넘긴다. 영어 원문일 때만 "영어 원문" 표시.
+- `KoBadge` draft 문구를 "한국어 · AI 작성"으로 바꾸고 title 에 상세 안내(`DRAFT_HINT`)를 둔다. 사용처 5곳(Browse·Card·Ask·Scope·Versions)이 한 정의를 같이 쓴다. 범위 밖이라 안 바꾼 옛 문구: Overview.tsx:113, Landing, Scope.tsx:19, 개념, ABAP.
+- 상세 머리 링크 "예제" → "공식 예제 보기(영어)". 예제 탭 이름 옆 있음/없음(`examplesMark`, 한국어 자료 로드 실패 때는 표시 안 함), 예제가 없으면 탭 안에 공식 예제 링크 안내(`Examples.tsx`). 탭 순서는 그대로.
+- 시험: 단위 140→144(test/list-view.test.ts 4개), E2E 254→259(19c 신규 5개, 옛 문구 기대 2곳 수정). 정화기 시험 2종 통과.
+>>>>>>> origin/main
 
 ## 2026-12-10 · 보안 점검 낮음 5건 수정
 
@@ -104,3 +113,12 @@
 - 시험: `scripts/e2e.mjs` 에 "장식:" 시험 6개 추가, ABAP 안내 알약·탭 설명·다른 검색 결과 선택자·모바일 머리 높이(70 → 110px, 머리가 제품 탭과 버전까지 품게 됨) 시험 수정.
 - 실행한 SQL: 없음.
 - 버그 원인(작업 중 발견·수정): 탭 안 화면 낭독기용 숨김 글자(`.sr-only`, position:absolute)가 기준 위치 없이 놓여 휴대폰 폭에서 문서 가로 폭이 609px 로 늘었다. `.ptab, .mode-tab, .azone { position: relative }` 로 해결.
+
+## 2026-12-11 · "사람이 검토하지 않음" 문구 제거
+
+- 무엇을: 화면·자료·안내에서 "사람이 검토하지 않음", "사람 검토 안 함", "미검토" 문구를 뺐다. AI 작성 표시는 "AI 작성"으로 줄였고 "사람 검토 완료"(reviewed)는 그대로다. 상세 개요는 검토 완료일 때만 "사람 검토 완료"를 보이고, 상세 머리 요약의 "· 사람 검토 아님"은 뺐다.
+- 왜: 주인 결정(2026-12-11). 앞선 PR 의 목록 배지 정리를 앱 전체로 넓힘.
+- 고친 파일: `src/detail/Overview.tsx`·`Check.tsx`, `src/shell/Abap.tsx`·`Concepts.tsx`·`Landing.tsx`·`Scope.tsx`, `data/ko/*.json`(reviewNote), `data/ui5/concepts.json`, `data/recipes.json`, `scripts/make-ko-brief.mjs`, `README.md`.
+- 시험: `test/no-unreviewed-label.test.ts` 추가(화면·자료 원본에 옛 문구가 없는지 검사). `scripts/e2e.mjs` 개념 시험 2개의 기대값 변경.
+- 남긴 것: 옛 설계·검토 문서(`docs/ui-copy-review.md`, `docs/cross-check/review/*`, `docs/mockups/*`, `docs/ui-gestalt/*`)는 당시 기록이라 그대로 둠.
+- 실행한 SQL: 없음.
