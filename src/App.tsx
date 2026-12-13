@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { HybridSection, MemberRecSection, RecSection } from './Ask';
 import { parse } from './controller/routeState';
 import { productOf, switchAbapZone, switchProduct, useRoute, type Product, type Route, type Ui5Mode } from './controller/route';
@@ -8,6 +9,7 @@ import { Detail } from './detail/Detail';
 import { Browse } from './shell/Browse';
 import { ConceptDetail, ConceptList, useConcepts } from './shell/Concepts';
 import { Guide, GuidePage } from './shell/Guide';
+import { HelpPanel } from './shell/Help';
 import { Landing } from './shell/Landing';
 import { ModeTabs } from './shell/ModeTabs';
 import { ProductTabs } from './shell/ProductTabs';
@@ -29,6 +31,8 @@ export function App() {
   const [vd, setVd] = useState<VersionData | null>(null);
   const [vErr, setVErr] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  // 설명서 열림은 여기 둔다. 버전을 바꾸면 Shell 이 새로 만들어져도 열린 채로 남아야 한다.
+  const [help, setHelp] = useState(false);
 
   useEffect(() => { setGErr(null); loadGlobal(attempt > 0).then(setG).catch((e) => setGErr(String(e.message ?? e))); }, [attempt]);
 
@@ -58,7 +62,7 @@ export function App() {
   );
   if (!g || !vd) return <div className="center-state" role="status"><div className="spinner" />{g ? `UI5 ${minor} 자료를 불러오는 중…` : '버전 목록을 불러오는 중…'}</div>;
 
-  return <Shell key={minor} g={g} vd={vd} route={route} setRoute={setRoute} onVersion={(m) => { lsSet(m); setRoute({ v: m }); }} />;
+  return <Shell key={minor} g={g} vd={vd} route={route} setRoute={setRoute} help={help} setHelp={setHelp} onVersion={(m) => { lsSet(m); setRoute({ v: m }); }} />;
 }
 
 const PLACEHOLDER = {
@@ -67,10 +71,14 @@ const PLACEHOLDER = {
 };
 
 /** 화면 조립: 상태와 동작은 컨트롤러 훅이 갖고, 여기서는 모드별 배치와 그리기만 한다. */
-function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionData; route: Route; setRoute: ReturnType<typeof useRoute>[1]; onVersion: (m: string) => void }) {
+function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global; vd: VersionData; route: Route; setRoute: ReturnType<typeof useRoute>[1]; onVersion: (m: string) => void; help: boolean; setHelp: (v: boolean) => void }) {
   const { meta } = vd;
   const c = useSearchController({ g, vd, route, setRoute });
   const [showScope, setShowScope] = useState(false);
+  const helpBtn = useRef<HTMLButtonElement>(null);
+  // 사용자가 직접 열 때만 초점을 패널로 옮기고, 닫으면 사용법 버튼으로 돌려준다.
+  const openHelp = () => { flushSync(() => setHelp(true)); document.getElementById('help-close')?.focus(); };
+  const closeHelp = useCallback(() => { setHelp(false); helpBtn.current?.focus(); }, [setHelp]);
   const { q, pending, mode, rec } = c;
   const verInfo = g.versions.versions.find((v) => v.minor === meta.minor);
   const recReady = !!(rec.res && rec.res.results.length > 0);
@@ -151,6 +159,7 @@ function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionDa
               </button>
             </>
           )}
+          <button ref={helpBtn} type="button" className="help-btn" aria-expanded={help} aria-controls="help" onClick={help ? closeHelp : openHelp}>사용법</button>
           <ThemeToggle />
         </div>
       </header>
@@ -166,6 +175,7 @@ function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionDa
       </section>
       {product === 'ui5' && showScope && <Scope g={g} vd={vd} onVersion={(m) => { onVersion(m); setShowScope(false); }} onPick={(n) => { c.select(n); setShowScope(false); }} />}
 
+      <div className="work">
       <div className="panes">
         <section className="pane list-pane" aria-label="검색과 결과 목록" role="tabpanel" aria-labelledby={mode === 'abap' ? 'ptab-abap' : `mode-${mode}`}>
           {c.typed && (
@@ -255,6 +265,8 @@ function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionDa
             <div className="detail-empty only-wide">{landing}</div>
           )}
         </section>
+      </div>
+      {help && <HelpPanel version={route.v} onClose={closeHelp} />}
       </div>
     </div>
   );
