@@ -30521,8 +30521,14 @@
      "model": "codex exec (ChatGPT 로그인 기본 모델)"
     }
    },
-   "status": "cross-checked",
-   "statusReason": "맞음+인용 확인: claude, codex"
+   "status": "needs-check",
+   "statusReason": "2차 교차 검증에서 틀림 의견: \"Destroys all the items\" 를 \"모든 항목을 제거합니다\"로 옮김. UI5 에서 destroy 는 객체까지 없앤다",
+   "round2": {
+    "ranOn": "2026-12-10~14",
+    "source": "docs/cross-check/round2/README.md 5절 B",
+    "claim": "\"Destroys all the items\" 를 \"모든 항목을 제거합니다\"로 옮김. UI5 에서 destroy 는 객체까지 없앤다",
+    "previousStatus": "cross-checked"
+   }
   },
   "98d0c68924cd31ec": {
    "text": "토큰을 여러 줄에 표시할지 여부를 정의합니다.",

@@ -1,5 +1,15 @@
 # 개발 변경 기록
 
+## 2026-12-14 · 교차 검증 2차 최종 제안 A·B 반영 (주인 승인)
+
+- `scripts/apply-cross-check-round2-a.mjs`(다시 돌리면 건너뜀). A) 교체 3건: ABAP insert-db notes[0], load-of-program-vs-initialization rows[0], parameter-passing notes[0]. Codex(`codex exec -m gpt-6-astra`) 뜻 검사가 same 인 문장만 반영. insert-db 첫 번역은 different("두 가지 형식" 누락)라 고쳐서 다시 검사해 same.
+- 영어 원문은 help.sap.com 3개 페이지를 2026-12-14 에 새로 열어 문자열로 있음을 확인(INSERT, 7.31 Processing Blocks, Parameter Interface).
+- B) 5건 중 4건(Form layout, message-list, select-order-distinct, secondary index)은 PR #23 에서 이미 needs-check. 새로 기록한 것은 자동 번역 `6a68aa9eb135299f` 1건(`mt-sample/ko.review.json`). 자동 번역·ABAP·비교 화면에는 문장 상태 배지가 없어 화면에는 표시되지 않는다(UI 구조는 안 바꿈).
+- 집계: abap-basics 확인 필요 312 → 311, AI 번역 29 → 30. mt-sample 교차 검증됨 994 → 993, 확인 필요 6 → 7. 화면의 UI5 요약 숫자(696: 619/10/67)는 그대로.
+- 남은 것(고치지 않음): `data/abap/basics.json` report-events 의 "LOAD-OF-PROGRAM … 모든 프로그램 타입의 생성자 역할", `data/abap/compare.json` 같은 비교표 "쓰는 곳" 줄의 "전역 초기화 (생성자 역할)".
+- 시험: 단위 147/147, E2E 260/260(빌드 결과 preview), 시연 15단계 OK. 시험 개수 변화 없음.
+- 실행한 SQL: 없음.
+
 ## 2026-12-11 · 화면 문구 정리 (주인 승인 목업 추천안)
 
 - `src/domain/check.ts`: `MODELS` 에서 gemini 제거(판정 패널 대기 줄·요약줄·번역 뜻 대조 줄이 모두 이 목록을 쓴다). `MODEL_NAME` 에서도 제거. `scripts/cross-check-merge.mjs` 는 같은 `MODELS` 를 가져오므로 Gemini 판정이 결과 파일에 있어도 병합에서 무시된다. 원본 검증 기록 파일은 지우지 않았다. `ok` 조건(정답+인용 2개 이상, 작성자 아닌 모델 1개 이상, 틀림 없음)은 그대로라 Claude·Codex 둘 다 통과한 문장만 "AI 검증 완료".

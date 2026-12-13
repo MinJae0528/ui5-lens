@@ -1,5 +1,5 @@
 {
- "note": "2차 반영(2026-12-11)에서 교체한 새 번역 문장의 Codex 뜻 검사 대기 목록. Claude 는 영어 원문과 대조해 뜻이 같음을 확인했고(claudeCheck), Codex 주간 한도가 풀리는 2026-12-11 10:36(KST) 이후 번역문과 영어 원문의 뜻이 같은지 Codex 로 검사한다(1차와 같은 방식). 검사 결과는 official-fixes.json·structured-fixes.json·basics.json notesOfficial 의 check.codex 와 이 파일의 codex 칸에 적는다.",
+ "note": "2차 반영(2026-12-11)에서 교체한 새 번역 문장의 Codex 뜻 검사 대기 목록. Claude 는 영어 원문과 대조해 뜻이 같음을 확인했고(claudeCheck), Codex 주간 한도가 풀리는 2026-12-11 10:36(KST) 이후 번역문과 영어 원문의 뜻이 같은지 Codex 로 검사한다(1차와 같은 방식). 검사 결과는 official-fixes.json·structured-fixes.json·basics.json notesOfficial 의 check.codex 와 이 파일의 codex 칸에 적는다. [2026-12-14] 두 문장은 scripts/apply-cross-check-round2-a.mjs 의 새 번역으로 다시 교체했고 Codex 판정은 same 이다(아래 codex 칸은 12-11 당시 문장의 기록).",
  "items": [
   {
    "field": "data/abap/basics.json#insert-db.notes[0]",
