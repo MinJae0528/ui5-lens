@@ -367,79 +367,104 @@
    "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "load-of-program-vs-initialization.rows[0]": {
-   "text": "대상: LOAD-OF-PROGRAM = 실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀이 로드된 직후, 특별한 처리 블록을 정확히 한 번 실행할 수 있음 / INITIALIZATION = 실행 프로그램(리포트)을 실행할 때 런타임 환경이 이 이벤트를 만들고, 프로그램에 정의돼 있으면 해당 이벤트 블록을 호출함",
-   "textHash": "7e8458fcd9e8",
+   "text": "대상: LOAD-OF-PROGRAM = 실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀이 로드된 직후, 특별한 처리 블록을 정확히 한 번 실행할 수 있습니다. 이 처리 블록은 이벤트 키워드 LOAD-OF-PROGRAM 을 사용해 이벤트 블록으로 정의합니다. / INITIALIZATION = 실행 프로그램을 실행하면, 런타임 환경의 미리 정의된 절차가 그 프로그램을 제어합니다. 런타임 환경이 INITIALIZATION 이벤트를 만들고 해당 이벤트 블록을 호출합니다(ABAP 프로그램에 정의돼 있는 경우).",
+   "textHash": "7e1a8c2f1ac2",
    "evidenceCandidates": [
     "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
     "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselection-screen.html"
    ],
    "reviews": {},
    "status": "ai-translation",
-   "statusReason": "2차 교차 검증에서 틀림이 확인돼(1차 Codex 재확인 틀림 + 2차 Claude 틀림) 공식 원문의 AI 번역으로 교체함. 새 문장은 아직 교차 검증 전",
+   "statusReason": "2차 교차 검증 최종 결과에 따라 공식 원문의 AI 번역으로 교체함. Codex 뜻 검사 같음. 새 문장은 아직 교차 검증 전",
    "officialFix": {
-    "en": "Directly after an executable program, a module pool, a function group or a subroutine pool has been loaded, a special processing block can be executed exactly once. This processing block is defined as an event block using the event keyword LOAD-OF-PROGRAM. The runtime environment creates the INITIALIZATION event and calls the corresponding event block (if it has been defined in the ABAP program).",
+    "en": "Directly after an executable program, a module pool, a function group or a subroutine pool has been loaded, a special processing block can be executed exactly once. This processing block is defined as an event block using the event keyword LOAD-OF-PROGRAM. When you run an executable program, it is controlled by a predefined process in the runtime environment. The runtime environment creates the INITIALIZATION event and calls the corresponding event block (if it has been defined in the ABAP program).",
     "url": "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-us/fc/eb2d67358411d1829f0000e829fbfe/content.htm",
     "source": "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-us/fc/eb2d67358411d1829f0000e829fbfe/content.htm",
     "evidenceId": "rpage:63cf7f7935",
     "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-    "translatedAt": "2026-12-11",
+    "translatedAt": "2026-12-14",
     "check": {
-     "claude": {
-      "verdict": "same",
-      "note": "왼쪽 칸은 첫 문장(실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀 로드 직후, 정확히 한 번)과 같고, 오른쪽 칸은 두 번째 문장(런타임 환경이 INITIALIZATION 이벤트를 만들고 정의돼 있으면 이벤트 블록 호출)과 같다. \"모든 프로그램 타입\"·\"리포트 전용\" 같은 원문에 없는 범위 표현은 쓰지 않았다.",
-      "ranAt": "2026-12-11",
-      "model": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-      "checkedKo": "대상: LOAD-OF-PROGRAM = 실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀이 로드된 직후, 특별한 처리 블록을 정확히 한 번 실행할 수 있음 / INITIALIZATION = 실행 프로그램(리포트)을 실행할 때 런타임 환경이 이 이벤트를 만들고, 프로그램에 정의돼 있으면 해당 이벤트 블록을 호출함",
-      "checkedEn": "Directly after an executable program, a module pool, a function group or a subroutine pool has been loaded, a special processing block can be executed exactly once. This processing block is defined as an event block using the event keyword LOAD-OF-PROGRAM. The runtime environment creates the INITIALIZATION event and calls the corresponding event block (if it has been defined in the ABAP program)."
-     },
      "codex": {
-      "verdict": "different",
-      "note": "LOAD-OF-PROGRAM 키워드로 이벤트 블록을 정의한다는 설명과 INITIALIZATION 이름이 빠졌고, 실행 프로그램(리포트)을 실행할 때라는 조건이 추가됨.",
-      "ranAt": "2026-12-11",
-      "model": "codex exec (ChatGPT 로그인 기본 모델)",
-      "checkedKo": "실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀이 로드된 직후, 특별한 처리 블록을 정확히 한 번 실행할 수 있음 | 실행 프로그램(리포트)을 실행할 때 런타임 환경이 이 이벤트를 만들고, 프로그램에 정의돼 있으면 해당 이벤트 블록을 호출함"
+      "verdict": "same",
+      "note": "두 셀 모두 원문의 의미와 범위를 빠짐없이 전달하며 코드 식별자도 유지합니다.",
+      "ranAt": "2026-12-14",
+      "model": "codex exec -m gpt-6-astra",
+      "checkedKo": "실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀이 로드된 직후, 특별한 처리 블록을 정확히 한 번 실행할 수 있습니다. 이 처리 블록은 이벤트 키워드 LOAD-OF-PROGRAM 을 사용해 이벤트 블록으로 정의합니다. | 실행 프로그램을 실행하면, 런타임 환경의 미리 정의된 절차가 그 프로그램을 제어합니다. 런타임 환경이 INITIALIZATION 이벤트를 만들고 해당 이벤트 블록을 호출합니다(ABAP 프로그램에 정의돼 있는 경우).",
+      "checkedEn": "Directly after an executable program, a module pool, a function group or a subroutine pool has been loaded, a special processing block can be executed exactly once. This processing block is defined as an event block using the event keyword LOAD-OF-PROGRAM. When you run an executable program, it is controlled by a predefined process in the runtime environment. The runtime environment creates the INITIALIZATION event and calls the corresponding event block (if it has been defined in the ABAP program)."
      }
     }
    },
    "replacedFrom": {
-    "text": "대상: LOAD-OF-PROGRAM = 모든 프로그램 타입 / INITIALIZATION = 리포트 전용",
-    "textHash": "4ba0a644eeaa",
-    "status": "needs-check",
-    "statusReason": "모든 검토자가 공식 근거 없음",
-    "reviews": {
-     "claude": {
-      "verdict": "no_evidence",
-      "evidenceId": null,
-      "url": null,
-      "source": null,
-      "quote": null,
-      "evidenceFound": false,
-      "fix": null,
-      "ranAt": "2026-12-08T15:05:47.055Z",
-      "model": "claude-sonnet (claude -p --model sonnet)"
-     },
-     "codex": {
-      "verdict": "no_evidence",
-      "evidenceId": null,
-      "url": null,
-      "source": null,
-      "quote": null,
-      "evidenceFound": false,
-      "fix": null,
-      "ranAt": "2026-12-09T06:30:59.846Z",
-      "model": "codex exec (ChatGPT 로그인 기본 모델)"
-     },
-     "codex-recheck": {
-      "verdict": "wrong",
-      "evidenceId": "rpage:abd0050838",
-      "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
-      "source": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
-      "quote": "Processing block without local data area, which can be defined in every ABAP program except for type pools, class pools, and interface pools.",
-      "evidenceFound": true,
-      "fix": "LOAD-OF-PROGRAM을 모든 프로그램 타입에서 사용할 수 있는 것은 아니며, 타입 풀·클래스 풀·인터페이스 풀에는 이벤트 블록을 정의할 수 없습니다.",
-      "ranAt": "2026-12-09T10:45:41.273Z",
-      "model": "codex exec (ChatGPT 로그인 기본 모델)",
-      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+    "text": "대상: LOAD-OF-PROGRAM = 실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀이 로드된 직후, 특별한 처리 블록을 정확히 한 번 실행할 수 있음 / INITIALIZATION = 실행 프로그램(리포트)을 실행할 때 런타임 환경이 이 이벤트를 만들고, 프로그램에 정의돼 있으면 해당 이벤트 블록을 호출함",
+    "textHash": "7e8458fcd9e8",
+    "status": "ai-translation",
+    "statusReason": "2차 교차 검증에서 틀림이 확인돼(1차 Codex 재확인 틀림 + 2차 Claude 틀림) 공식 원문의 AI 번역으로 교체함. 새 문장은 아직 교차 검증 전",
+    "reviews": {},
+    "officialFix": {
+     "en": "Directly after an executable program, a module pool, a function group or a subroutine pool has been loaded, a special processing block can be executed exactly once. This processing block is defined as an event block using the event keyword LOAD-OF-PROGRAM. The runtime environment creates the INITIALIZATION event and calls the corresponding event block (if it has been defined in the ABAP program).",
+     "url": "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-us/fc/eb2d67358411d1829f0000e829fbfe/content.htm",
+     "source": "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-us/fc/eb2d67358411d1829f0000e829fbfe/content.htm",
+     "evidenceId": "rpage:63cf7f7935",
+     "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+     "translatedAt": "2026-12-11",
+     "check": {
+      "claude": {
+       "verdict": "same",
+       "note": "왼쪽 칸은 첫 문장(실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀 로드 직후, 정확히 한 번)과 같고, 오른쪽 칸은 두 번째 문장(런타임 환경이 INITIALIZATION 이벤트를 만들고 정의돼 있으면 이벤트 블록 호출)과 같다. \"모든 프로그램 타입\"·\"리포트 전용\" 같은 원문에 없는 범위 표현은 쓰지 않았다.",
+       "ranAt": "2026-12-11",
+       "model": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+       "checkedKo": "대상: LOAD-OF-PROGRAM = 실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀이 로드된 직후, 특별한 처리 블록을 정확히 한 번 실행할 수 있음 / INITIALIZATION = 실행 프로그램(리포트)을 실행할 때 런타임 환경이 이 이벤트를 만들고, 프로그램에 정의돼 있으면 해당 이벤트 블록을 호출함",
+       "checkedEn": "Directly after an executable program, a module pool, a function group or a subroutine pool has been loaded, a special processing block can be executed exactly once. This processing block is defined as an event block using the event keyword LOAD-OF-PROGRAM. The runtime environment creates the INITIALIZATION event and calls the corresponding event block (if it has been defined in the ABAP program)."
+      },
+      "codex": {
+       "verdict": "different",
+       "note": "LOAD-OF-PROGRAM 키워드로 이벤트 블록을 정의한다는 설명과 INITIALIZATION 이름이 빠졌고, 실행 프로그램(리포트)을 실행할 때라는 조건이 추가됨.",
+       "ranAt": "2026-12-11",
+       "model": "codex exec (ChatGPT 로그인 기본 모델)",
+       "checkedKo": "실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀이 로드된 직후, 특별한 처리 블록을 정확히 한 번 실행할 수 있음 | 실행 프로그램(리포트)을 실행할 때 런타임 환경이 이 이벤트를 만들고, 프로그램에 정의돼 있으면 해당 이벤트 블록을 호출함"
+      }
+     }
+    },
+    "replacedFrom": {
+     "text": "대상: LOAD-OF-PROGRAM = 모든 프로그램 타입 / INITIALIZATION = 리포트 전용",
+     "textHash": "4ba0a644eeaa",
+     "status": "needs-check",
+     "statusReason": "모든 검토자가 공식 근거 없음",
+     "reviews": {
+      "claude": {
+       "verdict": "no_evidence",
+       "evidenceId": null,
+       "url": null,
+       "source": null,
+       "quote": null,
+       "evidenceFound": false,
+       "fix": null,
+       "ranAt": "2026-12-08T15:05:47.055Z",
+       "model": "claude-sonnet (claude -p --model sonnet)"
+      },
+      "codex": {
+       "verdict": "no_evidence",
+       "evidenceId": null,
+       "url": null,
+       "source": null,
+       "quote": null,
+       "evidenceFound": false,
+       "fix": null,
+       "ranAt": "2026-12-09T06:30:59.846Z",
+       "model": "codex exec (ChatGPT 로그인 기본 모델)"
+      },
+      "codex-recheck": {
+       "verdict": "wrong",
+       "evidenceId": "rpage:abd0050838",
+       "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
+       "source": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
+       "quote": "Processing block without local data area, which can be defined in every ABAP program except for type pools, class pools, and interface pools.",
+       "evidenceFound": true,
+       "fix": "LOAD-OF-PROGRAM을 모든 프로그램 타입에서 사용할 수 있는 것은 아니며, 타입 풀·클래스 풀·인터페이스 풀에는 이벤트 블록을 정의할 수 없습니다.",
+       "ranAt": "2026-12-09T10:45:41.273Z",
+       "model": "codex exec (ChatGPT 로그인 기본 모델)",
+       "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+      }
      }
     }
    }

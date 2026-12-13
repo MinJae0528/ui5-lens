@@ -14,13 +14,13 @@
   "abap-basics": {
    "items": 441,
    "cross-checked": 100,
-   "needs-check": 312,
+   "needs-check": 311,
    "draft": 0,
    "wrongAny": 10,
    "wrongVerified": 10,
    "wrongBoth": 0,
    "noEvidenceData": 68,
-   "ai-translation": 29
+   "ai-translation": 30
   },
   "abap-tcodes": {
    "items": 94,
@@ -68,8 +68,8 @@
   },
   "mt-sample": {
    "items": 1000,
-   "cross-checked": 994,
-   "needs-check": 6,
+   "cross-checked": 993,
+   "needs-check": 7,
    "draft": 0,
    "wrongAny": 2,
    "wrongVerified": 2,
