@@ -10,6 +10,16 @@
 - 검토 기록(review.json)은 안 바꿨다.
 - 실행한 SQL: 없음.
 
+## 2026-12-14 · 사용 설명서 패널 (주인 승인 목업 A안)
+
+- 새 파일 `src/shell/Help.tsx`(패널), `src/domain/help.ts`(바로가기 주소, Esc 규칙), `test/help.test.ts`.
+- `src/App.tsx`: 열림 상태는 `App` 에 둔다. `Shell` 은 `key={minor}` 라 버전을 바꾸면 새로 만들어진다. `.panes` 를 `.work` 로 감싸 패널을 옆에 놓는다.
+- 바로가기는 주소의 `v` 를 유지한다(빼면 마지막에 고른 버전으로 돌아가 다시 불러온다).
+- Esc 는 캡처 단계에서 읽는다. 검색창의 Esc 처리보다 먼저 값을 봐야 한 번에 둘 다 닫히지 않는다.
+- 폭: 1200px 이상 옆에 460px, 901~1199px 위에 겹침(옆에 두면 상세 칸이 지나치게 좁아짐), 900px 이하 전체 화면. 휴대폰에서 "사용법" 버튼은 첫 줄 오른쪽(둘째 줄에 두면 버전 선택칸이 잘림).
+- SQL 없음.
+- 시험: 단위 147→150(test/help.test.ts 3개), E2E 260→277(21절 17개).
+
 ## 2026-12-14 · 틀린 문구 3곳 수정 (주인 승인)
 
 - `data/abap/basics.json` report-events notes[0] 의 괄호, `data/abap/compare.json` load-of-program 비교표 "쓰는 곳", nested-vs-deep(tagline·diff·rows 4개 줄). "담는 데이터" 줄은 "겹치는 경우"로 바꾸고, "값 넣기"·"출력" 줄 이름에 Deep 쪽이 내부 테이블 예임을 적었다.
