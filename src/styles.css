@@ -435,3 +435,5 @@ button.cp-node { cursor: pointer; }
   .top { position: relative; }
   .global .help-btn { position: absolute; top: 11px; right: 12px; }  /* 첫 줄(브랜드·UI5|ABAP) 오른쪽 끝. 둘째 줄의 버전 선택 폭을 뺏지 않는다 */
 }
+.off-tag { font-size: .7rem; font-weight: 400; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: var(--muted); white-space: nowrap; text-decoration: none; }
+.off-tag:hover { border-color: var(--accent); color: var(--accent); }

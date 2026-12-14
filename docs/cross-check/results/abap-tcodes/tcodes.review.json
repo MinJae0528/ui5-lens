@@ -302,37 +302,63 @@
    "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "se38.does[0]": {
-   "text": "프로그램 이름을 입력해 소스 보기·고치기",
-   "textHash": "258a16329f6a",
+   "text": "기존 프로그램을 편집하려면 ABAP Editor(트랜잭션 SE38) 첫 화면에 프로그램 이름을 입력하고 구성 요소를 하나 선택한 다음 Display 또는 Change 를 선택합니다. 구성 요소 Source Code 는 ABAP Editor 를 시작합니다.",
+   "textHash": "c7879f87ee99",
    "evidenceCandidates": [
     "https://help.sap.com/saphelp_em92/helpdata/en/4d/6b8ed80f241783e10000000a42189b/content.htm"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:05:29.535Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-09T01:35:33.192Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "공식 원문의 AI 번역으로 교체함(2026-12-14 승인). Codex 뜻 검사 같음. 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "To edit an existing program, enter its name on the initial screen of the ABAP Editor (Transaction SE38), select one of the following components, and then choose Display or Change. Source Code Starts the ABAP Editor.",
+    "url": "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/fc/eb2d26358411d1829f0000e829fbfe/content.htm?no_cache=true",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-14",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "kept": true,
+      "note": "영문에 부합하며 프로그램 이름 입력과 소스 보기·수정 정보를 유지함.",
+      "ranAt": "2026-12-14",
+      "model": "codex exec -m gpt-6-astra",
+      "checkedKo": "기존 프로그램을 편집하려면 ABAP Editor(트랜잭션 SE38) 첫 화면에 프로그램 이름을 입력하고 구성 요소를 하나 선택한 다음 Display 또는 Change 를 선택합니다. 구성 요소 Source Code 는 ABAP Editor 를 시작합니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "프로그램 이름을 입력해 소스 보기·고치기",
+    "textHash": "258a16329f6a",
+    "evidenceCandidates": [
+     "https://help.sap.com/saphelp_em92/helpdata/en/4d/6b8ed80f241783e10000000a42189b/content.htm"
+    ],
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:05:29.535Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-09T01:35:33.192Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    },
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음"
+   }
   },
   "se11.summary": {
    "text": "SE11 (ABAP Dictionary): 테이블과 데이터 타입(Data Element·Structure·Table Type)의 정의를 보고 만듭니다.",
@@ -1145,70 +1171,122 @@
    }
   },
   "se09.notes[0]": {
-   "text": "Repository 오브젝트를 바꾸면 Workbench Request 를 지정해야만 저장할 수 있습니다.",
-   "textHash": "c3ec4e5765fd",
+   "text": "ABAP Workbench 의 Repository 객체를 바꾸면 Workbench 요청을 지정해야 하는 조회 창이 나타납니다. 객체를 변경 요청에 배정한 경우에만 변경 내용을 저장할 수 있습니다.",
+   "textHash": "618c1cbabf39",
    "evidenceCandidates": [
     "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "correct",
-     "evidenceId": "page:747566b7bb",
-     "url": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm",
-     "source": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm?no_cache=true",
-     "quote": "When you change a Repository object of the ABAP Workbench, a query window appears in which you need to specify a Workbench request. You can only save the changes if you have assigned the object to a change request.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:05:42.738Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "correct",
-     "evidenceId": "page:747566b7bb",
-     "url": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm",
-     "source": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm?no_cache=true",
-     "quote": "When you change a Repository object of the ABAP Workbench, a query window appears in which you need to specify a Workbench request. You can only save the changes if you have assigned the object to a change request.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-09T01:35:51.884Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "공식 원문의 AI 번역으로 교체함(2026-12-14 승인). Codex 뜻 검사 같음. 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "When you change a Repository object of the ABAP Workbench, a query window appears in which you need to specify a Workbench request. You can only save the changes if you have assigned the object to a change request.",
+    "url": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-14",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "kept": true,
+      "note": "요청 지정과 변경 요청 배정이 저장 조건이라는 정보를 유지합니다.",
+      "ranAt": "2026-12-14",
+      "model": "codex exec -m gpt-6-astra",
+      "checkedKo": "ABAP Workbench 의 Repository 객체를 바꾸면 Workbench 요청을 지정해야 하는 조회 창이 나타납니다. 객체를 변경 요청에 배정한 경우에만 변경 내용을 저장할 수 있습니다."
+     }
     }
    },
-   "status": "cross-checked",
-   "statusReason": "맞음+인용 확인: claude, codex"
+   "replacedFrom": {
+    "text": "Repository 오브젝트를 바꾸면 Workbench Request 를 지정해야만 저장할 수 있습니다.",
+    "textHash": "c3ec4e5765fd",
+    "evidenceCandidates": [
+     "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm"
+    ],
+    "reviews": {
+     "claude": {
+      "verdict": "correct",
+      "evidenceId": "page:747566b7bb",
+      "url": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm",
+      "source": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm?no_cache=true",
+      "quote": "When you change a Repository object of the ABAP Workbench, a query window appears in which you need to specify a Workbench request. You can only save the changes if you have assigned the object to a change request.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T15:05:42.738Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "correct",
+      "evidenceId": "page:747566b7bb",
+      "url": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm",
+      "source": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm?no_cache=true",
+      "quote": "When you change a Repository object of the ABAP Workbench, a query window appears in which you need to specify a Workbench request. You can only save the changes if you have assigned the object to a change request.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T01:35:51.884Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    },
+    "status": "cross-checked",
+    "statusReason": "맞음+인용 확인: claude, codex"
+   }
   },
   "se10.summary": {
-   "text": "SE10 (Transport Organizer (Customizing)): Customizing Request(클라이언트별 설정을 담은 변경 요청)를 관리합니다.",
-   "textHash": "0c3f4f4dd298",
+   "text": "Release 3.0 에는 새 트랜잭션인 Customizing Organizer(SE10)가 포함되며, Workbench Organizer(트랜잭션 SE09)의 기능을 Customizing 요청에 제공합니다. Customizing 요청(CUST 범주의 변경 요청)은 한 클라이언트의 클라이언트별 Customizing 설정을 입력하는 데 사용합니다.",
+   "textHash": "44c9f1f51cf1",
    "evidenceCandidates": [
     "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "correct",
-     "evidenceId": "page:fb8aeeb146",
-     "url": "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm",
-     "source": "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm?no_cache=true",
-     "quote": "Customizing requests (change requests of category CUST) are used to enter client-specific Customizing settings from a client.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:05:42.738Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "correct",
-     "evidenceId": "page:fb8aeeb146",
-     "url": "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm",
-     "source": "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm?no_cache=true",
-     "quote": "Release 3.0 includes a new transaction, the Customizing Organizer (SE10), which offers the functionality of the Workbench Organizer (transaction SE09) for Customizing requests.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-09T01:35:51.884Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "공식 원문의 AI 번역으로 교체함(2026-12-14 승인). Codex 뜻 검사 같음. 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "Release 3.0 includes a new transaction, the Customizing Organizer (SE10), which offers the functionality of the Workbench Organizer (transaction SE09) for Customizing requests. Customizing requests (change requests of category CUST) are used to enter client-specific Customizing settings from a client.",
+    "url": "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-14",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "kept": true,
+      "note": "Customizing 요청의 관리 기능과 클라이언트별 설정이라는 정보를 유지합니다.",
+      "ranAt": "2026-12-14",
+      "model": "codex exec -m gpt-6-astra",
+      "checkedKo": "Release 3.0 에는 새 트랜잭션인 Customizing Organizer(SE10)가 포함되며, Workbench Organizer(트랜잭션 SE09)의 기능을 Customizing 요청에 제공합니다. Customizing 요청(CUST 범주의 변경 요청)은 한 클라이언트의 클라이언트별 Customizing 설정을 입력하는 데 사용합니다."
+     }
     }
    },
-   "status": "cross-checked",
-   "statusReason": "맞음+인용 확인: claude, codex"
+   "replacedFrom": {
+    "text": "SE10 (Transport Organizer (Customizing)): Customizing Request(클라이언트별 설정을 담은 변경 요청)를 관리합니다.",
+    "textHash": "0c3f4f4dd298",
+    "evidenceCandidates": [
+     "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm"
+    ],
+    "reviews": {
+     "claude": {
+      "verdict": "correct",
+      "evidenceId": "page:fb8aeeb146",
+      "url": "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm",
+      "source": "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm?no_cache=true",
+      "quote": "Customizing requests (change requests of category CUST) are used to enter client-specific Customizing settings from a client.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T15:05:42.738Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "correct",
+      "evidenceId": "page:fb8aeeb146",
+      "url": "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm",
+      "source": "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm?no_cache=true",
+      "quote": "Release 3.0 includes a new transaction, the Customizing Organizer (SE10), which offers the functionality of the Workbench Organizer (transaction SE09) for Customizing requests.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T01:35:51.884Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    },
+    "status": "cross-checked",
+    "statusReason": "맞음+인용 확인: claude, codex"
+   }
   },
   "se10.routes[0]": {
    "text": "입력 \"se10\" → Customizing Request 화면 (SAP Easy Access 첫 화면에서)",
@@ -1310,37 +1388,63 @@
    "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "se10.notes[0]": {
-   "text": "Customizing Request 는 Client-Specific 설정을, Workbench Request 는 Cross-Client 오브젝트를 담습니다.",
-   "textHash": "0d52a89f58c9",
+   "text": "Workbench 요청과 거기에 배정된 태스크는 보통 Repository 객체의 변경과 모든 클라이언트용 Customizing 을 기록하는 데 사용하지만, 클라이언트별 Customizing 도 포함할 수 있습니다. Customizing 요청은 한 클라이언트(요청의 원본 클라이언트)에서 만든 클라이언트별 Customizing 설정을 기록합니다.",
+   "textHash": "e3d448de2327",
    "evidenceCandidates": [
     "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "correct",
-     "evidenceId": "page:747566b7bb",
-     "url": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm",
-     "source": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm?no_cache=true",
-     "quote": "Workbench requests and the tasks assigned to them are normally used to record changes to Repository objects and Customizing for all clients.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:05:42.738Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "correct",
-     "evidenceId": "page:747566b7bb",
-     "url": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm",
-     "source": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm?no_cache=true",
-     "quote": "Workbench requests and the tasks assigned to them are normally used to record changes to Repository objects and Customizing for all clients. However, you can also include client-specific Customizing.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-09T01:35:51.884Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "공식 원문의 AI 번역으로 교체함(2026-12-14 승인). Codex 뜻 검사 같음. 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "Workbench requests and the tasks assigned to them are normally used to record changes to Repository objects and Customizing for all clients. However, you can also include client-specific Customizing. Customizing requests record client-specific Customizing settings made in a single client (the source client of the request).",
+    "url": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-14",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "kept": true,
+      "note": "두 요청에 기록하는 대상의 차이를 유지합니다.",
+      "ranAt": "2026-12-14",
+      "model": "codex exec -m gpt-6-astra",
+      "checkedKo": "Workbench 요청과 거기에 배정된 태스크는 보통 Repository 객체의 변경과 모든 클라이언트용 Customizing 을 기록하는 데 사용하지만, 클라이언트별 Customizing 도 포함할 수 있습니다. Customizing 요청은 한 클라이언트(요청의 원본 클라이언트)에서 만든 클라이언트별 Customizing 설정을 기록합니다."
+     }
     }
    },
-   "status": "cross-checked",
-   "statusReason": "맞음+인용 확인: claude, codex"
+   "replacedFrom": {
+    "text": "Customizing Request 는 Client-Specific 설정을, Workbench Request 는 Cross-Client 오브젝트를 담습니다.",
+    "textHash": "0d52a89f58c9",
+    "evidenceCandidates": [
+     "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm"
+    ],
+    "reviews": {
+     "claude": {
+      "verdict": "correct",
+      "evidenceId": "page:747566b7bb",
+      "url": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm",
+      "source": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm?no_cache=true",
+      "quote": "Workbench requests and the tasks assigned to them are normally used to record changes to Repository objects and Customizing for all clients.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T15:05:42.738Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "correct",
+      "evidenceId": "page:747566b7bb",
+      "url": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm",
+      "source": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm?no_cache=true",
+      "quote": "Workbench requests and the tasks assigned to them are normally used to record changes to Repository objects and Customizing for all clients. However, you can also include client-specific Customizing.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T01:35:51.884Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    },
+    "status": "cross-checked",
+    "statusReason": "맞음+인용 확인: claude, codex"
+   }
   },
   "stms.summary": {
    "text": "STMS (Transport Management System): 릴리즈된 CTS 를 다른 시스템으로 이관합니다.",

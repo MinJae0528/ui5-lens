@@ -34,7 +34,11 @@ export interface ApiDoc {
   ctor?: { description: string; references: Ref[]; examples: ExampleCode[]; allowedFor: string[] };
 }
 export interface AbapLink { label: string; site: string; url: string }
-export interface AbapEntry { id: string; term: string; group: string; summary: string; whenToUse: string; syntax: string; notes: string[]; links: AbapLink[]; /** 공식 링크가 없는 항목의 근거 문구 */ basis?: string }
+/** 공식 원문을 AI 가 번역한 문장의 출처. 화면은 url 로 가는 표시를 문장 끝에 붙인다 */
+export interface Official { url: string }
+/** 몇 번째 줄인지(0부터) 별 출처 */
+export type OfficialLines = Record<string, Official | undefined>
+export interface AbapEntry { id: string; term: string; group: string; summary: string; whenToUse: string; syntax: string; notes: string[]; links: AbapLink[]; /** 공식 링크가 없는 항목의 근거 문구 */ basis?: string; summaryOfficial?: Official; whenToUseOfficial?: Official; notesOfficial?: OfficialLines }
 export interface AbapDoc { category: string; title: string; provenance: { generator: string; review: string; executed: boolean; note: string; linkSource: string; checkedAt: string }; sites: Record<string, string>; entries: AbapEntry[] }
 /** tcode 사전: 입력 → 열리는 화면, 할 수 있는 일, 이어서 쓰는 tcode */
 export interface TcodeRoute { input: string; opens: string; when: string }
@@ -43,9 +47,10 @@ export interface Tcode {
   id: string; code: string; name: string; group: string; summary: string; keywords: string; kind?: 'command';
   routes: TcodeRoute[]; does: string[]; inClass: string; notes: string[]; related: { id: string; why: string }[];
   concept?: { id: string; label: string }; commands?: TcodeCommand[]; links: AbapLink[];
+  summaryOfficial?: Official; doesOfficial?: OfficialLines; notesOfficial?: OfficialLines;
 }
 /** 헷갈리는 짝: 비슷한 두세 개념을 나란히 비교. rows 의 각 줄은 [항목, ...heads 마다 한 칸] */
-export interface CompareEntry { id: string; title: string; tagline: string; diff: string; heads: string[]; rows: string[][]; related: [string, string][] }
+export interface CompareEntry { id: string; title: string; tagline: string; diff: string; heads: string[]; rows: string[][]; related: [string, string][]; diffOfficial?: Official; rowsOfficial?: OfficialLines }
 export interface CompareDoc { category: string; title: string; provenance: { generator: string; review: string; executed: boolean; note: string; checkedAt: string }; entries: CompareEntry[] }
 export interface TcodeDoc { category: string; title: string; provenance: AbapDoc['provenance']; sites: Record<string, string>; groups: string[]; entries: Tcode[] }
 /** UI5 개념(버전과 무관). text 의 [[id|글자]] 가 개념 사이의 링크이고, 백링크는 화면이 계산한다 */

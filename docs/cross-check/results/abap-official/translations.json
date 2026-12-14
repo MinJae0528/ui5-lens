@@ -1,0 +1,1594 @@
+[
+ {
+  "stage": "demo",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "select.summary",
+  "ko": "이 문은 하나 이상의 DDIC 데이터베이스 테이블이나 CDS 영속 엔티티에서 데이터를 읽고, 이 데이터로 다중 행 또는 단일 행 결과 집합을 만든 다음, 이 결과 집합을 적절한 ABAP 데이터 객체에 대입합니다.",
+  "quotes": [
+   {
+    "en": "This statement reads data from one or more DDIC database tables or CDS persistent entities, uses this data to create a multirow or a single row result set, and assigns this result set to suitable ABAP data objects.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select",
+    "fetchedAt": "2026-12-14T14:35:06.515Z"
+   }
+  ]
+ },
+ {
+  "stage": "demo",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "select.notes[1]",
+  "ko": "SELECT 문은 결과 집합이 비어 있으면 sy-subrc 를 4 로 설정합니다.",
+  "quotes": [
+   {
+    "en": "4 The statement SELECT sets sy-subrc to 4 if the result set is empty.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select",
+    "fetchedAt": "2026-12-14T14:35:06.515Z"
+   }
+  ]
+ },
+ {
+  "stage": "demo",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "select.notes[2]",
+  "ko": "ABAP 전용 추가 구문 SINGLE 을 사용하면 쿼리의 결과 집합은 한 행으로 된 집합입니다. SELECT 문의 선택 범위가 두 행 이상이면 그 행들 중 하나가 결과 집합에 포함됩니다.",
+  "quotes": [
+   {
+    "en": "Using the ABAP-specific addition SINGLE, the result set of a query contains a single row set.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-single",
+    "fetchedAt": "2026-12-14T14:36:37.595Z"
+   },
+   {
+    "en": "If the selection of the SELECT statement covers more than one row, one of these rows is included in the result set.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-single",
+    "fetchedAt": "2026-12-14T14:36:37.595Z"
+   }
+  ]
+ },
+ {
+  "stage": "demo",
+  "cat": "abap-compare",
+  "target": "data/abap/compare.json",
+  "field": "into-vs-appending.diff",
+  "ko": "INTO 를 사용하면 행을 삽입하기 전에 내부 테이블이 초기화되고, APPENDING 을 사용하면 앞에 있던 행이 보존됩니다. 여러 행의 결과 집합은 INSERT 규칙에 따라 내부 테이블 itab 에 한 행씩 삽입되며, 정렬 테이블(sorted table)이면 정렬 처리가 실행됩니다.",
+  "quotes": [
+   {
+    "en": "If INTO is used, the internal table is initialized before the rows are inserted. Preceding rows are preserved if APPENDING is used.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "fetchedAt": "2026-12-14T14:36:40.185Z"
+   },
+   {
+    "en": "The result set with multiple rows is inserted into the internal table itab row-by-row in accordance with the rules of INSERT. A sorting process is executed in the case of a sorted table.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "fetchedAt": "2026-12-14T14:36:40.185Z"
+   }
+  ]
+ },
+ {
+  "stage": "demo",
+  "cat": "abap-tcodes",
+  "target": "data/abap/tcodes.json",
+  "field": "se38.does[0]",
+  "ko": "기존 프로그램을 편집하려면 ABAP Editor(트랜잭션 SE38) 첫 화면에 프로그램 이름을 입력하고 구성 요소를 하나 선택한 다음 Display 또는 Change 를 선택합니다. 구성 요소 Source Code 는 ABAP Editor 를 시작합니다.",
+  "quotes": [
+   {
+    "en": "To edit an existing program, enter its name on the initial screen of the ABAP Editor (Transaction SE38), select one of the following components, and then choose Display or Change.",
+    "url": "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/fc/eb2d26358411d1829f0000e829fbfe/content.htm?no_cache=true",
+    "fetchedAt": "2026-12-14T14:38:37.471Z"
+   },
+   {
+    "en": "Source Code Starts the ABAP Editor.",
+    "url": "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/fc/eb2d26358411d1829f0000e829fbfe/content.htm?no_cache=true",
+    "fetchedAt": "2026-12-14T14:38:37.471Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "data.summary",
+  "ko": "DATA 문은 임의의 데이터 타입의 변수를 선언합니다. 선언한 데이터 객체는 이 위치부터 현재 컨텍스트 안에서 보입니다.",
+  "quotes": [
+   {
+    "en": "The statement DATA declares a variable of any data type. The declared data object is visible within the current context as of this position.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/data",
+    "fetchedAt": "2026-12-14T14:34:42.340Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "constants.summary",
+  "ko": "이 문은 상수 데이터 객체, 줄여서 상수 const 를 선언합니다. 그 내용은 ABAP 프로그램 런타임에 바꿀 수 없습니다.",
+  "quotes": [
+   {
+    "en": "This statement declares a constant data object or a constant const for short. Its content cannot be changed at runtime of an ABAP program.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/constants",
+    "fetchedAt": "2026-12-14T14:34:42.360Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "case.summary",
+  "ko": "이 문들은 여러 문장 블록을 담을 수 있는 제어 구조를 정의하며, 피연산자 operand 의 값에 따라 그중 최대 하나가 실행됩니다. 첫 번째 WHEN 문부터 위에서 아래로 operand 의 내용이 operand1, operand2, ... 중 하나의 내용과 일치하는지 검사합니다. 처음 일치한 곳 뒤의 문장 블록이 실행됩니다.",
+  "quotes": [
+   {
+    "en": "These statements define a control structure that can contain multiple statement blocks statement_block1, ..., statement_blockn, of which a maximum of one is executed depending on the value of the operand operand.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/case",
+    "fetchedAt": "2026-12-14T14:34:51.161Z"
+   },
+   {
+    "en": "Starting with the first WHEN statement, the system checks from top to bottom whether the content of the operand in operand matches the content of one of the operands operand1, operand2, ....",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/case",
+    "fetchedAt": "2026-12-14T14:34:51.161Z"
+   },
+   {
+    "en": "The statement block is executed after the first match.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/case",
+    "fetchedAt": "2026-12-14T14:34:51.161Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "case.notes[0]",
+  "ko": "실행한 문장 블록의 끝에 도달하거나 실행한 문장 블록이 없으면 ENDCASE 뒤에서 처리가 계속됩니다. 문장 블록은 처음 일치한 곳 뒤의 것이 실행됩니다.",
+  "quotes": [
+   {
+    "en": "If the end of the executed statement block is reached or no statement block is executed, processing continues after ENDCASE.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/case",
+    "fetchedAt": "2026-12-14T14:34:51.161Z"
+   },
+   {
+    "en": "The statement block is executed after the first match.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/case",
+    "fetchedAt": "2026-12-14T14:34:51.161Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "do.notes[0]",
+  "ko": "문장 블록 안에서 시스템 필드 sy-index 는 현재 회차를 포함한 이전 루프 실행 횟수를 담습니다.",
+  "quotes": [
+   {
+    "en": "Within the statement block, the system field sy-index contains the number of previous loop passes, including the current pass.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/do",
+    "fetchedAt": "2026-12-14T14:34:51.878Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "while.summary",
+  "ko": "문장 블록은 논리식이 참인 동안, 또는 루프를 빠져나가는 문 중 하나로 빠져나갈 때까지 반복됩니다.",
+  "quotes": [
+   {
+    "en": "The statement block is repeated as long as the logical expression is true, or until it is exited with one of the statements to exit loops.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/while",
+    "fetchedAt": "2026-12-14T14:34:51.686Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "return.summary",
+  "ko": "이 문은 현재 처리 블록을 즉시 종료합니다. 프로시저를 끝낸 뒤에는 ABAP 프로그램의 호출 위치 다음에서 처리가 계속됩니다.",
+  "quotes": [
+   {
+    "en": "This statement immediately terminates the current processing block. It can appear at any point in a processing block and terminates this block regardless of the statement block or control structure in which the statement appears.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/return",
+    "fetchedAt": "2026-12-14T14:34:56.455Z"
+   },
+   {
+    "en": "After ending a procedure, processing continues behind the call position in the ABAP program.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/procedure",
+    "fetchedAt": "2026-12-14T14:34:56.620Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "loop-at.notes[0]",
+  "ko": "인덱스 테이블에는 추가 구문 FROM 과 TO 를, 모든 테이블 카테고리에는 WHERE 를 사용해 루프 처리를 일부 라인으로 제한할 수 있습니다.",
+  "quotes": [
+   {
+    "en": "Using the additions FROM and TO for index tables and WHERE for all table categories, the loop processing can be restricted to a subset of lines.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-basic-form",
+    "fetchedAt": "2026-12-14T14:35:00.548Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "modify-itab.summary",
+  "ko": "이 문은 한 라인 itab_line 또는 여러 라인 itab_lines 의 내용을 바꾸며, 라인은 테이블 키나 테이블 인덱스로 지정할 수 있습니다.",
+  "quotes": [
+   {
+    "en": "This statement changes the content either of a single line itab_line or multiple lines itab_lines, which can be specified using a table key or a table index.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/modify-itab",
+    "fetchedAt": "2026-12-14T14:35:04.856Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "delete-itab.summary",
+  "ko": "이 문은 한 라인 itab_line 또는 여러 라인 itab_lines 를 삭제하며, 라인은 테이블 키나 테이블 인덱스로 지정할 수 있습니다.",
+  "quotes": [
+   {
+    "en": "This statement either deletes a line itab_line or multiple lines itab_lines, which can be specified using a table key or a table index",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/delete-itab",
+    "fetchedAt": "2026-12-14T14:35:04.812Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "sort.summary",
+  "ko": "이 문은 내부 테이블 itab 을 구성 요소의 내용에 따라 정렬합니다. 추가 구문 BY compi 는 기본 테이블 키가 아니라 그 뒤에 지정한 구성 요소 comp1 comp2 ... 로 테이블을 정렬합니다.",
+  "quotes": [
+   {
+    "en": "This statement sorts an internal table itab according to the content of its components.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/sort-itab",
+    "fetchedAt": "2026-12-14T14:35:05.158Z"
+   },
+   {
+    "en": "The addition BY compi does not sort the table by the primary table key, but by the components comp1 comp2... specified after it.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/sort-itab",
+    "fetchedAt": "2026-12-14T14:35:05.158Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "sort.notes[1]",
+  "ko": "ASCENDING, DESCENDING 둘 다 지정하지 않으면 테이블은 오름차순으로 정렬되며, 이 정렬 방향은 BY 뒤에 개별로 나열한 구성 요소에 대해 덮어쓸 수 있습니다. 정렬 우선순위는 구성 요소 comp1 comp2 ... 를 왼쪽에서 오른쪽으로 지정한 순서에 따릅니다. ASCENDING 이나 DESCENDING 을 지정하면 해당 구성 요소의 기본값을 덮어씁니다.",
+  "suffix": " 예: SORT itab BY f1 ASCENDING f2 DESCENDING",
+  "quotes": [
+   {
+    "en": "If neither of the additions is specified, the table is sorted in ascending order. This sort direction can be overwritten after the addition BY for components listed individually here.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/sort-itab",
+    "fetchedAt": "2026-12-14T14:35:05.158Z"
+   },
+   {
+    "en": "The priority of the sort depends on the order in which the components comp1 comp2 ... are specified from left to right.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/sort-itab",
+    "fetchedAt": "2026-12-14T14:35:05.158Z"
+   },
+   {
+    "en": "If one of the additions ASCENDING or DESCENDING is specified, it overwrites the default for this component.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/sort-itab",
+    "fetchedAt": "2026-12-14T14:35:05.158Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "insert-db.summary",
+  "ko": "ABAP SQL 문 INSERT 는 target 에 지정한 쓰기 가능한 데이터베이스 객체에 한 행 이상을 삽입합니다.",
+  "quotes": [
+   {
+    "en": "The ABAP SQL statement INSERT inserts one or more rows into the writable database object specified in target.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/insert-writable-obj",
+    "fetchedAt": "2026-12-14T14:35:09.356Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "update-db.summary",
+  "ko": "ABAP SQL 문 UPDATE 는 target 에 지정한 쓰기 가능한 데이터베이스 객체에서 한 행 이상의 내용을 바꿉니다.",
+  "quotes": [
+   {
+    "en": "The ABAP SQL statement UPDATE changes the content of one or more rows of the writable database object specified in target.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/update-writable-obj",
+    "fetchedAt": "2026-12-14T14:35:09.032Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "delete-db.summary",
+  "ko": "ABAP SQL 문 DELETE 는 target 에 지정한 쓰기 가능한 데이터베이스 객체에서 한 행 이상을 삭제합니다.",
+  "quotes": [
+   {
+    "en": "The ABAP SQL statement DELETE deletes one or more rows from the writable database object specified in target.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/delete-writable-obj",
+    "fetchedAt": "2026-12-14T14:35:10.545Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "try-catch.summary",
+  "ko": "TRY 블록은 보호 영역을 정의하며, 이 영역의 클래스 기반 예외는 뒤따르는 CATCH 블록에서 처리할 수 있습니다.",
+  "quotes": [
+   {
+    "en": "The TRY block defines a protected area whose class-based exceptions can be handled in the subsequent CATCH blocks.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/try",
+    "fetchedAt": "2026-12-14T14:35:13.057Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "concatenate-split.notes[1]",
+  "ko": "데이터 객체 dobj1, dobj2, ... 의 내용 또는 내부 테이블 itab 의 라인을 순서대로 이어 붙여 대상 필드 result 에 대입합니다. 추가 구문 SEPARATED BY 는 연속한 데이터 객체 dobj1, dobj2 ... 의 내용 사이에 데이터 객체 sep 의 내용을 삽입하는 데 사용합니다. 첫 번째 CONCATENATE 문 뒤에는 result 에 Wehaveallthetimeintheworld 가, 두 번째 뒤에는 We have all the time in the world 가 담깁니다.",
+  "suffix": " 형식: CONCATENATE 문자1 문자2 문자3 INTO 변수 [SEPARATED BY space]",
+  "quotes": [
+   {
+    "en": "Concatenates either the content of the data objects dobj1, dobj2, ... or the lines of the internal table itab in accordance with their order and assigns them to the target field result.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/concatenate",
+    "fetchedAt": "2026-12-14T14:35:14.248Z"
+   },
+   {
+    "en": "The addition SEPARATED BY is used to insert the content of data object sep between the content of the consecutive data objects dobj1, dobj2 ....",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/concatenate",
+    "fetchedAt": "2026-12-14T14:35:14.248Z"
+   },
+   {
+    "en": "After the first CONCATENATE statement, result contains Wehaveallthetimeintheworld, and after the second it contains We have all the time in the world.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/concatenate",
+    "fetchedAt": "2026-12-14T14:35:14.248Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "move-corresponding.summary",
+  "ko": "MOVE-CORRESPONDING 문은 구조화된 데이터 객체의 이름이 같은 구성 요소를 서로 대입하는 데 사용합니다. 이 문에는 두 가지 형태가 있습니다. 두 피연산자가 모두 구조이거나, 두 피연산자가 모두 내부 테이블입니다.",
+  "quotes": [
+   {
+    "en": "The statement MOVE-CORRESPONDING is used to assign identically named components of structured data objects to each other. There are two variants of the statements: Both operands are structures. Both operands are internal tables.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/move-corresponding",
+    "fetchedAt": "2026-12-14T14:35:18.417Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "move-corresponding.notes[0]",
+  "ko": "시스템은 struc1 과 struc2 에서 이름이 같은 구성 요소를 모두 찾아, struc1 의 구성 요소 내용을 struc2 의 같은 이름 구성 요소에 대입합니다. 다른 구성 요소는 영향을 받지 않습니다.",
+  "quotes": [
+   {
+    "en": "The system searches for all identically named components in struc1 and struc2 and the content of components in struc1 is assigned to the identically named components in struc2. Other components are not affected.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/move-corresponding",
+    "fetchedAt": "2026-12-14T14:35:18.417Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "call-transaction-submit.summary",
+  "ko": "CALL TRANSACTION 문은 데이터 객체 ta 에 트랜잭션 코드가 담긴 트랜잭션을 호출합니다. SUBMIT 문은 실행 프로그램을 호출합니다.",
+  "quotes": [
+   {
+    "en": "The statement CALL TRANSACTION calls the transaction whose transaction code is contained in the data object ta.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapcall_transaction.html",
+    "fetchedAt": "2026-12-14T14:35:27.397Z"
+   },
+   {
+    "en": "The statement SUBMIT calls an executable program.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapsubmit.html",
+    "fetchedAt": "2026-12-14T14:35:28.171Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "call-transaction-submit.notes[0]",
+  "ko": "추가 구문 AND RETURN 이 없으면 호출한 프로그램과 그 SAP LUW 가 종료됩니다.",
+  "quotes": [
+   {
+    "en": "Without the addition AND RETURN, the calling program and its SAP LUW is ended.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapsubmit.html",
+    "fetchedAt": "2026-12-14T14:35:28.171Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "initial-default.notes[0]",
+  "ko": "추가 구문 VALUE 가 없으면 데이터 객체는 타입별 초기값으로 채워지며, 초기값은 항상 기본 내장 ABAP 타입의 초기값 또는 초기 참조 값에 기반합니다. 선택 추가 구문이 없으면 dobj 에는 타입에 따른 초기값이 대입됩니다.",
+  "quotes": [
+   {
+    "en": "Without the addition VALUE, data objects are filled with their type-specific initial values, which are always based on the initial values of the elementary built-in ABAP types or on initial reference values.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/data",
+    "fetchedAt": "2026-12-14T14:34:42.340Z"
+   },
+   {
+    "en": "Without the optional additions, dobj is assigned the type-dependent initial value.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+    "fetchedAt": "2026-12-14T14:34:47.359Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "sy-index.summary",
+  "ko": "sy-index (i 타입)는 루프 인덱스입니다. DO 와 WHILE 루프에서 현재 회차를 포함한 이전 루프 실행 횟수를 담습니다. 시스템 필드는 ABAP 런타임 프레임워크가 채웁니다.",
+  "quotes": [
+   {
+    "en": "sy-index i - Loop index. In DO and WHILE loops, this contains the number of previous loop passes, including the current pass.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abensystem_fields.html",
+    "fetchedAt": "2026-12-14T14:35:59.228Z"
+   },
+   {
+    "en": "System fields are filled by the ABAP runtime framework",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abensystem_fields.html",
+    "fetchedAt": "2026-12-14T14:35:59.228Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "sy-fields.notes[3]",
+  "ko": "시스템 필드는 변수이지만 읽기에만 사용해야 합니다. 그렇지 않으면 이후 프로그램 실행에 중요한 정보가 사라질 수 있습니다.",
+  "quotes": [
+   {
+    "en": "the system fields are variables, but they should only be used for reads. Otherwise, important information for further program execution may be lost.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abensystem_fields.html",
+    "fetchedAt": "2026-12-14T14:35:59.228Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-compare",
+  "target": "data/abap/compare.json",
+  "field": "parameters-vs-select-options.diff",
+  "ko": "선택 파라미터는 선택 화면의 구성 요소로, ABAP 프로그램의 전역 기본(elementary) 데이터 객체와 선택 화면의 입력 필드 하나가 배정됩니다. 선택 조건(selection criteria)도 선택 화면의 구성 요소로, ABAP 프로그램의 선택 테이블과 입력 필드 두 개, 다중 선택 버튼이 배정됩니다. 선택 테이블은 여러 비교식을 서로 연결하는 범위(ranges) 조건을 저장하는 데 쓸 수 있습니다.",
+  "quotes": [
+   {
+    "en": "Selection parameters are components of a selection screen that are assigned a global elementary data object in the ABAP program and an input field on the selection screen.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapparameters.html",
+    "fetchedAt": "2026-12-14T14:35:23.346Z"
+   },
+   {
+    "en": "Selection criteria are components of a selection screen, which are assigned a selection table in the ABAP program, as well as two input fields and a pushbutton for multiple selection.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "fetchedAt": "2026-12-14T14:35:22.864Z"
+   },
+   {
+    "en": "Selection tables can be used to store ranges conditions that link multiple comparison expressions with each other.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "fetchedAt": "2026-12-14T14:35:22.864Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-tcodes",
+  "target": "data/abap/tcodes.json",
+  "field": "se09.notes[0]",
+  "ko": "ABAP Workbench 의 Repository 객체를 바꾸면 Workbench 요청을 지정해야 하는 조회 창이 나타납니다. 객체를 변경 요청에 배정한 경우에만 변경 내용을 저장할 수 있습니다.",
+  "quotes": [
+   {
+    "en": "When you change a Repository object of the ABAP Workbench, a query window appears in which you need to specify a Workbench request. You can only save the changes if you have assigned the object to a change request.",
+    "url": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm",
+    "fetchedAt": "2026-12-14T14:35:49.150Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-tcodes",
+  "target": "data/abap/tcodes.json",
+  "field": "se10.summary",
+  "ko": "Release 3.0 에는 새 트랜잭션인 Customizing Organizer(SE10)가 포함되며, Workbench Organizer(트랜잭션 SE09)의 기능을 Customizing 요청에 제공합니다. Customizing 요청(CUST 범주의 변경 요청)은 한 클라이언트의 클라이언트별 Customizing 설정을 입력하는 데 사용합니다.",
+  "quotes": [
+   {
+    "en": "Release 3.0 includes a new transaction, the Customizing Organizer (SE10), which offers the functionality of the Workbench Organizer (transaction SE09) for Customizing requests.",
+    "url": "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm",
+    "fetchedAt": "2026-12-14T14:37:37.724Z"
+   },
+   {
+    "en": "Customizing requests (change requests of category CUST) are used to enter client-specific Customizing settings from a client.",
+    "url": "https://help.sap.com/saphelp_46c/helpdata/en/9a/897415dc4ad111950d0060b03c6b76/content.htm",
+    "fetchedAt": "2026-12-14T14:37:37.724Z"
+   }
+  ]
+ },
+ {
+  "stage": "a",
+  "cat": "abap-tcodes",
+  "target": "data/abap/tcodes.json",
+  "field": "se10.notes[0]",
+  "ko": "Workbench 요청과 거기에 배정된 태스크는 보통 Repository 객체의 변경과 모든 클라이언트용 Customizing 을 기록하는 데 사용하지만, 클라이언트별 Customizing 도 포함할 수 있습니다. Customizing 요청은 한 클라이언트(요청의 원본 클라이언트)에서 만든 클라이언트별 Customizing 설정을 기록합니다.",
+  "quotes": [
+   {
+    "en": "Workbench requests and the tasks assigned to them are normally used to record changes to Repository objects and Customizing for all clients. However, you can also include client-specific Customizing.",
+    "url": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm",
+    "fetchedAt": "2026-12-14T14:35:49.150Z"
+   },
+   {
+    "en": "Customizing requests record client-specific Customizing settings made in a single client (the source client of the request).",
+    "url": "https://help.sap.com/saphelp_46c/helpdata/en/57/38e1824eb711d182bf0000e829fbfe/content.htm",
+    "fetchedAt": "2026-12-14T14:35:49.150Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "types.summary",
+  "ko": "TYPES 문은 독립 데이터 타입을 정의합니다. 이름에는 명명 규칙이 적용됩니다.",
+  "quotes": [
+   {
+    "en": "The statement TYPES defines a standalone data type. Naming conventions apply to the names.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/types",
+    "fetchedAt": "2026-12-14T14:34:42.378Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "constants.notes[0]",
+  "ko": "DATA 문과 달리 CONSTANTS 문에는 추가 구문 VALUE 로 초기값을 반드시 지정해야 합니다.",
+  "quotes": [
+   {
+    "en": "Unlike the statement DATA, an initial value with the addition VALUE must be specified in the statement CONSTANTS.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/constants",
+    "fetchedAt": "2026-12-14T14:34:42.360Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "do.summary",
+  "ko": "추가 구문 n TIMES 는 DO 루프의 루프 실행 횟수를 제한합니다. n TIMES 가 없으면 루프를 빠져나가는 문으로 빠져나갈 때까지 문장 블록이 반복되며, 그런 문의 하나인 EXIT 는 루프 전체를 빠져나가 루프를 닫는 문 뒤에서 프로그램을 계속합니다.",
+  "quotes": [
+   {
+    "en": "The addition n TIMES limits the number of loop passes in a DO loop.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/do",
+    "fetchedAt": "2026-12-14T14:34:51.878Z"
+   },
+   {
+    "en": "Without the addition n TIMES, the statement block is repeated until it is exited using one of the following statements: EXIT that exits a complete loop and resumes the program behind the closing statement of the loop.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/do",
+    "fetchedAt": "2026-12-14T14:34:51.878Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "exit-continue.notes[0]",
+  "ko": "루프 밖에서 EXIT 문은 현재 처리 블록을 빠져나갑니다. 다만 EXIT 는 루프 안에서만 사용해야 합니다.",
+  "quotes": [
+   {
+    "en": "Outside of a loop, the statement EXIT exits the current processing block (see EXIT - Processing Block). EXIT, however, it should only be used within loops.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/exit-loop",
+    "fetchedAt": "2026-12-14T14:34:56.644Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "loop-at.summary",
+  "ko": "이 형태의 LOOP AT itab 문은 내부 테이블 itab 의 라인을 순차적으로 읽고, 각 라인마다 LOOP 와 ENDLOOP 사이의 문장 블록을 한 번씩 실행합니다.",
+  "quotes": [
+   {
+    "en": "This variant of the statement LOOP AT itab sequentially reads lines of the internal table itab and executes the statement block between LOOP and ENDLOOP once for each line.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-basic-form",
+    "fetchedAt": "2026-12-14T14:35:00.548Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "loop-at.notes[2]",
+  "ko": "루프 안에서 내부 테이블을 바꿀 때는 특별한 규칙이 적용됩니다. 특히 테이블 본문 전체에 대한 쓰기 접근은 절대 해서는 안 됩니다.",
+  "quotes": [
+   {
+    "en": "Special rules apply when changing the internal table within a loop. In particular you should never perform write accesses on a complete table body.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-basic-form",
+    "fetchedAt": "2026-12-14T14:35:00.548Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "append.summary",
+  "ko": "이 문은 하나 이상의 라인 line_spec 을 내부 인덱스 테이블 itab 에 추가합니다. 기본 테이블 인덱스를 기준으로 새 마지막 라인이 만들어지도록 추가됩니다.",
+  "quotes": [
+   {
+    "en": "This statement appends one or more lines line_spec to an internal index table itab. It is appended so that a new last line is created with regard to the primary table index.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/append",
+    "fetchedAt": "2026-12-14T14:35:00.643Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "insert-itab.summary",
+  "ko": "이 문은 하나 이상의 라인 line_spec 을 내부 테이블의 위치 itab_position 에 추가합니다. 위치는 기본 테이블 키나 테이블 인덱스로 지정할 수 있습니다.",
+  "quotes": [
+   {
+    "en": "This statement adds one or more lines line_spec at a position itab_position in an internal table. The position can be specified using the primary table key or a table index.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/insert-itab",
+    "fetchedAt": "2026-12-14T14:35:00.903Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "modify-itab.notes[1]",
+  "ko": "sy-subrc 4 는 테이블 키나 논리식을 사용한 검색에서 알맞은 라인을 찾지 못했거나, 테이블 인덱스를 사용한 검색에서 지정한 인덱스가 현재 라인 수보다 커서 바뀐 라인이 없다는 뜻입니다.",
+  "quotes": [
+   {
+    "en": "4 No lines were changed, since no suitable line was found in the search using a table key or in the logical expression, or the specified index was greater than the current number of lines for the search using a table index.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/modify-itab",
+    "fetchedAt": "2026-12-14T14:35:04.856Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "modify-db.summary",
+  "ko": "ABAP SQL 문 MODIFY 는 source 에 지정한 한 행 이상을 target 에 지정한 쓰기 가능한 데이터베이스 객체에 삽입하거나, 기존 행을 덮어씁니다.",
+  "quotes": [
+   {
+    "en": "The ABAP SQL statement MODIFY inserts one or more rows specified in source into the writable database object specified in target, or overwrites existing rows.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/modify-writable-obj",
+    "fetchedAt": "2026-12-14T14:35:09.858Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "raise-exception.summary",
+  "ko": "이 문은 현재 문장 블록의 실행을 중단하고 클래스 기반 예외를 발생시킵니다.",
+  "quotes": [
+   {
+    "en": "This statement interrupts execution of the current statement block and raises a class-based exception.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/raise-exception",
+    "fetchedAt": "2026-12-14T14:35:13.631Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "write.summary",
+  "ko": "이 문은 데이터 객체 dobj 의 내용을 서식화해 현재 목록의 현재 페이지에 씁니다. 현재 목록은 목록 버퍼의 화면 목록이거나 스풀 목록입니다.",
+  "quotes": [
+   {
+    "en": "This statement formats the content of the data object dobj and writes it to the current page of the current list. This is either a screen list in the list buffer or a spool list.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapwrite-.html",
+    "fetchedAt": "2026-12-14T14:35:20.147Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "parameters-select-options.summary",
+  "ko": "선택 파라미터는 선택 화면의 구성 요소로, ABAP 프로그램의 전역 기본(elementary) 데이터 객체와 선택 화면의 입력 필드가 배정됩니다. 선택 조건(selection criteria)은 선택 화면의 구성 요소로, ABAP 프로그램의 선택 테이블과 입력 필드 두 개, 다중 선택 버튼이 배정됩니다. 선택 테이블은 여러 비교식을 서로 연결하는 범위(ranges) 조건을 저장하는 데 쓸 수 있습니다.",
+  "quotes": [
+   {
+    "en": "Selection parameters are components of a selection screen that are assigned a global elementary data object in the ABAP program and an input field on the selection screen.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapparameters.html",
+    "fetchedAt": "2026-12-14T14:35:23.346Z"
+   },
+   {
+    "en": "Selection criteria are components of a selection screen, which are assigned a selection table in the ABAP program, as well as two input fields and a pushbutton for multiple selection.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "fetchedAt": "2026-12-14T14:35:22.864Z"
+   },
+   {
+    "en": "Selection tables can be used to store ranges conditions that link multiple comparison expressions with each other.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "fetchedAt": "2026-12-14T14:35:22.864Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "client.summary",
+  "ko": "클라이언트는 SAP 시스템 안에서 상업적·조직적·기술적으로 자체 완결된 단위로 정의됩니다. 각 클라이언트는 고유한 고객 데이터를 가지며, 이는 그 클라이언트의 전용 재산으로 볼 수 있습니다. SAP 데이터 모델은 고객 데이터를 클라이언트별 테이블에, 중앙 데이터를 클라이언트 공통(클라이언트 독립) 테이블에 대응시키며, 클라이언트 공통 데이터에는 Repository 자체가 포함됩니다.",
+  "quotes": [
+   {
+    "en": "A client is defined as a self-contained commercial, organizational, and technical unit within an SAP System.",
+    "url": "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/4e/c36ba9d8f9657fe10000000a42189b/content.htm",
+    "fetchedAt": "2026-12-14T14:35:43.766Z"
+   },
+   {
+    "en": "Each client has its own customer data, which can be considered as the exclusive property of this client.",
+    "url": "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/4e/c36ba9d8f9657fe10000000a42189b/content.htm",
+    "fetchedAt": "2026-12-14T14:35:43.766Z"
+   },
+   {
+    "en": "SAP data models map customer data to client-specific tables, and central data to cross-client (or client-independent) tables. The cross-client data includes the Repository itself",
+    "url": "https://help.sap.com/doc/saphelp_nw73ehp1/7.31.19/en-US/4e/c36ba9d8f9657fe10000000a42189b/content.htm",
+    "fetchedAt": "2026-12-14T14:35:43.766Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "program-workflow.notes[1]",
+  "ko": "객체가 활성 버전과 비활성 버전으로 모두 있으면 ABAP Workbench 도구에서 두 버전 사이를 전환할 수 있습니다.",
+  "quotes": [
+   {
+    "en": "If an object exists in both active and inactive versions, you can switch between the versions in the ABAP Workbench tools.",
+    "url": "https://help.sap.com/saphelp_snc700_ehp01/helpdata/en/f1/232a41f8b011d295bd00a0c94260a5/content.htm",
+    "fetchedAt": "2026-12-14T14:35:52.898Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "internal-table-kinds.summary",
+  "ko": "내부 테이블은 같은 데이터 타입의 라인이 이어진 동적 데이터 객체이며, ABAP 프로그램의 내부 세션에 존재합니다. 테이블 카테고리는 저장 방식과 기본 접근 방법을 지정하는 테이블 타입의 기술적 속성으로, 표준(standard) 테이블, 정렬(sorted) 테이블, 해시(hashed) 테이블이 있습니다.",
+  "quotes": [
+   {
+    "en": "Dynamic data object that consists of a sequence of lines of the same data type.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/internal-table",
+    "fetchedAt": "2026-12-14T14:36:09.647Z"
+   },
+   {
+    "en": "Exists in the internal session of an ABAP program.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keywords/data-object?locale=en-US&state=PRODUCTION&version=latest",
+    "fetchedAt": "2026-12-14T14:36:13.757Z"
+   },
+   {
+    "en": "Technical type property of a table type that specifies the storage and primary access method. Table categories include standard tables, sorted tables, and hashed tables.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keywords/table-category?locale=en-US&state=PRODUCTION&version=latest",
+    "fetchedAt": "2026-12-14T14:36:09.402Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "itab-clear-free.notes[0]",
+  "ko": "선택 추가 구문이 없으면 dobj 에는 타입에 따른 초기값이 대입됩니다.",
+  "quotes": [
+   {
+    "en": "Without the optional additions, dobj is assigned the type-dependent initial value.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+    "fetchedAt": "2026-12-14T14:34:47.359Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "itab-clear-free.notes[1]",
+  "ko": "일반적으로 FREE 는 전체 메모리를 완전히 해제해야 하고, 내부 테이블이 더 필요 없거나 적어도 바로 다시 채우지 않을 때만 사용해야 합니다.",
+  "quotes": [
+   {
+    "en": "In general, FREE should only be used if the entire memory is to be released completely and the internal table is no longer needed or at the least not filled again immediately.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/free",
+    "fetchedAt": "2026-12-14T14:36:19.904Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "itab-clear-free.notes[2]",
+  "ko": "dobj 가 헤더 라인이 있는 내부 테이블이면 라인을 삭제하려면 dobj[] 를 지정해야 하며, 그렇지 않으면 헤더 라인만 삭제됩니다.",
+  "suffix": " (“WITH HEADER LINE” 항목)",
+  "quotes": [
+   {
+    "en": "If dobj is an internal table with a header line, dobj[] must be specified to delete the lines, otherwise only the header line is deleted.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+    "fetchedAt": "2026-12-14T14:34:47.359Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "select-three-forms.notes[0]",
+  "ko": "SELECT 문은 결과 집합이 비어 있으면 sy-subrc 를 4 로 설정하며, 이는 보통 데이터베이스에서 데이터를 찾지 못했다는 뜻입니다. ABAP 데이터 객체에 값을 전달할 때마다 SELECT 문은 sy-subrc 를 0 으로 설정합니다.",
+  "quotes": [
+   {
+    "en": "The statement SELECT sets sy-subrc to 4 if the result set is empty. This usually means that no data was found on the database.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select",
+    "fetchedAt": "2026-12-14T14:35:06.515Z"
+   },
+   {
+    "en": "In each value passing to an ABAP data object, the statement SELECT sets sy-subrc to 0.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select",
+    "fetchedAt": "2026-12-14T14:35:06.515Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "select-three-forms.notes[1]",
+  "ko": "SELECT 문의 선택 범위가 두 행 이상이면 그 행들 중 하나가 결과 집합에 포함됩니다. 추가 구문 ORDER BY 는 SINGLE 과 함께 지정할 수 없어, 유일하지 않은 선택에서 어떤 행을 읽을지 정할 수 없습니다. SINGLE 은 완전히 지정된 행 정확히 하나를 읽을 때 사용합니다.",
+  "quotes": [
+   {
+    "en": "If the selection of the SELECT statement covers more than one row, one of these rows is included in the result set.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-single",
+    "fetchedAt": "2026-12-14T14:36:37.595Z"
+   },
+   {
+    "en": "The addition ORDER BY cannot be specified together with SINGLE, which means that it is not possible to define which row is read from a non-unique selection.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-single",
+    "fetchedAt": "2026-12-14T14:36:37.595Z"
+   },
+   {
+    "en": "Use of the addition SINGLE to read exactly one completely specified row.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-single",
+    "fetchedAt": "2026-12-14T14:36:37.595Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "select-three-forms.notes[2]",
+  "ko": "SELECT 루프는 결과 집합을 작업 영역 wa 에 한 행씩 대입하고 평가합니다. ABAP 데이터 객체에 값을 전달할 때마다 SELECT 문은 sy-dbcnt 를 전달한 행 수로 설정합니다. 한 행을 읽는 추가 구문 SINGLE 은 SELECT 뒤에 지정합니다.",
+  "quotes": [
+   {
+    "en": "A SELECT loop assigns the result set to the work area wa row by row and evaluates it.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "fetchedAt": "2026-12-14T14:36:40.185Z"
+   },
+   {
+    "en": "After each value that is passed to an ABAP data object, the statement SELECT sets sy-dbcnt to the number of rows passed.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select",
+    "fetchedAt": "2026-12-14T14:35:06.515Z"
+   },
+   {
+    "en": "The addition SINGLE for reading a single row is specified after SELECT",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select",
+    "fetchedAt": "2026-12-14T14:35:06.515Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "select-order-distinct.notes[3]",
+  "ko": "추가 구문 UP TO 는 SELECT 문 결과 집합의 행 수를 n 개로 제한합니다. n 의 양수는 결과 집합의 최대 행 수를 나타냅니다.",
+  "quotes": [
+   {
+    "en": "The addition UP TO limits the number of rows in the result set of a SELECT statement to n.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-up-to-offset",
+    "fetchedAt": "2026-12-14T14:36:45.342Z"
+   },
+   {
+    "en": "A positive number in n indicates the maximum number of rows in the result set.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-up-to-offset",
+    "fetchedAt": "2026-12-14T14:36:45.342Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "select-aggregate.notes[1]",
+  "ko": "SELECT 목록에서 집계 함수의 인수가 아닌 열은 GROUP BY 뒤에 개별로 지정하거나 SQL 표현식의 피연산자로 지정할 수 있습니다. 즉 GROUP BY 뒤에 지정하지 않은 열은, grouping 함수를 제외하면, SELECT 뒤에서 집계 표현식의 집계 함수 인수로만 지정할 수 있습니다.",
+  "quotes": [
+   {
+    "en": "A column that is not the argument of an aggregate function in the SELECT list can be specified either individually after GROUP BY or as the operand of an SQL expression.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-group-by",
+    "fetchedAt": "2026-12-14T14:36:46.615Z"
+   },
+   {
+    "en": "This means that columns not specified after GROUP BY can only be specified after SELECT as the argument of an aggregate function of an aggregate expression, with the exception of the grouping function.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-group-by",
+    "fetchedAt": "2026-12-14T14:36:46.615Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "package-size.notes[0]",
+  "ko": "테이블 형태의 대상에 대입하는 경우, 즉 INTO|APPENDING ... TABLE 추가 구문이 있는 SELECT 문에서는 PACKAGE SIZE 를 사용할 때마다 ENDSELECT 로 닫는 루프가 생깁니다. 루프를 한 번 돌 때마다 SELECT 문은 target 에 지정한 데이터 객체에 한 행 또는 행 패키지를 대입합니다.",
+  "quotes": [
+   {
+    "en": "If an assignment is made to a table-like target range, that is, a SELECT statement with the addition INTO|APPENDING ... TABLE, a loop closed by ENDSELECT occurs whenever the addition PACKAGE SIZE is used.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select",
+    "fetchedAt": "2026-12-14T14:35:06.515Z"
+   },
+   {
+    "en": "In each loop iteration, the SELECT statement assigns a row or a package of rows to the data objects specified in target.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select",
+    "fetchedAt": "2026-12-14T14:35:06.515Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "join-select.notes[0]",
+  "ko": "조인은 조인 표현식으로 두 개 이상의 데이터 소스의 열을 쿼리 결과 집합에 결합합니다. 내부 조인이나 외부 조인의 모든 조인 표현식에는 ON 뒤에 조인 조건 sql_cond 가 있어야 합니다. 조인이 있는 SELECT 문의 WHERE 조건은 조인으로 만든 결과 집합에 작용합니다.",
+  "quotes": [
+   {
+    "en": "Joins the columns of two or more data sources in a result set of a query in a join expression.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-from-join",
+    "fetchedAt": "2026-12-14T14:36:55.420Z"
+   },
+   {
+    "en": "Every join expression for an inner or outer join must contain a join condition sql_cond after ON (see below).",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-from-join",
+    "fetchedAt": "2026-12-14T14:36:55.420Z"
+   },
+   {
+    "en": "A WHERE condition for a SELECT statement with joins affects the result set created using the joins.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-from-join",
+    "fetchedAt": "2026-12-14T14:36:55.420Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "range-type.summary",
+  "ko": "열 SIGN, OPTION, LOW, HIGH 를 가진 내부 테이블입니다. DATA 와 TYPES 문의 추가 구문 TYPE RANGE OF 또는 obsolete 문 RANGES 로 선언합니다. SELECT-OPTIONS 로 선언한 선택 테이블은 ranges 테이블과 같은 구조입니다.",
+  "quotes": [
+   {
+    "en": "Internal table with the columns SIGN, OPTION, LOW, and HIGH. Declared with the addition TYPE RANGE OF of the statements DATA and TYPES, or the obsolete statement RANGES.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenranges_table_glosry.html",
+    "fetchedAt": "2026-12-14T14:37:03.152Z"
+   },
+   {
+    "en": "A selection table declared with SELECT-OPTIONS has the same structure as a ranges table.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenranges_table_glosry.html",
+    "fetchedAt": "2026-12-14T14:37:03.152Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "foreign-key.notes[1]",
+  "ko": "외래 키를 정의할 때 외래 키 의존성에 의한 입력 검사를 켜거나 끌 수 있습니다. ABAP SQL 로 쓰는 경우에는 자동 검사가 없으므로 개발자가 이를 고려해야 합니다.",
+  "quotes": [
+   {
+    "en": "In the definition of the foreign key, input checks by means of foreign key dependencies can be switched on or off.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys",
+    "fetchedAt": "2026-12-14T14:37:24.830Z"
+   },
+   {
+    "en": "The developer must consider this in writes made using ABAP SQL, since there is no automatic check.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys",
+    "fetchedAt": "2026-12-14T14:37:24.830Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "text-table.summary",
+  "ko": "이런 유형의 외래 키 필드를 정의하면 외래 키 테이블은 검사 테이블의 텍스트 테이블로 처리됩니다. 외래 키 테이블의 기본 키는 검사 테이블과 일치해야 하고, LANG 타입의 언어 키 필드 하나를 추가로 가져야 합니다.",
+  "quotes": [
+   {
+    "en": "If this type of foreign key field is defined, the foreign key table is handled as a text table of the check table. The primary key of the foreign key table must match the check table and it must have one additional language key field with the type LANG.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-foreign-keys",
+    "fetchedAt": "2026-12-14T14:37:24.830Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "append-structure.summary",
+  "ko": "SAP 가 제공하는 DDIC 구조와 DDIC 데이터베이스 테이블은 customizing include 나 append structure 로 확장할 수 있습니다.",
+  "quotes": [
+   {
+    "en": "DDIC structures and DDIC database tables that are delivered by SAP can be extended using customizing includes or append structures.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/ddic-enhancement-category-of-structures",
+    "fetchedAt": "2026-12-14T14:37:28.868Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-compare",
+  "target": "data/abap/compare.json",
+  "field": "where-vs-having.diff",
+  "ko": "추가 구문 HAVING 은 논리식 sql_cond 를 사용해 쿼리 결과 집합의 그룹에 있는 행을 제한하며, 논리식은 행 그룹의 내용을 평가합니다. 행은 논리식이 참일 때만 결과 집합에 포함됩니다.",
+  "quotes": [
+   {
+    "en": "The addition HAVING limits the number of rows in groups in the result set of a query by using the logical expression sql_cond on these rows. The logical expression evaluates the content of row groups.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-having",
+    "fetchedAt": "2026-12-14T14:36:50.566Z"
+   },
+   {
+    "en": "A row is only included in the result set if the logical expression is true.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-where",
+    "fetchedAt": "2026-12-14T14:36:50.429Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-compare",
+  "target": "data/abap/compare.json",
+  "field": "where-vs-having.rows[2]",
+  "ko": [
+   "현재 WHERE 조건에서는 집계 표현식을 피연산자로 사용할 수 없으며, HAVING 절에서만 가능함",
+   "HAVING 조건에서는 집계 표현식 sql_agg 를 직접 또는 SQL 표현식의 피연산자로 비교의 양쪽에 사용할 수 있음"
+  ],
+  "quotes": [
+   {
+    "en": "It is currently not possible to use aggregate expressions as operands in a WHERE condition. This is only possible in the HAVING clause.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-where",
+    "fetchedAt": "2026-12-14T14:36:50.429Z"
+   },
+   {
+    "en": "In a HAVING condition, aggregate expressions sql_agg can be used directly or as operands of SQL expressions on both sides of comparisons.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-having",
+    "fetchedAt": "2026-12-14T14:36:50.566Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-compare",
+  "target": "data/abap/compare.json",
+  "field": "header-vs-body.diff",
+  "ko": "dobj 가 헤더 라인이 있는 내부 테이블이면 라인을 삭제하려면 dobj[] 를 지정해야 하며, 그렇지 않으면 헤더 라인만 삭제됩니다.",
+  "quotes": [
+   {
+    "en": "If dobj is an internal table with a header line, dobj[] must be specified to delete the lines, otherwise only the header line is deleted.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+    "fetchedAt": "2026-12-14T14:34:47.359Z"
+   }
+  ]
+ },
+ {
+  "stage": "demo",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "select.notes[0]",
+  "ko": "이스케이프 문자 @ 없이 호스트 변수를 지정하는 방식은 더 이상 쓰지 않는(obsolete) 방식입니다. Release 7.40 SP05 의 구문 검사 strict 모드에서는 모든 피연산자 목록이 쉼표로 구분된 목록이어야 하고, 호스트 변수 앞에는 @ 를 붙여야 합니다.",
+  "quotes": [
+   {
+    "en": "Specifying host variables without the escape character @ is obsolete.",
+    "url": "https://help.sap.com/doc/abapdocu_753_index_htm/7.53/en-US/abenopen_sql_host_variables.htm",
+    "fetchedAt": "2026-12-14T14:39:47.444Z"
+   },
+   {
+    "en": "The strict mode of the syntax check in Release 7.40, SP05 applies to all Open SQL statements",
+    "url": "https://help.sap.com/doc/abapdocu_750_index_htm/7.50/en-US/abenopensql_strict_mode_740_sp05.htm",
+    "fetchedAt": "2026-12-14T14:39:49.700Z"
+   },
+   {
+    "en": "All lists of operands must be comma-separated lists.",
+    "url": "https://help.sap.com/doc/abapdocu_750_index_htm/7.50/en-US/abenopensql_strict_mode_740_sp05.htm",
+    "fetchedAt": "2026-12-14T14:39:49.700Z"
+   },
+   {
+    "en": "Host variables must be prefixed with the escape character @.",
+    "url": "https://help.sap.com/doc/abapdocu_750_index_htm/7.50/en-US/abenopensql_strict_mode_740_sp05.htm",
+    "fetchedAt": "2026-12-14T14:39:49.700Z"
+   }
+  ]
+ },
+ {
+  "stage": "demo",
+  "cat": "abap-compare",
+  "target": "data/abap/compare.json",
+  "field": "into-vs-appending.rows[0]",
+  "ko": [
+   "INTO 를 사용하면 행을 삽입하기 전에 내부 테이블이 초기화됨",
+   "APPENDING 을 사용하면 앞에 있던 행이 보존됨. 여러 행의 결과 집합은 INSERT 규칙에 따라 한 행씩 삽입됨 (sorted table 은 정렬 처리 실행)"
+  ],
+  "quotes": [
+   {
+    "en": "If INTO is used, the internal table is initialized before the rows are inserted.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "fetchedAt": "2026-12-14T14:36:40.185Z"
+   },
+   {
+    "en": "Preceding rows are preserved if APPENDING is used.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "fetchedAt": "2026-12-14T14:36:40.185Z"
+   },
+   {
+    "en": "The result set with multiple rows is inserted into the internal table itab row-by-row in accordance with the rules of INSERT. A sorting process is executed in the case of a sorted table.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "fetchedAt": "2026-12-14T14:36:40.185Z"
+   }
+  ]
+ },
+ {
+  "stage": "demo",
+  "cat": "abap-compare",
+  "target": "data/abap/compare.json",
+  "field": "into-vs-appending.rows[1]",
+  "ko": [
+   "INTO 를 사용하면 n 건씩의 패키지를 삽입할 때마다 먼저 내부 테이블이 초기화되고, SELECT 루프에서는 현재 패키지의 행만 들어 있음",
+   "APPENDING 을 사용하면 SELECT 루프마다, 또는 FETCH 로 추출할 때마다 기존 행에 n 건 패키지가 하나 더 추가됨 (너무 큰 데이터를 읽어 내부 테이블 최대 크기를 넘으면 런타임 오류가 날 수 있고, APPENDING 뒤의 PACKAGE SIZE 는 이 오류를 막지 못함)"
+  ],
+  "quotes": [
+   {
+    "en": "If the addition PACKAGE SIZE is specified after INTO|APPENDING TABLE, the rows of the result set are inserted into the internal table itab in packages of n rows.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "fetchedAt": "2026-12-14T14:36:40.185Z"
+   },
+   {
+    "en": "If INTO is used, the internal table is initialized before each insertion and, in the SELECT loop, it only contains the rows of the current package.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "fetchedAt": "2026-12-14T14:36:40.185Z"
+   },
+   {
+    "en": "If APPENDING is used, a further package is added to the existing rows of the internal table for each SELECT loop or for each extraction using FETCH.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "fetchedAt": "2026-12-14T14:36:40.185Z"
+   },
+   {
+    "en": "PACKAGE SIZE cannot prevent this runtime error after APPENDING.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "fetchedAt": "2026-12-14T14:36:40.185Z"
+   },
+   {
+    "en": "a runtime error can occur when reading a data set that is too large into an internal table so that its maximum size is exceeded",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+    "fetchedAt": "2026-12-14T14:36:40.185Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "if.summary",
+  "ko": "이 문들은 여러 문장 블록을 담을 수 있는 제어 구조를 정의하며, 그중 최대 하나만 실행됩니다. IF 와 ELSEIF 뒤에는 임의의 논리식을 쓸 수 있습니다. IF 문부터 시작해 논리식을 위에서 아래로 검사하고, 처음으로 참인 논리식 뒤의 문장 블록을 실행합니다. 참인 논리식이 없으면 ELSE 문 뒤의 문장 블록을 실행합니다.",
+  "quotes": [
+   {
+    "en": "The logical expressions, beginning with the IF statement, are checked from top to bottom and the statement block after the first real logical expression is executed. If none of the logical expressions are true, the statement block after the ELSE statement is executed.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/if",
+    "fetchedAt": "2026-12-14T14:34:47.199Z"
+   },
+   {
+    "en": "These statements define a control structure that can contain multiple statement blocks statement_block of which a maximum of one is executed",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/if",
+    "fetchedAt": "2026-12-14T14:34:47.199Z"
+   },
+   {
+    "en": "After IF and ELSEIF any logical expressions log_exp can be listed",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/if",
+    "fetchedAt": "2026-12-14T14:34:47.199Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "exit-continue.summary",
+  "ko": "EXIT 문을 루프 안에 쓰면 현재 루프 회차를 종료하고 루프를 빠져나갑니다. CONTINUE 를 사용하면 현재 루프 회차가 즉시 종료되고 다음 회차로 프로그램 흐름이 이어집니다. CHECK 문을 루프 안에 쓰고 log_exp 가 거짓이면 CHECK 문은 현재 회차를 즉시 종료하고 프로그램은 다음 회차로 계속됩니다.",
+  "quotes": [
+   {
+    "en": "If the EXIT statement is listed within a loop, it exits the loop by terminating the current loop pass.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/exit-loop",
+    "fetchedAt": "2026-12-14T14:34:56.644Z"
+   },
+   {
+    "en": "If it is used, the current loop pass is terminated immediately and the program flow is continued with the next loop pass.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/continue",
+    "fetchedAt": "2026-12-14T14:34:56.391Z"
+   },
+   {
+    "en": "If the statement CHECK is listed in a loop and log_exp is false, the statement CHECK immediately terminates the current loop pass and the program continues with the next loop pass.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/check-loop",
+    "fetchedAt": "2026-12-14T14:34:51.594Z"
+   },
+   {
+    "en": "The statement CONTINUE may only be used in loops.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/continue",
+    "fetchedAt": "2026-12-14T14:34:56.391Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "assign.summary",
+  "ko": "필드 심볼은 프로그램 런타임에 실제 메모리 영역을 배정할 수 있는 데이터 객체의 기호 이름입니다. ASSIGN 문은 mem_area 로 지정한 메모리 영역을 필드 심볼 <fs> 에 배정합니다.",
+  "quotes": [
+   {
+    "en": "Symbolic name for a data object to which actual memory areas can be assigned at program runtime.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/field-symbol",
+    "fetchedAt": "2026-12-14T14:34:47.486Z"
+   },
+   {
+    "en": "This statement assigns the memory area specified using mem_area to the field symbol \\<fs\\>.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/assign",
+    "fetchedAt": "2026-12-14T14:34:46.692Z"
+   },
+   {
+    "en": "The field symbol has the state unassigned after the ASSIGN statement.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/assign",
+    "fetchedAt": "2026-12-14T14:34:46.692Z"
+   },
+   {
+    "en": "ASSIGN mem_area TO <fs>",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/assign",
+    "fetchedAt": "2026-12-14T14:34:46.692Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "condense-translate.summary",
+  "ko": "CONDENSE 문은 변수 text 의 앞뒤 공백을 모두 제거합니다. 선택 추가 구문 NO-GAPS 가 없으면 남은 문자열에서 공백만으로 이루어진 모든 부분 문자열이 정확히 공백 하나로 바뀝니다. TRANSLATE text TO UPPER CASE 또는 LOWER CASE 에서 UPPER 를 지정하면 데이터 객체 text 의 모든 소문자가 대문자로, LOWER 를 지정하면 모든 대문자가 소문자로 변환됩니다.",
+  "quotes": [
+   {
+    "en": "The CONDENSE statement removes any leading and trailing blanks from the variable text",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/condense",
+    "fetchedAt": "2026-12-14T14:35:18.460Z"
+   },
+   {
+    "en": "Without the optional NO-GAPS addition, all substrings of the remaining character string that contain nothing but blanks are replaced by exactly one blank.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/condense",
+    "fetchedAt": "2026-12-14T14:35:18.460Z"
+   },
+   {
+    "en": "If UPPER is specified, all lowercase letters of the data object text are translated to uppercase. If LOWER is specified, all uppercase letters are translated to lowercase.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/translate",
+    "fetchedAt": "2026-12-14T14:35:18.568Z"
+   },
+   {
+    "en": "TRANSLATE text {TO {UPPER|LOWER} CASE} | {USING mask}.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/translate",
+    "fetchedAt": "2026-12-14T14:35:18.568Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "parameters-select-options.notes[0]",
+  "ko": "SELECT-OPTIONS 문은 프로그램에 selcrit 라는 이름의 선택 테이블을 선언합니다. 선택 테이블은 헤더 라인과 표준 키를 가진 내부 표준 테이블입니다. 선택 테이블의 내용은 비교 연산자 IN 을 사용하는 비교식이나 ABAP SQL 의 WHERE 조건의 비슷한 표현식에서 평가할 수 있습니다.",
+  "quotes": [
+   {
+    "en": "The statement declares a selection table in the program with the name selcrit. A selection table is an internal standard table with header line and standard key.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "fetchedAt": "2026-12-14T14:35:22.864Z"
+   },
+   {
+    "en": "The content of selection tables can be evaluated in a comparison expression with the comparison operator IN or in a similar expression of a WHERE condition in ABAP SQL.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "fetchedAt": "2026-12-14T14:35:22.864Z"
+   },
+   {
+    "en": "The statement SELECT-OPTIONS has the following effect: The statement declares a selection table in the program with the name selcrit.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "fetchedAt": "2026-12-14T14:35:22.864Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "header-line.notes[2]",
+  "ko": "SELECT-OPTIONS 문은 프로그램에 selcrit 라는 이름의 선택 테이블을 선언합니다. 선택 테이블은 헤더 라인과 표준 키를 가진 내부 표준 테이블입니다.",
+  "suffix": " (“SELECT-OPTIONS 조건 테이블” 항목)",
+  "quotes": [
+   {
+    "en": "A selection table is an internal standard table with header line and standard key.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "fetchedAt": "2026-12-14T14:35:22.864Z"
+   },
+   {
+    "en": "The statement SELECT-OPTIONS has the following effect: The statement declares a selection table in the program with the name selcrit.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+    "fetchedAt": "2026-12-14T14:35:22.864Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "clear.notes[0]",
+  "ko": "CLEAR 로 초기화한 뒤에는 내부 테이블 itab 에 라인이 하나도 남지 않습니다.",
+  "quotes": [
+   {
+    "en": "All lines of an internal table are deleted.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+    "fetchedAt": "2026-12-14T14:34:47.359Z"
+   },
+   {
+    "en": "After initialization with CLEAR, the internal table itab no longer contains any lines.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+    "fetchedAt": "2026-12-14T14:34:47.359Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "select-order-distinct.summary",
+  "ko": "ORDER BY 를 사용하면 데이터는 WHERE 로 결과 대상 정하기, 집계 함수 계산, GROUP BY 그룹화 같은 다른 모든 작업이 끝난 뒤 데이터베이스 시스템에서 정렬됩니다. 추가 구문 DISTINCT 는 다중 행 결과 집합에서 두 번 이상 나타나는 행을 제거하며, 이때 행 내용 전체를 고려합니다. 추가 구문 UP TO 는 SELECT 문 결과 집합의 행 수를 n 개로 제한합니다.",
+  "quotes": [
+   {
+    "en": "The data is sorted in the database system, once all other actions are completed, such as determining the hit list using WHERE, calculating aggregate functions, and grouping using GROUP BY. Only the additions UP TO and OFFSET are executed on the sorted hits.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-order-by",
+    "fetchedAt": "2026-12-14T14:36:45.055Z"
+   },
+   {
+    "en": "The addition DISTINCT removes rows that occur more than once in a multirow result set. Here, the entire row content is respected.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-select-clause",
+    "fetchedAt": "2026-12-14T14:36:45.300Z"
+   },
+   {
+    "en": "The addition UP TO limits the number of rows in the result set of a SELECT statement to n.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-up-to-offset",
+    "fetchedAt": "2026-12-14T14:36:45.342Z"
+   },
+   {
+    "en": "ORDER BY {col1|a1|n1|sql_exp1} [col_additions], {col2|a2|n2|sql_exp2} [col_additions], ...",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-order-by",
+    "fetchedAt": "2026-12-14T14:36:45.055Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "join-select.summary",
+  "ko": "조인 표현식은 쿼리의 결과 집합에서 두 개 이상의 데이터 소스의 열을 결합합니다. 내부 조인이나 외부 조인의 모든 조인 표현식에는 ON 뒤에 조인 조건 sql_cond 가 있어야 합니다. 결과 집합은 조인 조건 sql_cond 가 함께 참이 되는 열을 가진 모든 행 조합을 담습니다. 차이점은, LEFT OUTER JOIN 에서는 왼쪽의 선택된 각 행마다(RIGHT OUTER JOIN 에서는 오른쪽), 반대쪽에 조건 sql_cond 를 만족하는 행이 없더라도 결과 집합에 최소 한 행이 만들어진다는 것입니다.",
+  "quotes": [
+   {
+    "en": "Every join expression for an inner or outer join must contain a join condition sql_cond after ON (see below).",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-from-join",
+    "fetchedAt": "2026-12-14T14:36:55.420Z"
+   },
+   {
+    "en": "This result set contains all combinations of rows for whose columns the join condition sql_cond is jointly true.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-from-join",
+    "fetchedAt": "2026-12-14T14:36:55.420Z"
+   },
+   {
+    "en": "The difference is that, for each selected row on the left side as LEFT OUTER JOIN or on the right side as RIGHT OUTER JOIN, at least one row is created in the result set, even if no rows on the other side meet the condition sql_cond.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-from-join",
+    "fetchedAt": "2026-12-14T14:36:55.420Z"
+   },
+   {
+    "en": "Joins the columns of two or more data sources in a result set of a query in a join expression.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-from-join",
+    "fetchedAt": "2026-12-14T14:36:55.420Z"
+   }
+  ]
+ },
+ {
+  "stage": "b",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "structure-types.summary",
+  "ko": "BEGIN OF 와 END OF 사이의 TYPES 문은 구조화 타입 struc_type 의 구성 요소를 정의합니다. 다른 구조의 구성 요소를 포함시키는 문은 INCLUDE TYPE 과 INCLUDE STRUCTURE 입니다. INCLUDE 문은 다르게 구성된 구조화 타입이나 기존 구조의 구성 요소를 같은 레벨에 복사해 struc_type 의 구성 요소를 정의합니다. 구조화 타입의 구성 요소는 struc_type 이름과 구성 요소 이름을 구조 구성 요소 선택자(-)로 구분해 지정합니다.",
+  "quotes": [
+   {
+    "en": "The TYPES statements within the statements BEGIN OF and END OF define the components of the structured type struc_type.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/types-begin-of-struct-type",
+    "fetchedAt": "2026-12-14T14:35:32.654Z"
+   },
+   {
+    "en": "The statement INCLUDE defines components of the structured type struc_type by copying the components of a differently structured type or an existing structure at the same level.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/types-begin-of-struct-type",
+    "fetchedAt": "2026-12-14T14:35:32.654Z"
+   },
+   {
+    "en": "The components of a structured type are addressed using the name struc_type and the name of the component, separated by the structure component selector (-).",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/types-begin-of-struct-type",
+    "fetchedAt": "2026-12-14T14:35:32.654Z"
+   },
+   {
+    "en": "The statements INCLUDE TYPE and INCLUDE STRUCTURE for including components from other structures.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/types-begin-of-struct-type",
+    "fetchedAt": "2026-12-14T14:35:32.654Z"
+   }
+  ]
+ },
+ {
+  "stage": "c",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "loop-at.notes[1]",
+  "ko": "각 루프 회차에서 시스템 필드 sy-tabix 는 기본 테이블 인덱스에서 현재 라인의 라인 번호를 담습니다.",
+  "quotes": [
+   {
+    "en": "In each loop pass, the system field sy-tabix contains the line number of the current line in the primary table index.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-basic-form",
+    "fetchedAt": "2026-12-14T14:35:00.548Z"
+   }
+  ]
+ },
+ {
+  "stage": "c",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "delete-db.notes[0]",
+  "ko": "DELETE FROM target 형식에서는 모든 행이 삭제되거나, WHERE 조건으로 삭제할 행이 제한됩니다.",
+  "quotes": [
+   {
+    "en": "In the variant DELETE FROM target, either all rows are deleted or the rows to be deleted are restricted using a WHERE condition",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/delete-writable-obj",
+    "fetchedAt": "2026-12-14T14:35:10.545Z"
+   }
+  ]
+ },
+ {
+  "stage": "c",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "data-inline.summary",
+  "ko": "현재 쓰기 위치에서 피연산자로 쓰이는 변수 var 를 선언합니다. 변수의 데이터 타입은 피연산자 타입에 따라 결정되며, 이 타입은 완전히 정적으로 도출할 수 있어야 합니다.",
+  "quotes": [
+   {
+    "en": "declares a variable var that is used as an operand in the current write position",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/data-inline-declaration-for-variables",
+    "fetchedAt": "2026-12-14T14:34:42.318Z"
+   },
+   {
+    "en": "The date type of the variable is determined by the operand type. It must be possible to derive this type completely statically.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/data-inline-declaration-for-variables",
+    "fetchedAt": "2026-12-14T14:34:42.318Z"
+   }
+  ]
+ },
+ {
+  "stage": "c",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "report-events.summary",
+  "ko": "이벤트 블록은 ABAP 런타임 프레임워크의 해당 이벤트가 발생할 때 처리됩니다. 이벤트 블록은 이벤트 키워드로 시작하고 다음 처리 블록이 시작되는 곳에서 끝납니다.",
+  "quotes": [
+   {
+    "en": "An event block is processed when the corresponding event of the ABAP runtime framework is raised.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
+    "fetchedAt": "2026-12-14T14:36:57.233Z"
+   },
+   {
+    "en": "It starts with an event keyword and ends at the start of the next processing block.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
+    "fetchedAt": "2026-12-14T14:36:57.233Z"
+   }
+  ]
+ },
+ {
+  "stage": "c",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "where-operators.notes[0]",
+  "ko": "연산자 =, <>, <, >, <=, >= 는 각각 EQ, NE, LT, GT, LE, GE 와 같습니다.",
+  "quotes": [
+   {
+    "en": "The operators =, <>, <, >, <=, and >= are equivalent to EQ, NE, LT, GT, LE, and GE respectively.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keywords/rel-exp-binary-comparison-operators?locale=en-US&state=PRODUCTION&version=latest",
+    "fetchedAt": "2026-12-14T14:35:59.349Z"
+   }
+  ]
+ },
+ {
+  "stage": "c",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "easy-access.notes[0]",
+  "ko": "Extras 메뉴의 Settings 에서 Display Technical Name 을 선택합니다. 메뉴를 새로 고치면 시스템이 메뉴의 모든 항목에 트랜잭션 코드를 표시합니다.",
+  "quotes": [
+   {
+    "en": "Choose Extras Settings Display Technical Name . After refreshing the menu, the system displays the transaction codes of all items from the menu.",
+    "url": "https://help.sap.com/saphelp_em92/helpdata/en/4d/6b8ed80f241783e10000000a42189b/content.htm",
+    "fetchedAt": "2026-12-14T14:35:58.620Z"
+   }
+  ]
+ },
+ {
+  "stage": "c",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "sy-fields.notes[2]",
+  "ko": "시스템 필드의 데이터 타입은 sy-repid 를 제외하고 ABAP Dictionary 의 구조 SYST 에 정의돼 있습니다.",
+  "quotes": [
+   {
+    "en": "The data types of the system fields - except for sy-repid - are defined in the structure SYST in the ABAP Dictionary",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abensystem_fields.html",
+    "fetchedAt": "2026-12-14T14:35:59.228Z"
+   }
+  ]
+ }
+]
