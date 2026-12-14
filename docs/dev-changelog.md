@@ -1,5 +1,15 @@
 # 개발 변경 기록
 
+## 2026-12-14 · 부정확 문구 3곳 추가 수정 (주인 승인)
+
+- `data/abap/compare.json` into-vs-appending(tagline·diff·rows[0]), `data/abap/basics.json` select-into-variants(summary·syntax 주석), builtin-types-fixed(term), deep-structure(term·summary·notes[0]).
+- 원인: APPENDING 을 "맨 뒤에 붙임"으로, 가변 길이 STRING 을 "길이가 정해진 것"으로, Deep 을 내부 테이블 하나로 좁혀 씀. 앞 수정의 "남은 것"(deep-structure)도 이번에 해소.
+- 근거(2026-12-14 에 직접 내려받아 대조, ABAP 7.52, https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/ 아래): abapinto_clause.htm, abendata_objects_structure.htm, abendeep_structure_glosry.htm, abenbuilt_in_types_complete.htm, abaptypes_simple.htm.
+- Codex(`codex exec -m gpt-6-astra`) 뜻 검사: 최종 문장 6개 same. 3개(표 칸, Deep 요약, 타입 제목)는 첫 검사가 different 라 문장이나 근거 원문을 바꿔 다시 검사.
+- 코드 주석·tagline·Deep 항목 term 은 짧은 이름표라 뜻 검사 대상에서 뺐다.
+- 검토 기록(review.json)은 안 바꿨다.
+- 실행한 SQL: 없음.
+
 ## 2026-12-14 · 사용 설명서 패널 (주인 승인 목업 A안)
 
 - 새 파일 `src/shell/Help.tsx`(패널), `src/domain/help.ts`(바로가기 주소, Esc 규칙), `test/help.test.ts`.
