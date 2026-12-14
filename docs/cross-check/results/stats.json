@@ -13,14 +13,14 @@
   },
   "abap-basics": {
    "items": 441,
-   "cross-checked": 71,
+   "cross-checked": 63,
    "needs-check": 307,
    "draft": 0,
    "wrongAny": 10,
    "wrongVerified": 10,
    "wrongBoth": 0,
    "noEvidenceData": 68,
-   "ai-translation": 63
+   "ai-translation": 71
   },
   "abap-tcodes": {
    "items": 94,

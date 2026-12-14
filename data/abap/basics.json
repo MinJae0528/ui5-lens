@@ -167,7 +167,7 @@
       "whenToUse": "LOOP 안에서 작업 영역을 비우거나 재사용 전에 값을 초기화할 때.",
       "syntax": "CLEAR lv_count.\nCLEAR ls_flight.\nCLEAR lt_flights.",
       "notes": [
-        "내부 테이블에서 CLEAR 는 모든 줄을 지웁니다."
+        "CLEAR 로 초기화한 뒤에는 내부 테이블 itab 에 라인이 하나도 남지 않습니다."
       ],
       "links": [
         {
@@ -175,13 +175,45 @@
           "site": "cloud",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear"
         }
-      ]
+      ],
+      "notesOfficial": {
+        "0": {
+          "en": "All lines of an internal table are deleted. After initialization with CLEAR, the internal table itab no longer contains any lines.",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+          "quotes": [
+            {
+              "en": "All lines of an internal table are deleted.",
+              "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+              "fetchedAt": "2026-12-14T14:34:47.359Z"
+            },
+            {
+              "en": "After initialization with CLEAR, the internal table itab no longer contains any lines.",
+              "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+              "fetchedAt": "2026-12-14T14:34:47.359Z"
+            }
+          ],
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-14",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "kept": true,
+              "note": "CLEAR로 내부 테이블의 모든 행이 삭제된다는 의미를 유지합니다.",
+              "ranAt": "2026-12-14",
+              "model": "codex exec -m gpt-6-astra",
+              "checkedKo": "CLEAR 로 초기화한 뒤에는 내부 테이블 itab 에 라인이 하나도 남지 않습니다."
+            }
+          },
+          "before": "내부 테이블에서 CLEAR 는 모든 줄을 지웁니다."
+        }
+      }
     },
     {
       "id": "assign",
       "term": "ASSIGN / FIELD-SYMBOLS",
       "group": "선언·데이터",
-      "summary": "필드 심볼은 이미 있는 데이터를 가리키는 '별명'입니다. ASSIGN 으로 대상을 연결합니다.",
+      "summary": "필드 심볼은 프로그램 런타임에 실제 메모리 영역을 배정할 수 있는 데이터 객체의 기호 이름입니다. ASSIGN 문은 mem_area 로 지정한 메모리 영역을 필드 심볼 <fs> 에 배정합니다.",
       "whenToUse": "내부 테이블 줄을 복사하지 않고 직접 수정하며 순회할 때.",
       "syntax": "FIELD-SYMBOLS <ls_flight> TYPE sflight.\nLOOP AT lt_flights ASSIGNING <ls_flight>.\n  <ls_flight>-price = <ls_flight>-price * 2.\nENDLOOP.",
       "notes": [],
@@ -196,13 +228,53 @@
           "site": "cloud",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/field-symbol"
         }
-      ]
+      ],
+      "summaryOfficial": {
+        "en": "Symbolic name for a data object to which actual memory areas can be assigned at program runtime. This statement assigns the memory area specified using mem_area to the field symbol \\<fs\\>. The field symbol has the state unassigned after the ASSIGN statement. ASSIGN mem_area TO <fs>",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/field-symbol",
+        "quotes": [
+          {
+            "en": "Symbolic name for a data object to which actual memory areas can be assigned at program runtime.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/field-symbol",
+            "fetchedAt": "2026-12-14T14:34:47.486Z"
+          },
+          {
+            "en": "This statement assigns the memory area specified using mem_area to the field symbol \\<fs\\>.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/assign",
+            "fetchedAt": "2026-12-14T14:34:46.692Z"
+          },
+          {
+            "en": "The field symbol has the state unassigned after the ASSIGN statement.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/assign",
+            "fetchedAt": "2026-12-14T14:34:46.692Z"
+          },
+          {
+            "en": "ASSIGN mem_area TO <fs>",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/assign",
+            "fetchedAt": "2026-12-14T14:34:46.692Z"
+          }
+        ],
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-14",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "kept": true,
+            "note": "필드 심볼의 기호 이름 역할과 ASSIGN을 통한 연결을 유지합니다.",
+            "ranAt": "2026-12-14",
+            "model": "codex exec -m gpt-6-astra",
+            "checkedKo": "필드 심볼은 프로그램 런타임에 실제 메모리 영역을 배정할 수 있는 데이터 객체의 기호 이름입니다. ASSIGN 문은 mem_area 로 지정한 메모리 영역을 필드 심볼 <fs> 에 배정합니다."
+          }
+        },
+        "before": "필드 심볼은 이미 있는 데이터를 가리키는 '별명'입니다. ASSIGN 으로 대상을 연결합니다."
+      }
     },
     {
       "id": "if",
       "term": "IF",
       "group": "제어문",
-      "summary": "조건이 참일 때만 문장 블록을 실행합니다. ELSEIF, ELSE 로 갈래를 나눌 수 있습니다.",
+      "summary": "이 문들은 여러 문장 블록을 담을 수 있는 제어 구조를 정의하며, 그중 최대 하나만 실행됩니다. IF 와 ELSEIF 뒤에는 임의의 논리식을 쓸 수 있습니다. IF 문부터 시작해 논리식을 위에서 아래로 검사하고, 처음으로 참인 논리식 뒤의 문장 블록을 실행합니다. 참인 논리식이 없으면 ELSE 문 뒤의 문장 블록을 실행합니다.",
       "whenToUse": "값에 따라 처리를 나눌 때.",
       "syntax": "IF lv_age >= 20.\n  \"성인 처리\nELSEIF lv_age >= 13.\n  \"청소년 처리\nELSE.\n  \"그 외\nENDIF.",
       "notes": [],
@@ -212,7 +284,42 @@
           "site": "cloud",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/if"
         }
-      ]
+      ],
+      "summaryOfficial": {
+        "en": "The logical expressions, beginning with the IF statement, are checked from top to bottom and the statement block after the first real logical expression is executed. If none of the logical expressions are true, the statement block after the ELSE statement is executed. These statements define a control structure that can contain multiple statement blocks statement_block of which a maximum of one is executed After IF and ELSEIF any logical expressions log_exp can be listed",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/if",
+        "quotes": [
+          {
+            "en": "The logical expressions, beginning with the IF statement, are checked from top to bottom and the statement block after the first real logical expression is executed. If none of the logical expressions are true, the statement block after the ELSE statement is executed.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/if",
+            "fetchedAt": "2026-12-14T14:34:47.199Z"
+          },
+          {
+            "en": "These statements define a control structure that can contain multiple statement blocks statement_block of which a maximum of one is executed",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/if",
+            "fetchedAt": "2026-12-14T14:34:47.199Z"
+          },
+          {
+            "en": "After IF and ELSEIF any logical expressions log_exp can be listed",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/if",
+            "fetchedAt": "2026-12-14T14:34:47.199Z"
+          }
+        ],
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-14",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "kept": true,
+            "note": "조건 검사와 분기 실행 설명이 원문에 부합하며 기존 정보를 유지합니다.",
+            "ranAt": "2026-12-14",
+            "model": "codex exec -m gpt-6-astra",
+            "checkedKo": "이 문들은 여러 문장 블록을 담을 수 있는 제어 구조를 정의하며, 그중 최대 하나만 실행됩니다. IF 와 ELSEIF 뒤에는 임의의 논리식을 쓸 수 있습니다. IF 문부터 시작해 논리식을 위에서 아래로 검사하고, 처음으로 참인 논리식 뒤의 문장 블록을 실행합니다. 참인 논리식이 없으면 ELSE 문 뒤의 문장 블록을 실행합니다."
+          }
+        },
+        "before": "조건이 참일 때만 문장 블록을 실행합니다. ELSEIF, ELSE 로 갈래를 나눌 수 있습니다."
+      }
     },
     {
       "id": "case",
@@ -427,7 +534,7 @@
       "id": "exit-continue",
       "term": "EXIT · CONTINUE · CHECK",
       "group": "제어문",
-      "summary": "반복 중에 흐름을 바꿉니다. EXIT 는 반복을 끝내고, CONTINUE 는 이번 차례만 건너뛰고, CHECK 는 조건이 거짓이면 이번 차례를 건너뜁니다.",
+      "summary": "EXIT 문을 루프 안에 쓰면 현재 루프 회차를 종료하고 루프를 빠져나갑니다. CONTINUE 를 사용하면 현재 루프 회차가 즉시 종료되고 다음 회차로 프로그램 흐름이 이어집니다. CHECK 문을 루프 안에 쓰고 log_exp 가 거짓이면 CHECK 문은 현재 회차를 즉시 종료하고 프로그램은 다음 회차로 계속됩니다.",
       "whenToUse": "조건에 맞지 않는 줄을 건너뛰거나 원하는 줄을 찾으면 반복을 멈출 때.",
       "syntax": "LOOP AT lt_flights INTO DATA(ls_flight).\n  CHECK ls_flight-price > 0.   \"0 이하면 다음 줄로\n  IF ls_flight-carrid = 'LH'.\n    CONTINUE.\n  ENDIF.\n  IF sy-tabix > 100.\n    EXIT.\n  ENDIF.\nENDLOOP.",
       "notes": [
@@ -477,6 +584,46 @@
           },
           "before": "반복문 밖에서의 EXIT 는 프로시저(메서드 등)를 끝내는 동작이라 의미가 다릅니다. 반복문 안에서 쓰는 경우만 이 표기를 기준으로 하세요."
         }
+      },
+      "summaryOfficial": {
+        "en": "If the EXIT statement is listed within a loop, it exits the loop by terminating the current loop pass. If it is used, the current loop pass is terminated immediately and the program flow is continued with the next loop pass. If the statement CHECK is listed in a loop and log_exp is false, the statement CHECK immediately terminates the current loop pass and the program continues with the next loop pass. The statement CONTINUE may only be used in loops.",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/exit-loop",
+        "quotes": [
+          {
+            "en": "If the EXIT statement is listed within a loop, it exits the loop by terminating the current loop pass.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/exit-loop",
+            "fetchedAt": "2026-12-14T14:34:56.644Z"
+          },
+          {
+            "en": "If it is used, the current loop pass is terminated immediately and the program flow is continued with the next loop pass.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/continue",
+            "fetchedAt": "2026-12-14T14:34:56.391Z"
+          },
+          {
+            "en": "If the statement CHECK is listed in a loop and log_exp is false, the statement CHECK immediately terminates the current loop pass and the program continues with the next loop pass.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/check-loop",
+            "fetchedAt": "2026-12-14T14:34:51.594Z"
+          },
+          {
+            "en": "The statement CONTINUE may only be used in loops.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/continue",
+            "fetchedAt": "2026-12-14T14:34:56.391Z"
+          }
+        ],
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-14",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "kept": true,
+            "note": "EXIT, CONTINUE, CHECK의 반복 제어 동작을 모두 유지합니다.",
+            "ranAt": "2026-12-14",
+            "model": "codex exec -m gpt-6-astra",
+            "checkedKo": "EXIT 문을 루프 안에 쓰면 현재 루프 회차를 종료하고 루프를 빠져나갑니다. CONTINUE 를 사용하면 현재 루프 회차가 즉시 종료되고 다음 회차로 프로그램 흐름이 이어집니다. CHECK 문을 루프 안에 쓰고 log_exp 가 거짓이면 CHECK 문은 현재 회차를 즉시 종료하고 프로그램은 다음 회차로 계속됩니다."
+          }
+        },
+        "before": "반복 중에 흐름을 바꿉니다. EXIT 는 반복을 끝내고, CONTINUE 는 이번 차례만 건너뛰고, CHECK 는 조건이 거짓이면 이번 차례를 건너뜁니다."
       }
     },
     {
@@ -1296,7 +1443,7 @@
       "id": "condense-translate",
       "term": "CONDENSE · TRANSLATE",
       "group": "문자열",
-      "summary": "CONDENSE 는 문자열의 불필요한 공백을 정리하고, TRANSLATE 는 대소문자를 바꿉니다.",
+      "summary": "CONDENSE 문은 변수 text 의 앞뒤 공백을 모두 제거합니다. 선택 추가 구문 NO-GAPS 가 없으면 남은 문자열에서 공백만으로 이루어진 모든 부분 문자열이 정확히 공백 하나로 바뀝니다. TRANSLATE text TO UPPER CASE 또는 LOWER CASE 에서 UPPER 를 지정하면 데이터 객체 text 의 모든 소문자가 대문자로, LOWER 를 지정하면 모든 대문자가 소문자로 변환됩니다.",
       "whenToUse": "입력값 앞뒤 공백을 정리하거나 대소문자를 맞춰 비교할 때.",
       "syntax": "CONDENSE lv_text.\nTRANSLATE lv_text TO UPPER CASE.",
       "notes": [
@@ -1313,7 +1460,47 @@
           "site": "cloud",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/translate"
         }
-      ]
+      ],
+      "summaryOfficial": {
+        "en": "The CONDENSE statement removes any leading and trailing blanks from the variable text Without the optional NO-GAPS addition, all substrings of the remaining character string that contain nothing but blanks are replaced by exactly one blank. If UPPER is specified, all lowercase letters of the data object text are translated to uppercase. If LOWER is specified, all uppercase letters are translated to lowercase. TRANSLATE text {TO {UPPER|LOWER} CASE} | {USING mask}.",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/condense",
+        "quotes": [
+          {
+            "en": "The CONDENSE statement removes any leading and trailing blanks from the variable text",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/condense",
+            "fetchedAt": "2026-12-14T14:35:18.460Z"
+          },
+          {
+            "en": "Without the optional NO-GAPS addition, all substrings of the remaining character string that contain nothing but blanks are replaced by exactly one blank.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/condense",
+            "fetchedAt": "2026-12-14T14:35:18.460Z"
+          },
+          {
+            "en": "If UPPER is specified, all lowercase letters of the data object text are translated to uppercase. If LOWER is specified, all uppercase letters are translated to lowercase.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/translate",
+            "fetchedAt": "2026-12-14T14:35:18.568Z"
+          },
+          {
+            "en": "TRANSLATE text {TO {UPPER|LOWER} CASE} | {USING mask}.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/translate",
+            "fetchedAt": "2026-12-14T14:35:18.568Z"
+          }
+        ],
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-14",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "kept": true,
+            "note": "공백 정리와 대소문자 변환을 원문에 맞게 구체화했습니다.",
+            "ranAt": "2026-12-14",
+            "model": "codex exec -m gpt-6-astra",
+            "checkedKo": "CONDENSE 문은 변수 text 의 앞뒤 공백을 모두 제거합니다. 선택 추가 구문 NO-GAPS 가 없으면 남은 문자열에서 공백만으로 이루어진 모든 부분 문자열이 정확히 공백 하나로 바뀝니다. TRANSLATE text TO UPPER CASE 또는 LOWER CASE 에서 UPPER 를 지정하면 데이터 객체 text 의 모든 소문자가 대문자로, LOWER 를 지정하면 모든 대문자가 소문자로 변환됩니다."
+          }
+        },
+        "before": "CONDENSE 는 문자열의 불필요한 공백을 정리하고, TRANSLATE 는 대소문자를 바꿉니다."
+      }
     },
     {
       "id": "move-corresponding",
@@ -2764,7 +2951,7 @@
       "id": "select-order-distinct",
       "term": "ORDER BY · DISTINCT · UP TO n ROWS",
       "group": "데이터베이스",
-      "summary": "조회 결과를 DB에서 정렬하고(ORDER BY), 같은 값 줄을 하나로 줄이고(DISTINCT), 최대 몇 건까지만 읽습니다(UP TO n ROWS).",
+      "summary": "ORDER BY 를 사용하면 데이터는 WHERE 로 결과 대상 정하기, 집계 함수 계산, GROUP BY 그룹화 같은 다른 모든 작업이 끝난 뒤 데이터베이스 시스템에서 정렬됩니다. 추가 구문 DISTINCT 는 다중 행 결과 집합에서 두 번 이상 나타나는 행을 제거하며, 이때 행 내용 전체를 고려합니다. 추가 구문 UP TO 는 SELECT 문 결과 집합의 행 수를 n 개로 제한합니다.",
       "whenToUse": "ORDER BY 추가도 함께 지정하면 결과 목록의 행은 데이터베이스 서버에서 정렬되고, 정렬된 행 중 n 에 지정한 개수만 결과 집합으로 전달됩니다.",
       "syntax": "\"정렬: WHERE 뒤에 쓴다\nSELECT * INTO TABLE gt_flight FROM sflight\n  WHERE carrid = 'AA'\n  ORDER BY PRIMARY KEY.\n\nSELECT * INTO TABLE gt_flight FROM sflight\n  WHERE carrid = 'AZ'\n  ORDER BY seatsmax ASCENDING seatsocc DESCENDING.\n\n\"중복 제거 + 정렬\nSELECT DISTINCT carrid connid\n  INTO CORRESPONDING FIELDS OF TABLE gt_flight\n  FROM sflight WHERE carrid = 'AZ'\n  ORDER BY carrid connid.\n\n\"최대 10건\nSELECT * FROM sflight INTO TABLE itab1 UP TO 10 ROWS\n  WHERE carrid = 'AA' AND connid = '0017'.",
       "notes": [
@@ -2878,6 +3065,46 @@
           }
         },
         "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:correct)였고, 그 인용이 공식 원문에 있음을 확인"
+      },
+      "summaryOfficial": {
+        "en": "The data is sorted in the database system, once all other actions are completed, such as determining the hit list using WHERE, calculating aggregate functions, and grouping using GROUP BY. Only the additions UP TO and OFFSET are executed on the sorted hits. The addition DISTINCT removes rows that occur more than once in a multirow result set. Here, the entire row content is respected. The addition UP TO limits the number of rows in the result set of a SELECT statement to n. ORDER BY {col1|a1|n1|sql_exp1} [col_additions], {col2|a2|n2|sql_exp2} [col_additions], ...",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-order-by",
+        "quotes": [
+          {
+            "en": "The data is sorted in the database system, once all other actions are completed, such as determining the hit list using WHERE, calculating aggregate functions, and grouping using GROUP BY. Only the additions UP TO and OFFSET are executed on the sorted hits.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-order-by",
+            "fetchedAt": "2026-12-14T14:36:45.055Z"
+          },
+          {
+            "en": "The addition DISTINCT removes rows that occur more than once in a multirow result set. Here, the entire row content is respected.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-select-clause",
+            "fetchedAt": "2026-12-14T14:36:45.300Z"
+          },
+          {
+            "en": "The addition UP TO limits the number of rows in the result set of a SELECT statement to n.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-up-to-offset",
+            "fetchedAt": "2026-12-14T14:36:45.342Z"
+          },
+          {
+            "en": "ORDER BY {col1|a1|n1|sql_exp1} [col_additions], {col2|a2|n2|sql_exp2} [col_additions], ...",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-order-by",
+            "fetchedAt": "2026-12-14T14:36:45.055Z"
+          }
+        ],
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-14",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "kept": true,
+            "note": "DB 정렬, 중복 행 제거, 결과 행 수 제한을 모두 유지합니다.",
+            "ranAt": "2026-12-14",
+            "model": "codex exec -m gpt-6-astra",
+            "checkedKo": "ORDER BY 를 사용하면 데이터는 WHERE 로 결과 대상 정하기, 집계 함수 계산, GROUP BY 그룹화 같은 다른 모든 작업이 끝난 뒤 데이터베이스 시스템에서 정렬됩니다. 추가 구문 DISTINCT 는 다중 행 결과 집합에서 두 번 이상 나타나는 행을 제거하며, 이때 행 내용 전체를 고려합니다. 추가 구문 UP TO 는 SELECT 문 결과 집합의 행 수를 n 개로 제한합니다."
+          }
+        },
+        "before": "조회 결과를 DB에서 정렬하고(ORDER BY), 같은 값 줄을 하나로 줄이고(DISTINCT), 최대 몇 건까지만 읽습니다(UP TO n ROWS)."
       }
     },
     {
@@ -2992,7 +3219,7 @@
       "id": "join-select",
       "term": "JOIN (INNER · LEFT OUTER)",
       "group": "데이터베이스",
-      "summary": "두 테이블을 조건(ON)으로 붙여 한 번에 읽습니다. INNER JOIN 은 양쪽에 다 있는 것만, LEFT OUTER JOIN 은 왼쪽 테이블은 전부 가져오고 오른쪽은 있으면 붙입니다.",
+      "summary": "조인 표현식은 쿼리의 결과 집합에서 두 개 이상의 데이터 소스의 열을 결합합니다. 내부 조인이나 외부 조인의 모든 조인 표현식에는 ON 뒤에 조인 조건 sql_cond 가 있어야 합니다. 결과 집합은 조인 조건 sql_cond 가 함께 참이 되는 열을 가진 모든 행 조합을 담습니다. 차이점은, LEFT OUTER JOIN 에서는 왼쪽의 선택된 각 행마다(RIGHT OUTER JOIN 에서는 오른쪽), 반대쪽에 조건 sql_cond 를 만족하는 행이 없더라도 결과 집합에 최소 한 행이 만들어진다는 것입니다.",
       "whenToUse": "항공사(SCARR)와 노선(SPFLI)처럼 관련된 테이블의 열을 함께 보고 싶을 때.",
       "syntax": "\"INNER: 항공사와 노선이 둘 다 있는 것만\nSELECT scarr~carrid scarr~carrname spfli~connid spfli~cityfrom\n  INTO TABLE lt_flight\n  FROM scarr INNER JOIN spfli ON scarr~carrid = spfli~carrid\n  WHERE scarr~carrid BETWEEN 'AA' AND 'AZ'.\n\n\"LEFT OUTER: 항공사는 전부 (노선이 없으면 오른쪽 열은 빈 값)\nSELECT scarr~carrid scarr~carrname spfli~connid\n  INTO TABLE lt_flight\n  FROM scarr LEFT OUTER JOIN spfli ON scarr~carrid = spfli~carrid.\n\n\"별칭(alias): 정하면 그 SELECT 안에서는 별칭으로만 쓴다\nSELECT sc~carrid sc~carrname sp~connid\n  INTO TABLE lt_flight\n  FROM scarr AS sc INNER JOIN spfli AS sp ON sc~carrid = sp~carrid.",
       "notes": [
@@ -3013,7 +3240,47 @@
           "site": "cloud",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-from-join"
         }
-      ]
+      ],
+      "summaryOfficial": {
+        "en": "Every join expression for an inner or outer join must contain a join condition sql_cond after ON (see below). This result set contains all combinations of rows for whose columns the join condition sql_cond is jointly true. The difference is that, for each selected row on the left side as LEFT OUTER JOIN or on the right side as RIGHT OUTER JOIN, at least one row is created in the result set, even if no rows on the other side meet the condition sql_cond. Joins the columns of two or more data sources in a result set of a query in a join expression.",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-from-join",
+        "quotes": [
+          {
+            "en": "Every join expression for an inner or outer join must contain a join condition sql_cond after ON (see below).",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-from-join",
+            "fetchedAt": "2026-12-14T14:36:55.420Z"
+          },
+          {
+            "en": "This result set contains all combinations of rows for whose columns the join condition sql_cond is jointly true.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-from-join",
+            "fetchedAt": "2026-12-14T14:36:55.420Z"
+          },
+          {
+            "en": "The difference is that, for each selected row on the left side as LEFT OUTER JOIN or on the right side as RIGHT OUTER JOIN, at least one row is created in the result set, even if no rows on the other side meet the condition sql_cond.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-from-join",
+            "fetchedAt": "2026-12-14T14:36:55.420Z"
+          },
+          {
+            "en": "Joins the columns of two or more data sources in a result set of a query in a join expression.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-from-join",
+            "fetchedAt": "2026-12-14T14:36:55.420Z"
+          }
+        ],
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-14",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "kept": true,
+            "note": "조건에 따른 결합과 외부 조인의 행 보존을 유지하며 원문의 선택된 행 범위를 따릅니다.",
+            "ranAt": "2026-12-14",
+            "model": "codex exec -m gpt-6-astra",
+            "checkedKo": "조인 표현식은 쿼리의 결과 집합에서 두 개 이상의 데이터 소스의 열을 결합합니다. 내부 조인이나 외부 조인의 모든 조인 표현식에는 ON 뒤에 조인 조건 sql_cond 가 있어야 합니다. 결과 집합은 조인 조건 sql_cond 가 함께 참이 되는 열을 가진 모든 행 조합을 담습니다. 차이점은, LEFT OUTER JOIN 에서는 왼쪽의 선택된 각 행마다(RIGHT OUTER JOIN 에서는 오른쪽), 반대쪽에 조건 sql_cond 를 만족하는 행이 없더라도 결과 집합에 최소 한 행이 만들어진다는 것입니다."
+          }
+        },
+        "before": "두 테이블을 조건(ON)으로 붙여 한 번에 읽습니다. INNER JOIN 은 양쪽에 다 있는 것만, LEFT OUTER JOIN 은 왼쪽 테이블은 전부 가져오고 오른쪽은 있으면 붙입니다."
+      }
     },
     {
       "id": "open-sql-db-interface",
@@ -3116,7 +3383,7 @@
       "notes": [
         "itab 이라는 이름 하나가 상황에 따라 Header 를 가리키기도 Body 를 가리키기도 해서 헷갈립니다. 테이블 전체가 필요한 곳(메서드·펑션 모듈에 넘기기, CLEAR, 대입)에는 itab[] 로 Body 를 분명히 지정합니다.",
         "CLEAR itab 만 쓰면 Header 만 지워지고 Body 는 남는 것은 문법 오류가 없어 실행해 봐야 아는 논리 오류입니다.",
-        "SELECT-OPTIONS 가 만드는 조건 테이블도 Header Line 이 있는 내부 테이블입니다(“SELECT-OPTIONS 조건 테이블” 항목)."
+        "SELECT-OPTIONS 문은 프로그램에 selcrit 라는 이름의 선택 테이블을 선언합니다. 선택 테이블은 헤더 라인과 표준 키를 가진 내부 표준 테이블입니다. (“SELECT-OPTIONS 조건 테이블” 항목)"
       ],
       "links": [
         {
@@ -3129,7 +3396,39 @@
           "site": "cloud",
           "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear"
         }
-      ]
+      ],
+      "notesOfficial": {
+        "2": {
+          "en": "A selection table is an internal standard table with header line and standard key. The statement SELECT-OPTIONS has the following effect: The statement declares a selection table in the program with the name selcrit.",
+          "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+          "quotes": [
+            {
+              "en": "A selection table is an internal standard table with header line and standard key.",
+              "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+              "fetchedAt": "2026-12-14T14:35:22.864Z"
+            },
+            {
+              "en": "The statement SELECT-OPTIONS has the following effect: The statement declares a selection table in the program with the name selcrit.",
+              "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html",
+              "fetchedAt": "2026-12-14T14:35:22.864Z"
+            }
+          ],
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-14",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "kept": true,
+              "note": "헤더 라인이 있는 내부 테이블이라는 정보와 접미사의 참조를 유지합니다.",
+              "ranAt": "2026-12-14",
+              "model": "codex exec -m gpt-6-astra",
+              "checkedKo": "SELECT-OPTIONS 문은 프로그램에 selcrit 라는 이름의 선택 테이블을 선언합니다. 선택 테이블은 헤더 라인과 표준 키를 가진 내부 표준 테이블입니다."
+            }
+          },
+          "before": "SELECT-OPTIONS 가 만드는 조건 테이블도 Header Line 이 있는 내부 테이블입니다(“SELECT-OPTIONS 조건 테이블” 항목)."
+        }
+      }
     },
     {
       "id": "class-method-call",
