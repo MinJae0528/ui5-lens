@@ -2120,7 +2120,7 @@
       "whenToUse": "“어디서 초기화하고, 어디서 입력을 검증하고, 메인은 어디서 시작하나”를 코드 구조로 나누고 싶을 때.",
       "syntax": "REPORT zdemo_events.\nDATA: gt_flight TYPE TABLE OF sflight.\nPARAMETERS: pa_car TYPE sflight-carrid,\n            pa_chk TYPE char01 AS CHECKBOX DEFAULT 'X'.\n\nINITIALIZATION.                      \"선택 화면이 뜨기 직전: 기본값\n  pa_car = 'LH'.\n\nAT SELECTION-SCREEN.                 \"Enter · F8 을 누른 뒤: 입력 검증\n  IF pa_chk = 'X' AND pa_car IS INITIAL.\n    MESSAGE 'Carrid 를 입력하세요' TYPE 'E'.   \"선택 화면으로 되돌아감\n  ENDIF.\n\nSTART-OF-SELECTION.                  \"검증 통과 후: 메인\n  SELECT * INTO TABLE gt_flight FROM sflight WHERE carrid = pa_car.",
       "notes": [
-        "실행 순서: LOAD-OF-PROGRAM(프로그램이 메모리에 올라올 때, 모든 프로그램 타입의 생성자 역할) → INITIALIZATION(리포트 전용, 선택 화면 직전 기본값) → AT SELECTION-SCREEN(입력 검증) → START-OF-SELECTION(메인) → END-OF-SELECTION(메인이 끝난 뒤 후처리). 리스트에는 TOP-OF-PAGE·END-OF-PAGE 도 있습니다."
+        "실행 순서: LOAD-OF-PROGRAM(프로그램 생성자: 실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀이 internal session 에 로드될 때) → INITIALIZATION(리포트 전용, 선택 화면 직전 기본값) → AT SELECTION-SCREEN(입력 검증) → START-OF-SELECTION(메인) → END-OF-SELECTION(메인이 끝난 뒤 후처리). 리스트에는 TOP-OF-PAGE·END-OF-PAGE 도 있습니다."
       ],
       "links": [
         {
