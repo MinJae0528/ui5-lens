@@ -2182,37 +2182,63 @@
    }
   },
   "loop-at.notes[1]": {
-   "text": "sy-tabix 는 현재 줄 번호입니다.",
-   "textHash": "f545d89480d8",
+   "text": "각 루프 회차에서 시스템 필드 sy-tabix 는 기본 테이블 인덱스에서 현재 라인의 라인 번호를 담습니다.",
+   "textHash": "dfa89032de0d",
    "evidenceCandidates": [
     "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-basic-form"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "correct",
-     "evidenceId": "page:8c5bce2c52",
-     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-basic-form",
-     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/loop-at-itab-basic-form?locale=en-US",
-     "quote": "In each loop pass, the system field sy-tabix contains the line number of the current line in the primary table index.",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:03:22.770Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "wrong",
-     "evidenceId": "page:8c5bce2c52",
-     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-basic-form",
-     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/loop-at-itab-basic-form?locale=en-US",
-     "quote": "In each loop pass, the system field sy-tabix contains the value 0.",
-     "evidenceFound": true,
-     "fix": "sy-tabix는 인덱스 테이블이나 정렬 키를 사용하는 LOOP에서는 해당 인덱스의 현재 줄 번호이며, 해시 테이블이나 해시 키를 사용하는 경우에는 0입니다.",
-     "ranAt": "2026-12-09T01:31:37.342Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "공식 원문의 AI 번역으로 교체함(2026-12-14 승인). Codex 뜻 검사 같음. 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "In each loop pass, the system field sy-tabix contains the line number of the current line in the primary table index.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-basic-form",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-14",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "kept": true,
+      "note": "현재 줄 번호라는 정보를 유지하며 영어의 범위를 정확히 옮겼습니다.",
+      "ranAt": "2026-12-14",
+      "model": "codex exec -m gpt-6-astra",
+      "checkedKo": "각 루프 회차에서 시스템 필드 sy-tabix 는 기본 테이블 인덱스에서 현재 라인의 라인 번호를 담습니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "틀림 의견: codex"
+   "replacedFrom": {
+    "text": "sy-tabix 는 현재 줄 번호입니다.",
+    "textHash": "f545d89480d8",
+    "evidenceCandidates": [
+     "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-basic-form"
+    ],
+    "reviews": {
+     "claude": {
+      "verdict": "correct",
+      "evidenceId": "page:8c5bce2c52",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-basic-form",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/loop-at-itab-basic-form?locale=en-US",
+      "quote": "In each loop pass, the system field sy-tabix contains the line number of the current line in the primary table index.",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T15:03:22.770Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "wrong",
+      "evidenceId": "page:8c5bce2c52",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-basic-form",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/loop-at-itab-basic-form?locale=en-US",
+      "quote": "In each loop pass, the system field sy-tabix contains the value 0.",
+      "evidenceFound": true,
+      "fix": "sy-tabix는 인덱스 테이블이나 정렬 키를 사용하는 LOOP에서는 해당 인덱스의 현재 줄 번호이며, 해시 테이블이나 해시 키를 사용하는 경우에는 0입니다.",
+      "ranAt": "2026-12-09T01:31:37.342Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    },
+    "status": "needs-check",
+    "statusReason": "틀림 의견: codex"
+   }
   },
   "loop-at.notes[2]": {
    "text": "반복 중에 같은 테이블에 줄을 추가·삭제하면 동작이 복잡해집니다.",
@@ -4471,37 +4497,63 @@
    "statusReason": "맞음+인용 확인: claude, codex"
   },
   "delete-db.notes[0]": {
-   "text": "WHERE 를 빠뜨리면 모든 줄이 지워집니다.",
-   "textHash": "a53f9d93b059",
+   "text": "DELETE FROM target 형식에서는 모든 행이 삭제되거나, WHERE 조건으로 삭제할 행이 제한됩니다.",
+   "textHash": "714f976f61f4",
    "evidenceCandidates": [
     "https://help.sap.com/docs/abap-cloud/abap-keyword/delete-writable-obj"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "correct",
-     "evidenceId": "page:e1ef892cf8",
-     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/delete-writable-obj",
-     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/delete-writable-obj?locale=en-US",
-     "quote": "In the variant DELETE FROM target, either all rows are deleted or the rows to be deleted are restricted using a WHERE condition",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-08T15:03:19.265Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "wrong",
-     "evidenceId": "page:e1ef892cf8",
-     "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/delete-writable-obj",
-     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/delete-writable-obj?locale=en-US",
-     "quote": "In the variant DELETE FROM target, either all rows are deleted or the rows to be deleted are restricted using a WHERE condition or additions ORDER BY, OFFSET, and UP TO.",
-     "evidenceFound": true,
-     "fix": "DELETE FROM에서 WHERE와 삭제 범위를 제한하는 다른 추가 구문을 모두 생략하면 모든 줄이 삭제됩니다.",
-     "ranAt": "2026-12-09T01:31:11.429Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "공식 원문의 AI 번역으로 교체함(2026-12-14 승인). Codex 뜻 검사 같음. 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "In the variant DELETE FROM target, either all rows are deleted or the rows to be deleted are restricted using a WHERE condition",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/delete-writable-obj",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-14",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "kept": true,
+      "note": "WHERE로 제한하지 않으면 모든 행이 삭제된다는 의미가 유지됩니다.",
+      "ranAt": "2026-12-14",
+      "model": "codex exec -m gpt-6-astra",
+      "checkedKo": "DELETE FROM target 형식에서는 모든 행이 삭제되거나, WHERE 조건으로 삭제할 행이 제한됩니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "틀림 의견: codex"
+   "replacedFrom": {
+    "text": "WHERE 를 빠뜨리면 모든 줄이 지워집니다.",
+    "textHash": "a53f9d93b059",
+    "evidenceCandidates": [
+     "https://help.sap.com/docs/abap-cloud/abap-keyword/delete-writable-obj"
+    ],
+    "reviews": {
+     "claude": {
+      "verdict": "correct",
+      "evidenceId": "page:e1ef892cf8",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/delete-writable-obj",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/delete-writable-obj?locale=en-US",
+      "quote": "In the variant DELETE FROM target, either all rows are deleted or the rows to be deleted are restricted using a WHERE condition",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-08T15:03:19.265Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "wrong",
+      "evidenceId": "page:e1ef892cf8",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/delete-writable-obj",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/delete-writable-obj?locale=en-US",
+      "quote": "In the variant DELETE FROM target, either all rows are deleted or the rows to be deleted are restricted using a WHERE condition or additions ORDER BY, OFFSET, and UP TO.",
+      "evidenceFound": true,
+      "fix": "DELETE FROM에서 WHERE와 삭제 범위를 제한하는 다른 추가 구문을 모두 생략하면 모든 줄이 삭제됩니다.",
+      "ranAt": "2026-12-09T01:31:11.429Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     }
+    },
+    "status": "needs-check",
+    "statusReason": "틀림 의견: codex"
+   }
   },
   "delete-db.notes[1]": {
    "text": "되돌릴 수 있는지는 DB 롤백·커밋 시점에 달려 있으니 연습 환경에서 먼저 확인하세요.",
@@ -12309,50 +12361,77 @@
    "statusReason": "모든 검토자가 공식 근거 없음"
   },
   "where-operators.notes[0]": {
-   "text": "비교 기호 대신 EQ NE LT GT LE GE 약자를 써도 결과가 같습니다.",
-   "textHash": "3aeaef385e42",
+   "text": "연산자 =, <>, <, >, <=, >= 는 각각 EQ, NE, LT, GT, LE, GE 와 같습니다.",
+   "textHash": "7ff2db1cb9ef",
    "evidenceCandidates": [
     "https://help.sap.com/docs/abap-cloud/abap-keyword/select-where",
     "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html"
    ],
-   "reviews": {
-    "claude": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-08T15:04:42.530Z",
-     "model": "claude-sonnet (claude -p --model sonnet)"
-    },
-    "codex": {
-     "verdict": "no_evidence",
-     "evidenceId": null,
-     "url": null,
-     "source": null,
-     "quote": null,
-     "evidenceFound": false,
-     "fix": null,
-     "ranAt": "2026-12-09T01:33:59.177Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)"
-    },
-    "codex-recheck": {
-     "verdict": "correct",
-     "evidenceId": "rpage:070e4577e2",
-     "url": "https://help.sap.com/docs/abap-cloud/abap-keywords/sql-cond-rel-exp-for-statements?locale=en-US&state=PRODUCTION&version=latest",
-     "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/sql-cond-rel-exp-for-statements?locale=en-US&state=PRODUCTION&version=latest",
-     "quote": "operand1 {=|EQ|<>|NE|>|GT|<|LT|>=|GE|<=|LE}",
-     "evidenceFound": true,
-     "fix": null,
-     "ranAt": "2026-12-09T10:44:53.147Z",
-     "model": "codex exec (ChatGPT 로그인 기본 모델)",
-     "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+   "reviews": {},
+   "status": "ai-translation",
+   "statusReason": "공식 원문의 AI 번역으로 교체함(2026-12-14 승인). Codex 뜻 검사 같음. 새 문장은 아직 교차 검증 전",
+   "officialFix": {
+    "en": "The operators =, <>, <, >, <=, and >= are equivalent to EQ, NE, LT, GT, LE, and GE respectively.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keywords/rel-exp-binary-comparison-operators?locale=en-US&state=PRODUCTION&version=latest",
+    "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+    "translatedAt": "2026-12-14",
+    "check": {
+     "codex": {
+      "verdict": "same",
+      "kept": true,
+      "note": "비교 기호와 대응하는 약자 연산자의 동등성을 유지합니다.",
+      "ranAt": "2026-12-14",
+      "model": "codex exec -m gpt-6-astra",
+      "checkedKo": "연산자 =, <>, <, >, <=, >= 는 각각 EQ, NE, LT, GT, LE, GE 와 같습니다."
+     }
     }
    },
-   "status": "needs-check",
-   "statusReason": "모든 검토자가 공식 근거 없음"
+   "replacedFrom": {
+    "text": "비교 기호 대신 EQ NE LT GT LE GE 약자를 써도 결과가 같습니다.",
+    "textHash": "3aeaef385e42",
+    "evidenceCandidates": [
+     "https://help.sap.com/docs/abap-cloud/abap-keyword/select-where",
+     "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abapselect-options.html"
+    ],
+    "reviews": {
+     "claude": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-08T15:04:42.530Z",
+      "model": "claude-sonnet (claude -p --model sonnet)"
+     },
+     "codex": {
+      "verdict": "no_evidence",
+      "evidenceId": null,
+      "url": null,
+      "source": null,
+      "quote": null,
+      "evidenceFound": false,
+      "fix": null,
+      "ranAt": "2026-12-09T01:33:59.177Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)"
+     },
+     "codex-recheck": {
+      "verdict": "correct",
+      "evidenceId": "rpage:070e4577e2",
+      "url": "https://help.sap.com/docs/abap-cloud/abap-keywords/sql-cond-rel-exp-for-statements?locale=en-US&state=PRODUCTION&version=latest",
+      "source": "https://help.sap.com/docs/abap-cloud/abap-keywords/sql-cond-rel-exp-for-statements?locale=en-US&state=PRODUCTION&version=latest",
+      "quote": "operand1 {=|EQ|<>|NE|>|GT|<|LT|>=|GE|<=|LE}",
+      "evidenceFound": true,
+      "fix": null,
+      "ranAt": "2026-12-09T10:44:53.147Z",
+      "model": "codex exec (ChatGPT 로그인 기본 모델)",
+      "note": "근거 묶음을 넓혀 다시 판정(docs/cross-check/recheck)"
+     }
+    },
+    "status": "needs-check",
+    "statusReason": "모든 검토자가 공식 근거 없음"
+   }
   },
   "where-operators.notes[1]": {
    "text": "같은 테이블의 다른 필드와 비교하려면 오른쪽에 테이블~필드(예: spfli~countryto)를 씁니다. ~ 없이 countryto 만 쓰면 DB 필드가 아니라 ABAP 변수로 읽힙니다. 물결(~)은 SQL 안의 테이블 필드, 하이픈(-)은 ABAP 구조체 필드입니다.",

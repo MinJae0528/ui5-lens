@@ -1482,5 +1482,113 @@
     "fetchedAt": "2026-12-14T14:35:32.654Z"
    }
   ]
+ },
+ {
+  "stage": "c",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "loop-at.notes[1]",
+  "ko": "각 루프 회차에서 시스템 필드 sy-tabix 는 기본 테이블 인덱스에서 현재 라인의 라인 번호를 담습니다.",
+  "quotes": [
+   {
+    "en": "In each loop pass, the system field sy-tabix contains the line number of the current line in the primary table index.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-basic-form",
+    "fetchedAt": "2026-12-14T14:35:00.548Z"
+   }
+  ]
+ },
+ {
+  "stage": "c",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "delete-db.notes[0]",
+  "ko": "DELETE FROM target 형식에서는 모든 행이 삭제되거나, WHERE 조건으로 삭제할 행이 제한됩니다.",
+  "quotes": [
+   {
+    "en": "In the variant DELETE FROM target, either all rows are deleted or the rows to be deleted are restricted using a WHERE condition",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/delete-writable-obj",
+    "fetchedAt": "2026-12-14T14:35:10.545Z"
+   }
+  ]
+ },
+ {
+  "stage": "c",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "data-inline.summary",
+  "ko": "현재 쓰기 위치에서 피연산자로 쓰이는 변수 var 를 선언합니다. 변수의 데이터 타입은 피연산자 타입에 따라 결정되며, 이 타입은 완전히 정적으로 도출할 수 있어야 합니다.",
+  "quotes": [
+   {
+    "en": "declares a variable var that is used as an operand in the current write position",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/data-inline-declaration-for-variables",
+    "fetchedAt": "2026-12-14T14:34:42.318Z"
+   },
+   {
+    "en": "The date type of the variable is determined by the operand type. It must be possible to derive this type completely statically.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/data-inline-declaration-for-variables",
+    "fetchedAt": "2026-12-14T14:34:42.318Z"
+   }
+  ]
+ },
+ {
+  "stage": "c",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "report-events.summary",
+  "ko": "이벤트 블록은 ABAP 런타임 프레임워크의 해당 이벤트가 발생할 때 처리됩니다. 이벤트 블록은 이벤트 키워드로 시작하고 다음 처리 블록이 시작되는 곳에서 끝납니다.",
+  "quotes": [
+   {
+    "en": "An event block is processed when the corresponding event of the ABAP runtime framework is raised.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
+    "fetchedAt": "2026-12-14T14:36:57.233Z"
+   },
+   {
+    "en": "It starts with an event keyword and ends at the start of the next processing block.",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abenevent_block_glosry.html",
+    "fetchedAt": "2026-12-14T14:36:57.233Z"
+   }
+  ]
+ },
+ {
+  "stage": "c",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "where-operators.notes[0]",
+  "ko": "연산자 =, <>, <, >, <=, >= 는 각각 EQ, NE, LT, GT, LE, GE 와 같습니다.",
+  "quotes": [
+   {
+    "en": "The operators =, <>, <, >, <=, and >= are equivalent to EQ, NE, LT, GT, LE, and GE respectively.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keywords/rel-exp-binary-comparison-operators?locale=en-US&state=PRODUCTION&version=latest",
+    "fetchedAt": "2026-12-14T14:35:59.349Z"
+   }
+  ]
+ },
+ {
+  "stage": "c",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "easy-access.notes[0]",
+  "ko": "Extras 메뉴의 Settings 에서 Display Technical Name 을 선택합니다. 메뉴를 새로 고치면 시스템이 메뉴의 모든 항목에 트랜잭션 코드를 표시합니다.",
+  "quotes": [
+   {
+    "en": "Choose Extras Settings Display Technical Name . After refreshing the menu, the system displays the transaction codes of all items from the menu.",
+    "url": "https://help.sap.com/saphelp_em92/helpdata/en/4d/6b8ed80f241783e10000000a42189b/content.htm",
+    "fetchedAt": "2026-12-14T14:35:58.620Z"
+   }
+  ]
+ },
+ {
+  "stage": "c",
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "sy-fields.notes[2]",
+  "ko": "시스템 필드의 데이터 타입은 sy-repid 를 제외하고 ABAP Dictionary 의 구조 SYST 에 정의돼 있습니다.",
+  "quotes": [
+   {
+    "en": "The data types of the system fields - except for sy-repid - are defined in the structure SYST in the ABAP Dictionary",
+    "url": "https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/abensystem_fields.html",
+    "fetchedAt": "2026-12-14T14:35:59.228Z"
+   }
+  ]
  }
 ]

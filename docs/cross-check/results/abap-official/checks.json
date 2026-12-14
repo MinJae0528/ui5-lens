@@ -709,5 +709,68 @@
   "ranAt": "2026-12-14",
   "model": "codex exec -m gpt-6-astra",
   "checkedKo": "dobj 가 헤더 라인이 있는 내부 테이블이면 라인을 삭제하려면 dobj[] 를 지정해야 하며, 그렇지 않으면 헤더 라인만 삭제됩니다."
+ },
+ "abap-basics|loop-at.notes[1]": {
+  "hash": "6880fe8a74a0",
+  "verdict": "same",
+  "kept": true,
+  "note": "현재 줄 번호라는 정보를 유지하며 영어의 범위를 정확히 옮겼습니다.",
+  "ranAt": "2026-12-14",
+  "model": "codex exec -m gpt-6-astra",
+  "checkedKo": "각 루프 회차에서 시스템 필드 sy-tabix 는 기본 테이블 인덱스에서 현재 라인의 라인 번호를 담습니다."
+ },
+ "abap-basics|delete-db.notes[0]": {
+  "hash": "9dac8220a416",
+  "verdict": "same",
+  "kept": true,
+  "note": "WHERE로 제한하지 않으면 모든 행이 삭제된다는 의미가 유지됩니다.",
+  "ranAt": "2026-12-14",
+  "model": "codex exec -m gpt-6-astra",
+  "checkedKo": "DELETE FROM target 형식에서는 모든 행이 삭제되거나, WHERE 조건으로 삭제할 행이 제한됩니다."
+ },
+ "abap-basics|data-inline.summary": {
+  "hash": "ec96ae5639cd",
+  "verdict": "same",
+  "kept": false,
+  "note": "영어에는 부합하지만, 값을 처음 넣는 자리에서 동시에 선언한다는 정보가 빠졌습니다.",
+  "ranAt": "2026-12-14",
+  "model": "codex exec -m gpt-6-astra",
+  "checkedKo": "현재 쓰기 위치에서 피연산자로 쓰이는 변수 var 를 선언합니다. 변수의 데이터 타입은 피연산자 타입에 따라 결정되며, 이 타입은 완전히 정적으로 도출할 수 있어야 합니다."
+ },
+ "abap-basics|report-events.summary": {
+  "hash": "2966ff9230f4",
+  "verdict": "same",
+  "kept": false,
+  "note": "영어에는 부합하지만, OLD의 리포트 프로그램에 관한 설명이 빠졌습니다.",
+  "ranAt": "2026-12-14",
+  "model": "codex exec -m gpt-6-astra",
+  "checkedKo": "이벤트 블록은 ABAP 런타임 프레임워크의 해당 이벤트가 발생할 때 처리됩니다. 이벤트 블록은 이벤트 키워드로 시작하고 다음 처리 블록이 시작되는 곳에서 끝납니다."
+ },
+ "abap-basics|where-operators.notes[0]": {
+  "hash": "9895b7b5d196",
+  "verdict": "same",
+  "kept": true,
+  "note": "비교 기호와 대응하는 약자 연산자의 동등성을 유지합니다.",
+  "ranAt": "2026-12-14",
+  "model": "codex exec -m gpt-6-astra",
+  "checkedKo": "연산자 =, <>, <, >, <=, >= 는 각각 EQ, NE, LT, GT, LE, GE 와 같습니다."
+ },
+ "abap-basics|easy-access.notes[0]": {
+  "hash": "7185dcab5c09",
+  "verdict": "same",
+  "kept": false,
+  "note": "영어에는 부합하지만, Easy Access 메뉴라는 맥락과 메뉴 이름 옆에 표시된다는 정보가 빠졌습니다.",
+  "ranAt": "2026-12-14",
+  "model": "codex exec -m gpt-6-astra",
+  "checkedKo": "Extras 메뉴의 Settings 에서 Display Technical Name 을 선택합니다. 메뉴를 새로 고치면 시스템이 메뉴의 모든 항목에 트랜잭션 코드를 표시합니다."
+ },
+ "abap-basics|sy-fields.notes[2]": {
+  "hash": "5ea4a158a69b",
+  "verdict": "same",
+  "kept": false,
+  "note": "영어에는 부합하지만, SE11에서 SYST를 열어 목록을 확인하는 방법이 빠졌습니다.",
+  "ranAt": "2026-12-14",
+  "model": "codex exec -m gpt-6-astra",
+  "checkedKo": "시스템 필드의 데이터 타입은 sy-repid 를 제외하고 ABAP Dictionary 의 구조 SYST 에 정의돼 있습니다."
  }
 }

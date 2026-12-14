@@ -1632,5 +1632,86 @@
     "checkedKo": "조인 표현식은 쿼리의 결과 집합에서 두 개 이상의 데이터 소스의 열을 결합합니다. 내부 조인이나 외부 조인의 모든 조인 표현식에는 ON 뒤에 조인 조건 sql_cond 가 있어야 합니다. 결과 집합은 조인 조건 sql_cond 가 함께 참이 되는 열을 가진 모든 행 조합을 담습니다. 차이점은, LEFT OUTER JOIN 에서는 왼쪽의 선택된 각 행마다(RIGHT OUTER JOIN 에서는 오른쪽), 반대쪽에 조건 sql_cond 를 만족하는 행이 없더라도 결과 집합에 최소 한 행이 만들어진다는 것입니다."
    }
   }
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "loop-at.notes[1]",
+  "stage": "c",
+  "before": "sy-tabix 는 현재 줄 번호입니다.",
+  "after": "각 루프 회차에서 시스템 필드 sy-tabix 는 기본 테이블 인덱스에서 현재 라인의 라인 번호를 담습니다.",
+  "quotes": [
+   {
+    "en": "In each loop pass, the system field sy-tabix contains the line number of the current line in the primary table index.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/loop-at-itab-basic-form",
+    "fetchedAt": "2026-12-14T14:35:00.548Z"
+   }
+  ],
+  "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+  "translatedAt": "2026-12-14",
+  "check": {
+   "codex": {
+    "verdict": "same",
+    "kept": true,
+    "note": "현재 줄 번호라는 정보를 유지하며 영어의 범위를 정확히 옮겼습니다.",
+    "ranAt": "2026-12-14",
+    "model": "codex exec -m gpt-6-astra",
+    "checkedKo": "각 루프 회차에서 시스템 필드 sy-tabix 는 기본 테이블 인덱스에서 현재 라인의 라인 번호를 담습니다."
+   }
+  }
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "delete-db.notes[0]",
+  "stage": "c",
+  "before": "WHERE 를 빠뜨리면 모든 줄이 지워집니다.",
+  "after": "DELETE FROM target 형식에서는 모든 행이 삭제되거나, WHERE 조건으로 삭제할 행이 제한됩니다.",
+  "quotes": [
+   {
+    "en": "In the variant DELETE FROM target, either all rows are deleted or the rows to be deleted are restricted using a WHERE condition",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/delete-writable-obj",
+    "fetchedAt": "2026-12-14T14:35:10.545Z"
+   }
+  ],
+  "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+  "translatedAt": "2026-12-14",
+  "check": {
+   "codex": {
+    "verdict": "same",
+    "kept": true,
+    "note": "WHERE로 제한하지 않으면 모든 행이 삭제된다는 의미가 유지됩니다.",
+    "ranAt": "2026-12-14",
+    "model": "codex exec -m gpt-6-astra",
+    "checkedKo": "DELETE FROM target 형식에서는 모든 행이 삭제되거나, WHERE 조건으로 삭제할 행이 제한됩니다."
+   }
+  }
+ },
+ {
+  "cat": "abap-basics",
+  "target": "data/abap/basics.json",
+  "field": "where-operators.notes[0]",
+  "stage": "c",
+  "before": "비교 기호 대신 EQ NE LT GT LE GE 약자를 써도 결과가 같습니다.",
+  "after": "연산자 =, <>, <, >, <=, >= 는 각각 EQ, NE, LT, GT, LE, GE 와 같습니다.",
+  "quotes": [
+   {
+    "en": "The operators =, <>, <, >, <=, and >= are equivalent to EQ, NE, LT, GT, LE, and GE respectively.",
+    "url": "https://help.sap.com/docs/abap-cloud/abap-keywords/rel-exp-binary-comparison-operators?locale=en-US&state=PRODUCTION&version=latest",
+    "fetchedAt": "2026-12-14T14:35:59.349Z"
+   }
+  ],
+  "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+  "translatedAt": "2026-12-14",
+  "check": {
+   "codex": {
+    "verdict": "same",
+    "kept": true,
+    "note": "비교 기호와 대응하는 약자 연산자의 동등성을 유지합니다.",
+    "ranAt": "2026-12-14",
+    "model": "codex exec -m gpt-6-astra",
+    "checkedKo": "연산자 =, <>, <, >, <=, >= 는 각각 EQ, NE, LT, GT, LE, GE 와 같습니다."
+   }
+  }
  }
 ]
