@@ -203,7 +203,7 @@ export function TcodeList({ res, ab, group, onPick }: { res: ReturnType<typeof u
   const explain = useMemo(() => cmdExplain(entries, q), [entries, q]);
   return (
     <div className="stack pad">
-      <div className="notice">tcode 사전 · <b>AI 작성 · ABAP 시스템에서 실행해 보지 않음</b>. 수업 정리노트를 바탕으로 한 요약이라 실제 화면과 다를 수 있습니다.</div>
+      <div className="notice">tcode 사전 · <b>AI 작성 · ABAP 시스템에서 실행해 보지 않음</b>. 요약이라 실제 화면과 다를 수 있습니다.</div>
       <label className="sr-only" htmlFor="tcode-q">tcode 검색</label>
       <input id="tcode-q" type="search" className="inline-search" placeholder="예: SE11, 테이블 보기, 이관, /nse38" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" spellCheck={false} />
       <p className="muted small">tcode 이름(se11)이나 하고 싶은 일(테이블 보기)로 찾습니다. /nse38처럼 명령까지 적어도 됩니다.</p>
