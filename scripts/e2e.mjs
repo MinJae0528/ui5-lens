@@ -1118,6 +1118,90 @@ await page.context().close();
   await p.context().close();
 }
 
+// ---- 21. 사용 설명서 패널
+{
+  const p = await fresh();
+  const open = () => p.$('.help').then((e) => !!e);
+  const focusId = () => p.evaluate(() => document.activeElement?.id || document.activeElement?.className);
+  await p.click('.help-btn');
+  await p.waitForSelector('.help');
+  const text = await p.$eval('.help', (e) => e.textContent);
+  check('설명서: 버튼으로 열리고 세 묶음이 있으며 초점이 닫기로 감', ['화면 구성', '기능 사용법', '표시의 뜻'].every((t) => text.includes(t)) && (await p.getAttribute('.help-btn', 'aria-expanded')) === 'true' && (await focusId()) === 'help-close', await focusId());
+  check('설명서: 화살표 기호·발표 순서·사람 검토 문구 없음', !/[\u2190-\u21ff\u25b6\u25b8\u25c0\u203a]|사람이 검토|사람 검토|따라 해|발표|다음/.test(text));
+  await p.keyboard.press('Escape');
+  check('설명서: Esc 로 닫히고 초점이 사용법 버튼으로', !(await open()) && (await focusId()) === 'help-btn', await focusId());
+  await p.click('.help-btn');
+  await type(p, 'Table');
+  await p.focus('#q');
+  await p.keyboard.press('Escape');
+  await p.waitForFunction(() => document.querySelector('#q').value === '');
+  check('설명서: 검색어가 있는 검색창의 Esc 는 검색어만 지우고 설명서는 유지', await open());
+  await p.keyboard.press('Escape');
+  check('설명서: 빈 검색창에서 Esc 는 설명서를 닫음', !(await open()));
+
+  await p.click('.help-btn');
+  await p.focus('#q');
+  await p.keyboard.press('Escape');
+  check('설명서: 검색창에서 Esc 로 닫아도 초점은 검색창에 남음', !(await open()) && (await focusId()) === 'q', await focusId());
+
+  await p.click('.help-btn');
+  await p.$eval('.help', (h) => h.querySelectorAll('details').forEach((d) => { d.open = true; }));
+  await p.focus('.help a[href="#?m=feature"]');
+  await p.keyboard.press('Enter');
+  await p.waitForFunction(() => document.querySelector('.app').dataset.mode === 'feature');
+  await p.waitForTimeout(300);
+  const kept = await p.evaluate(() => document.activeElement?.getAttribute('href') ?? document.activeElement?.id);
+  check('설명서: 키보드로 바로가기를 눌러도 초점이 그 바로가기에 남음', kept === '#?m=feature', kept);
+
+  const links = await p.$$eval('.help a', (a) => a.map((x) => x.getAttribute('href')));
+  const bad = [];
+  for (const href of links) {
+    await p.$eval('.help', (h) => h.querySelectorAll('details').forEach((d) => { d.open = true; }));
+    await p.click(`.help a[href="${href}"]`);
+    const want = new URLSearchParams(href.slice(2));
+    const ok = await p.waitForFunction(([m, az, api, tab]) => {
+      const app = document.querySelector('.app');
+      const zone = !az || document.querySelector(`#az-${az}`)?.getAttribute('aria-selected') === 'true';
+      const detail = !api || document.querySelector('.api-name')?.textContent === api;
+      const tabOk = !tab || !!document.querySelector('.tabs [aria-selected="true"]')?.textContent.startsWith(tab === 'versions' ? '버전' : '예제');
+      return app?.dataset.mode === m && zone && detail && tabOk;
+    }, [want.get('m') ?? 'name', want.get('az'), want.get('api'), want.get('tab')], { timeout: 8000 }).then(() => true, () => false);
+    if (!ok || !(await open())) bad.push(href);
+  }
+  check(`설명서: 바로가기 ${links.length}개가 모두 해당 화면을 열고 패널은 유지`, links.length === 11 && bad.length === 0, bad.join(' '));
+
+  await p.click('.help a[href*="q=Table"]');
+  await p.waitForSelector('#ver');
+  await p.selectOption('#ver', '1.120');
+  await p.waitForFunction(() => document.querySelector('.scope-chip')?.textContent.includes('1.120'));
+  check('설명서: UI5 버전을 바꿔도 열린 채로 남음', await open());
+  await p.click('.help a[href*="q=Table"]');
+  await p.waitForFunction(() => location.hash.includes('q=Table'));
+  check('설명서: 바로가기는 고른 버전을 유지', (await p.evaluate(() => location.hash)).startsWith('#?v=1.120&') && (await p.inputValue('#ver')) === '1.120', await p.evaluate(() => location.hash));
+  await shot(p, '21-help-wide');
+  await p.context().close();
+}
+for (const [width, scheme] of [[390, 'light'], [390, 'dark'], [320, 'light'], [1000, 'dark'], [1400, 'light'], [1400, 'dark']]) {
+  const p = await fresh({ width, height: 760 });
+  await p.emulateMedia({ colorScheme: scheme });
+  await p.click('.help-btn');
+  await p.waitForSelector('.help');
+  await p.$eval('.help', (h) => h.querySelectorAll('details').forEach((d) => { d.open = true; }));
+  const m = await p.evaluate(() => {
+    const h = document.querySelector('.help'), b = h.querySelector('.help-body'), r = h.getBoundingClientRect(), c = h.querySelector('#help-close').getBoundingClientRect();
+    return { left: r.left, right: r.right, w: r.width, over: b.scrollWidth - b.clientWidth, page: document.documentElement.scrollWidth - innerWidth, close: c.right <= innerWidth && c.top >= 0, theme: document.documentElement.dataset.theme, bg: getComputedStyle(h).backgroundColor };
+  });
+  const full = width <= 900 ? m.left === 0 && m.w === width : m.w === 460;
+  check(`설명서 ${width}px ${scheme}: 화면 안에 있고 가로 넘침 없음`, full && m.right <= width && m.over <= 0 && m.page <= 0 && m.close && m.theme === scheme && m.bg === (scheme === 'dark' ? 'rgb(26, 32, 43)' : 'rgb(255, 255, 255)'), JSON.stringify(m));
+  await shot(p, `21-help-${width}-${scheme}`);
+  if (width === 390 && scheme === 'light') {
+    await p.click('.help a[href*="q=Table"]');
+    await p.waitForFunction(() => !document.querySelector('.help'));
+    check('설명서 휴대폰 폭: 바로가기를 누르면 패널이 닫히고 화면이 열림', (await p.inputValue('#q')) === 'Table');
+  }
+  await p.context().close();
+}
+
 // ---- 20. 보안: CSP 가 적용된 빌드(preview)에서 위반이 없어야 한다
 {
   const p = await fresh();

@@ -13,6 +13,35 @@
 - "먼저 확인할 것" 수치(`data/external/test-result.json`)는 일반 추천을 같이 써서 다시 측정(`eval-model.mjs external test 0.35 0.03 --again`): 표에 있는 작업 19→21/23, 그 밖 17→20/50. 기준값은 안 바꿈.
 - 시연 문장: 컨트롤 1위 `FeedInput` 유지(FeedContent, FeedListItem). 메서드 목록은 insertComment·addComment·insertFeed·post·addFeed → post·attachPost·insertComment·insertAction·addComment 로 바뀜.
 - 평가 세트는 두 번 쟀다(detach/fire 감점을 개발 자료로 넣은 뒤 재실행, 집계 동일).
+
+## 2026-12-14 · 부정확 문구 3곳 추가 수정 (주인 승인)
+
+- `data/abap/compare.json` into-vs-appending(tagline·diff·rows[0]), `data/abap/basics.json` select-into-variants(summary·syntax 주석), builtin-types-fixed(term), deep-structure(term·summary·notes[0]).
+- 원인: APPENDING 을 "맨 뒤에 붙임"으로, 가변 길이 STRING 을 "길이가 정해진 것"으로, Deep 을 내부 테이블 하나로 좁혀 씀. 앞 수정의 "남은 것"(deep-structure)도 이번에 해소.
+- 근거(2026-12-14 에 직접 내려받아 대조, ABAP 7.52, https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/ 아래): abapinto_clause.htm, abendata_objects_structure.htm, abendeep_structure_glosry.htm, abenbuilt_in_types_complete.htm, abaptypes_simple.htm.
+- Codex(`codex exec -m gpt-6-astra`) 뜻 검사: 최종 문장 6개 same. 3개(표 칸, Deep 요약, 타입 제목)는 첫 검사가 different 라 문장이나 근거 원문을 바꿔 다시 검사.
+- 코드 주석·tagline·Deep 항목 term 은 짧은 이름표라 뜻 검사 대상에서 뺐다.
+- 검토 기록(review.json)은 안 바꿨다.
+- 실행한 SQL: 없음.
+
+## 2026-12-14 · 사용 설명서 패널 (주인 승인 목업 A안)
+
+- 새 파일 `src/shell/Help.tsx`(패널), `src/domain/help.ts`(바로가기 주소, Esc 규칙), `test/help.test.ts`.
+- `src/App.tsx`: 열림 상태는 `App` 에 둔다. `Shell` 은 `key={minor}` 라 버전을 바꾸면 새로 만들어진다. `.panes` 를 `.work` 로 감싸 패널을 옆에 놓는다.
+- 바로가기는 주소의 `v` 를 유지한다(빼면 마지막에 고른 버전으로 돌아가 다시 불러온다).
+- Esc 는 캡처 단계에서 읽는다. 검색창의 Esc 처리보다 먼저 값을 봐야 한 번에 둘 다 닫히지 않는다.
+- 폭: 1200px 이상 옆에 460px, 901~1199px 위에 겹침(옆에 두면 상세 칸이 지나치게 좁아짐), 900px 이하 전체 화면. 휴대폰에서 "사용법" 버튼은 첫 줄 오른쪽(둘째 줄에 두면 버전 선택칸이 잘림).
+- SQL 없음.
+- 시험: 단위 147→150(test/help.test.ts 3개), E2E 260→277(21절 17개).
+
+## 2026-12-14 · 틀린 문구 3곳 수정 (주인 승인)
+
+- `data/abap/basics.json` report-events notes[0] 의 괄호, `data/abap/compare.json` load-of-program 비교표 "쓰는 곳", nested-vs-deep(tagline·diff·rows 4개 줄). "담는 데이터" 줄은 "겹치는 경우"로 바꾸고, "값 넣기"·"출력" 줄 이름에 Deep 쪽이 내부 테이블 예임을 적었다.
+- 원인: 4개 프로그램 종류로 한정된 정의를 "모든 프로그램 타입"으로, Deep 정의를 내부 테이블 하나로 좁혀 씀.
+- 근거(2026-12-14 에 직접 내려받아 대조): https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapload-of-program.htm , https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abendata_objects_structure.htm (ABAP 7.52).
+- Codex(`codex exec -m gpt-6-astra`) 뜻 검사 6문장 same. "겹치는 경우" 줄은 첫 통과 뒤 모호해서 고쳐 다시 검사.
+- 검토 기록(review.json)은 안 바꿨다. 바뀐 문장은 병합 때 textHash 가 달라 "AI 초안"이 된다.
+- 남은 것: `basics.json` deep-structure 항목의 "Deep = 구조 안에 테이블"(요약·notes)은 승인 범위 밖이라 그대로.
 - 실행한 SQL: 없음.
 
 ## 2026-12-14 · 교차 검증 2차 최종 제안 A·B 반영 (주인 승인)

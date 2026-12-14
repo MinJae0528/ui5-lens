@@ -12,13 +12,13 @@
     {
       "id": "into-vs-appending",
       "title": "INTO TABLE vs APPENDING TABLE",
-      "tagline": "덮어쓰기와 이어 붙이기",
-      "diff": "INTO TABLE 은 받는 내부 테이블을 비우고 새로 채우고, APPENDING TABLE 은 기존 줄 밑에 이어 붙입니다.",
+      "tagline": "새로 채우기와 더 넣기",
+      "diff": "INTO TABLE 은 받는 내부 테이블을 비우고 새로 채우고, APPENDING TABLE 은 기존 줄을 그대로 두고 INSERT 규칙에 따라 넣습니다(sorted table 은 정렬을 수행).",
       "rows": [
         [
           "기존 내용",
           "지우고 채움",
-          "그대로 두고 뒤에 붙임"
+          "기존 줄은 그대로 두고 INSERT 규칙에 따라 넣음 (sorted table 은 정렬 수행)"
         ],
         [
           "PACKAGE SIZE 와 함께",
@@ -106,7 +106,7 @@
         ],
         [
           "쓰는 곳",
-          "전역 초기화 (생성자 역할)",
+          "프로그램의 전역 데이터 객체 초기화 (프로그램 생성자)",
           "선택 화면 기본값 넣기"
         ]
       ],
@@ -278,26 +278,26 @@
     {
       "id": "nested-vs-deep",
       "title": "Nested vs Deep Structure",
-      "tagline": "구조 안의 구조 vs 구조 안의 테이블",
-      "diff": "Nested 는 구조 안에 구조가 들어 있고, Deep 은 구조 안에 내부 테이블(Table Type 컴포넌트)이 들어 있습니다.",
+      "tagline": "하위 구조가 있는 구조 vs deep 구성요소가 있는 구조",
+      "diff": "Nested 구조는 하위 구조(substructure)를 하나 이상 가진 구조이고, Deep 구조는 어느 중첩 단계에서든 deep 구성요소(string, 내부 테이블, boxed component, 데이터 참조, 객체 참조 등)를 하나 이상 가진 구조입니다.",
       "rows": [
         [
-          "컴포넌트 타입",
-          "다른 Structure",
-          "Table Type"
+          "필요한 구성요소",
+          "하위 구조 1개 이상",
+          "string·내부 테이블·boxed component·데이터 참조·객체 참조 등 deep 구성요소 1개 이상"
         ],
         [
-          "담는 데이터",
-          "한 건의 하위 정보 (이름 · 주소)",
-          "여러 건의 목록 (전화번호 N개)"
+          "겹치는 경우",
+          "flat 구성요소와 flat 하위 구성요소만 있으면 Nested 구조는 flat",
+          "deep 구성요소 또는 deep 하위 구성요소가 하나 이상 있으면 Nested 구조도 Deep"
         ],
         [
-          "값 넣기",
+          "값 넣기 (Deep 은 내부 테이블 예)",
           "gs-name-fname = 'Hong'.",
           "INSERT wa INTO TABLE gs-phone. (itab 문법 그대로)"
         ],
         [
-          "출력",
+          "출력 (Deep 은 내부 테이블 예)",
           "WRITE 로 필드를 바로",
           "LOOP AT gs-phone INTO wa."
         ]
