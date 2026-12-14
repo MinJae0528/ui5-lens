@@ -1,5 +1,19 @@
 # 개발 변경 기록
 
+## 2026-12-14 · 기능 추천(“하고 싶은 일로 찾기”) 정확도 개선
+
+- 원인(개발 질문 분석): (1) 사전 낱말을 부분 문자열로 찾아 "표"가 "표시"에, "대화"가 "대화상자"에 걸림, (2) 멤버 추천이 어느 컨트롤 얘기인지 보지 않음, (3) 한국어 질문을 영어 공식 문장에만 맞춤(화면에 쓰는 한국어 번역을 검색에 안 씀), (4) 사전에 컨트롤 개념·동작 낱말이 적음.
+- 바꾼 것: `recommend.ts` 긴 낱말 우선·한 글자 낱말 경계, 한국어 2-그램 점수(`koMatch.ts`), 작업 분류기 신호(`hybrid.ts recipePrior`), sap.m 가산. `memberRecommend.ts` 컨트롤 문맥(추천 상위 6개와 부모 클래스), 이벤트 말투 가산, 메서드 전용 동작 낱말(`intents.json` 의 `m: true`), 자동 생성 detach/fire 감점. `build-data.mjs` 가 `intent.json.gz` 에 한국어 요약(`k`)·부모(`x`)를 넣음(1.154 기준 181KB → 241KB). 평가 스크립트는 `rec-pipeline.mjs` 로 화면과 같은 계산을 씀.
+- 자료 분리(과적합 방지):
+  - 평가: `data/external/holdout-codex.json` 200문항. 프로젝트에 접근할 수 없는 빈 폴더에서 Codex(`codex exec -m gpt-6.1-sol -s read-only`, 프롬프트 `prompt-C-holdout.md`)가 작성. 개선 전에 만들었고 질문·틀린 사례를 열어 보지 않음(집계만 봄). 점수 크기·사전은 이 결과로 고치지 않음.
+  - 개발: 같은 프롬프트의 별도 실행 `dev-codex.json`(평가 문장과 글자 2-그램 겹침 0.5 이상은 제외, 187문항), 기존 `recommend-eval.json` dev·test, `eval-set.json` 의 dev, 멤버 평가 dev. 사전 항목과 점수 크기는 이 자료로만 정함. 화면 공개에 쓰던 fresh·fresh2 문장은 열어 보지 않음.
+  - 주의: 개발·평가 질문의 작성 모델과 프롬프트가 같아 말투가 비슷하다. 정답은 작성 AI 가 적은 것이라 빠진 대안이 있을 수 있다.
+- 전후(상위 3개, `node scripts/eval-holdout.mjs`): 컨트롤 45/120(38%) → 75/120(63%), 멤버 8/79(10%) → 28/79(35%). 기존 새 질문(참고): 컨트롤 22/40 → 28/40(70%), 멤버 3/20 → 12/20(60%). 개발 자료: 컨트롤 46→85/113, 멤버 12→32/74.
+- 화면 수치: `eval-holdout.mjs --publish` 로 `recommend-eval-result.json` 의 `fresh`, `recommend-members-eval-result.json` 의 `fresh2` 를 평가 세트 결과(더 크고 더 낮은 쪽)로 바꿈. 이전 40·20문항 결과는 `fresh_old`·`fresh2_old`.
+- "먼저 확인할 것" 수치(`data/external/test-result.json`)는 일반 추천을 같이 써서 다시 측정(`eval-model.mjs external test 0.35 0.03 --again`): 표에 있는 작업 19→21/23, 그 밖 17→20/50. 기준값은 안 바꿈.
+- 시연 문장: 컨트롤 1위 `FeedInput` 유지(FeedContent, FeedListItem). 메서드 목록은 insertComment·addComment·insertFeed·post·addFeed → post·attachPost·insertComment·insertAction·addComment 로 바뀜.
+- 평가 세트는 두 번 쟀다(detach/fire 감점을 개발 자료로 넣은 뒤 재실행, 집계 동일).
+
 ## 2026-12-14 · 부정확 문구 3곳 추가 수정 (주인 승인)
 
 - `data/abap/compare.json` into-vs-appending(tagline·diff·rows[0]), `data/abap/basics.json` select-into-variants(summary·syntax 주석), builtin-types-fixed(term), deep-structure(term·summary·notes[0]).

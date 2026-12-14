@@ -2,15 +2,14 @@
 // data/recommend-eval.json 의 질문마다 상위 1/3 안에 정답 후보가 있는지 계산한다. dev/test 를 나눠 보고한다.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { buildIndex, recommend } from '../src/domain/recommend.ts';
+import { recPipeline } from './rec-pipeline.mjs';
 
 const minor = process.argv.find((a) => /^1\.\d+$/.test(a)) ?? '1.154';
 const verbose = process.argv.includes('-v');
 const jsonOut = process.argv.includes('--json') ? process.argv[process.argv.indexOf('--json') + 1] : null;
 const corpus = JSON.parse(gunzipSync(readFileSync(`public/data/v/${minor}/intent.json.gz`)).toString('utf8'));
 const names = new Set(corpus.map((c) => c.n));
-const intents = JSON.parse(readFileSync('public/data/intents.json', 'utf8')).intents;
-const index = buildIndex(corpus);
+const pipe = recPipeline(minor);
 const { cases } = JSON.parse(readFileSync('data/recommend-eval.json', 'utf8'));
 
 const match = (n, w) => n === w || n.startsWith(w + '.');
@@ -20,7 +19,7 @@ let invalid = 0;
 for (const c of cases) {
   const alive = c.expect.filter((w) => [...names].some((n) => match(n, w)));
   if (!alive.length) { invalid++; console.log(`!! 정답 후보가 ${minor} 말뭉치에 없음(평가 오류): ${c.q} → ${c.expect.join(', ')}`); continue; }
-  const r = recommend(index, c.q, intents, 8).results.map((x) => x.c.n);
+  const r = pipe.cls(c.q, 8).map((x) => x.c.n);
   const hit = (k) => r.slice(0, k).some((n) => alive.some((w) => match(n, w)));
   const s = stat[c.split];
   s.n++; if (hit(1)) s.top1++; if (hit(3)) s.top3++; if (hit(8)) s.top8++;

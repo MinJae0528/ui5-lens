@@ -3,17 +3,14 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expandMembers } from '../src/domain/memberIndex.ts';
-import { buildMemberRecIndex, recommendMembers } from '../src/domain/memberRecommend.ts';
-import { buildIndex, recommend } from '../src/domain/recommend.ts';
+import { recPipeline } from './rec-pipeline.mjs';
 import { matchRecipes, parseRef, pickAnswers } from '../src/domain/recipes.ts';
 
 const minor = '1.154', verbose = process.argv.includes('-v');
 const jsonOut = process.argv.includes('--json') ? process.argv[process.argv.indexOf('--json') + 1] : null;
 const gz = (p) => JSON.parse(gunzipSync(readFileSync(p)).toString('utf8'));
 const rows = expandMembers(gz(`public/data/v/${minor}/members.json.gz`));
-const memIdx = buildMemberRecIndex(rows);
-const clsIdx = buildIndex(gz(`public/data/v/${minor}/intent.json.gz`));
-const intents = JSON.parse(readFileSync('public/data/intents.json', 'utf8')).intents;
+const pipe = recPipeline(minor);
 const recipes = JSON.parse(readFileSync('public/data/recipes.json', 'utf8')).recipes;
 const { cases } = JSON.parse(readFileSync('data/recommend-hybrid-eval.json', 'utf8'));
 
@@ -31,8 +28,8 @@ for (const c of cases) {
   if (picks.length) { via = 'recipe'; ok = picks.some((r) => c.expect.some((p) => hit(p, r.c, r.k, r.n))); s.viaRecipe++; if (ok) s.recipeHit++; }
   else {
     via = 'fallback';
-    const cls = recommend(clsIdx, c.q, intents, 3).results.map((r) => ({ c: r.c.n, n: null }));
-    const mem = recommendMembers(memIdx, c.q, intents, 3).results.map((r) => ({ c: r.r.c, n: r.r.n }));
+    const cls = pipe.cls(c.q, 3).map((r) => ({ c: r.c.n, n: null }));
+    const mem = pipe.mem(c.q, 3).map((r) => ({ c: r.r.c, n: r.r.n }));
     ok = [...cls, ...mem].some((r) => c.expect.some((p) => hit(p, r.c, null, r.n)));
   }
   if (ok) s.hit++;

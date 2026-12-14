@@ -1,15 +1,17 @@
 // 기능 설명 → 추천 API. 외부 AI 없이, 선택한 버전의 "공식" 이름·설명·멤버 이름과의 일치로 점수를 매긴다.
 // 한국어 질문은 data/intents.json(한국어→영어 용어 사전)으로 영어 용어에 연결한다.
+import { gramIndex, gramScores, type GramIndex } from './koMatch.ts';
 // 순수 함수(브라우저·네트워크 비의존)라 앱, Node 평가 스크립트, 단위 테스트가 같은 코드를 쓴다.
 
-export interface IntentEntry { ko: string[]; en: string[] }
+/** m: 메서드·이벤트 추천에서만 쓰는 동작 낱말(추가→add 등). */
+export interface IntentEntry { ko: string[]; en: string[]; m?: boolean }
 /** c: 0 class / 1 control / 2 element / 3 namespace(함수 모음). dp: deprecated 표시(버전 또는 1). t: 설명 앞부분. m: 멤버 이름들. */
-export interface CorpusEntry { n: string; c: 0 | 1 | 2 | 3; dp?: string | number; t: string; m: string }
-export interface Rec { c: CorpusEntry; score: number; why: { name: string[]; desc: string[]; mem: string[] }; matched: number }
+export interface CorpusEntry { n: string; c: 0 | 1 | 2 | 3; dp?: string | number; t: string; m: string; k?: string; x?: string }
+export interface Rec { c: CorpusEntry; score: number; why: { name: string[]; desc: string[]; mem: string[] }; matched: number; ko?: boolean; task?: boolean }
 export interface UsedIntent { ko: string; en: string[] }
 export interface RecResult { results: Rec[]; used: UsedIntent[]; terms: Map<string, number>; unknown: boolean; hasKorean: boolean }
 interface Doc { c: CorpusEntry; base: string; name: Set<string>; desc: string[]; mem: Set<string> }
-export interface RecIndex { docs: Doc[]; df: Map<string, number>; N: number }
+export interface RecIndex { docs: Doc[]; df: Map<string, number>; N: number; ko: GramIndex; ext: Map<string, string | undefined> }
 
 const STOP = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'for', 'and', 'or', 'with', 'how', 'do', 'i', 'want', 'add', 'make', 'create', 'show', 'use', 'can', 'is', 'it', 'my', 'that', 'this', 'when', 'user', 'users', 'which', 'what', 'need', 'api', 'ui5', 'not', 'no', 'be', 'are', 'was', 'you', 'your', 'from', 'but', 'if', 'as', 'at', 'by', 'so', 'any', 'all', 'will', 'should', 'would', 'has', 'have', 'had', 'get', 'put', 'out', 'up', 'one']);
 
@@ -24,16 +26,36 @@ export function tokens(text: string): string[] {
     .map(stem);
 }
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, '');
+// 한 글자 낱말(표, 창, 탭…)은 다른 낱말의 일부("표시", "창고")에 걸리지 않게, 낱말 전체이거나 조사만 붙은 경우만 인정한다.
+const SHORT_TAIL = '(?:을|를|이|가|은|는|에|에서|로|으로|의|도|만|과|와|처럼|마다|별)?(?![가-힣])';
+
+/** 사전 낱말 중 질문에 있는 것. 더 긴 낱말 안에 완전히 들어가는 짧은 낱말("대화상자" 안의 "대화")은 버린다. */
+function matches(query: string, intents: IntentEntry[]): { it: IntentEntry; hit: string }[] {
+  const q = norm(query), raw = query.toLowerCase();
+  const found: { it: IntentEntry; hit: string; from: number; to: number }[] = [];
+  for (const it of intents) {
+    for (const k of it.ko) {
+      const key = norm(k);
+      if (key.length === 1 && !new RegExp(`(?<![가-힣])${key}${SHORT_TAIL}`).test(raw)) continue;
+      const from = q.indexOf(key);
+      if (from >= 0) found.push({ it, hit: k, from, to: from + key.length });
+    }
+  }
+  const out: { it: IntentEntry; hit: string }[] = [];
+  for (const f of found) {
+    if (out.some((o) => o.it === f.it)) continue;
+    if (found.some((g) => g.from <= f.from && g.to >= f.to && g.to - g.from > f.to - f.from)) continue;
+    out.push({ it: f.it, hit: f.hit });
+  }
+  return out;
+}
 
 /** 질문 → 검색 용어(가중치) + 해석 설명 */
-export function interpret(query: string, intents: IntentEntry[]): { terms: Map<string, number>; used: UsedIntent[]; hasKorean: boolean } {
-  const q = norm(query);
+export function interpret(query: string, intents: IntentEntry[], verbs = false): { terms: Map<string, number>; used: UsedIntent[]; hasKorean: boolean } {
   const terms = new Map<string, number>();
   const used: UsedIntent[] = [];
   const add = (t: string, w: number) => terms.set(t, Math.max(terms.get(t) ?? 0, w));
-  for (const it of intents) {
-    const hit = it.ko.find((k) => q.includes(norm(k)));
-    if (!hit) continue;
+  for (const { it, hit } of matches(query, verbs ? intents : intents.filter((i) => !i.m))) {
     used.push({ ko: hit, en: it.en });
     for (const w of it.en) for (const t of tokens(w)) add(t, 1);
   }
@@ -54,14 +76,19 @@ export function buildIndex(corpus: CorpusEntry[]): RecIndex {
   });
   const df = new Map<string, number>();
   for (const d of docs) for (const t of new Set([...d.name, ...d.desc, ...d.mem])) df.set(t, (df.get(t) ?? 0) + 1);
-  return { docs, df, N: docs.length };
+  return { docs, df, N: docs.length, ko: gramIndex(corpus.map((c) => c.k ?? '')), ext: new Map(corpus.map((c) => [c.n, c.x])) };
 }
 
-export function recommend(index: RecIndex, query: string, intents: IntentEntry[], limit = 8): RecResult {
+/** 한국어 설명 겹침과 작업 분류기(prior: 클래스 → 0~1)가 점수에 더하는 크기. 개발 질문(dev-codex.json)으로 정했다. */
+export const KO_WEIGHT = 30, PRIOR_WEIGHT = 25, SAPM = 1.15;
+
+export function recommend(index: RecIndex, query: string, intents: IntentEntry[], limit = 8, prior?: Map<string, number>): RecResult {
   const { terms, used, hasKorean } = interpret(query, intents);
+  // 사전 낱말도 영어 낱말도 없으면 모르는 질문으로 본다(한국어 설명의 우연한 겹침만으로는 지어내지 않는다).
   if (terms.size === 0) return { results: [], used, terms, unknown: true, hasKorean };
+  const ko = gramScores(index.ko, query);
   const out: Rec[] = [];
-  for (const d of index.docs) {
+  for (const [i, d] of index.docs.entries()) {
     let score = 0, matched = 0, nameHits = 0;
     const why = { name: [] as string[], desc: [] as string[], mem: [] as string[] };
     for (const [t, w] of terms) {
@@ -74,13 +101,19 @@ export function recommend(index: RecIndex, query: string, intents: IntentEntry[]
       if (s) { matched++; score += idf * w * s; }
     }
     // 사전이 붙인 용어는 서로 대체 가능한 동의어라 하나만 겹쳐도 된다. 사전 해석이 없는 자유 영어 입력(3단어 이상)만 최소 2개 겹침을 요구한다.
-    if (!matched || (used.length === 0 && terms.size >= 3 && matched < 2)) continue;
-    score *= 0.5 + 0.5 * (matched / terms.size);
-    score *= 1 + 0.6 * (nameHits / terms.size);
+    const k = ko.get(i) ?? 0, p = prior?.get(d.c.n) ?? 0;
+    if (used.length === 0 && terms.size >= 3 && matched < 2 && !p) continue;
+    if (!matched && !p && k < 0.25) continue;
+    if (matched) {
+      score *= 0.5 + 0.5 * (matched / terms.size);
+      score *= 1 + 0.6 * (nameHits / terms.size);
+    }
+    score += KO_WEIGHT * k + PRIOR_WEIGHT * p;
+    if (d.c.n.startsWith('sap.m.')) score *= SAPM;
     score *= d.c.c === 1 ? 1.25 : d.c.c === 2 || d.c.c === 3 ? 1 : 0.7;
     if (d.c.dp) score *= 0.35;
     if (!isCore(d.c.n)) score *= 0.7;
-    out.push({ c: d.c, score, why, matched });
+    out.push({ c: d.c, score, why, matched, ...(k >= 0.1 ? { ko: true } : {}), ...(p ? { task: true } : {}) });
   }
   out.sort((a, b) => b.score - a.score || a.c.n.localeCompare(b.c.n));
   return { results: out.slice(0, limit), used, terms, unknown: false, hasKorean };

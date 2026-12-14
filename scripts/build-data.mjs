@@ -191,12 +191,13 @@ for (const v of versions) {
     });
   }
   for (const [lib, arr] of byLib) writeFileSync(`${vOut}/lib/${enc(lib)}.json.gz`, gzipSync(JSON.stringify(arr), { level: 9 }));
-  // 기능 추천용 말뭉치: 공식 클래스(public)의 이름·설명 앞부분·멤버 이름. 한국어/AI 문장은 넣지 않는다.
+  // 기능 추천용 말뭉치: 공식 클래스(public)의 이름·설명 앞부분·멤버 이름. k 는 한국어 요약(직접 쓴 요약, 없으면 AI 번역 첫 문장)으로 낱말 겹침에만 쓴다. x 는 부모 클래스.
   const intent = [];
   for (const arr of byLib.values()) for (const d of arr) {
     if (d.visibility !== 'public' || !(d.kind === 'class' || (d.kind === 'namespace' && d.methods.length > 0))) continue;
     const members = [...d.properties, ...d.aggregations, ...d.events, ...d.methods.filter((m) => !m.accessorOf && !m.static)].map((m) => m.name);
-    intent.push({ n: d.name, c: d.kind === 'namespace' ? 3 : d.stereotype === 'control' ? 1 : d.stereotype === 'element' ? 2 : 0, ...(d.deprecated ? { dp: d.deprecated.since ?? 1 } : {}), t: plainN(d.description, 420), m: [...new Set(members)].slice(0, 90).join(' ') });
+    const k = koByApi.get(d.name)?.overview?.summary ?? d.kd;
+    intent.push({ ...(k ? { k } : {}), ...(d.extends ? { x: d.extends } : {}), n: d.name, c: d.kind === 'namespace' ? 3 : d.stereotype === 'control' ? 1 : d.stereotype === 'element' ? 2 : 0, ...(d.deprecated ? { dp: d.deprecated.since ?? 1 } : {}), t: plainN(d.description, 420), m: [...new Set(members)].slice(0, 90).join(' ') });
   }
   writeFileSync(`${vOut}/intent.json.gz`, gzipSync(JSON.stringify(intent), { level: 9 }));
   // 멤버 색인(메서드·속성·이벤트·구성 요소·참조 이름 검색 + 기능 추천용). [클래스 번호, 종류, 이름, 플래그, since, 설명|접근자 대상]
