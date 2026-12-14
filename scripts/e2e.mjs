@@ -1140,6 +1140,19 @@ await page.context().close();
   check('설명서: 빈 검색창에서 Esc 는 설명서를 닫음', !(await open()));
 
   await p.click('.help-btn');
+  await p.focus('#q');
+  await p.keyboard.press('Escape');
+  check('설명서: 검색창에서 Esc 로 닫아도 초점은 검색창에 남음', !(await open()) && (await focusId()) === 'q', await focusId());
+
+  await p.click('.help-btn');
+  await p.$eval('.help', (h) => h.querySelectorAll('details').forEach((d) => { d.open = true; }));
+  await p.focus('.help a[href="#?m=feature"]');
+  await p.keyboard.press('Enter');
+  await p.waitForFunction(() => document.querySelector('.app').dataset.mode === 'feature');
+  await p.waitForTimeout(300);
+  const kept = await p.evaluate(() => document.activeElement?.getAttribute('href') ?? document.activeElement?.id);
+  check('설명서: 키보드로 바로가기를 눌러도 초점이 그 바로가기에 남음', kept === '#?m=feature', kept);
+
   const links = await p.$$eval('.help a', (a) => a.map((x) => x.getAttribute('href')));
   const bad = [];
   for (const href of links) {

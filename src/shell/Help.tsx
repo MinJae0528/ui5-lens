@@ -10,6 +10,14 @@ function Sec({ title, open, children }: { title: string; open?: boolean; childre
   return <details open={open}><summary>{title}</summary><div>{children}</div></details>;
 }
 
+/** 바로가기 링크. 패널 밖에 정의해야 화면이 바뀔 때 다시 만들어지지 않아 키보드 초점이 남는다. */
+function Go({ to, version, onClose, code, children = '바로가기' }: { to: keyof typeof HELP_LINKS; version: string; onClose: () => void; code?: boolean; children?: ReactNode }) {
+  return <>
+    <a className="btn small" href={helpHref(HELP_LINKS[to], version)} onClick={() => { if (window.matchMedia(COVERS).matches) onClose(); }}>{children}</a>
+    {code && <code>{HELP_LINKS[to]}</code>}
+  </>;
+}
+
 /** 오른쪽 사용 설명서. 열고 닫는 상태는 App 이 가진다(버전을 바꾸면 Shell 이 새로 만들어지기 때문). */
 export function HelpPanel({ version, onClose }: { version: string; onClose: () => void }) {
   const body = useRef<HTMLDivElement>(null);
@@ -26,13 +34,7 @@ export function HelpPanel({ version, onClose }: { version: string; onClose: () =
     const b = body.current, h = b?.querySelector(`#${id}`);
     if (b && h) b.scrollTop += h.getBoundingClientRect().top - b.getBoundingClientRect().top;
   };
-  const Go = ({ to, children = '바로가기', code }: { to: keyof typeof HELP_LINKS; children?: ReactNode; code?: boolean }) => {
-    const href = helpHref(HELP_LINKS[to], version);
-    return <>
-      <a className="btn small" href={href} onClick={() => { if (window.matchMedia(COVERS).matches) onClose(); }}>{children}</a>
-      {code && <code>{HELP_LINKS[to]}</code>}
-    </>;
-  };
+  const nav = { version, onClose };
 
   return (
     <aside className="help" id="help" aria-label="사용 설명서">
@@ -63,7 +65,7 @@ export function HelpPanel({ version, onClose }: { version: string; onClose: () =
         <Sec title="검색 (이름으로 찾기)" open>
           <ul><li>클래스·메서드·속성·이벤트 이름을 적습니다. 예: <code>Table</code>, <code>setText</code>, <code>Button#setText</code></li>
             <li><code>/</code> 키는 검색창으로 이동, 위·아래 방향키는 결과 선택, Enter는 열기, Esc는 검색어 지우기입니다.</li></ul>
-          <div className="help-go"><Go to="search" code /></div>
+          <div className="help-go"><Go {...nav} to="search" code /></div>
         </Sec>
         <Sec title="검색 결과 목록">
           <ul><li>"클래스·네임스페이스"와 "메서드·속성·이벤트"로 나뉘고, 같은 이름의 항목은 한 묶음입니다.</li>
@@ -84,49 +86,49 @@ export function HelpPanel({ version, onClose }: { version: string; onClose: () =
             </tbody>
           </table>
           <p className="small">탭이 다 보이지 않으면 "더 보기"를 누릅니다. 펼친 항목의 "자세히 보기"를 누르면 그 메서드·속성만의 화면(설명, 사용법·예제, 버전, 쓸 수 있는 클래스)이 열립니다.</p>
-          <div className="help-go"><Go to="detail" code>바로가기: sap.m.Table</Go></div>
+          <div className="help-go"><Go {...nav} to="detail" code>바로가기: sap.m.Table</Go></div>
         </Sec>
         <Sec title="버전 바꾸기">
           <ul><li>UI5 탭의 맨 위 "UI5 버전"에서 고릅니다. 앱에 담긴 버전만 나옵니다.</li>
             <li>"버전·deprecated" 탭의 버전 칸을 눌러도 바뀝니다.</li>
             <li>버전 옆의 "UI5 (버전)" 단추를 누르면 지원 범위와 담긴 버전 목록이 펼쳐집니다.</li></ul>
-          <div className="help-go"><Go to="versions" code>바로가기: 버전 탭 예시</Go></div>
+          <div className="help-go"><Go {...nav} to="versions" code>바로가기: 버전 탭 예시</Go></div>
         </Sec>
         <Sec title="예제 실행">
           <ul><li>"예제" 탭에서 "실행해 보기"를 누르면 공식 UI5 서버에서 불러와 실행합니다. 인터넷이 필요합니다.</li>
             <li>"코드 복사"로 코드를 가져갑니다.</li>
             <li>예제가 없는 API는 공식 사이트 링크를 안내합니다.</li></ul>
-          <div className="help-go"><Go to="examples" code>바로가기: 예제 탭 예시</Go></div>
+          <div className="help-go"><Go {...nav} to="examples" code>바로가기: 예제 탭 예시</Go></div>
         </Sec>
         <Sec title="하고 싶은 일로 찾기">
           <ul><li>이름을 모를 때 "날짜 고르기"처럼 하고 싶은 일을 적으면 컨트롤과 메서드·이벤트를 추천합니다.</li>
             <li>정확도가 낮은 부분이 있는 실험적 기능입니다. 이름을 알면 이름 검색이 정확합니다.</li></ul>
-          <div className="help-go"><Go to="feature" code /></div>
+          <div className="help-go"><Go {...nav} to="feature" code /></div>
         </Sec>
         <Sec title="라이브러리별 보기 · 공식 문서 목차">
           <ul><li>라이브러리를 고른 뒤 클래스를 누릅니다. 이름 검색과 종류 단추로 좁힐 수 있습니다.</li>
             <li>공식 문서 목차는 제목으로 찾아 공식 사이트(영어)로 이동합니다. 본문은 담고 있지 않습니다.</li></ul>
-          <div className="help-go"><Go to="browse">라이브러리별 보기</Go><Go to="guide">문서 목차</Go></div>
+          <div className="help-go"><Go {...nav} to="browse">라이브러리별 보기</Go><Go {...nav} to="guide">문서 목차</Go></div>
         </Sec>
         <Sec title="개념 익히기">
           <ul><li>MVC, 바인딩 같은 개념을 검색하거나 묶음별로 고릅니다.</li>
             <li>설명 속 링크와 연결 그림을 눌러 관련 개념으로 이동합니다.</li></ul>
-          <div className="help-go"><Go to="concept" code /></div>
+          <div className="help-go"><Go {...nav} to="concept" code /></div>
         </Sec>
         <Sec title="ABAP 문법 사전">
           <ul><li>키워드로 검색하거나 위쪽 그룹 단추로 좁힙니다.</li>
             <li>항목을 누르면 한 줄 설명, 예제, 주의점, 공식 링크가 나옵니다.</li></ul>
-          <div className="help-go"><Go to="abap" code /></div>
+          <div className="help-go"><Go {...nav} to="abap" code /></div>
         </Sec>
         <Sec title="tcode 사전">
           <ul><li>tcode는 SAP 화면을 바로 여는 명령입니다. <code>SE11</code>, "테이블 보기", <code>/nse38</code> 처럼 찾습니다.</li>
             <li>항목에서 열리는 화면, 할 수 있는 일, 이어서 쓰는 tcode를 봅니다.</li></ul>
-          <div className="help-go"><Go to="tcode" code /></div>
+          <div className="help-go"><Go {...nav} to="tcode" code /></div>
         </Sec>
         <Sec title="헷갈리는 짝">
           <ul><li>비슷한 문법·개념의 차이를 표로 나란히 봅니다.</li>
             <li>검색한 뒤 항목을 누르고, 관련 문법 항목으로 이동할 수 있습니다.</li></ul>
-          <div className="help-go"><Go to="compare" code /></div>
+          <div className="help-go"><Go {...nav} to="compare" code /></div>
         </Sec>
 
         <h2 id="help-s3">표시의 뜻</h2>

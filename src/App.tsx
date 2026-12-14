@@ -78,7 +78,13 @@ function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global
   const helpBtn = useRef<HTMLButtonElement>(null);
   // 사용자가 직접 열 때만 초점을 패널로 옮기고, 닫으면 사용법 버튼으로 돌려준다.
   const openHelp = () => { flushSync(() => setHelp(true)); document.getElementById('help-close')?.focus(); };
-  const closeHelp = useCallback(() => { setHelp(false); helpBtn.current?.focus(); }, [setHelp]);
+  // 초점이 패널 안(또는 어디에도 없을 때)이면 돌려주고, 검색창 등 다른 곳에 있으면 그대로 둔다.
+  const closeHelp = useCallback(() => {
+    const a = document.activeElement;
+    const back = !a || a === document.body || !!document.getElementById('help')?.contains(a);
+    setHelp(false);
+    if (back) helpBtn.current?.focus();
+  }, [setHelp]);
   const { q, pending, mode, rec } = c;
   const verInfo = g.versions.versions.find((v) => v.minor === meta.minor);
   const recReady = !!(rec.res && rec.res.results.length > 0);
