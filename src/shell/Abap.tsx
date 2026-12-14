@@ -4,6 +4,11 @@ import { cmdExplain, searchTcodes } from '../controller/tcodeSearch';
 import type { AbapDoc, AbapEntry, CompareDoc, CompareEntry, Tcode, TcodeDoc } from '../types';
 import { Code } from '../ui';
 
+/** 공식 원문을 번역한 문장 끝에 붙는 작은 표시. 누르면 원문이 새 창에 열린다 */
+function OfficialTag({ of }: { of?: { url: string } }) {
+  return of ? <> <a className="off-tag" href={of.url} target="_blank" rel="noreferrer noopener">AI 번역(공식 원문)</a></> : null;
+}
+
 /** ABAP 기본 문법 자료를 불러온다. 실패와 "없음"을 구분한다. */
 export function useAbap(on: boolean): { doc: AbapDoc | null; loading: boolean; error: boolean } {
   const [st, setSt] = useState<{ doc: AbapDoc | null; error: boolean; done: boolean }>({ doc: null, error: false, done: false });
@@ -164,10 +169,10 @@ export function AbapDetail({ res, ab, onBack, tcodes, onTcode, compares, onCompa
         <h2 className="api-name">{e.term}</h2>
         <div className="badges"><span className="badge b-draft">AI 작성 · 실행 안 해 봄</span></div>
       </header>
-      <section><h3>한 줄 설명</h3><p className="lead">{e.summary}</p></section>
-      <section><h3>언제 쓰나요</h3><p>{e.whenToUse}</p></section>
+      <section><h3>한 줄 설명</h3><p className="lead">{e.summary}<OfficialTag of={e.summaryOfficial} /></p></section>
+      <section><h3>언제 쓰나요</h3><p>{e.whenToUse}<OfficialTag of={e.whenToUseOfficial} /></p></section>
       <section><h3>예제 <small className="muted">(설명용 · ABAP 시스템에서 실행해 확인하지 않음)</small></h3><Code code={e.syntax} label="ABAP" /></section>
-      {e.notes.length > 0 && <section><h3>주의할 점</h3><ul className="plain">{e.notes.map((n, i) => <li key={i}>{n}</li>)}</ul></section>}
+      {e.notes.length > 0 && <section><h3>주의할 점</h3><ul className="plain">{e.notes.map((n, i) => <li key={i}>{n}<OfficialTag of={e.notesOfficial?.[i]} /></li>)}</ul></section>}
       {relTc.length > 0 && onTcode && (
         <section>
           <h3>관련 tcode</h3>
@@ -251,7 +256,7 @@ export function TcodeDetail({ res, ab, onBack, onTcode, onConcept, syntax }: { r
         <h2 className="api-name">{e.kind === 'command' ? e.name : `${e.code} · ${e.name}`}</h2>
         <div className="badges"><span className="badge b-draft">AI 작성 · 실행 안 해 봄</span></div>
       </header>
-      <section><h3>한 줄 설명</h3><p className="lead">{e.summary}</p></section>
+      <section><h3>한 줄 설명</h3><p className="lead">{e.summary}<OfficialTag of={e.summaryOfficial} /></p></section>
       {e.routes.length > 0 && (
         <section>
           <h3>입력하면 열리는 화면</h3>
@@ -275,10 +280,10 @@ export function TcodeDetail({ res, ab, onBack, onTcode, onConcept, syntax }: { r
       )}
       <section>
         <h3>이 화면에서 할 수 있는 일</h3>
-        <ul className="plain">{e.does.map((x, i) => <li key={i}>{x}</li>)}</ul>
+        <ul className="plain">{e.does.map((x, i) => <li key={i}>{x}<OfficialTag of={e.doesOfficial?.[i]} /></li>)}</ul>
         {e.inClass && <p>{e.inClass}</p>}
       </section>
-      {e.notes.length > 0 && <section><h3>알아 둘 점</h3><ul className="plain">{e.notes.map((n, i) => <li key={i}>{n}</li>)}</ul></section>}
+      {e.notes.length > 0 && <section><h3>알아 둘 점</h3><ul className="plain">{e.notes.map((n, i) => <li key={i}>{n}<OfficialTag of={e.notesOfficial?.[i]} /></li>)}</ul></section>}
       {(e.related.length > 0 || e.concept) && (
         <section>
           <h3>이어서 쓰는 tcode</h3>
@@ -356,13 +361,13 @@ export function CompareDetail({ res, ab, onBack, onSyntax, syntax }: { res: Retu
         <h2 className="api-name">{c.title}</h2>
         <div className="badges"><span className="badge b-draft">AI 작성 · 실행 안 해 봄</span></div>
       </header>
-      <section><h3>한 줄 차이</h3><p className="lead">{c.diff}</p></section>
+      <section><h3>한 줄 차이</h3><p className="lead">{c.diff}<OfficialTag of={c.diffOfficial} /></p></section>
       <section>
         <h3>나란히 보기</h3>
         <div className="tbl-wrap">
           <table className="tbl cmp-tbl">
             <thead><tr><th scope="col"><span className="sr-only">항목</span></th>{c.heads.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
-            <tbody>{c.rows.map((r) => <tr key={r[0]}><th scope="row">{r[0]}</th>{r.slice(1).map((cell, i) => <td key={i}>{cell}</td>)}</tr>)}</tbody>
+            <tbody>{c.rows.map((r, n) => <tr key={r[0]}><th scope="row">{r[0]}</th>{r.slice(1).map((cell, i) => <td key={i}>{cell}{i === r.length - 2 && <OfficialTag of={c.rowsOfficial?.[n]} />}</td>)}</tr>)}</tbody>
           </table>
         </div>
       </section>
