@@ -819,7 +819,7 @@
     },
     {
       "id": "builtin-types-fixed",
-      "term": "내장 타입 · 길이가 정해진 것 (D T I F STRING …)",
+      "term": "내장 타입 · 길이를 적지 않는 것 (D T I F STRING …)",
       "group": "선언·데이터",
       "summary": "날짜(D), 시간(T), 정수(I), 부동소수점(F), 가변 길이 문자열(STRING)처럼 길이를 따로 적지 않는 내장 타입입니다.",
       "whenToUse": "변수를 만들 때 값의 종류에 맞는 타입을 고를 때.",
@@ -1850,9 +1850,9 @@
       "id": "select-into-variants",
       "term": "SELECT INTO · CORRESPONDING FIELDS · APPENDING · INTO (a, b) · @",
       "group": "데이터베이스",
-      "summary": "SELECT 한 필드가 받는 변수의 어느 칸에 들어갈지 정하는 방법들입니다. 기본 INTO 는 왼쪽 칸부터 순서대로, CORRESPONDING FIELDS OF 는 이름이 같은 칸에, APPENDING TABLE 은 기존 줄 뒤에 붙입니다.",
+      "summary": "SELECT 한 필드가 받는 변수의 어느 칸에 들어갈지 정하는 방법들입니다. 기본 INTO 는 왼쪽 칸부터 순서대로, CORRESPONDING FIELDS OF 는 이름이 같은 칸에, APPENDING TABLE 은 기존 줄을 그대로 두고 INSERT 규칙에 따라 넣습니다(sorted table 은 정렬을 수행).",
       "whenToUse": "조회한 필드와 받는 구조체의 모양이 다를 때, 또는 여러 번 조회한 결과를 한 내부 테이블에 모을 때.",
-      "syntax": "\"순서대로: SELECT 필드 순서 = 받는 구조의 칸 순서\nSELECT carrid connid countryfr cityfrom\n  FROM spfli INTO TABLE lt_connects WHERE carrid = pa_car.\n\n\"이름이 같은 칸에 (순서가 달라도 됨)\nSELECT carrid connid FROM spfli\n  INTO CORRESPONDING FIELDS OF TABLE lt_connects.\n\n\"기존 줄은 두고 아래에 붙이기\nSELECT carrid connid FROM spfli\n  APPENDING TABLE lt_connects WHERE carrid = 'LH'.\n\n\"필드별로 각각의 변수에 (괄호 안, SELECT 순서대로)\nSELECT SINGLE carrid connid\n  INTO (gv_carrid, gv_connid)\n  FROM spfli WHERE carrid = 'AA'.\n\n\"새 문법: 쉼표를 쓰면 모든 ABAP 변수 앞에 @\nSELECT carrid, connid FROM sflight\n  WHERE carrid = @pa_car\n  INTO TABLE @lt_flight.",
+      "syntax": "\"순서대로: SELECT 필드 순서 = 받는 구조의 칸 순서\nSELECT carrid connid countryfr cityfrom\n  FROM spfli INTO TABLE lt_connects WHERE carrid = pa_car.\n\n\"이름이 같은 칸에 (순서가 달라도 됨)\nSELECT carrid connid FROM spfli\n  INTO CORRESPONDING FIELDS OF TABLE lt_connects.\n\n\"기존 줄은 두고 더 넣기 (INSERT 규칙)\nSELECT carrid connid FROM spfli\n  APPENDING TABLE lt_connects WHERE carrid = 'LH'.\n\n\"필드별로 각각의 변수에 (괄호 안, SELECT 순서대로)\nSELECT SINGLE carrid connid\n  INTO (gv_carrid, gv_connid)\n  FROM spfli WHERE carrid = 'AA'.\n\n\"새 문법: 쉼표를 쓰면 모든 ABAP 변수 앞에 @\nSELECT carrid, connid FROM sflight\n  WHERE carrid = @pa_car\n  INTO TABLE @lt_flight.",
       "notes": [
         "INTO 는 이름이 아니라 순서로 채웁니다. 구조의 첫 칸이 MANDT 인 곳에 SELECT * 를 담으면 값이 한 칸씩 밀려 타입 불일치 오류가 나거나, 오류 없이 엉뚱한 칸에 들어가는 논리 오류가 됩니다.",
         "값이 원하는 칸에 안 들어가면 ① 조회 필드와 같은 모양의 구조를 TYPES 로 만들어 순서를 맞추거나 ② INTO CORRESPONDING FIELDS OF 를 씁니다.",
@@ -2433,12 +2433,12 @@
     {
       "id": "deep-structure",
       "group": "ABAP Dictionary",
-      "term": "Deep Structure (구조 안의 내부 테이블)",
-      "summary": "Structure 의 컴포넌트 하나가 Table Type 이면 Deep Structure 입니다. 한 건의 정보 안에 여러 줄의 목록(예: 사람 한 명에 전화번호 여러 개)을 담을 수 있습니다.",
+      "term": "Deep Structure (deep 구성요소가 있는 구조)",
+      "summary": "내부 테이블, string, 참조 같은 deep 구성요소를 어느 중첩 단계에서든 하나 이상 가진 Structure 가 Deep Structure 입니다. 예를 들어 Table Type 컴포넌트를 두면 한 건의 정보 안에 여러 줄의 목록(예: 사람 한 명에 전화번호 여러 개)을 담을 수 있습니다.",
       "whenToUse": "한 객체에 개수 제한 없이 목록을 붙여야 할 때(직원 1명 – 전화번호 N개, 주문 1건 – 품목 N개).",
       "syntax": "\"SE11: 한 줄 모양(STR_PHONE) → 그걸 라인 타입으로 Table Type(ZTT_PHONE) 활성화 →\n\"      Structure ZPERSON 의 PHONE 컴포넌트 타입을 ZTT_PHONE 으로 바꾸고 활성화\n\nDATA: wa_person TYPE zperson,\n      wa_phone  TYPE str_phone.\n\nwa_phone-p_type   = 'P'.\nwa_phone-p_number = '010-0000-0000'.\nINSERT wa_phone INTO TABLE wa_person-phone.   \"구조 안의 itab 에도 itab 문법 그대로\nCLEAR wa_phone.\n\nLOOP AT wa_person-phone INTO wa_phone.\n  WRITE: / wa_phone-p_type, wa_phone-p_number.\nENDLOOP.",
       "notes": [
-        "구분: Nested = 구조 안에 구조, Deep = 구조 안에 테이블. 테이블 타입 컴포넌트가 하나라도 있으면 Deep 입니다."
+        "구분: Nested 구조는 하위 구조를 하나 이상 가진 구조이고, Deep 구조는 어느 중첩 단계에서든 deep 구성요소(내부 테이블, string, 참조 등)를 하나 이상 가진 구조입니다. Nested 구조도 Deep 일 수 있습니다."
       ],
       "links": [
         {

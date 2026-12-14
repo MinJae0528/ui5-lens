@@ -1,5 +1,11 @@
 # 변경 내역
 
+## 2026-12-14 · 설명 3곳 추가 수정
+
+- APPENDING TABLE: "뒤에 붙임"을 "기존 줄은 두고 INSERT 규칙에 따라 넣음(sorted table 은 정렬 수행)"으로 고쳤습니다(SELECT INTO 항목·INTO/APPENDING 비교표).
+- 내장 타입 항목 제목 "길이가 정해진 것"을 "길이를 적지 않는 것"으로 고쳤습니다. STRING 은 길이가 변하는 타입입니다.
+- Deep Structure 항목을 "내부 테이블·string·참조 같은 deep 구성요소를 하나 이상 가진 구조"로 고쳤습니다.
+
 ## 2026-12-14 · 틀린 설명 3곳 수정
 
 - ABAP 이벤트 설명과 LOAD-OF-PROGRAM·INITIALIZATION 비교표에서 LOAD-OF-PROGRAM 이 "모든 프로그램 타입의 생성자"처럼 읽히던 부분을 고쳤습니다. 공식 문서상 대상은 실행 프로그램·모듈 풀·함수 그룹·서브루틴 풀입니다.

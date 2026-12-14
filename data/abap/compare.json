@@ -12,13 +12,13 @@
     {
       "id": "into-vs-appending",
       "title": "INTO TABLE vs APPENDING TABLE",
-      "tagline": "덮어쓰기와 이어 붙이기",
-      "diff": "INTO TABLE 은 받는 내부 테이블을 비우고 새로 채우고, APPENDING TABLE 은 기존 줄 밑에 이어 붙입니다.",
+      "tagline": "새로 채우기와 더 넣기",
+      "diff": "INTO TABLE 은 받는 내부 테이블을 비우고 새로 채우고, APPENDING TABLE 은 기존 줄을 그대로 두고 INSERT 규칙에 따라 넣습니다(sorted table 은 정렬을 수행).",
       "rows": [
         [
           "기존 내용",
           "지우고 채움",
-          "그대로 두고 뒤에 붙임"
+          "기존 줄은 그대로 두고 INSERT 규칙에 따라 넣음 (sorted table 은 정렬 수행)"
         ],
         [
           "PACKAGE SIZE 와 함께",
