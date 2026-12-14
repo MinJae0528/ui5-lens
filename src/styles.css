@@ -400,3 +400,37 @@ button.cp-node { cursor: pointer; }
 .mv b { display: inline-block; min-width: 4.2em; }
 .v-correct { color: var(--ok); } .v-wrong { color: var(--warn); font-weight: 600; } .v-none, .v-wait { color: var(--muted); }
 @media (max-width: 600px) { .ev-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* 사용 설명서(shell/Help.tsx): 머리의 "사용법" 버튼과 오른쪽 패널. 넓으면 화면 옆에, 좁으면 위에 겹치고, 휴대폰 폭에서는 화면 전체를 덮는다. */
+.help-btn { border: 1px solid var(--accent); background: var(--panel); color: var(--accent); border-radius: 999px; padding: 5px 14px; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.help-btn[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); }
+.work { flex: 1; min-height: 0; display: flex; position: relative; }
+.work > .panes { flex: 1; min-width: 0; grid-template-rows: minmax(0, 1fr); }
+.help { width: 460px; flex: none; min-height: 0; display: flex; flex-direction: column; background: var(--panel); border-left: 1px solid var(--line); font-size: .92rem; }
+.help > header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.help-toc { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+.help-body { flex: 1; min-height: 0; overflow: auto; padding: 0 14px 24px; overflow-wrap: anywhere; }
+.help-body h2 { font-size: 1.05rem; margin: 18px 0 6px; }
+.help-body ul { padding-left: 18px; }
+.help-body .tbl { margin: 6px 0; }
+.help-body .tbl th:first-child, .help-body .tbl td:first-child { width: 34%; word-break: keep-all; }
+.help-body .badge { white-space: normal; }
+.help-body details { border: 1px solid var(--line); border-radius: 10px; }
+.help-body summary { padding: 8px 12px; font-weight: 600; color: var(--ink); font-size: .92rem; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+.help-body summary::-webkit-details-marker { display: none; }
+.help-body summary::after { content: "+"; color: var(--muted); }
+.help-body details[open] > summary { border-bottom: 1px solid var(--line); }
+.help-body details[open] > summary::after { content: "-"; }
+.help-body details > div { padding: 8px 12px; }
+.help-go { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.help-go code { color: var(--muted); }
+.help-map { border: 1px solid var(--line); border-radius: 10px; padding: 6px; display: grid; gap: 4px; text-align: center; font-size: .8rem; margin: 6px 0; }
+.help-map > div { background: var(--bg); border-radius: 6px; padding: 4px; }
+.help-map > .help-two { display: grid; grid-template-columns: 2fr 3fr; gap: 4px; background: none; padding: 0; }
+.help-two > div { background: var(--bg); border-radius: 6px; padding: 14px 4px; }
+@media (max-width: 1199px) { .help { position: absolute; top: 0; right: 0; bottom: 0; z-index: 20; box-shadow: -8px 0 20px rgba(0, 0, 0, .18); } }
+@media (max-width: 900px) {
+  .help { position: fixed; left: 0; width: auto; border-left: 0; }
+  .top { position: relative; }
+  .global .help-btn { position: absolute; top: 11px; right: 12px; }  /* 첫 줄(브랜드·UI5|ABAP) 오른쪽 끝. 둘째 줄의 버전 선택 폭을 뺏지 않는다 */
+}
