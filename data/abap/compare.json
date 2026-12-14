@@ -13,17 +13,17 @@
       "id": "into-vs-appending",
       "title": "INTO TABLE vs APPENDING TABLE",
       "tagline": "새로 채우기와 더 넣기",
-      "diff": "INTO TABLE 은 받는 내부 테이블을 비우고 새로 채우고, APPENDING TABLE 은 기존 줄을 그대로 두고 INSERT 규칙에 따라 넣습니다(sorted table 은 정렬을 수행).",
+      "diff": "INTO 를 사용하면 행을 삽입하기 전에 내부 테이블이 초기화되고, APPENDING 을 사용하면 앞에 있던 행이 보존됩니다. 여러 행의 결과 집합은 INSERT 규칙에 따라 내부 테이블 itab 에 한 행씩 삽입되며, 정렬 테이블(sorted table)이면 정렬 처리가 실행됩니다.",
       "rows": [
         [
           "기존 내용",
-          "지우고 채움",
-          "기존 줄은 그대로 두고 INSERT 규칙에 따라 넣음 (sorted table 은 정렬 수행)"
+          "INTO 를 사용하면 행을 삽입하기 전에 내부 테이블이 초기화됨",
+          "APPENDING 을 사용하면 앞에 있던 행이 보존됨. 여러 행의 결과 집합은 INSERT 규칙에 따라 한 행씩 삽입됨 (sorted table 은 정렬 처리 실행)"
         ],
         [
           "PACKAGE SIZE 와 함께",
-          "묶음마다 itab 이 새 n건으로 교체됨",
-          "계속 쌓임 (결국 메모리에 다 올라감)"
+          "INTO 를 사용하면 n 건씩의 패키지를 삽입할 때마다 먼저 내부 테이블이 초기화되고, SELECT 루프에서는 현재 패키지의 행만 들어 있음",
+          "APPENDING 을 사용하면 SELECT 루프마다, 또는 FETCH 로 추출할 때마다 기존 행에 n 건 패키지가 하나 더 추가됨 (너무 큰 데이터를 읽어 내부 테이블 최대 크기를 넘으면 런타임 오류가 날 수 있고, APPENDING 뒤의 PACKAGE SIZE 는 이 오류를 막지 못함)"
         ],
         [
           "언제 쓰나",
@@ -44,7 +44,127 @@
       "heads": [
         "INTO TABLE",
         "APPENDING TABLE"
-      ]
+      ],
+      "diffOfficial": {
+        "en": "If INTO is used, the internal table is initialized before the rows are inserted. Preceding rows are preserved if APPENDING is used. The result set with multiple rows is inserted into the internal table itab row-by-row in accordance with the rules of INSERT. A sorting process is executed in the case of a sorted table.",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+        "quotes": [
+          {
+            "en": "If INTO is used, the internal table is initialized before the rows are inserted. Preceding rows are preserved if APPENDING is used.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+            "fetchedAt": "2026-12-14T14:36:40.185Z"
+          },
+          {
+            "en": "The result set with multiple rows is inserted into the internal table itab row-by-row in accordance with the rules of INSERT. A sorting process is executed in the case of a sorted table.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+            "fetchedAt": "2026-12-14T14:36:40.185Z"
+          }
+        ],
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-14",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "kept": true,
+            "note": "초기화·기존 행 보존·INSERT 규칙·정렬 처리와 각 조건을 모두 유지함.",
+            "ranAt": "2026-12-14",
+            "model": "codex exec -m gpt-6-astra",
+            "checkedKo": "INTO 를 사용하면 행을 삽입하기 전에 내부 테이블이 초기화되고, APPENDING 을 사용하면 앞에 있던 행이 보존됩니다. 여러 행의 결과 집합은 INSERT 규칙에 따라 내부 테이블 itab 에 한 행씩 삽입되며, 정렬 테이블(sorted table)이면 정렬 처리가 실행됩니다."
+          }
+        },
+        "before": "INTO TABLE 은 받는 내부 테이블을 비우고 새로 채우고, APPENDING TABLE 은 기존 줄을 그대로 두고 INSERT 규칙에 따라 넣습니다(sorted table 은 정렬을 수행)."
+      },
+      "rowsOfficial": {
+        "0": {
+          "en": "If INTO is used, the internal table is initialized before the rows are inserted. Preceding rows are preserved if APPENDING is used. The result set with multiple rows is inserted into the internal table itab row-by-row in accordance with the rules of INSERT. A sorting process is executed in the case of a sorted table.",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+          "quotes": [
+            {
+              "en": "If INTO is used, the internal table is initialized before the rows are inserted.",
+              "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+              "fetchedAt": "2026-12-14T14:36:40.185Z"
+            },
+            {
+              "en": "Preceding rows are preserved if APPENDING is used.",
+              "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+              "fetchedAt": "2026-12-14T14:36:40.185Z"
+            },
+            {
+              "en": "The result set with multiple rows is inserted into the internal table itab row-by-row in accordance with the rules of INSERT. A sorting process is executed in the case of a sorted table.",
+              "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+              "fetchedAt": "2026-12-14T14:36:40.185Z"
+            }
+          ],
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-14",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "kept": true,
+              "note": "초기화·기존 행 보존·INSERT 규칙·정렬 처리 정보를 모두 유지함.",
+              "ranAt": "2026-12-14",
+              "model": "codex exec -m gpt-6-astra",
+              "checkedKo": "기존 내용: INTO 를 사용하면 행을 삽입하기 전에 내부 테이블이 초기화됨 / APPENDING 을 사용하면 앞에 있던 행이 보존됨. 여러 행의 결과 집합은 INSERT 규칙에 따라 한 행씩 삽입됨 (sorted table 은 정렬 처리 실행)"
+            }
+          },
+          "before": [
+            "기존 내용",
+            "지우고 채움",
+            "기존 줄은 그대로 두고 INSERT 규칙에 따라 넣음 (sorted table 은 정렬 수행)"
+          ]
+        },
+        "1": {
+          "en": "If the addition PACKAGE SIZE is specified after INTO|APPENDING TABLE, the rows of the result set are inserted into the internal table itab in packages of n rows. If INTO is used, the internal table is initialized before each insertion and, in the SELECT loop, it only contains the rows of the current package. If APPENDING is used, a further package is added to the existing rows of the internal table for each SELECT loop or for each extraction using FETCH. PACKAGE SIZE cannot prevent this runtime error after APPENDING. a runtime error can occur when reading a data set that is too large into an internal table so that its maximum size is exceeded",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+          "quotes": [
+            {
+              "en": "If the addition PACKAGE SIZE is specified after INTO|APPENDING TABLE, the rows of the result set are inserted into the internal table itab in packages of n rows.",
+              "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+              "fetchedAt": "2026-12-14T14:36:40.185Z"
+            },
+            {
+              "en": "If INTO is used, the internal table is initialized before each insertion and, in the SELECT loop, it only contains the rows of the current package.",
+              "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+              "fetchedAt": "2026-12-14T14:36:40.185Z"
+            },
+            {
+              "en": "If APPENDING is used, a further package is added to the existing rows of the internal table for each SELECT loop or for each extraction using FETCH.",
+              "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+              "fetchedAt": "2026-12-14T14:36:40.185Z"
+            },
+            {
+              "en": "PACKAGE SIZE cannot prevent this runtime error after APPENDING.",
+              "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+              "fetchedAt": "2026-12-14T14:36:40.185Z"
+            },
+            {
+              "en": "a runtime error can occur when reading a data set that is too large into an internal table so that its maximum size is exceeded",
+              "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-into-appending",
+              "fetchedAt": "2026-12-14T14:36:40.185Z"
+            }
+          ],
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-14",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "kept": true,
+              "note": "패키지별 교체와 누적 정보를 유지하며, 추가된 최대 크기 및 런타임 오류 설명도 인용문에 근거함.",
+              "ranAt": "2026-12-14",
+              "model": "codex exec -m gpt-6-astra",
+              "checkedKo": "PACKAGE SIZE 와 함께: INTO 를 사용하면 n 건씩의 패키지를 삽입할 때마다 먼저 내부 테이블이 초기화되고, SELECT 루프에서는 현재 패키지의 행만 들어 있음 / APPENDING 을 사용하면 SELECT 루프마다, 또는 FETCH 로 추출할 때마다 기존 행에 n 건 패키지가 하나 더 추가됨 (너무 큰 데이터를 읽어 내부 테이블 최대 크기를 넘으면 런타임 오류가 날 수 있고, APPENDING 뒤의 PACKAGE SIZE 는 이 오류를 막지 못함)"
+            }
+          },
+          "before": [
+            "PACKAGE SIZE 와 함께",
+            "묶음마다 itab 이 새 n건으로 교체됨",
+            "계속 쌓임 (결국 메모리에 다 올라감)"
+          ]
+        }
+      }
     },
     {
       "id": "parameters-vs-select-options",
@@ -223,8 +343,8 @@
         ],
         [
           "집계 함수 조건",
-          "쓸 수 없음 (예: COUNT( * ) > 5 는 HAVING)",
-          "쓸 수 있음"
+          "현재 WHERE 조건에서는 집계 표현식을 피연산자로 사용할 수 없으며, HAVING 절에서만 가능함",
+          "HAVING 조건에서는 집계 표현식 sql_agg 를 직접 또는 SQL 표현식의 피연산자로 비교의 양쪽에 사용할 수 있음"
         ]
       ],
       "related": [
@@ -240,7 +360,43 @@
       "heads": [
         "WHERE",
         "HAVING"
-      ]
+      ],
+      "rowsOfficial": {
+        "2": {
+          "en": "It is currently not possible to use aggregate expressions as operands in a WHERE condition. This is only possible in the HAVING clause. In a HAVING condition, aggregate expressions sql_agg can be used directly or as operands of SQL expressions on both sides of comparisons.",
+          "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-where",
+          "quotes": [
+            {
+              "en": "It is currently not possible to use aggregate expressions as operands in a WHERE condition. This is only possible in the HAVING clause.",
+              "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-where",
+              "fetchedAt": "2026-12-14T14:36:50.429Z"
+            },
+            {
+              "en": "In a HAVING condition, aggregate expressions sql_agg can be used directly or as operands of SQL expressions on both sides of comparisons.",
+              "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/select-having",
+              "fetchedAt": "2026-12-14T14:36:50.566Z"
+            }
+          ],
+          "kind": "AI 번역(공식 원문)",
+          "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+          "translatedAt": "2026-12-14",
+          "check": {
+            "codex": {
+              "verdict": "same",
+              "kept": true,
+              "note": "집계 조건을 WHERE에서는 사용할 수 없고 HAVING에서는 사용할 수 있다는 정보를 유지했습니다.",
+              "ranAt": "2026-12-14",
+              "model": "codex exec -m gpt-6-astra",
+              "checkedKo": "집계 함수 조건: 현재 WHERE 조건에서는 집계 표현식을 피연산자로 사용할 수 없으며, HAVING 절에서만 가능함 / HAVING 조건에서는 집계 표현식 sql_agg 를 직접 또는 SQL 표현식의 피연산자로 비교의 양쪽에 사용할 수 있음"
+            }
+          },
+          "before": [
+            "집계 함수 조건",
+            "쓸 수 없음 (예: COUNT( * ) > 5 는 HAVING)",
+            "쓸 수 있음"
+          ]
+        }
+      }
     },
     {
       "id": "nested-vs-include",
@@ -321,7 +477,7 @@
       "id": "header-vs-body",
       "title": "so_con vs so_con[]",
       "tagline": "Header Line 한 줄 vs Body 테이블 전체",
-      "diff": "이름만 쓰면 한 줄짜리 Header Line, 뒤에 [] 를 붙이면 조건 테이블 전체(Body)를 가리킵니다.",
+      "diff": "dobj 가 헤더 라인이 있는 내부 테이블이면 라인을 삭제하려면 dobj[] 를 지정해야 하며, 그렇지 않으면 헤더 라인만 삭제됩니다.",
       "rows": [
         [
           "가리키는 것",
@@ -357,7 +513,32 @@
       "heads": [
         "so_con",
         "so_con[]"
-      ]
+      ],
+      "diffOfficial": {
+        "en": "If dobj is an internal table with a header line, dobj[] must be specified to delete the lines, otherwise only the header line is deleted.",
+        "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+        "quotes": [
+          {
+            "en": "If dobj is an internal table with a header line, dobj[] must be specified to delete the lines, otherwise only the header line is deleted.",
+            "url": "https://help.sap.com/docs/abap-cloud/abap-keyword/clear",
+            "fetchedAt": "2026-12-14T14:34:47.359Z"
+          }
+        ],
+        "kind": "AI 번역(공식 원문)",
+        "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
+        "translatedAt": "2026-12-14",
+        "check": {
+          "codex": {
+            "verdict": "same",
+            "kept": true,
+            "note": "영문과 일치하며, 이름만 지정하면 헤더 라인, []를 붙이면 테이블 본문을 대상으로 한다는 구분을 유지합니다.",
+            "ranAt": "2026-12-14",
+            "model": "codex exec -m gpt-6-astra",
+            "checkedKo": "dobj 가 헤더 라인이 있는 내부 테이블이면 라인을 삭제하려면 dobj[] 를 지정해야 하며, 그렇지 않으면 헤더 라인만 삭제됩니다."
+          }
+        },
+        "before": "이름만 쓰면 한 줄짜리 Header Line, 뒤에 [] 를 붙이면 조건 테이블 전체(Body)를 가리킵니다."
+      }
     },
     {
       "id": "standard-sorted-hashed",

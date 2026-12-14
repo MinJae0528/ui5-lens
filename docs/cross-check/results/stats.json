@@ -13,36 +13,36 @@
   },
   "abap-basics": {
    "items": 441,
-   "cross-checked": 100,
-   "needs-check": 311,
+   "cross-checked": 71,
+   "needs-check": 307,
    "draft": 0,
    "wrongAny": 10,
    "wrongVerified": 10,
    "wrongBoth": 0,
    "noEvidenceData": 68,
-   "ai-translation": 30
+   "ai-translation": 63
   },
   "abap-tcodes": {
    "items": 94,
-   "cross-checked": 6,
-   "needs-check": 85,
+   "cross-checked": 3,
+   "needs-check": 84,
    "draft": 0,
    "wrongAny": 0,
    "wrongVerified": 0,
    "wrongBoth": 0,
    "noEvidenceData": 7,
-   "ai-translation": 3
+   "ai-translation": 7
   },
   "abap-compare": {
    "items": 66,
-   "cross-checked": 6,
-   "needs-check": 57,
+   "cross-checked": 4,
+   "needs-check": 54,
    "draft": 0,
    "wrongAny": 2,
    "wrongVerified": 2,
    "wrongBoth": 0,
    "noEvidenceData": 0,
-   "ai-translation": 3
+   "ai-translation": 8
   },
   "concepts": {
    "items": 77,
