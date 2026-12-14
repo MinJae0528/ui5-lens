@@ -189,3 +189,12 @@
 - 시험: `test/no-unreviewed-label.test.ts` 추가(화면·자료 원본에 옛 문구가 없는지 검사). `scripts/e2e.mjs` 개념 시험 2개의 기대값 변경.
 - 남긴 것: 옛 설계·검토 문서(`docs/ui-copy-review.md`, `docs/cross-check/review/*`, `docs/mockups/*`, `docs/ui-gestalt/*`)는 당시 기록이라 그대로 둠.
 - 실행한 SQL: 없음.
+
+## 2026-12-14 · ABAP 설명의 공식 원문 번역 교체 2차
+
+- 무엇을: `data/abap/{basics,tcodes,compare}.json` 53문장 교체, `*Official` 칸에 원문 인용·URL·검사 결과·바꾸기 전 문장 기록. 화면에 `OfficialTag`(`src/shell/Abap.tsx`).
+- 기록: `docs/cross-check/results/abap-official/` (translations: 번역과 인용, checks: Codex 판정, ledger: 반영 전후). 반영 스크립트 `scripts/apply-abap-official.mjs`.
+- 반영 기준: Codex(gpt-6-astra)가 "원문과 같음" 이고 "옛 문장의 내용이 빠지지 않음" 인 것만.
+- 시험: `test/abap-official.test.ts` (표시가 붙은 문장이 검사받은 번역 그대로인지).
+- 남긴 것: SAP 문서 번역 공개의 이용 조건은 원문 확인 못 함(sap.com 이 자동 접속 차단).
+- 실행한 SQL: 없음.
