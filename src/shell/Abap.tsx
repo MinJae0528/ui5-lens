@@ -167,7 +167,7 @@ export function AbapDetail({ res, ab, onBack, tcodes, onTcode, compares, onCompa
       <header className="detail-head">
         <div className="eyebrow">ABAP · {e.group}</div>
         <h2 className="api-name">{e.term}</h2>
-        <div className="badges"><span className="badge b-draft">AI 작성 · 실행 안 해 봄</span></div>
+        <div className="badges"><span className="badge b-draft">AI 작성</span></div>
       </header>
       <section><h3>한 줄 설명</h3><p className="lead">{e.summary}<OfficialTag of={e.summaryOfficial} /></p></section>
       <section><h3>언제 쓰나요</h3><p>{e.whenToUse}<OfficialTag of={e.whenToUseOfficial} /></p></section>
@@ -254,7 +254,7 @@ export function TcodeDetail({ res, ab, onBack, onTcode, onConcept, syntax }: { r
       <header className="detail-head">
         <div className="eyebrow">ABAP · tcode 사전 · {e.group}</div>
         <h2 className="api-name">{e.kind === 'command' ? e.name : `${e.code} · ${e.name}`}</h2>
-        <div className="badges"><span className="badge b-draft">AI 작성 · 실행 안 해 봄</span></div>
+        <div className="badges"><span className="badge b-draft">AI 작성</span></div>
       </header>
       <section><h3>한 줄 설명</h3><p className="lead">{e.summary}<OfficialTag of={e.summaryOfficial} /></p></section>
       {e.routes.length > 0 && (
@@ -359,7 +359,7 @@ export function CompareDetail({ res, ab, onBack, onSyntax, syntax }: { res: Retu
       <header className="detail-head">
         <div className="eyebrow">ABAP · 헷갈리는 짝</div>
         <h2 className="api-name">{c.title}</h2>
-        <div className="badges"><span className="badge b-draft">AI 작성 · 실행 안 해 봄</span></div>
+        <div className="badges"><span className="badge b-draft">AI 작성</span></div>
       </header>
       <section><h3>한 줄 차이</h3><p className="lead">{c.diff}<OfficialTag of={c.diffOfficial} /></p></section>
       <section>

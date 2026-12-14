@@ -147,7 +147,7 @@ export function HelpPanel({ version, onClose }: { version: string; onClose: () =
           <tr><td><DepBadge since={true} /></td><td>공식 자료가 사용을 권장하지 않음</td></tr>
           <tr><td><span className="badge b-warn">experimental</span></td><td>실험적 기능. 이후 버전에서 바뀔 수 있음</td></tr>
           <tr><td><span className="badge b-ok">초록</span> <span className="badge b-warn">주황</span> <span className="badge">회색</span></td><td>버전 칸: 있음, deprecated, 없음</td></tr>
-          <tr><td><span className="badge b-draft">AI 작성 · 실행 안 해 봄</span></td><td>ABAP 사전의 설명. "{CHECK_LABEL.ok.replace('✓ ', '')}" 표시 대상이 아니며 ABAP 시스템에서 실행해 보지 않음</td></tr>
+          <tr><td><span className="badge b-draft">AI 작성</span></td><td>ABAP 사전의 설명. "{CHECK_LABEL.ok.replace('✓ ', '')}" 표시 대상이 아님</td></tr>
         </tbody></table>
         <p className="small muted">SAP와 관계없는 학생 프로젝트입니다. 공식 문서를 대신하지 않으니 중요한 내용은 각 화면의 공식 링크로 확인하세요. 한국어 상세 설명은 일부 API에만 있습니다.</p>
       </div>

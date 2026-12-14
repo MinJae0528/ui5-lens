@@ -5,7 +5,7 @@
     "generator": "AI(Claude) 초안",
     "review": "unreviewed",
     "executed": false,
-    "note": "설명과 예제는 AI 가 직접 쓴 초안이고 ABAP 시스템에서 실행해 검증하지 않았다. 공식 링크는 SAP 가 공개한 SAP-samples/abap-cheat-sheets (Apache-2.0) 안에 실제로 쓰인 주소만 골랐다. 2026-11-13 에 추가한 항목(개념·환경 그룹 등)은 수업 정리노트를 바탕으로 한 AI 요약이고, 링크는 노트에 실린 SAP 공식 주소 중 열리는 것만 골랐다. 2026-11-14 에 수업 노트(11/11~11/13)를 바탕으로 sy-index, 비교 연산자, 내장 함수, Message Class, 디버거 항목을 더했고 기존 항목의 주의점을 보강했다. 디버거는 연결할 공식 링크를 확인하지 못해 근거 문구만 둔다. 2026-11-19 에 수업 노트(11/16~11/18)와 수업 노션 필기를 바탕으로 모듈화(서브루틴·펑션 모듈·BAPI·글로벌 클래스) 그룹, 시스템 필드, 구조체, 내부 테이블 종류·LINES OF·비우기 항목을 더했다. BAPI 는 연결할 공식 링크를 확인하지 못해 근거 문구만 둔다. 2026-11-23 에 수업 노트(11/19~11/23)와 수업 노션 필기(23~25일차)를 바탕으로 SELECT 읽기 방식·INTO 변형·정렬/DISTINCT·집계·WHERE 연산자·PACKAGE SIZE·JOIN, Open SQL/DB Interface, 이벤트, SELECT-OPTIONS 조건 테이블, WRITE 위치, Header Line, 클래스 메서드 호출, P 타입 LENGTH, ABAP Dictionary 그룹(개요·Domain/Data Element·Structure/Table Type·CURR 참조)을 더했다. 이 항목의 코드 예제는 수업 시스템 이름을 쓰지 않은 설명용 예시이며 실행해 검증하지 않았다. 2026-12-03 에 수업 노션 필기(27~28일차)와 시험 대비 정리를 바탕으로 DB 테이블·인덱스·버퍼링·입력 검사·외래키·텍스트 테이블·구조 변경·Append·View·Search Help 항목과 TYPE RANGE OF 를 더했다. 새 항목의 코드 예제는 설명용 예시이며 실행해 검증하지 않았다. 2026-12-03: 17~28일차와 시험 준비 페이지를 다시 대조해 주의점을 보강했습니다.",
+    "note": "AI가 작성한 설명이 포함되어 있습니다. 예제는 ABAP 시스템에서 실행해 보지 않았습니다.\n중요한 내용은 각 항목의 공식 문서 링크로 확인하세요.",
     "linkSource": "https://github.com/SAP-samples/abap-cheat-sheets",
     "checkedAt": "2026-12-03"
   },
