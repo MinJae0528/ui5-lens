@@ -122,7 +122,7 @@ function Shell({ g, vd, route, setRoute, onVersion }: { g: Global; vd: VersionDa
     if (pending) return '검색 중…';
     if (!q) return '';
     if (mode === 'name') return `UI5 ${meta.minor} · 클래스 ${c.results.length}개 · 메서드·속성·이벤트 ${c.allGroups.length}개`;
-    if (mode === 'feature') return recReady || memberRecReady || hybridReady ? '적은 말을 공식 이름·설명과 비교해 골랐습니다' : '';
+    if (mode === 'feature') return recReady || memberRecReady || hybridReady ? '적은 말을 공식 이름·설명 등과 비교해 골랐습니다' : '';
     return '';
   })();
 

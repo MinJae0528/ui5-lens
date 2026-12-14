@@ -1,12 +1,13 @@
 // 기능 설명 → 추천 멤버(메서드·이벤트·속성). 클래스 추천(recommend.ts)과 같은 해석(한국어→영어 용어)을 쓰고,
 // 멤버 이름·설명 첫 문장·소속 클래스 이름과의 겹침으로 점수를 매긴다. AI 호출 없음.
 // 같은 (종류, 이름) 은 한 줄로 묶어 가장 점수가 높은 클래스를 대표로 보여 주고, 같은 이름을 선언한 클래스 수를 함께 알려 준다.
-import { interpret, isCore, tokens, type IntentEntry, type UsedIntent } from './recommend.ts';
+import { gramIndex, gramScores, type GramIndex } from './koMatch.ts';
+import { interpret, isCore, recommend, tokens, type IntentEntry, type RecIndex, type UsedIntent } from './recommend.ts';
 import { FLAG, type MemberRow } from './memberIndex.ts';
 
 interface Doc { r: MemberRow; name: Set<string>; nameList: string[]; desc: string[]; cls: Set<string>; key: string }
-export interface MemberRecIndex { docs: Doc[]; df: Map<string, number>; N: number; declCount: Map<string, number> }
-export interface MemberRec { r: MemberRow; score: number; why: { name: string[]; desc: string[]; cls: string[] }; classes: number }
+export interface MemberRecIndex { docs: Doc[]; df: Map<string, number>; N: number; declCount: Map<string, number>; ko: GramIndex }
+export interface MemberRec { r: MemberRow; score: number; why: { name: string[]; desc: string[]; cls: string[] }; classes: number; ko?: boolean; task?: boolean; near?: boolean }
 export interface MemberRecResult { results: MemberRec[]; used: UsedIntent[]; terms: Map<string, number> }
 
 /**
@@ -25,14 +26,38 @@ export function buildMemberRecIndex(rows: MemberRow[]): MemberRecIndex {
   }
   const df = new Map<string, number>();
   for (const d of docs) for (const t of new Set([...d.name, ...d.desc, ...d.cls])) df.set(t, (df.get(t) ?? 0) + 1);
-  return { docs, df, N: docs.length, declCount };
+  return { docs, df, N: docs.length, declCount, ko: gramIndex(rows.map((r) => r.tk ?? '')) };
 }
 
-export function recommendMembers(index: MemberRecIndex, query: string, intents: IntentEntry[], limit = 8): MemberRecResult {
-  const { terms, used } = interpret(query, intents);
+// 모든 컨트롤이 물려받는 뿌리 클래스. 어느 컨트롤을 물어도 따라오므로 문맥 점수를 작게 준다.
+const ROOTS = new Set(['sap.ui.base.Object', 'sap.ui.base.EventProvider', 'sap.ui.base.ManagedObject', 'sap.ui.core.Element', 'sap.ui.core.Control']);
+const RANK = [1, 0.8, 0.65, 0.5, 0.4, 0.3];
+// 질문이 "무슨 일이 생겼을 때"를 말하면 이벤트를 앞세운다.
+const EVENT_CUE = /(이벤트|감지|시점|순간|받으려|받고\s*싶|받아|알고\s*싶|눌렀을|바뀌면|바뀔|바뀐|때마다|때\s*(실행|처리|알|할)|닫히면|선택하면|누르면|끝난)/;
+
+/** 질문이 어느 컨트롤 얘기인지: 컨트롤 추천 상위 6개와 그 부모 클래스 → 0~1. 멤버는 부모 클래스에 선언된 것이 많다. */
+export function classContext(rec: RecIndex, query: string, intents: IntentEntry[], prior?: Map<string, number>): Map<string, number> {
+  const out = new Map<string, number>();
+  recommend(rec, query, intents, RANK.length, prior).results.forEach((r, i) => {
+    let cur: string | undefined = r.c.n;
+    for (let depth = 0; cur && depth < 10; depth++, cur = rec.ext.get(cur)) {
+      const w = RANK[i] * (ROOTS.has(cur) ? 0.3 : 0.9 ** depth);
+      if (w > (out.get(cur) ?? 0)) out.set(cur, w);
+    }
+  });
+  return out;
+}
+
+/** 점수 크기. 개발 질문(dev-codex.json)으로 정했다. */
+export const M_CONTEXT = 1.5, M_KO = 25, M_PRIOR = 60, M_EVENT = 2.5;
+export interface MemberContext { classes: Map<string, number>; prior?: Map<string, number> }
+
+export function recommendMembers(index: MemberRecIndex, query: string, intents: IntentEntry[], limit = 8, ctx?: MemberContext): MemberRecResult {
+  const { terms, used } = interpret(query, intents, true);
   if (terms.size === 0) return { results: [], used, terms };
   const best = new Map<string, MemberRec>();
-  for (const d of index.docs) {
+  const ko = gramScores(index.ko, query), wantsEvent = EVENT_CUE.test(query);
+  for (const [i, d] of index.docs.entries()) {
     let score = 0, matched = 0, nameHits = 0, tokenHits = 0;
     const why = { name: [] as string[], desc: [] as string[], cls: [] as string[] };
     for (const [t, w] of terms) {
@@ -45,7 +70,8 @@ export function recommendMembers(index: MemberRecIndex, query: string, intents: 
       if (d.cls.has(t)) { s += 1.2; why.cls.push(t); }
       if (s) { matched++; score += idf * w * s; }
     }
-    if (!matched || (used.length === 0 && terms.size >= 3 && matched < 2)) continue;
+    const cw = ctx?.classes.get(d.r.c) ?? 0, p = ctx?.prior?.get(`${d.r.c}#${d.r.n}`) ?? 0, k = ko.get(i) ?? 0;
+    if ((!matched && !p) || (used.length === 0 && terms.size >= 3 && matched < 2 && !p)) continue;
     score *= 0.5 + 0.5 * (matched / terms.size);
     score *= 1 + 0.6 * (nameHits / terms.size);
     // 이름 정밀도: 이름을 이루는 낱말 중 질문과 겹치는 비율. 질문과 무관한 낱말이 많이 붙은 긴 이름(isActionAreaAlwaysVisible)보다 setVisible 이 앞서게 한다.
@@ -55,8 +81,15 @@ export function recommendMembers(index: MemberRecIndex, query: string, intents: 
     if (d.r.f & FLAG.deprecated) score *= 0.35;
     if (!isCore(d.r.c)) score *= 0.7;
     if (d.r.k === 'm' || d.r.k === 'e') score *= 1.1; // 하고 싶은 일에는 메서드·이벤트가 속성보다 직접적인 경우가 많다
+    if (wantsEvent && d.r.k === 'e') score *= M_EVENT;
+    score += M_KO * k;
+    score *= 1 + M_CONTEXT * cw;
+    // 이벤트마다 자동으로 생기는 detachX·fireX 는 "해제"나 "발생"을 말한 질문이 아니면 뒤로 보낸다(목록이 같은 이벤트의 변형으로 차지 않게).
+    const auto = d.r.f & FLAG.accessor ? d.nameList[0] : '';
+    if ((auto === 'detach' && !terms.has('detach') && !terms.has('remove')) || (auto === 'fire' && !terms.has('fire'))) score *= 0.4;
+    score += M_PRIOR * p;
     const cur = best.get(d.key);
-    if (!cur || score > cur.score) best.set(d.key, { r: d.r, score, why, classes: index.declCount.get(d.key) ?? 1 });
+    if (!cur || score > cur.score) best.set(d.key, { r: d.r, score, why, classes: index.declCount.get(d.key) ?? 1, ...(k >= 0.1 ? { ko: true } : {}), ...(p ? { task: true } : {}), ...(cw >= 0.5 ? { near: true } : {}) });
   }
   const out = [...best.values()].sort((a, b) => b.score - a.score || a.r.n.localeCompare(b.r.n) || a.r.c.localeCompare(b.r.c));
   return { results: out.slice(0, limit), used, terms };

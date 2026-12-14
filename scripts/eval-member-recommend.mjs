@@ -3,14 +3,13 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expandMembers } from '../src/domain/memberIndex.ts';
-import { buildMemberRecIndex, recommendMembers } from '../src/domain/memberRecommend.ts';
+import { recPipeline } from './rec-pipeline.mjs';
 
 const minor = process.argv.find((a) => /^1\.\d+$/.test(a)) ?? '1.154';
 const verbose = process.argv.includes('-v');
 const jsonOut = process.argv.includes('--json') ? process.argv[process.argv.indexOf('--json') + 1] : null;
 const rows = expandMembers(JSON.parse(gunzipSync(readFileSync(`public/data/v/${minor}/members.json.gz`)).toString('utf8')));
-const intents = JSON.parse(readFileSync('public/data/intents.json', 'utf8')).intents;
-const index = buildMemberRecIndex(rows);
+const pipe = recPipeline(minor);
 const { cases } = JSON.parse(readFileSync('data/recommend-members-eval.json', 'utf8'));
 
 const base = (c) => c.split('.').pop();
@@ -23,7 +22,7 @@ const stat = Object.fromEntries(['dev', 'fresh', 'fresh2'].map((k) => [k, { n: 0
 let invalid = 0;
 for (const c of cases) {
   if (!c.expect.some((p) => rows.some((r) => matches(r, p)))) { invalid++; console.log(`!! 정답 후보가 ${minor} 멤버 색인에 없음(평가 오류): ${c.q}`); continue; }
-  const res = recommendMembers(index, c.q, intents, 8).results.map((x) => x.r);
+  const res = pipe.mem(c.q, 8).map((x) => x.r);
   const hit = (k) => res.slice(0, k).some((r) => c.expect.some((p) => matches(r, p)));
   const s = stat[c.split];
   s.n++; if (hit(3)) s.top3++; if (hit(8)) s.top8++;

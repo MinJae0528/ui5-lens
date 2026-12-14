@@ -214,7 +214,7 @@ docs/         문서와 목업
 - CI(`.github/workflows/ci.yml`)는 타입 검사, 단위 테스트, `vite build`, 정화기 공격 시험(`test-sanitize.mjs`), `npm audit`만 한다. E2E와 `check-abap.mjs` 직접 실행은 없다(ABAP 모양은 단위 테스트가 일부 확인).
 - 이번에 다시 돌리지 않은 것: 예제 재실행(`verify:examples`), 정화기 공격 시험(`test-sanitize.mjs`), 추천 정확도 평가.
 
-저장된 추천 평가(과거 측정값): 클래스 추천 fresh 40문항 상위 3개 22개(`data/recommend-eval-result.json`), 멤버 추천 fresh2 20문항 상위 3개 3개(`data/recommend-members-eval-result.json`).
+저장된 추천 평가(2026-12-14, `holdout-codex.json`): 컨트롤 120문항 상위 3개 75개, 멤버 79문항 상위 3개 28개. 이전 측정값: 클래스 추천 fresh 40문항 상위 3개 22개(`data/recommend-eval-result.json`), 멤버 추천 fresh2 20문항 상위 3개 3개(`data/recommend-members-eval-result.json`).
 
 ### 4.6 배포
 

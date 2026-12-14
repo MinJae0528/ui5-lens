@@ -64,7 +64,7 @@ export function useSearchController({ g, vd, route, setRoute }: { g: Global; vd:
   // ---- 기능 추천 모드: 컨트롤(클래스) + 메서드
   const featureOn = mode === 'feature' && !pending && !!q.trim();
   const rec = useRec(meta.minor, q, featureOn, retry);
-  const memberRecState = useMemberRec(mem.rows, q, featureOn, retry);
+  const memberRecState = useMemberRec(meta.minor, mem.rows, q, featureOn, retry);
   const memberRec = memberRecState.res;
   const hybrid = useHybrid(meta.minor, q, featureOn, retry);
   // 추천 자료(컨트롤 말뭉치·용어 사전·멤버 색인) 중 하나라도 못 불러왔으면 “결과 없음”이 아니라 실패다.

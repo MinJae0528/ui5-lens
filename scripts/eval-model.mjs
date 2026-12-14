@@ -5,8 +5,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expandMembers } from '../src/domain/memberIndex.ts';
-import { buildMemberRecIndex, recommendMembers } from '../src/domain/memberRecommend.ts';
-import { buildIndex, recommend } from '../src/domain/recommend.ts';
+import { recPipeline } from './rec-pipeline.mjs';
 import { anchor, buildAnchorIndex } from '../src/domain/nameAnchor.ts';
 import { parseRef } from '../src/domain/recipes.ts';
 import { decide, prepareModel, scoreModel } from '../src/domain/recipeModel.ts';
@@ -15,10 +14,9 @@ const [mode, file, minScoreArg, minMarginArg] = process.argv.slice(2);
 const EXT = mode === 'external';
 const minor = '1.154';
 const gz = (p) => JSON.parse(gunzipSync(readFileSync(p)).toString('utf8'));
-const memIdx = buildMemberRecIndex(expandMembers(gz(`public/data/v/${minor}/members.json.gz`)));
+const pipe = recPipeline(minor);
 const anchorIx = buildAnchorIndex(gz(`public/data/v/${minor}/index.json.gz`), expandMembers(gz(`public/data/v/${minor}/members.json.gz`)));
 const USE_ANCHOR = process.env.ANCHOR !== '0';
-const clsIdx = buildIndex(gz(`public/data/v/${minor}/intent.json.gz`));
 const intents = JSON.parse(readFileSync('public/data/intents.json', 'utf8')).intents;
 const recipes = new Map(JSON.parse(readFileSync('public/data/recipes.json', 'utf8')).recipes.map((r) => [r.id, r]));
 const pm = prepareModel(JSON.parse(readFileSync('data/recipe-model.json', 'utf8')));
@@ -40,8 +38,8 @@ const refsOf = (id, scores) => {
 const fallbackOk = (c) => {
   const an = USE_ANCHOR ? anchor(anchorIx, c.q, intents) : null;
   if (an) return an.refs.some((r) => c.expect.some((p) => hit(p, r.c, r.n)));
-  const cls = recommend(clsIdx, c.q, intents, 3).results.map((r) => ({ c: r.c.n, n: null }));
-  const mem = recommendMembers(memIdx, c.q, intents, 3).results.map((r) => ({ c: r.r.c, n: r.r.n }));
+  const cls = pipe.cls(c.q, 3).map((r) => ({ c: r.c.n, n: null }));
+  const mem = pipe.mem(c.q, 3).map((r) => ({ c: r.r.c, n: r.r.n }));
   return [...cls, ...mem].some((r) => c.expect.some((p) => hit(p, r.c, r.n)));
 };
 // 질문마다: 모델 1등 점수·여유, 그 레시피가 맞는지(정답 후보와 겹치는지)
