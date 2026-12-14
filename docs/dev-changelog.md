@@ -1,5 +1,15 @@
 # 개발 변경 기록
 
+## 2026-12-14 · 틀린 문구 3곳 수정 (주인 승인)
+
+- `data/abap/basics.json` report-events notes[0] 의 괄호, `data/abap/compare.json` load-of-program 비교표 "쓰는 곳", nested-vs-deep(tagline·diff·rows 4개 줄). "담는 데이터" 줄은 "겹치는 경우"로 바꾸고, "값 넣기"·"출력" 줄 이름에 Deep 쪽이 내부 테이블 예임을 적었다.
+- 원인: 4개 프로그램 종류로 한정된 정의를 "모든 프로그램 타입"으로, Deep 정의를 내부 테이블 하나로 좁혀 씀.
+- 근거(2026-12-14 에 직접 내려받아 대조): https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abapload-of-program.htm , https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/abendata_objects_structure.htm (ABAP 7.52).
+- Codex(`codex exec -m gpt-6-astra`) 뜻 검사 6문장 same. "겹치는 경우" 줄은 첫 통과 뒤 모호해서 고쳐 다시 검사.
+- 검토 기록(review.json)은 안 바꿨다. 바뀐 문장은 병합 때 textHash 가 달라 "AI 초안"이 된다.
+- 남은 것: `basics.json` deep-structure 항목의 "Deep = 구조 안에 테이블"(요약·notes)은 승인 범위 밖이라 그대로.
+- 실행한 SQL: 없음.
+
 ## 2026-12-14 · 교차 검증 2차 최종 제안 A·B 반영 (주인 승인)
 
 - `scripts/apply-cross-check-round2-a.mjs`(다시 돌리면 건너뜀). A) 교체 3건: ABAP insert-db notes[0], load-of-program-vs-initialization rows[0], parameter-passing notes[0]. Codex(`codex exec -m gpt-6-astra`) 뜻 검사가 same 인 문장만 반영. insert-db 첫 번역은 different("두 가지 형식" 누락)라 고쳐서 다시 검사해 same.
