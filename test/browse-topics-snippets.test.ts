@@ -94,3 +94,41 @@ test('XML 멤버 사용 형태: 속성·이벤트·참조·구성 요소, 메서
   assert.match(xmlMemberSnippet('aggregation', d, { ...ag, isDefault: true })!, /기본 구성 요소/);
   assert.equal(xmlMemberSnippet('method', d, ev), null);
 });
+
+test('필수 인자는 생성자 호출 형태에 자리표시로 보인다 (이름·자료형만, 값은 지어내지 않음)', () => {
+  const lb = (ps: Array<{ name: string; type?: string; optional?: boolean }>, over = {}) => doc({ name: 'sap.ui.model.ListBinding', basename: 'ListBinding', module: 'sap/ui/model/ListBinding', stereotype: null, constructorParams: ps, ...over });
+  // 필수 인자 하나
+  assert.equal(newSnippet(lb([{ name: 'oOptions', type: 'object' }])), 'var oListBinding = new sap.ui.model.ListBinding(/* oOptions: object */);');
+  // 필수 여러 개 + 뒤쪽 선택 인자는 생략
+  assert.equal(
+    newSnippet(lb([{ name: 'oModel', type: 'sap.ui.model.Model' }, { name: 'sPath', type: 'string' }, { name: 'oContext', type: 'sap.ui.model.Context', optional: true }])),
+    'var oListBinding = new sap.ui.model.ListBinding(/* oModel: sap.ui.model.Model */, /* sPath: string */);',
+  );
+  // 필수 뒤에 선택이 아니라, 필수 앞의 선택 인자는 자리를 맞추려고 ? 를 붙여 보인다
+  assert.equal(
+    newSnippet(lb([{ name: 'oFormatOptions', type: 'object', optional: true }, { name: 'oConstraints', type: 'object' }])),
+    'var oListBinding = new sap.ui.model.ListBinding(/* oFormatOptions?: object */, /* oConstraints: object */);',
+  );
+  // 자료형이 없으면 이름만
+  assert.equal(newSnippet(lb([{ name: 'vArg' }])), 'var oListBinding = new sap.ui.model.ListBinding(/* vArg */);');
+  // 주석을 닫는 글자가 자료형에 있어도 주석이 깨지지 않음
+  assert.equal(newSnippet(lb([{ name: 'x', type: 'a*/b' }])), 'var oListBinding = new sap.ui.model.ListBinding(/* x: a* /b */);');
+  // 식별자가 필수이고 설정 객체가 없으면(이벤트 ID 등) "myId" 를 지어내지 않는다
+  assert.equal(
+    newSnippet(lb([{ name: 'sId', type: 'string' }, { name: 'oSource', type: 'object' }])),
+    'var oListBinding = new sap.ui.model.ListBinding(/* sId: string */, /* oSource: object */);',
+  );
+  // 선택 인자만 있으면 예전처럼 비어 있음
+  assert.equal(newSnippet(lb([{ name: 'oData', type: 'object', optional: true }])), 'var oListBinding = new sap.ui.model.ListBinding();');
+  // 식별자 필수 + 설정 객체 필수는 그대로
+  assert.equal(newSnippet(lb([{ name: 'sId', type: 'string' }, { name: 'mSettings', type: 'object' }])), 'var oListBinding = new sap.ui.model.ListBinding("myId", { /* mSettings */ });');
+});
+test('sap.ui.define 사용 형태에도 필수 인자가 보인다', () => {
+  const t = doc({ name: 'sap.m.routing.Targets', basename: 'Targets', module: 'sap/m/routing/Targets', stereotype: null, constructorParams: [{ name: 'oOptions', type: 'object' }] });
+  assert.match(defineSnippet(t)!, /var oTargets = new Targets\(\/\* oOptions: object \*\/\);/);
+  // 필수 식별자 + 설정 객체: 식별자를 빼지 않는다. 선택 식별자는 예전처럼 생략
+  assert.match(defineSnippet(doc({ constructorParams: [{ name: 'sId', type: 'string' }, { name: 'mSettings', type: 'object' }] }))!, /new Button\("myId", \/\* mSettings: /);
+  assert.match(defineSnippet(doc({}))!, /new Button\(\/\* mSettings: [^"]*\*\/\);/);
+  // 필수 인자 + 설정 객체
+  assert.match(defineSnippet(doc({ constructorParams: [{ name: 'oModel', type: 'sap.ui.model.Model' }, { name: 'mSettings', optional: true }] }))!, /new Button\(\/\* oModel: sap\.ui\.model\.Model \*\/, \/\* mSettings: /);
+});
