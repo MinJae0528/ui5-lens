@@ -77,7 +77,7 @@ export function HelpPanel({ version, onClose }: { version: string; onClose: () =
             <thead><tr><th>탭</th><th>볼 수 있는 것</th></tr></thead>
             <tbody>
               <tr><td>개요</td><td>설명, 언제 쓰는지, 비슷한 API와 비교(있는 경우), 기본 정보, 공식 링크</td></tr>
-              <tr><td>생성자</td><td>인자와 만드는 형태(생성자가 있는 항목만)</td></tr>
+              <tr><td>생성자</td><td>설명, 인자, 만드는 형태(생성자가 있는 항목만). 여러 클래스에 똑같이 나오는 정해진 문장만 "AI 번역" 한국어로 보여 주고 영어 원문을 함께 둡니다. 그 밖의 설명은 영어입니다</td></tr>
               <tr><td>속성·구성 요소·연결·이벤트·메서드</td><td>항목 검색, "상속받은 것도 보기", 항목을 눌러 펼치기</td></tr>
               <tr><td>상속</td><td>부모 클래스와 물려받은 항목 수</td></tr>
               <tr><td>쓰기 전 확인</td><td>먼저 갖춰야 할 것, 대표 예제의 순서, 권장 사항(정리된 API만)</td></tr>

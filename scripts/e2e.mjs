@@ -421,6 +421,11 @@ check('클래스 탭 순서가 ui5.sap.com 과 같음(개요·생성자·속성�
 await page.click('.detail .tabs [role=tab]:has-text("생성자")');
 await page.waitForSelector('text=만드는 형태');
 check('생성자 탭: 인자 표와 new 호출 형태', (await page.textContent('.tab-body')).includes('mSettings') && (await page.textContent('.tab-body')).includes('new sap.m.Button('));
+check('생성자 탭: 정형 문장은 한국어(AI 번역 표시) + 영어 원문 전체', await (async () => { const t = await page.textContent('.tab-body'); const k = await page.textContent('.ctor-ko'); return k.includes('새 Button 객체를 만드는 생성자입니다.') && k.includes('AI 번역') && t.includes('Constructor for a new') && t.includes('See sap.ui.base.ManagedObject#constructor'); })());
+check('생성자 탭: sId·mSettings 설명 한국어, 영어 원문 펼치기', (await page.textContent('.tab-body .tbl')).includes('새 컨트롤의 초기 설정.') && (await page.$$('.tab-body .tbl details')).length === 2);
+await page.goto(URL_ + '#?m=browse&api=sap.ui.model.json.JSONModel&tab=ctor');
+await page.waitForSelector('.ctor-ko');
+check('생성자 탭(JSONModel): 고유 설명은 영어 그대로, 안내 문구', (await page.textContent('.ctor-ko')).includes('나머지 설명은 번역하지 않았습니다') && (await page.textContent('.tab-body')).includes('When observation is activated') && (await page.$$('.tab-body .tbl details')).length === 0);
 await page.context().close();
 
 // 17g. 문서 가이드 모드: 목차 트리·제목 검색·공식 문서 링크, 목차 없는 버전 안내
