@@ -95,7 +95,7 @@ node merge2.mjs && node sample.mjs
 - Claude 판정 4건 누락(모델이 빠뜨림).
 - ABAP 코드 예제의 문법 검사.
 
-## 8. 반영 결과 (2026-12-11, 주인 승인 "다 정리")
+## 8. 반영 결과 (2026-12-11, 운영자 승인 "다 정리")
 
 `scripts/apply-cross-check-round2.mjs` 로 5절 제안을 반영했다(다시 돌려도 같은 결과).
 

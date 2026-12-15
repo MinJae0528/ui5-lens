@@ -1,4 +1,4 @@
-// 2차 교차 검증 최종 제안(2026-12-14 갱신) 반영. 주인 승인 12-14.
+// 2차 교차 검증 최종 제안(2026-12-14 갱신) 반영. 운영자 승인 12-14.
 //  A. 교체 3건: ABAP insert-db notes[0], load-of-program-vs-initialization rows[0], parameter-passing notes[0]
 //     → 공식 원문(help.sap.com) 문장의 AI 번역. Codex 가 "same" 이라고 한 문장만 반영한다.
 //  B. 새로 남은 1건(자동 번역 6a68aa9eb135299f)을 리뷰 파일에 확인 필요로 기록한다(나머지 4건은 1차 반영에서 표시됨).
