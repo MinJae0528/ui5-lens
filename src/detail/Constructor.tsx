@@ -1,3 +1,4 @@
+import { ctorDescriptionKo, ctorParamKo } from '../domain/ctorKo';
 import { newSnippet } from '../domain/snippets';
 import type { ApiDoc } from '../types';
 import { Code, Html } from '../ui';
@@ -9,16 +10,24 @@ export function Constructor({ doc, p, goTab }: { doc: ApiDoc; p: DetailProps; go
   const c = doc.ctor;
   const snippet = newSnippet(doc);
   const settingNames = [...doc.properties, ...doc.aggregations, ...doc.associations, ...doc.events].filter((m) => !m.deprecated).map((m) => m.name);
+  const desc = ctorDescriptionKo(c?.description ?? '', doc);
+  const paramKo = doc.constructorParams.map((q) => ctorParamKo(q.name, q.description ?? ''));
+  const aiBadge = <span className="badge b-draft" title="AI가 미리 번역해 둔 고정 문장입니다. 원문과 정확히 같은 문장에만 붙입니다">AI 번역</span>;
   return (
     <div className="stack">
-      <section><h3>생성자 설명 <small className="muted">(공식 api.json 원문)</small></h3>
+      <section><h3>생성자 설명 {desc.ko.length === 0 && <small className="muted">(공식 api.json 영어 원문)</small>}</h3>
+        {desc.ko.length > 0 && <>
+          <div className="ctor-ko"><p>{desc.ko.join(' ')} {aiBadge}</p>
+            {desc.rest && <p className="muted small">이 클래스에만 있는 나머지 설명은 번역하지 않았습니다. 아래 영어 원문을 보세요.</p>}</div>
+          <h4 className="muted small">영어 공식 원문 (api.json)</h4>
+        </>}
         <Html html={c?.description || '(공식 설명 없음)'} onApi={p.onApi} known={p.known} />
         {c?.allowedFor && c.allowedFor.length > 0 && <p className="muted small">공식 자료 표시: 이 생성자는 {c.allowedFor.join(', ')} 용도로만 공개된 항목입니다.</p>}
       </section>
       <section><h3>인자</h3>
         {doc.constructorParams.length === 0 ? <p className="muted">공식 자료에 인자가 없습니다.</p> : (
-          <div className="tbl-wrap"><table className="tbl"><thead><tr><th>이름</th><th>자료형</th><th>필수</th><th>설명 (공식 영어)</th></tr></thead>
-            <tbody>{doc.constructorParams.map((q) => <tr key={q.name}><td className="mono">{q.name}</td><td className="mono">{q.type ?? '—'}</td><td>{q.optional ? '선택' : '필수'}</td><td><Html html={q.description ?? ''} onApi={p.onApi} known={p.known} /></td></tr>)}</tbody></table></div>
+          <div className="tbl-wrap"><table className="tbl"><thead><tr><th>이름</th><th>자료형</th><th>필수</th><th>{paramKo.some(Boolean) ? '설명' : '설명 (공식 영어)'}</th></tr></thead>
+            <tbody>{doc.constructorParams.map((q, i) => <tr key={q.name}><td className="mono">{q.name}</td><td className="mono">{q.type ?? '—'}</td><td>{q.optional ? '선택' : '필수'}</td><td>{paramKo[i] ? <>{paramKo[i]} {aiBadge}<details><summary>영어 원문</summary><Html html={q.description ?? ''} onApi={p.onApi} known={p.known} /></details></> : <Html html={q.description ?? ''} onApi={p.onApi} known={p.known} />}</td></tr>)}</tbody></table></div>
         )}
       </section>
       {snippet && <section><h3>만드는 형태</h3><Code code={snippet} label="생성자 호출 (공식 정보로 자동으로 만듦 · 실행해 확인하지 않음)" />
