@@ -5,10 +5,10 @@
 - 바꿈: `README.md` 를 문제, 해결, 핵심 기능, 바로 써 보는 법, 믿을 수 있게 만든 장치, 자동 갱신 흐름, 한계 순으로 다시 썼다(개발자용 실행·구조는 아래쪽에 유지). `docs/glossary.md` 용어집 신설(60개 용어). `docs/README.md` 문서 목록을 현재 파일에 맞게 다시 만들고 `developer-guide.md` 에 목차를 넣었다. 낡은 숫자(`testing.md`, `implementation-status.md`, `development-process.md`, `developer-guide.md`)에는 기준일과 2026-12-15 현재 값을 병기했다.
 - MVC 확인: `developer-guide.md` 2.2·2.3, `mvc-design.md` 를 `src/` 파일과 대조해 고쳤다(자료 직접 로딩 파일 목록과 줄 번호 보강, `domain/help.ts` 가 `controller/routeState.ts` 를 가져오는 예외 추가). README 구조표의 "뷰는 그리기만 한다"는 틀려서 고쳤다.
 - 숫자 확인: 단위 테스트 158(`npm test` 직접 실행), 버전 31(`data/versions.json` hosted), 1.154 검색 대상 3,554·멤버 49,611·라이브러리 61·한국어 상세 96·사람 검토 완료 0(`public/data/v/1.154/meta.json`), ABAP 100·tcode 20·비교 15·개념 12(`data/` 파일). E2E 285 는 이번에 다시 돌리지 않고 위 2026-12-15 기록을 인용했다.
-- Build Command: `vercel.json` 에 없어 저장소로 확인되지 않는다. 주인이 알려 준 값으로 "(미확인)" 을 붙여 적었다.
+- Build Command: `vercel.json` 에 없어 저장소로 확인되지 않는다. 배포 설정 기준 값으로 "(미확인)" 을 붙여 적었다.
 - 자동화(수업 노트 대조 흐름)는 현재 꺼져 있는 설계안으로만 적었다. SQL 없음.
 
-## 2026-12-15 · 생성자 "만드는 형태"에 필수 인자 표시 (주인 승인)
+## 2026-12-15 · 생성자 "만드는 형태"에 필수 인자 표시 (운영자 승인)
 
 - 원인: `newSnippet` 이 식별자(sId·sID·id)와 설정 객체(mSettings·settings)만 보고 나머지 위치 인자는 빼서, 그 밖의 필수 인자가 있는 클래스는 인자 없는 호출처럼 보였음. `defineSnippet` 은 식별자도 빼서 필수 sId 가 빠졌음.
 - 고침: `snippets.ts` 에 `ctorArgs(doc, mode)` 추가, `newSnippet`·`defineSnippet` 이 함께 씀. 마지막 필수(또는 식별자·설정 객체) 인자까지 위치 순서대로 보임. 식별자 "myId", 설정 객체 `{ /* mSettings */ }`, 나머지는 `/* 이름: 자료형 */`(앞쪽 선택 인자는 `이름?`). 값은 지어내지 않음. 필수 sId 가 있는데 설정 객체가 없으면(Event·FilterAnd·FilterOr·CardProvider) "myId" 대신 자리표시. 주석 닫는 글자(`*/`)는 자료형에서 `* /` 로 바꿈. 화면 문구·구조·"실행해 확인하지 않음" 표시는 그대로. SQL 없음.
@@ -16,7 +16,7 @@
 - 시험: 단위 156→158(필수 인자·define 형태 시험 2개 추가), E2E 282→285(ClientListBinding·sap.m.routing.Targets 생성자 탭·써 보기 3개 추가), 전부 통과(빌드 결과 preview). 시연 15단계(00~14) OK.
 - 남은 한계: 자리표시를 쉼표로 이은 형태는 그대로 복사하면 문법 오류. 1.154 외 다른 버전은 조사하지 못함.
 
-## 2026-12-15 · 설정 객체 안내를 인자가 있을 때만 (주인 승인)
+## 2026-12-15 · 설정 객체 안내를 인자가 있을 때만 (운영자 승인)
 
 - 원인: `Constructor.tsx` 의 안내 두 줄과 `snippets.ts defineSnippet` 의 주석이 생성자 인자를 보지 않고 항상 출력됨.
 - 고침: `snippets.ts settingsName()`(mSettings 또는 settings)이 있을 때만 출력. SQL 없음.
@@ -24,7 +24,7 @@
 - `newSnippet` 은 sID(9개)·id 도 식별자 자리로 보고 "myId" 를 넣음.
 - 남은 한계(안 고침): `new` 호출 형태는 식별자·설정 객체 말고 다른 위치 인자를 넣지 않음. 1.154 기준 그 밖에 필수 인자가 있는 클래스 173개는 그 인자가 빠진 형태로 나옴.
 
-## 2026-12-15 · 생성자 탭 정형 문장 번역 (주인 승인)
+## 2026-12-15 · 생성자 탭 정형 문장 번역 (운영자 승인)
 
 - `src/domain/ctorKo.ts`: 고정 번역 템플릿. 문장(인자는 설명 전체)이 정확히 일치할 때만 번역. 클래스 이름이 들어가는 문장은 그 클래스 이름과 같아야 함. 런타임 AI 호출·데이터 변경·SQL 없음. 한국어는 React 텍스트로만 넣음(HTML 아님).
 - 1.154 기준 생성자 탭 2,071개: 한국어가 하나라도 보이는 클래스 1,736개, 전부 영어 335개. 설명은 전부 번역 1,333, 일부 389, 영어 271, 설명 없음 78. sId 1,324/1,477, mSettings 1,374/1,496.
@@ -34,7 +34,7 @@
 
 - `data/abap/{basics,tcodes,compare}.json` 의 `provenance.note` 를 두 줄로 바꿈(화면에 긴 작성 기록이 그대로 나와 읽기 어려웠음). 원문은 `docs/abap-data-history.md` 로 옮김.
 - 줄바꿈을 위해 `.detail-empty .notice { white-space: pre-line; }` 추가. SQL 없음.
-- ABAP 항목 상세 배지 3곳과 사용 설명서 표에서 “실행 안 해 봄”을 뺌(주인 요청). `provenance.executed: false` 와 안내 상자 문장은 그대로, UI5 예제의 실행 확인 배지도 그대로.
+- ABAP 항목 상세 배지 3곳과 사용 설명서 표에서 “실행 안 해 봄”을 뺌(운영자 요청). `provenance.executed: false` 와 안내 상자 문장은 그대로, UI5 예제의 실행 확인 배지도 그대로.
 
 ## 2026-12-14 · 기능 추천(“하고 싶은 일로 찾기”) 정확도 개선
 
@@ -50,7 +50,7 @@
 - 시연 문장: 컨트롤 1위 `FeedInput` 유지(FeedContent, FeedListItem). 메서드 목록은 insertComment·addComment·insertFeed·post·addFeed → post·attachPost·insertComment·insertAction·addComment 로 바뀜.
 - 평가 세트는 두 번 쟀다(detach/fire 감점을 개발 자료로 넣은 뒤 재실행, 집계 동일).
 
-## 2026-12-14 · 부정확 문구 3곳 추가 수정 (주인 승인)
+## 2026-12-14 · 부정확 문구 3곳 추가 수정 (운영자 승인)
 
 - `data/abap/compare.json` into-vs-appending(tagline·diff·rows[0]), `data/abap/basics.json` select-into-variants(summary·syntax 주석), builtin-types-fixed(term), deep-structure(term·summary·notes[0]).
 - 원인: APPENDING 을 "맨 뒤에 붙임"으로, 가변 길이 STRING 을 "길이가 정해진 것"으로, Deep 을 내부 테이블 하나로 좁혀 씀. 앞 수정의 "남은 것"(deep-structure)도 이번에 해소.
@@ -60,7 +60,7 @@
 - 검토 기록(review.json)은 안 바꿨다.
 - 실행한 SQL: 없음.
 
-## 2026-12-14 · 사용 설명서 패널 (주인 승인 목업 A안)
+## 2026-12-14 · 사용 설명서 패널 (운영자 승인 목업 A안)
 
 - 새 파일 `src/shell/Help.tsx`(패널), `src/domain/help.ts`(바로가기 주소, Esc 규칙), `test/help.test.ts`.
 - `src/App.tsx`: 열림 상태는 `App` 에 둔다. `Shell` 은 `key={minor}` 라 버전을 바꾸면 새로 만들어진다. `.panes` 를 `.work` 로 감싸 패널을 옆에 놓는다.
@@ -70,7 +70,7 @@
 - SQL 없음.
 - 시험: 단위 147→150(test/help.test.ts 3개), E2E 260→277(21절 17개).
 
-## 2026-12-14 · 틀린 문구 3곳 수정 (주인 승인)
+## 2026-12-14 · 틀린 문구 3곳 수정 (운영자 승인)
 
 - `data/abap/basics.json` report-events notes[0] 의 괄호, `data/abap/compare.json` load-of-program 비교표 "쓰는 곳", nested-vs-deep(tagline·diff·rows 4개 줄). "담는 데이터" 줄은 "겹치는 경우"로 바꾸고, "값 넣기"·"출력" 줄 이름에 Deep 쪽이 내부 테이블 예임을 적었다.
 - 원인: 4개 프로그램 종류로 한정된 정의를 "모든 프로그램 타입"으로, Deep 정의를 내부 테이블 하나로 좁혀 씀.
@@ -80,7 +80,7 @@
 - 남은 것: `basics.json` deep-structure 항목의 "Deep = 구조 안에 테이블"(요약·notes)은 승인 범위 밖이라 그대로.
 - 실행한 SQL: 없음.
 
-## 2026-12-14 · 교차 검증 2차 최종 제안 A·B 반영 (주인 승인)
+## 2026-12-14 · 교차 검증 2차 최종 제안 A·B 반영 (운영자 승인)
 
 - `scripts/apply-cross-check-round2-a.mjs`(다시 돌리면 건너뜀). A) 교체 3건: ABAP insert-db notes[0], load-of-program-vs-initialization rows[0], parameter-passing notes[0]. Codex(`codex exec -m gpt-6-astra`) 뜻 검사가 same 인 문장만 반영. insert-db 첫 번역은 different("두 가지 형식" 누락)라 고쳐서 다시 검사해 same.
 - 영어 원문은 help.sap.com 3개 페이지를 2026-12-14 에 새로 열어 문자열로 있음을 확인(INSERT, 7.31 Processing Blocks, Parameter Interface).
@@ -90,7 +90,7 @@
 - 시험: 단위 147/147, E2E 260/260(빌드 결과 preview), 시연 15단계 OK. 시험 개수 변화 없음.
 - 실행한 SQL: 없음.
 
-## 2026-12-11 · 화면 문구 정리 (주인 승인 목업 추천안)
+## 2026-12-11 · 화면 문구 정리 (운영자 승인 목업 추천안)
 
 - `src/domain/check.ts`: `MODELS` 에서 gemini 제거(판정 패널 대기 줄·요약줄·번역 뜻 대조 줄이 모두 이 목록을 쓴다). `MODEL_NAME` 에서도 제거. `scripts/cross-check-merge.mjs` 는 같은 `MODELS` 를 가져오므로 Gemini 판정이 결과 파일에 있어도 병합에서 무시된다. 원본 검증 기록 파일은 지우지 않았다. `ok` 조건(정답+인용 2개 이상, 작성자 아닌 모델 1개 이상, 틀림 없음)은 그대로라 Claude·Codex 둘 다 통과한 문장만 "AI 검증 완료".
 - `CHECK_LABEL.ok` "✓ 교차 검증됨" → "✓ AI 검증 완료".
@@ -214,7 +214,7 @@
 ## 2026-12-11 · "사람이 검토하지 않음" 문구 제거
 
 - 무엇을: 화면·자료·안내에서 "사람이 검토하지 않음", "사람 검토 안 함", "미검토" 문구를 뺐다. AI 작성 표시는 "AI 작성"으로 줄였고 "사람 검토 완료"(reviewed)는 그대로다. 상세 개요는 검토 완료일 때만 "사람 검토 완료"를 보이고, 상세 머리 요약의 "· 사람 검토 아님"은 뺐다.
-- 왜: 주인 결정(2026-12-11). 앞선 PR 의 목록 배지 정리를 앱 전체로 넓힘.
+- 왜: 운영자 결정(2026-12-11). 앞선 PR 의 목록 배지 정리를 앱 전체로 넓힘.
 - 고친 파일: `src/detail/Overview.tsx`·`Check.tsx`, `src/shell/Abap.tsx`·`Concepts.tsx`·`Landing.tsx`·`Scope.tsx`, `data/ko/*.json`(reviewNote), `data/ui5/concepts.json`, `data/recipes.json`, `scripts/make-ko-brief.mjs`, `README.md`.
 - 시험: `test/no-unreviewed-label.test.ts` 추가(화면·자료 원본에 옛 문구가 없는지 검사). `scripts/e2e.mjs` 개념 시험 2개의 기대값 변경.
 - 남긴 것: 옛 설계·검토 문서(`docs/ui-copy-review.md`, `docs/cross-check/review/*`, `docs/mockups/*`, `docs/ui-gestalt/*`)는 당시 기록이라 그대로 둠.
