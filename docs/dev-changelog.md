@@ -1,5 +1,13 @@
 # 개발 변경 기록
 
+## 2026-12-15 · 생성자 "만드는 형태"에 필수 인자 표시 (주인 승인)
+
+- 원인: `newSnippet` 이 식별자(sId·sID·id)와 설정 객체(mSettings·settings)만 보고 나머지 위치 인자는 빼서, 그 밖의 필수 인자가 있는 클래스는 인자 없는 호출처럼 보였음. `defineSnippet` 은 식별자도 빼서 필수 sId 가 빠졌음.
+- 고침: `snippets.ts` 에 `ctorArgs(doc, mode)` 추가, `newSnippet`·`defineSnippet` 이 함께 씀. 마지막 필수(또는 식별자·설정 객체) 인자까지 위치 순서대로 보임. 식별자 "myId", 설정 객체 `{ /* mSettings */ }`, 나머지는 `/* 이름: 자료형 */`(앞쪽 선택 인자는 `이름?`). 값은 지어내지 않음. 필수 sId 가 있는데 설정 객체가 없으면(Event·FilterAnd·FilterOr·CardProvider) "myId" 대신 자리표시. 주석 닫는 글자(`*/`)는 자료형에서 `* /` 로 바꿈. 화면 문구·구조·"실행해 확인하지 않음" 표시는 그대로. SQL 없음.
+- 조사(1.154, 생성자 있는 2,071개): 필수 인자 누락 173개(전체 목록·분류는 `docs/ctor-required-args-2026-12-15.md`). 이전·이후 코드를 2,071개 전부에 돌려 `newSnippet` 이 달라진 것은 정확히 그 173개. `defineSnippet` 은 192개가 달라짐(173개 + 필수 sId 가 있던 sap.ui.vtm 등 19개, 모두 "myId" 추가). Button·JSONModel 은 변화 없음.
+- 시험: 단위 156→158(필수 인자·define 형태 시험 2개 추가), E2E 282→285(ClientListBinding·sap.m.routing.Targets 생성자 탭·써 보기 3개 추가), 전부 통과(빌드 결과 preview). 시연 15단계(00~14) OK.
+- 남은 한계: 자리표시를 쉼표로 이은 형태는 그대로 복사하면 문법 오류. 1.154 외 다른 버전은 조사하지 못함.
+
 ## 2026-12-15 · 설정 객체 안내를 인자가 있을 때만 (주인 승인)
 
 - 원인: `Constructor.tsx` 의 안내 두 줄과 `snippets.ts defineSnippet` 의 주석이 생성자 인자를 보지 않고 항상 출력됨.

@@ -1,5 +1,5 @@
 // 공식 메타데이터(이름·자료형)로 기계적으로 만든 호출 형태. 실행 검증을 거친 예제가 아니다.
-import type { ApiDoc, Aggr, Assoc, Evt, Meth, Prop } from '../types.ts';
+import type { ApiDoc, Aggr, Assoc, Evt, Meth, Param, Prop } from '../types.ts';
 
 const inst = (doc: ApiDoc) => 'o' + doc.basename;
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
@@ -39,14 +39,42 @@ export function methSnippet(doc: ApiDoc, m: Meth) {
 /** 생성자의 설정 객체 인자 이름. sap.cux.home 은 mSettings 대신 settings 를 쓴다. 없으면 null. */
 export const settingsName = (doc: ApiDoc) => doc.constructorParams.find((p) => p.name === 'mSettings' || p.name === 'settings')?.name ?? null;
 
+const ID_NAMES = ['sId', 'sID', 'id'];
+const oneLine = (t: string) => t.replace(/\s+/g, ' ').replace(/\*\//g, '* /').trim();
+/** 값을 알 수 없는 인자의 자리표시: 공식 이름과 자료형만 보여 준다. 선택 인자는 이름 뒤에 ? */
+const paramHolder = (p: Param) => `/* ${oneLine(p.name)}${p.optional ? '?' : ''}${p.type ? ': ' + oneLine(p.type) : ''} */`;
+/**
+ * 생성자 호출에 넣을 인자 목록(위치 순서대로). 필수 인자는 반드시 넣고, 필수 인자보다 앞선 선택 인자도 자리를 맞추려고 넣는다.
+ * 식별자(sId·sID·id)는 "myId", 설정 객체는 { … } 로 보여 주고, 그 밖의 인자는 값을 지어내지 않고 이름·자료형 자리표시로 둔다.
+ * mode 'define' 은 설정 객체 앞의 선택 식별자를 생략한다. 필수가 아닌 뒤쪽 인자는 둘 다 생략한다.
+ */
+function ctorArgs(doc: ApiDoc, mode: 'new' | 'define'): string[] {
+  const ps = doc.constructorParams;
+  const set = settingsName(doc);
+  const needed = (p: Param) => !p.optional || p.name === set || ID_NAMES.includes(p.name);
+  const list = ps.slice(0, ps.map(needed).lastIndexOf(true) + 1);
+  const render = (p: Param) => {
+    if (p.name === set) return mode === 'define' ? `/* ${set}: 속성·구성 요소·이벤트를 객체로 전달 */` : `{ /* ${set} */ }`;
+    // 설정 객체 없이 필수로 받는 sId 는 UI5 컨트롤 ID 가 아닐 수 있어(예: 이벤트 ID) 값을 쓰지 않는다
+    if (ID_NAMES.includes(p.name) && (p.optional || set)) return '"myId"';
+    return paramHolder(p);
+  };
+  const out: string[] = [];
+  list.forEach((p, i) => {
+    const onlySettingsAfter = list.slice(i + 1).every((q) => q.name === set);
+    if (mode === 'define' && p.optional && ID_NAMES.includes(p.name) && onlySettingsAfter) return;
+    out.push(render(p));
+  });
+  return out;
+}
+
 /** 모듈 경로(공식 api.json 의 module)로 만든 sap.ui.define 사용 형태. 모듈 경로가 없으면 null. */
 export function defineSnippet(doc: ApiDoc): string | null {
   if (!doc.module || !/^[A-Za-z0-9_/$.-]+$/.test(doc.module)) return null;
   const v = doc.basename;
-  const set = settingsName(doc);
   const body = doc.kind === 'namespace' || doc.stereotype === null && doc.kind !== 'class'
     ? `  // ${v} 는 함수 모음(싱글톤)입니다: ${v}.메서드(...) 형태로 호출합니다.`
-    : `  var o${v} = new ${v}(${set ? `/* ${set}: 속성·구성 요소·이벤트를 객체로 전달 */` : ''});`;
+    : `  var o${v} = new ${v}(${ctorArgs(doc, 'define').join(', ')});`;
   return `sap.ui.define([\n  "${doc.module}"\n], function (${v}) {\n  "use strict";\n${body}\n});`;
 }
 
@@ -84,8 +112,5 @@ export function xmlMemberSnippet(kind: 'property' | 'method' | 'event' | 'aggreg
 export function newSnippet(doc: ApiDoc): string | null {
   if (doc.kind !== 'class' || !doc.ctor) return null;
   const v = doc.name;
-  const sid = doc.constructorParams.some((p) => ['sId', 'sID', 'id'].includes(p.name));
-  const set = settingsName(doc);
-  const args = [sid && '"myId"', set && `{ /* ${set} */ }`].filter(Boolean).join(', ');
-  return `var o${doc.basename} = new ${v}(${args});`;
+  return `var o${doc.basename} = new ${v}(${ctorArgs(doc, 'new').join(', ')});`;
 }

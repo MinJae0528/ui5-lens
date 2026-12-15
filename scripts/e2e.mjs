@@ -428,6 +428,15 @@ await page.goto(URL_ + '#?m=browse&api=sap.ui.model.json.JSONModel&tab=ctor');
 await page.waitForSelector('.ctor-ko');
 check('생성자 탭(JSONModel): 고유 설명은 영어 그대로, 안내 문구', (await page.textContent('.ctor-ko')).includes('나머지 설명은 번역하지 않았습니다') && (await page.textContent('.tab-body')).includes('When observation is activated') && (await page.$$('.tab-body .tbl details')).length === 0);
 check('생성자 탭(JSONModel): 인자에 mSettings 가 없으면 설정 객체 안내 없음', await (async () => { const t = await page.textContent('.tab-body'); return t.includes('new sap.ui.model.json.JSONModel()') && !t.includes('mSettings') && !t.includes('쓸 수 있는 설정 이름'); })());
+await page.goto(URL_ + '#?m=browse&api=sap.ui.model.ClientListBinding&tab=ctor');
+await page.waitForSelector('text=만드는 형태');
+check('생성자 탭(ClientListBinding): 필수 인자 3개가 자리표시로 보이고 “실행해 확인하지 않음” 표시 유지', await (async () => { const t = (await page.textContent('.tab-body')).replace(/\s+/g, ' '); return t.includes('new sap.ui.model.ClientListBinding(/* oModel: sap.ui.model.Model */, /* sPath: string */, /* oContext: sap.ui.model.Context */)') && t.includes('실행해 확인하지 않음'); })());
+await page.goto(URL_ + '#?m=browse&api=sap.m.routing.Targets&tab=ctor');
+await page.waitForSelector('text=만드는 형태');
+check('생성자 탭(sap.m.routing.Targets): 필수 인자 oOptions 가 보임', (await page.textContent('.tab-body')).includes('new sap.m.routing.Targets(/* oOptions: object */)'));
+await page.goto(URL_ + '#?m=browse&api=sap.m.routing.Targets&tab=overview');
+await page.waitForSelector('text=써 보기');
+check('개요 써 보기(sap.m.routing.Targets): sap.ui.define 형태에도 필수 인자가 보임', (await page.textContent('.tab-body')).includes('new Targets(/* oOptions: object */)'));
 await page.context().close();
 
 // 17g. 문서 가이드 모드: 목차 트리·제목 검색·공식 문서 링크, 목차 없는 버전 안내
