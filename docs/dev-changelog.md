@@ -1,5 +1,13 @@
 # 개발 변경 기록
 
+## 2026-12-15 · 문서 정리: README 홍보용 재작성, 용어집, MVC 사실 확인 (문서만, 앱 코드·화면·데이터 변경 없음)
+
+- 바꿈: `README.md` 를 문제, 해결, 핵심 기능, 바로 써 보는 법, 믿을 수 있게 만든 장치, 자동 갱신 흐름, 한계 순으로 다시 썼다(개발자용 실행·구조는 아래쪽에 유지). `docs/glossary.md` 용어집 신설(60개 용어). `docs/README.md` 문서 목록을 현재 파일에 맞게 다시 만들고 `developer-guide.md` 에 목차를 넣었다. 낡은 숫자(`testing.md`, `implementation-status.md`, `development-process.md`, `developer-guide.md`)에는 기준일과 2026-12-15 현재 값을 병기했다.
+- MVC 확인: `developer-guide.md` 2.2·2.3, `mvc-design.md` 를 `src/` 파일과 대조해 고쳤다(자료 직접 로딩 파일 목록과 줄 번호 보강, `domain/help.ts` 가 `controller/routeState.ts` 를 가져오는 예외 추가). README 구조표의 "뷰는 그리기만 한다"는 틀려서 고쳤다.
+- 숫자 확인: 단위 테스트 158(`npm test` 직접 실행), 버전 31(`data/versions.json` hosted), 1.154 검색 대상 3,554·멤버 49,611·라이브러리 61·한국어 상세 96·사람 검토 완료 0(`public/data/v/1.154/meta.json`), ABAP 100·tcode 20·비교 15·개념 12(`data/` 파일). E2E 285 는 이번에 다시 돌리지 않고 위 2026-12-15 기록을 인용했다.
+- Build Command: `vercel.json` 에 없어 저장소로 확인되지 않는다. 주인이 알려 준 값으로 "(미확인)" 을 붙여 적었다.
+- 자동화(수업 노트 대조 흐름)는 현재 꺼져 있는 설계안으로만 적었다. SQL 없음.
+
 ## 2026-12-15 · 생성자 "만드는 형태"에 필수 인자 표시 (주인 승인)
 
 - 원인: `newSnippet` 이 식별자(sId·sID·id)와 설정 객체(mSettings·settings)만 보고 나머지 위치 인자는 빼서, 그 밖의 필수 인자가 있는 클래스는 인자 없는 호출처럼 보였음. `defineSnippet` 은 식별자도 빼서 필수 sId 가 빠졌음.

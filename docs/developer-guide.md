@@ -4,6 +4,18 @@
 
 이 문서는 코드를 읽고 확인한 내용을 적었다. 확인하지 못한 것은 **(미확인)** 으로 표시했다.
 
+모르는 용어는 [용어집](glossary.md)에서 찾는다.
+
+## 목차
+
+- [0. 한 장 요약](#0-한-장-요약)
+- [1. 용어](#1-용어)
+- [2. MVC를 어디에서 어떻게 쓰나](#2-mvc를-어디에서-어떻게-쓰나)
+- [3. 흐름 다이어그램](#3-흐름-다이어그램)
+- [4. 설계서](#4-설계서)
+- [5. 추후 방향성](#5-추후-방향성)
+- [6. 기존 문서의 낡은 부분](#6-기존-문서의-낡은-부분)
+
 ## 0. 한 장 요약
 
 - ERP Lens는 **정적 웹앱**이다. 정적 웹앱은 서버 프로그램 없이 미리 만들어 둔 파일만 내려 주는 사이트다. 데이터베이스와 로그인이 없고, 실행 중에 AI를 부르지 않는다.
@@ -44,6 +56,7 @@
 flowchart LR
   U[사용자] -->|입력·클릭| V[View<br/>App · shell · detail]
   V -->|함수 호출| C[Controller<br/>useSearchController · useRoute]
+  V -.->|일부 화면은 직접 요청| M
   C -->|주소 갱신| H[(URL 해시)]
   H -->|route 값| C
   C -->|계산 요청| D[Model 규칙<br/>domain]
@@ -54,19 +67,22 @@ flowchart LR
   V -->|다시 그림| U
 ```
 
-핵심은 **주소(URL 해시)가 화면 상태의 기준**이라는 점이다. 그래서 새로고침, 뒤로 가기, 링크 공유가 같은 화면을 연다.
+점선은 View가 Controller를 거치지 않고 Model 로딩 함수를 직접 부르는 경로다(2.3에 파일 목록). 핵심은 **주소(URL 해시)가 화면 상태의 기준**이라는 점이다. 그래서 새로고침, 뒤로 가기, 링크 공유가 같은 화면을 연다.
 
 ### 2.3 교과서 MVC와 다른 점
 
 - **Controller 객체가 없다.** React 훅(함수)이 그 역할을 한다. View가 Controller를 호출하고, 값이 바뀌면 React가 View를 다시 실행한다. Model이 View에 직접 알리는 구조(관찰자 패턴)는 없다.
-- **분리가 완전하지 않다.** 아래는 화면 파일이 자료를 직접 불러오는 곳이다.
-  - `src/App.tsx`: 버전 목록과 버전 인덱스 로딩, 선택 버전의 localStorage 저장
-  - `src/detail/Detail.tsx`: 상세 자료 로딩
-  - `src/shell/Abap.tsx`: `useAbap`·`useTcodes`·`useCompare` 로딩 훅과 `matchAbap`·`matchCompare` 검색 규칙까지 한 파일에 있다(376줄)
-  - `src/shell/Guide.tsx`: `useTopics`
-  - `src/Ask.tsx`, `src/shell/Landing.tsx`: 추천 평가 수치 로딩
+- **분리가 완전하지 않다.** 아래는 화면 파일이 자료를 직접 불러오는 곳이다(2026-12-15 파일을 열어 확인, 줄 번호는 그날 기준).
+  - `src/App.tsx:37,50`: `loadGlobal`·`loadVersion`으로 버전 목록과 버전 인덱스 로딩. `:23-24`에서 선택 버전을 localStorage에 읽고 쓴다
+  - `src/detail/Detail.tsx:33`: `loadDetail`로 상세 자료 로딩
+  - `src/detail/Life.tsx:9`: `loadMemberLife`로 멤버 버전 이력 로딩
+  - `src/shell/Abap.tsx:13,25,37`: `loadAbap`·`loadTcodes`·`loadCompare` 로딩 훅. `matchAbap`(43줄)·`matchCompare`(305줄) 검색 규칙까지 한 파일에 있다(376줄)
+  - `src/shell/Guide.tsx:13`: `loadTopics`
+  - `src/shell/Concepts.tsx:12`: `loadConcepts`
+  - `src/Ask.tsx:22,74,109`, `src/shell/Landing.tsx:11`: 추천 평가 수치 로딩
 - **경계가 어긋난 파일:** `src/controller/tcodeSearch.ts`는 순수 함수라 성격상 `domain/`에 가깝다.
-- **`src/domain/`은 잘 지켜진다.** 화면과 네트워크를 몰라서 브라우저 없이 `test/`에서 시험한다.
+- **`src/domain/`은 대체로 지켜진다.** React·`fetch`·`../data`를 가져오는 파일이 없고 브라우저 없이 `test/`에서 시험한다(2026-12-15 `import` 줄 확인). 예외 하나: `src/domain/help.ts:2`가 `controller/routeState.ts`를 가져온다(도메인이 컨트롤러에 기대는 방향). `src/domain/theme.ts`의 `localStorage`는 주석에만 있다.
+- **Model은 자료를 화면에 알리지 않는다.** 로딩 결과는 훅의 `useState`에 담겨 React가 화면을 다시 그린다. 교과서의 "Model이 View에 변화를 알림"과 다른 점이다.
 
 ### 2.4 UI5의 MVC와 비교
 
@@ -205,8 +221,8 @@ docs/         문서와 목업
 | ABAP 점검 | `node scripts/check-abap.mjs` | 135개 통과(문법 100 + tcode 20 + 비교 15) |
 | 타입 검사 | `npm run typecheck` | 통과 |
 | 개념 점검 | `node scripts/check-ui5-concepts.mjs`(데이터 빌드 뒤) | 12개 통과 |
-| 단위 테스트 | `npm test` | 121/121 |
-| E2E(빌드 미리보기) | `npx vite preview` 후 `node scripts/e2e.mjs <주소>` | 209/209 |
+| 단위 테스트 | `npm test` | 121/121 (2026-12-15 현재 158/158, 직접 실행) |
+| E2E(빌드 미리보기) | `npx vite preview` 후 `node scripts/e2e.mjs <주소>` | 209/209 (2026-12-15 현재 285/285, 개발 기록 `dev-changelog.md` 기준. 이번에 다시 돌리지 않음) |
 | E2E(개발 서버) | `npm run dev` 후 `npm run test:e2e` | 208/208(빌드 전용 CSP 항목 1개가 빠짐) |
 | 의존성 취약점 | `npm audit` | 0개 |
 
@@ -219,7 +235,8 @@ docs/         문서와 목업
 ### 4.6 배포
 
 - `main`에 push하면 Vercel이 자동 배포한다(주인 기록 기준). 주소: https://ui5-lens-ten.vercel.app/
-- `vercel.json`에는 **헤더만** 있고 빌드 명령이 없다. Vercel에서 `public/data`를 어떻게 만드는지는 저장소만으로 알 수 없다. **(미확인: Vercel 대시보드의 Build Command를 확인해 이 줄을 채울 것)**
+- `vercel.json`에는 **헤더만** 있고 빌드 명령이 없다. 그래서 Vercel에서 `public/data`를 어떻게 만드는지는 저장소만으로 확인되지 않는다.
+- 주인이 알려 준 값(2026-12-15, 대시보드 화면은 이 문서 작성자가 직접 보지 못함): Vercel의 Build Command는 `npm run fetch:api && npm run fetch:topics && npm run build`. 배포 때마다 공식 자료를 새로 받아 빌드한다는 뜻이다. **(미확인: 대시보드의 실제 값)**
 - 배포 서버의 헤더가 설정대로인지 이번에는 확인하지 않았다.
 
 ### 4.7 처음 실행하기
@@ -292,7 +309,7 @@ npm run dev                 # 자료 빌드 후 http://localhost:5173
 
 | 문서 | 지금과 다른 점 |
 | --- | --- |
-| `docs/mvc-design.md`와 구조도 그림 | `useHybrid`, `useTheme`, `tcodeSearch`, ABAP 화면이 없음. 이 문서 2장이 최신 |
+| `docs/mvc-design.md`의 구조도 그림 | 그림에는 `useHybrid`, `useTheme`, `tcodeSearch`, ABAP 화면이 없음(본문 표는 2026-12-15에 고침). 이 문서 2장이 최신 |
 | `docs/project-design.md` | 상태 표의 주소 변수에 `ab`, `ag`, `az`와 `abap` 모드가 없고, ABAP 87개로 적힘 |
 | `docs/system-architecture.md` | localStorage를 버전만으로 적음(테마 `ui5lens.theme`도 저장), ABAP 자료 흐름 없음 |
 | `docs/requirements.md` | ABAP 요구사항 없음 |

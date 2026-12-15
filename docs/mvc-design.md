@@ -1,6 +1,6 @@
 # ERP Lens MVC 역할 설계
 
-구현 확인 기준일: 2026-11-05
+구현 확인 기준일: 2026-11-05. 본문 표와 "현재 분리 수준"은 2026-12-15에 `src/` 파일을 직접 열어 다시 확인해 고쳤다. 구조도 그림은 11-05 그대로다([개발자 안내서](developer-guide.md) 2장이 가장 최신).
 
 ERP Lens는 React 컴포넌트와 훅을 사용하여 화면, 상호작용 제어, 자료 및 도메인 로직을 나눈다. 고전적인 서버 MVC 프레임워크를 사용한 구현은 아니며, MVC의 책임 구분을 클라이언트 구조에 대응한 설계이다.
 
@@ -15,7 +15,7 @@ ERP Lens는 React 컴포넌트와 훅을 사용하여 화면, 상호작용 제�
 | 역할 | 구현 위치 | 책임 |
 | --- | --- | --- |
 | View | `src/App.tsx`, `src/shell/`, `src/detail/`, `src/Ask.tsx`, `src/ui.tsx` | 검색창, 후보 목록, 상세 탭, 출처·버전·한국어 상태 및 예제를 표시하고 사용자 동작을 전달한다. |
-| Controller | `src/controller/useSearchController.ts`, `route.ts`, `routeState.ts`, `useRec.ts`, `useMemberRows.ts`, `useMemberRec.ts` | 입력 디바운스, URL 상태, 후보 선택과 복귀, 키보드 처리, 검색·추천 자료 로딩을 조율한다. |
+| Controller | `src/controller/useSearchController.ts`, `route.ts`, `routeState.ts`, `useRec.ts`, `useMemberRows.ts`, `useMemberRec.ts`, `useHybrid.ts`, `useTheme.ts`, `tcodeSearch.ts` | 입력 디바운스(120ms), URL 상태, 후보 선택과 복귀, 키보드 처리, 검색·추천 자료 로딩, 라이트·다크 선택 저장을 조율한다. `tcodeSearch.ts`는 순수 함수라 성격상 도메인에 가깝다. |
 | Model | `src/types.ts`, `src/data.ts`, `src/domain/`, 정적 JSON | 데이터 규약, 자료 로딩과 캐시, 검색·추천·상속 병합·버전 상태·한국어 검토 상태 계산을 담당한다. |
 
 ## 주요 상호작용
@@ -43,7 +43,9 @@ ERP Lens는 React 컴포넌트와 훅을 사용하여 화면, 상호작용 제�
 
 ## 현재 분리 수준과 개선 방향
 
-`App.tsx`는 전역·버전 자료를, `detail/Detail.tsx`는 상세 자료를 직접 불러온다. `shell/Guide.tsx` 내부에도 목차 로딩 훅이 있다. 따라서 모든 View가 표시만 담당하는 엄격한 분리 상태는 아니다.
+일부 View 파일이 자료를 직접 불러온다(2026-12-15 확인): `App.tsx`(전역·버전 자료, 선택 버전의 localStorage 읽기·쓰기), `detail/Detail.tsx`(상세 자료), `detail/Life.tsx`(멤버 버전 이력), `shell/Abap.tsx`(ABAP·tcode·비교 자료와 `matchAbap`·`matchCompare` 검색 규칙), `shell/Guide.tsx`(목차), `shell/Concepts.tsx`(개념), `Ask.tsx`·`shell/Landing.tsx`(추천 평가 수치). 줄 번호는 개발자 안내서 2.3에 있다. 따라서 모든 View가 표시만 담당하는 엄격한 분리 상태는 아니다.
+
+도메인은 React·`fetch`·`data.ts`를 가져오지 않지만, `domain/help.ts`가 `controller/routeState.ts`를 가져온다는 예외가 하나 있다.
 
 향후 필요하면 로딩 책임을 전용 Controller 훅으로 옮길 수 있다. 이는 개선 제안이며, 현재 코드에 이미 반영된 구조로 설명하지 않는다.
 
