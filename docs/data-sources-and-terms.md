@@ -18,23 +18,50 @@
 
 SAP 가 내용을 바꾸면 다음 배포 때 새 `api.json` 이 받아져 화면에 반영됩니다. 한국어 설명에는 원문 해시(내용을 줄여 비교하는 값)를 같이 저장해 두고, 원문이 달라지면 "재검토 필요" 표시가 붙게 설계했습니다(`scripts/ko-stamp.mjs` 주석 기준, 이번에 동작을 새로 시험하지는 않았습니다). 이것은 내용이 낡지 않게 하는 장치이고, 아래 이용 조건과는 상관이 없습니다.
 
-## 3. SAP 이용 조건: 아직 확인이 끝나지 않았습니다
+## 3. SAP 이용 조건: 부딪힐 수 있고, 확인이 끝나지 않았습니다
 
-확인한 것
-- [SAP 웹사이트 이용 약관](https://www.sap.com/corporate/en/legal/terms-of-use.html)에 비상업적 사용 조건과 자동 데이터 추출(스크래핑, 텍스트·데이터 마이닝) 금지 조항이 있다고 검색 요약으로 확인했습니다.
-- OpenUI5 저장소([UI5/openui5](https://github.com/UI5/openui5))는 Apache License 2.0 입니다(`LICENSE.txt`, `REUSE.toml` 의 `path="**"` 항목 SPDX Apache-2.0, 저작권 "SAP SE or an SAP affiliate company and OpenUI5 contributors"). 소스 안 JSDoc 주석도 같은 저장소의 파일입니다(2026-12-15 GitHub API 로 직접 확인). `api.json` 은 이 JSDoc 에서 만들어지는 것으로 알고 있으나 생성 과정은 직접 확인하지 못했습니다.
-- 이 프로젝트는 비상업적 학생 프로젝트이고, SAP 와 무관하다고 고지하며, 항목마다 공식 원문 링크를 붙입니다.
+법률 자문이 아닙니다. 아래 약관 내용은 운영자가 2026-12-15 에 [SAP 웹사이트 이용 약관](https://www.sap.com/corporate/en/legal/terms-of-use.html)(한국어판)을 직접 읽고 옮긴 것입니다. 이 저장소 작성 과정에서 약관 원문 페이지는 sap.com 접속 거부(403)로 직접 읽지 못했습니다.
 
-확인하지 못한 것
-- 약관 원문 전체(sap.com 접속 시 403)와, 그 약관이 ui5.sap.com 의 API 자료에 그대로 적용되는지.
-- 이 프로젝트는 배포 때 ui5.sap.com 에서 `api.json` 을 자동으로 받으므로 위 금지 조항과 충돌할 수 있습니다.
-- ui5.sap.com 의 SAPUI5 에는 OpenUI5 저장소에 없는 라이브러리(sap.ushell, sap.suite, sap.fe, sap.gantt, sap.apf 등, 이 앱 1.154 데이터에도 있음)가 있고, 그 부분이 Apache 2.0 으로 공개됐는지 확인하지 못했습니다. SAPUI5 는 SAP 제품 라이선스 조건이 따로 있다고 [SAP 커뮤니티 FAQ](https://pages.community.sap.com/topics/ui5/faq)가 밝힙니다.
+### 3.1 약관에서 확인한 조항 (2026-12-15)
+
+| 조항 | 내용 |
+| --- | --- |
+| 제4항 | SAP 웹사이트·자료·사용자 콘텐츠는 **비상업적 용도로만** 쓸 수 있습니다. 복사·수정·배포·표시·파생 저작물 제작을 금지합니다. (검색 엔진 색인은 제외하고) **대량 다운로드나 영구 복사**를 금지합니다. 캐시·저장·재배포하거나 데이터 브로커·AI 제공업체 등 제3자에게 제공하는 것을 금지합니다. 봇·스크래퍼·크롤러·MCP·에이전트 프레임워크 등의 **자동 수집**을 금지하며, 텍스트·데이터 마이닝과 AI 학습·개선·평가 목적도 포함합니다. robots.txt 와 메타 지시문을 따라야 합니다 |
+| 제11항 | 웹사이트에서 제공되는 소프트웨어·API 정보는 해당 소프트웨어 라이선스 계약과 관련 약관의 적용을 받습니다. 라이선스 계약이 없으면 개인·정보 제공 목적의 비상업적 용도만 허용되고, 수정·복사·재배포는 금지입니다 |
+| 제2항 | 특정 사이트에 별도의 법적 조항이 있으면 그것이 우선합니다 |
+
+### 3.2 robots.txt (2026-12-15 직접 확인)
+
+https://ui5.sap.com/robots.txt 에는 `User-agent: *` 아래 `Disallow: /docs/` 한 줄과 Sitemap 한 줄만 있었습니다. 이 앱이 받는 주소는 스크립트 코드로 확인한 아래 두 가지입니다.
+
+| 스크립트 | 받는 주소 |
+| --- | --- |
+| `scripts/fetch-api.mjs` | `https://ui5.sap.com/<버전>/test-resources/<라이브러리>/designtime/api.json` |
+| `scripts/fetch-topics.mjs` | `https://ui5.sap.com/<버전>/docs/topics/index.json` |
+
+둘 다 주소가 `/<버전>/` 으로 시작하므로, 사이트 맨 위 `/docs/` 에만 걸린 규칙에는 해당하지 않는 것으로 읽힙니다. 다만 규칙이 하위 경로에 어떻게 적용되는지는 SAP 의 해석을 확인하지 못했습니다. (`scripts/discover-versions.mjs` 는 버전 목록 `versionoverview.json` 과 버전 확인용 `sap-ui-version.json` 을 요청합니다.)
+
+### 3.3 이 앱의 방식과 부딪힐 수 있는 곳
+
+- 배포 때마다 모든 버전의 `api.json` 을 **자동으로 받습니다**(제4항의 자동 수집·대량 다운로드).
+- 받은 자료를 가공·번역해 **공개 배포**합니다(제4항의 저장·재배포·파생 저작물). 번역 캐시(`data/mt`)는 설명의 번역본이고, 배포되는 빌드 결과에도 공식 자료 내용이 들어 있습니다.
+- 이 프로젝트는 비상업적 학생 프로젝트이고, SAP 와 무관하다고 고지하며, 항목마다 공식 원문 링크를 붙입니다. 이것이 조항을 충족한다는 뜻은 아닙니다.
+
+위반이라고 단정하지 않고, 안전하다고도 쓰지 않습니다.
+
+### 3.4 확인하지 못한 것
+
+- `api.json` 이 OpenUI5(Apache License 2.0) 범위의 자료인지. OpenUI5 저장소([UI5/openui5](https://github.com/UI5/openui5))는 Apache 2.0 입니다(`LICENSE.txt`, `REUSE.toml` 의 `path="**"` 항목 SPDX Apache-2.0, 2026-12-15 GitHub API 로 직접 확인). `api.json` 은 소스의 JSDoc 주석에서 만들어지는 것으로 알고 있으나 생성 과정은 직접 확인하지 못했습니다.
+- ui5.sap.com 에 위 약관과 별도의 약관이 있는지(제2항에 따라 있으면 그것이 우선).
+- ui5.sap.com 의 SAPUI5 에는 OpenUI5 저장소에 없는 라이브러리(sap.ushell, sap.suite, sap.fe, sap.gantt, sap.apf 등, 이 앱 1.154 데이터에도 있음)가 있고, 그 부분이 Apache 2.0 으로 공개됐는지. SAPUI5 는 SAP 제품 라이선스 조건이 따로 있다고 [SAP 커뮤니티 FAQ](https://pages.community.sap.com/topics/ui5/faq)가 밝힙니다.
 - 번역을 설명의 첫 문장만 하는 이유가 법 때문인지는 기록이 없어 적지 않습니다.
 
-계획: 발표(12/17) 뒤에 SAP 약관 원문과 `api.json` 생성 과정을 확인합니다.
+### 3.5 계획
+
+발표(12/17) 뒤에 위 확인하지 못한 것을 확인하고, 결과에 따라 공개 범위를 조정합니다.
 
 ## 4. 서버와 DB가 없는 이유
 
 ERP Lens 는 정적 사이트입니다. 서버 프로그램과 데이터베이스(DB), 로그인이 없고, 미리 만든 파일만 내려 줍니다. 조회용이라 로그인과 저장이 필요 없기 때문입니다. 저장이나 로그인이 필요한 기능이 생기면 그때 추가합니다([개발자 안내서](developer-guide.md) 0장, 4.3).
 
-관련: [용어집](glossary.md), [README 한계 표](../README.md#한계)
+관련: [용어집](glossary.md), [README 한계 표](../README.md#한계), [개발자 실행·구조](developing.md)

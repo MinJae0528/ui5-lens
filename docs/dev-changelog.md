@@ -1,5 +1,12 @@
 # 개발 변경 기록
 
+## 2026-12-15 · README 개발자용 절 분리, 검색 설명 정정, SAP 약관 조항 반영 (문서만, 앱 코드·화면·데이터 변경 없음)
+
+- 바꿈: README "개발자용: 실행과 구조" 절 전체(78줄: 실행·검증·하고 싶은 일로 찾기 평가·버전 범위·구조·데이터 원칙)를 `docs/developing.md` 로 그대로 옮기고 README 에는 "개발자라면" 링크 한 줄만 남겼다(옮긴 글의 상대 링크 1곳만 폴더 기준으로 고침). README 목차 앵커와 `docs/README.md` 목록 갱신. 다른 문서에 그 절을 가리키는 앵커는 없었다.
+- 핵심 기능 첫 항목: "하나의 검색창"은 실제 화면과 달랐다. `src/shell/ModeTabs.tsx`(탭 "이름으로 찾기"·"하고 싶은 일로 찾기"), `src/shell/Landing.tsx`(화면 제목 "이름을 알면 바로 찾기"·"무엇을 만들고 싶으세요?"), `src/App.tsx`(입력칸 안내), `src/Ask.tsx`("추천한 이유"·"생성형 AI 아님")를 읽고 다시 썼다. "숨기지 않고 적습니다." 문장 삭제.
+- 약관: README 한계 표, 고지, `docs/data-sources-and-terms.md` 3장, `glossary.md`, `developer-guide.md` 5장을 SAP 웹사이트 이용 약관 제4·11·2항 수준으로 갱신(운영자가 2026-12-15 에 직접 읽은 내용). robots.txt(`Disallow: /docs/` 만)와 받는 주소는 `scripts/fetch-api.mjs`·`fetch-topics.mjs` 코드로 대조. 위반 단정·안전 단정 모두 쓰지 않음.
+- 확인 못 한 것: api.json 이 OpenUI5(Apache 2.0) 범위인지, ui5.sap.com 별도 약관, 약관 원문 직접 열람(403), 법률 판단. 발표(12/17) 뒤 확인. SQL 없음.
+
 ## 2026-12-15 · SAP 이용 조건 고지 갱신, 자료 출처 문서, MVC 예외 정리 (문서만, 앱 코드·화면 변경 없음)
 
 - 바꿈: `README.md` 한계 표 "SAP 이용 조건" 행과 고지 문단, `developer-guide.md` 5장 2번 행, 새 `docs/data-sources-and-terms.md`, `docs/README.md` 목차, `glossary.md`(스크래핑, OpenUI5 와 SAPUI5, Apache 2.0), `mvc-design.md` "현재 상태와 알려진 예외".
