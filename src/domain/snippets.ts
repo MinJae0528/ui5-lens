@@ -36,13 +36,17 @@ export function methSnippet(doc: ApiDoc, m: Meth) {
 }
 
 // ---------- 불러오기·XML 뷰 사용 형태 (공식 메타데이터로 기계 생성, 실행 검증 안 함) ----------
+/** 생성자의 설정 객체 인자 이름. sap.cux.home 은 mSettings 대신 settings 를 쓴다. 없으면 null. */
+export const settingsName = (doc: ApiDoc) => doc.constructorParams.find((p) => p.name === 'mSettings' || p.name === 'settings')?.name ?? null;
+
 /** 모듈 경로(공식 api.json 의 module)로 만든 sap.ui.define 사용 형태. 모듈 경로가 없으면 null. */
 export function defineSnippet(doc: ApiDoc): string | null {
   if (!doc.module || !/^[A-Za-z0-9_/$.-]+$/.test(doc.module)) return null;
   const v = doc.basename;
+  const set = settingsName(doc);
   const body = doc.kind === 'namespace' || doc.stereotype === null && doc.kind !== 'class'
     ? `  // ${v} 는 함수 모음(싱글톤)입니다: ${v}.메서드(...) 형태로 호출합니다.`
-    : `  var o${v} = new ${v}(/* mSettings: 속성·구성 요소·이벤트를 객체로 전달 */);`;
+    : `  var o${v} = new ${v}(${set ? `/* ${set}: 속성·구성 요소·이벤트를 객체로 전달 */` : ''});`;
   return `sap.ui.define([\n  "${doc.module}"\n], function (${v}) {\n  "use strict";\n${body}\n});`;
 }
 
@@ -80,8 +84,8 @@ export function xmlMemberSnippet(kind: 'property' | 'method' | 'event' | 'aggreg
 export function newSnippet(doc: ApiDoc): string | null {
   if (doc.kind !== 'class' || !doc.ctor) return null;
   const v = doc.name;
-  const sid = doc.constructorParams.some((p) => p.name === 'sId');
-  const set = doc.constructorParams.some((p) => p.name === 'mSettings');
-  const args = sid && set ? '"myId", { /* mSettings */ }' : set ? '{ /* mSettings */ }' : sid ? '"myId"' : '';
+  const sid = doc.constructorParams.some((p) => ['sId', 'sID', 'id'].includes(p.name));
+  const set = settingsName(doc);
+  const args = [sid && '"myId"', set && `{ /* ${set} */ }`].filter(Boolean).join(', ');
   return `var o${doc.basename} = new ${v}(${args});`;
 }

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { libraries, entriesOf } from '../src/domain/browse.ts';
 import { flattenTopics, searchTopics, childrenOf, topicUrl, isTopicKey } from '../src/domain/topics.ts';
-import { defineSnippet, xmlSnippet, xmlMemberSnippet, newSnippet } from '../src/domain/snippets.ts';
+import { defineSnippet, xmlSnippet, xmlMemberSnippet, newSnippet, settingsName } from '../src/domain/snippets.ts';
 import type { ApiDoc, IndexEntry, Prop, Evt, Aggr, TopicNode } from '../src/types.ts';
 
 const e = (n: string, l: string, k = 'class', d: string | null = null, p?: 0): IndexEntry => ({ n, b: n.split('.').pop()!, l, k, s: null, d, x: null, t: '', ko: 'none', ...(p === 0 ? { p } : {}) });
@@ -61,6 +61,20 @@ test('sap.ui.define / new 사용 형태', () => {
   assert.match(defineSnippet(doc({ kind: 'namespace', stereotype: null, basename: 'MessageBox', module: 'sap/m/MessageBox' }))!, /싱글톤/);
   assert.equal(newSnippet(doc({})), 'var oButton = new sap.m.Button("myId", { /* mSettings */ });');
   assert.equal(newSnippet(doc({ ctor: undefined })), null);
+});
+test('생성자에 설정 객체가 없는 클래스는 mSettings 를 말하지 않는다', () => {
+  const model = doc({ name: 'sap.ui.model.json.JSONModel', basename: 'JSONModel', module: 'sap/ui/model/json/JSONModel', stereotype: null, constructorParams: [{ name: 'oData', optional: true }, { name: 'bObserve', optional: true }] });
+  assert.equal(settingsName(model), null);
+  assert.equal(newSnippet(model), 'var oJSONModel = new sap.ui.model.json.JSONModel();');
+  assert.match(defineSnippet(model)!, /var oJSONModel = new JSONModel\(\);/);
+  assert.doesNotMatch(defineSnippet(model)!, /mSettings/);
+});
+test('설정 객체 인자 이름 변형: settings(sap.cux.home), 식별자 sID·id', () => {
+  const cux = doc({ constructorParams: [{ name: 'id', optional: false }, { name: 'settings', optional: false }] });
+  assert.equal(settingsName(cux), 'settings');
+  assert.equal(newSnippet(cux), 'var oButton = new sap.m.Button("myId", { /* settings */ });');
+  assert.match(defineSnippet(cux)!, /\/\* settings: /);
+  assert.equal(newSnippet(doc({ constructorParams: [{ name: 'sID', optional: true }, { name: 'mSettings', optional: true }] })), 'var oButton = new sap.m.Button("myId", { /* mSettings */ });');
 });
 test('XML 뷰 사용 형태: sap.m 은 기본 네임스페이스, 다른 라이브러리는 접두사', () => {
   assert.match(xmlSnippet(doc({}))!, /<mvc:View xmlns:mvc="sap\.ui\.core\.mvc" xmlns="sap\.m">\s+<Button \/>/);

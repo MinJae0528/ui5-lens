@@ -1,5 +1,5 @@
 import { ctorDescriptionKo, ctorParamKo } from '../domain/ctorKo';
-import { newSnippet } from '../domain/snippets';
+import { newSnippet, settingsName } from '../domain/snippets';
 import type { ApiDoc } from '../types';
 import { Code, Html } from '../ui';
 import { OfficialExamples, RefList } from './Refs';
@@ -9,6 +9,7 @@ import type { DetailProps } from './props';
 export function Constructor({ doc, p, goTab }: { doc: ApiDoc; p: DetailProps; goTab: (t: string) => void }) {
   const c = doc.ctor;
   const snippet = newSnippet(doc);
+  const setArg = settingsName(doc);
   const settingNames = [...doc.properties, ...doc.aggregations, ...doc.associations, ...doc.events].filter((m) => !m.deprecated).map((m) => m.name);
   const desc = ctorDescriptionKo(c?.description ?? '', doc);
   const paramKo = doc.constructorParams.map((q) => ctorParamKo(q.name, q.description ?? ''));
@@ -31,8 +32,10 @@ export function Constructor({ doc, p, goTab }: { doc: ApiDoc; p: DetailProps; go
         )}
       </section>
       {snippet && <section><h3>만드는 형태</h3><Code code={snippet} label="생성자 호출 (공식 정보로 자동으로 만듦 · 실행해 확인하지 않음)" />
-        <p className="muted small">mSettings 객체에는 이 클래스의 속성·구성 요소·연결·이벤트 핸들러를 키로 넘길 수 있습니다. 예: <code>{`{ ${settingNames.slice(0, 3).join(': …, ') || '속성'}: … }`}</code></p>
+        {setArg && <>
+        <p className="muted small">{setArg} 객체에는 이 클래스의 속성·구성 요소·연결·이벤트 핸들러를 키로 넘길 수 있습니다. 예: <code>{`{ ${settingNames.slice(0, 3).join(': …, ') || '속성'}: … }`}</code></p>
         {settingNames.length > 0 && <p className="muted small">쓸 수 있는 설정 이름 {settingNames.length}개: <button className="link" onClick={() => goTab('property')}>속성</button> · <button className="link" onClick={() => goTab('aggregation')}>구성 요소</button> · <button className="link" onClick={() => goTab('event')}>이벤트</button> 탭에서 확인</p>}
+        </>}
       </section>}
       {c?.examples && c.examples.length > 0 && <section><h3>공식 예제</h3><OfficialExamples examples={c.examples} /></section>}
       {c?.references && c.references.length > 0 && <section><h3>참고 링크 <small className="muted">(공식)</small></h3><RefList refs={c.references} docBase={p.vd.meta.docBase} known={p.known} onRef={(a) => p.onApi(a)} /></section>}
