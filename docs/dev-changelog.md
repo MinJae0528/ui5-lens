@@ -1,5 +1,11 @@
 # 개발 변경 기록
 
+## 2026-12-15 · SAP 이용 조건 고지 갱신, 자료 출처 문서, MVC 예외 정리 (문서만, 앱 코드·화면 변경 없음)
+
+- 바꿈: `README.md` 한계 표 "SAP 이용 조건" 행과 고지 문단, `developer-guide.md` 5장 2번 행, 새 `docs/data-sources-and-terms.md`, `docs/README.md` 목차, `glossary.md`(스크래핑, OpenUI5 와 SAPUI5, Apache 2.0), `mvc-design.md` "현재 상태와 알려진 예외".
+- 확인한 것: SAP 웹사이트 약관에 비상업적 조건·자동 데이터 추출 금지 조항이 있다는 검색 요약. OpenUI5 저장소는 Apache-2.0(GitHub API 직접 확인). 데이터 경로 존재와 개수(ko 96, abap 100/20/15, 개념 12)와 MVC 줄 번호는 main 에서 다시 확인.
+- 확인 못 한 것: 약관 원문(sap.com 403), ui5.sap.com 적용 여부, SAPUI5 전용 라이브러리 라이선스, `api.json` 생성 과정. 법률 자문 아님. 발표(12/17) 뒤 확인 예정. SQL 없음.
+
 ## 2026-12-15 · 문서 정리: README 홍보용 재작성, 용어집, MVC 사실 확인 (문서만, 앱 코드·화면·데이터 변경 없음)
 
 - 바꿈: `README.md` 를 문제, 해결, 핵심 기능, 바로 써 보는 법, 믿을 수 있게 만든 장치, 자동 갱신 흐름, 한계 순으로 다시 썼다(개발자용 실행·구조는 아래쪽에 유지). `docs/glossary.md` 용어집 신설(60개 용어). `docs/README.md` 문서 목록을 현재 파일에 맞게 다시 만들고 `developer-guide.md` 에 목차를 넣었다. 낡은 숫자(`testing.md`, `implementation-status.md`, `development-process.md`, `developer-guide.md`)에는 기준일과 2026-12-15 현재 값을 병기했다.

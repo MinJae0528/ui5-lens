@@ -41,6 +41,22 @@ ERP Lens는 React 컴포넌트와 훅을 사용하여 화면, 상호작용 제�
 
 도메인 함수는 화면과 네트워크에 직접 의존하지 않도록 구성되어 브라우저 없이 단위 테스트할 수 있다.
 
+## 현재 상태와 알려진 예외 (2026-12-15 진단)
+
+**등급: 대체로 분리(교과서 MVC 아님).** React 앱에 맞춘 변형이라, 화면(View)이 읽기 전용 순수 함수를 직접 부르는 것은 허용 범위로 봤다.
+
+좋은 점
+- `src/domain` 26파일에 `react`, DOM, `fetch` 사용이 0건이다(`grep` 확인).
+- 단위 테스트 158개가 브라우저 없이 `node --test` 만으로 domain 을 시험한다(jsdom 없음).
+
+알려진 예외 4가지
+- `src/domain/help.ts:2` 가 `controller/routeState.ts` 를 가져온다(역방향).
+- View 가 `data.ts` 의 `load*()` 를 직접 호출한다: 13곳/8파일(`shell/Abap.tsx:13,25,37`, `Concepts.tsx:12`, `Guide.tsx:13`, `Landing.tsx:11`, `detail/Detail.tsx:33`, `Life.tsx:9`, `App.tsx:37,50`, `Ask.tsx:22,74,109`).
+- `shell/Abap.tsx:43-69` 에 검색·집계 같은 순수 로직이 있다(`matchAbap`, `abapNameHits`, `abapGroupCounts`, `tcodeGroupCounts`).
+- `App.tsx:23-24` 가 localStorage 를, `App.tsx:101-119` 가 `history` 를 직접 다룬다.
+
+고친다면: 8~10파일, 약 300줄을 옮기는 정도로 추정한다(동작 변경 없음). 추정이며 실제로 해 보지는 않았다.
+
 ## 현재 분리 수준과 개선 방향
 
 일부 View 파일이 자료를 직접 불러온다(2026-12-15 확인): `App.tsx`(전역·버전 자료, 선택 버전의 localStorage 읽기·쓰기), `detail/Detail.tsx`(상세 자료), `detail/Life.tsx`(멤버 버전 이력), `shell/Abap.tsx`(ABAP·tcode·비교 자료와 `matchAbap`·`matchCompare` 검색 규칙), `shell/Guide.tsx`(목차), `shell/Concepts.tsx`(개념), `Ask.tsx`·`shell/Landing.tsx`(추천 평가 수치). 줄 번호는 개발자 안내서 2.3에 있다. 따라서 모든 View가 표시만 담당하는 엄격한 분리 상태는 아니다.
