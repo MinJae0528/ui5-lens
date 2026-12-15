@@ -24,7 +24,7 @@ README와 `docs/`의 문서에 나오는 전문 용어를 한 줄씩 풀었습�
 | deprecated | "더 이상 권하지 않음"으로 표시된 기능. 곧 없어질 수 있다 | "버전·deprecated" 탭 |
 | since | 그 기능이 처음 생긴 버전 | 상세 화면의 도입 버전 |
 | api.json | UI5 공식 사이트가 공개한 API 설명 파일. 클래스·메서드·자료형이 기계가 읽는 형태로 들어 있다 | 이 사이트의 사실 정보의 유일한 출처. 예: [sap.m 의 api.json](https://ui5.sap.com/1.154.0/test-resources/sap/m/designtime/api.json) |
-| 스크래핑(자동 수집) | 프로그램이 웹사이트에서 자료를 자동으로 긁어 모으는 일. 사이트 약관이 금지하는 경우가 있다 | 배포 때 `api.json` 을 자동으로 받는 일이 여기에 해당할 수 있어 이용 조건을 확인 중([자료 출처와 이용 조건](data-sources-and-terms.md)) |
+| 스크래핑(자동 수집) | 프로그램이 웹사이트에서 자료를 자동으로 긁어 모으는 일. 사이트 약관이 금지하는 경우가 있다 | 배포 때 `api.json` 을 자동으로 받는 일이 SAP 약관 제4항(자동 수집 금지)과 부딪힐 수 있어 확인 중([자료 출처와 이용 조건](data-sources-and-terms.md)) |
 | OpenUI5 와 SAPUI5 | OpenUI5 는 누구나 쓸 수 있게 공개된 소스(GitHub), SAPUI5 는 SAP 제품으로 배포되는 것. SAPUI5 에는 OpenUI5 에 없는 라이브러리가 더 있다 | ui5.sap.com 은 SAPUI5 를 보여 준다. 앱 데이터의 일부(sap.ushell, sap.suite 등)가 OpenUI5 에 없다 |
 | Apache License 2.0 | 소스를 쓰고 고쳐 배포해도 되지만 저작권 고지와 라이선스 문구를 지키라는 오픈소스 이용 허락 | OpenUI5 저장소가 이 라이선스다(직접 확인). SAPUI5 전용 부분은 확인하지 못했다 |
 | ABAP | SAP 시스템 안에서 쓰는 프로그래밍 언어 | ABAP 탭 |
