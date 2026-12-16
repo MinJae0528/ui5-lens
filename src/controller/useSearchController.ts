@@ -38,12 +38,15 @@ export function useSearchController({ g, vd, route, setRoute }: { g: Global; vd:
 
   // 입력 디바운스: 입력이 멈춘 뒤 URL(q)에 반영
   const pending = draft !== q;
+  // 입력창이 직접 만든 검색어. 이 값이 URL 을 돌아 q 로 오면 입력창에 다시 쓰지 않는다. 그 사이에 더 친 글자가 옛 값으로 덮이고 한글 조합이 깨진다.
+  const ownQ = useRef(q);
   useEffect(() => {
     if (draft === q) return;
-    const t = setTimeout(() => { setRoute({ q: draft }); setActive(0); setMoreClasses(false); setMoreMembers(false); if (listRef.current) { listRef.current.scrollTop = 0; scrollTop.current = 0; } }, 120);
+    const t = setTimeout(() => { ownQ.current = draft; setRoute({ q: draft }); setActive(0); setMoreClasses(false); setMoreMembers(false); if (listRef.current) { listRef.current.scrollTop = 0; scrollTop.current = 0; } }, 120);
     return () => clearTimeout(t);
   }, [draft, q, setRoute]);
-  useEffect(() => setDraft(q), [q]);
+  // 뒤로·앞으로, 주소 직접 수정처럼 밖에서 바뀐 q 만 입력창에 반영한다.
+  useEffect(() => { if (q !== ownQ.current) { ownQ.current = q; setDraft(q); } }, [q]);
 
   // ---- 이름·메서드 검색 모드
   const results: Candidate[] = useMemo(() => (mode === 'name' ? search(searchable, g.aliases, q) : []), [mode, searchable, g.aliases, q]);
@@ -86,14 +89,14 @@ export function useSearchController({ g, vd, route, setRoute }: { g: Global; vd:
   const openMember = (r: Pick<MemberRow, 'c' | 'k' | 'n'>) => setRoute({ api: r.c, mem: `${KIND_NAME[r.k]}:${r.n}`, tab: 'mdesc', mq: '' }, true);
   const setMode = (m: Mode) => setRoute({ m, api: null, mem: '', mq: '', tab: 'overview', cp: '' }, true);
   const setKind = (k: KindFilter) => { setActive(0); setRoute({ kf: k }); };
-  const quick = (s: string, m?: Mode) => { setDraft(s); setRoute({ q: s, ...(m ? { m } : {}) }); inputRef.current?.focus(); };
+  const quick = (s: string, m?: Mode) => { ownQ.current = s; setDraft(s); setRoute({ q: s, ...(m ? { m } : {}) }); inputRef.current?.focus(); };
   const openItem = (it: Item) => (it.type === 'class' ? select(it.c.entry.n) : openMember(it.g.rows[0]));
   const recTop = featureOn ? rec.res?.results[0]?.c.n : undefined;
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(a + 1, items.length - 1)); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
     else if (e.key === 'Enter') { if (mode === 'name' && items[active]) openItem(items[active]); else if (mode === 'feature' && recTop) select(recTop); }
-    else if (e.key === 'Escape') { setDraft(''); setRoute({ q: '' }); }
+    else if (e.key === 'Escape') { ownQ.current = ''; setDraft(''); setRoute({ q: '' }); }
   };
   useEffect(() => { document.getElementById(`cand-${active}`)?.scrollIntoView({ block: 'nearest' }); }, [active]);
 
