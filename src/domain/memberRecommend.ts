@@ -49,14 +49,18 @@ export function classContext(rec: RecIndex, query: string, intents: IntentEntry[
 }
 
 /** 점수 크기. 개발 질문(dev-codex.json)으로 정했다. */
-export const M_CONTEXT = 1.5, M_KO = 25, M_PRIOR = 60, M_EVENT = 2.5;
+export const M_CONTEXT = 1.5, M_KO = 40, M_PRIOR = 60, M_EVENT = 2.5;
+/** 사전 낱말이 없는 질문에서 멤버 한국어 설명 겹침 점수가 이 값 이상이어야 후보로 인정한다. */
+export const MEMBER_KO_ONLY_MIN = 0.3;
 export interface MemberContext { classes: Map<string, number>; prior?: Map<string, number> }
 
 export function recommendMembers(index: MemberRecIndex, query: string, intents: IntentEntry[], limit = 8, ctx?: MemberContext): MemberRecResult {
   const { terms, used } = interpret(query, intents, true);
-  if (terms.size === 0) return { results: [], used, terms };
   const best = new Map<string, MemberRec>();
   const ko = gramScores(index.ko, query), wantsEvent = EVENT_CUE.test(query);
+  // 사전·영어 낱말이 없으면 한국어 설명 겹침만으로 후보를 낸다(MEMBER_KO_ONLY_MIN 미만은 제외). 한 곳에서 이름 겹침 계산은 건너뛴다.
+  const koOnly = terms.size === 0;
+  if (koOnly && ko.size === 0) return { results: [], used, terms };
   for (const [i, d] of index.docs.entries()) {
     let score = 0, matched = 0, nameHits = 0, tokenHits = 0;
     const why = { name: [] as string[], desc: [] as string[], cls: [] as string[] };
@@ -71,11 +75,15 @@ export function recommendMembers(index: MemberRecIndex, query: string, intents: 
       if (s) { matched++; score += idf * w * s; }
     }
     const cw = ctx?.classes.get(d.r.c) ?? 0, p = ctx?.prior?.get(`${d.r.c}#${d.r.n}`) ?? 0, k = ko.get(i) ?? 0;
-    if ((!matched && !p) || (used.length === 0 && terms.size >= 3 && matched < 2 && !p)) continue;
-    score *= 0.5 + 0.5 * (matched / terms.size);
-    score *= 1 + 0.6 * (nameHits / terms.size);
+    if (koOnly && k < MEMBER_KO_ONLY_MIN && !p) continue;
+    if (koOnly && k >= MEMBER_KO_ONLY_MIN) { matched = 1; }
+    if ((!matched && !p) || (!koOnly && used.length === 0 && terms.size >= 3 && matched < 2 && !p)) continue;
+    if (terms.size) {
+      score *= 0.5 + 0.5 * (matched / terms.size);
+      score *= 1 + 0.6 * (nameHits / terms.size);
+    }
     // 이름 정밀도: 이름을 이루는 낱말 중 질문과 겹치는 비율. 질문과 무관한 낱말이 많이 붙은 긴 이름(isActionAreaAlwaysVisible)보다 setVisible 이 앞서게 한다.
-    score *= 0.4 + 0.6 * (tokenHits / Math.max(1, d.nameList.length));
+    if (terms.size) score *= 0.4 + 0.6 * (tokenHits / Math.max(1, d.nameList.length));
     // 공통 API 가산: 여러 클래스가 같은 이름을 선언하면 흔히 쓰는 API 일 가능성이 높다.
     score *= 1 + 0.12 * Math.log(index.declCount.get(d.key) ?? 1);
     if (d.r.f & FLAG.deprecated) score *= 0.35;

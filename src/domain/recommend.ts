@@ -79,14 +79,40 @@ export function buildIndex(corpus: CorpusEntry[]): RecIndex {
   return { docs, df, N: docs.length, ko: gramIndex(corpus.map((c) => c.k ?? '')), ext: new Map(corpus.map((c) => [c.n, c.x])) };
 }
 
+/** 질문이 길수록(공백 뺀 글자 수 LONG_FROM → LONG_TO) 한국어 설명 겹침 가중치를 KO_WEIGHT 에서 KO_WEIGHT_LONG 로 올린다. 서술형 질문은 설명 문장과 겹치는 낱말이 많아 믿을 만하다. */
+export const LONG_FROM = 10, LONG_TO = 16;
+export function koWeight(query: string): number {
+  const n = query.replace(/\s+/g, '').length;
+  return KO_WEIGHT + (KO_WEIGHT_LONG - KO_WEIGHT) * Math.min(1, Math.max(0, (n - LONG_FROM) / (LONG_TO - LONG_FROM)));
+}
+
 /** 한국어 설명 겹침과 작업 분류기(prior: 클래스 → 0~1)가 점수에 더하는 크기. 개발 질문(dev-codex.json)으로 정했다. */
-export const KO_WEIGHT = 30, PRIOR_WEIGHT = 25, SAPM = 1.15;
+export const KO_WEIGHT = 30, KO_WEIGHT_LONG = 90, PRIOR_WEIGHT = 25, SAPM = 1.15;
+
+/** 사전 낱말이 없는 질문에서 한국어 설명 겹침 점수가 이 값 이상인 후보만 인정한다. */
+export const KO_ONLY_MIN = 0.12;
+function koOnly(query: string, index: RecIndex, ko: Map<number, number>, used: UsedIntent[], terms: Map<string, number>, hasKorean: boolean, limit: number): RecResult {
+  const out: Rec[] = [];
+  for (const [i, k] of ko) {
+    const d = index.docs[i];
+    if (k < KO_ONLY_MIN) continue;
+    let score = koWeight(query) * k;
+    if (d.c.n.startsWith('sap.m.')) score *= SAPM;
+    score *= d.c.c === 1 ? 1.25 : d.c.c === 2 || d.c.c === 3 ? 1 : 0.7;
+    if (d.c.dp) score *= 0.35;
+    if (!isCore(d.c.n)) score *= 0.7;
+    out.push({ c: d.c, score, why: { name: [], desc: [], mem: [] }, matched: 0, ko: true });
+  }
+  out.sort((a, b) => b.score - a.score || a.c.n.localeCompare(b.c.n));
+  return { results: out.slice(0, limit), used, terms, unknown: out.length === 0, hasKorean };
+}
 
 export function recommend(index: RecIndex, query: string, intents: IntentEntry[], limit = 8, prior?: Map<string, number>): RecResult {
   const { terms, used, hasKorean } = interpret(query, intents);
   // 사전 낱말도 영어 낱말도 없으면 모르는 질문으로 본다(한국어 설명의 우연한 겹침만으로는 지어내지 않는다).
-  if (terms.size === 0) return { results: [], used, terms, unknown: true, hasKorean };
   const ko = gramScores(index.ko, query);
+  // 사전·영어 낱말이 없어도, 공식 설명의 한국어 번역과 충분히 겹치면 그것만으로 후보를 낸다(KO_ONLY_MIN 미만이면 모르는 질문).
+  if (terms.size === 0) return koOnly(query, index, ko, used, terms, hasKorean, limit);
   const out: Rec[] = [];
   for (const [i, d] of index.docs.entries()) {
     let score = 0, matched = 0, nameHits = 0;
@@ -108,7 +134,7 @@ export function recommend(index: RecIndex, query: string, intents: IntentEntry[]
       score *= 0.5 + 0.5 * (matched / terms.size);
       score *= 1 + 0.6 * (nameHits / terms.size);
     }
-    score += KO_WEIGHT * k + PRIOR_WEIGHT * p;
+    score += koWeight(query) * k + PRIOR_WEIGHT * p;
     if (d.c.n.startsWith('sap.m.')) score *= SAPM;
     score *= d.c.c === 1 ? 1.25 : d.c.c === 2 || d.c.c === 3 ? 1 : 0.7;
     if (d.c.dp) score *= 0.35;
