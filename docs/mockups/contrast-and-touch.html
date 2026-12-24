@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>목업 · 글자 대비와 버전 점 터치 영역 (전·후)</title>
+<style>
+  :root { --ink:#1d2433; --panel:#fff; --bg:#f6f7f9; --line:#dde1e8; --accent:#0a62c9; --ok:#17703a; --warn:#8a4b00; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px; background:#fff; color:#1d2433; font:15px/1.5 system-ui,"Malgun Gothic",sans-serif; max-width:1040px; }
+  h1 { font-size:1.15rem; margin:0 0 4px; } h2 { font-size:1rem; margin:28px 0 8px; }
+  .note { color:#4a5568; font-size:.9rem; margin:0 0 14px; }
+  table { border-collapse:collapse; width:100%; font-size:.88rem; }
+  th, td { border:1px solid #dde1e8; padding:8px 10px; vertical-align:middle; text-align:left; }
+  th { background:#f1f3f6; }
+  .sample { border-radius:8px; padding:8px 12px; display:inline-block; }
+  .ratio { font-family:ui-monospace,Consolas,monospace; font-weight:700; }
+  .fail { color:#a1262f; } .pass { color:#17703a; }
+  code { font-family:ui-monospace,Consolas,monospace; font-size:.92em; }
+  /* 실제 화면의 해당 스타일을 그대로 옮김 */
+  .tablist { display:inline-flex; gap:2px; padding:3px; border-radius:10px; background:color-mix(in srgb, #1d2433 9%, #e4e8ee); }
+  .ptab { border:0; border-radius:8px; background:none; font:inherit; padding:5px 18px; line-height:1.3; }
+  .ptab.on { background:#fff; color:#0a62c9; box-shadow:0 1px 2px rgba(0,0,0,.14); }
+  .hdr { background:#e4e8ee; padding:8px 12px; border-radius:8px; font-size:.82rem; display:inline-flex; gap:14px; align-items:center; }
+  .dark { background:#1a202b; color:#e8ecf3; }
+  .gchip { border:1px solid #2c3544; background:#1a202b; border-radius:8px; padding:4px 11px; font:inherit; font-size:.85rem; }
+  .gchip span { margin-left:4px; font-size:.78rem; }
+  .dots { display:flex; flex-wrap:wrap; margin-top:8px; width:360px; background:#fff; border:1px dashed #cfd3d9; padding:6px; }
+  .dot { width:14px; height:14px; border-radius:4px; background:#17703a; position:relative; }
+  .dot.cur { outline:2px solid #0a62c9; outline-offset:1px; }
+  .hit { position:absolute; left:50%; top:50%; width:24px; height:24px; transform:translate(-50%,-50%); border:1px solid rgba(10,98,201,.55); border-radius:50%; pointer-events:none; }
+  .hit.bad { border-color:rgba(161,38,47,.8); }
+  .badge { font-size:.78rem; border-radius:6px; padding:1px 8px; font-weight:700; }
+  .b-fail { background:#fde8ea; color:#a1262f; } .b-pass { background:#e4f5ea; color:#17703a; }
+</style>
+</head>
+<body>
+<h1>목업: 글자 대비(5곳)와 버전 점 터치 영역, 전·후</h1>
+<p class="note">구현 전 승인용 그림입니다(코드 아님). 대비비는 WCAG 2.x 계산식으로 직접 계산한 값이며, "측정"은 실제 화면에서 잰 값입니다. 기준은 일반 글자 4.5 이상, 터치 대상 24×24px(또는 24px 원이 이웃과 겹치지 않는 간격).</p>
+
+<h2>1. 라이트 테마: 흐린 회색 글자 4곳 (<code>--muted</code> #5f6b7e)</h2>
+<p class="note">제안: <code>--muted</code> 를 <b>#4f5b6e</b> 로 한 단계 진하게(라이트 테마 전체의 보조 글자가 조금 진해짐). 다크 테마 값은 그대로.</p>
+<table>
+  <tr><th>곳</th><th>배경</th><th>전 (#5f6b7e)</th><th>후 (#4f5b6e)</th></tr>
+  <tr>
+    <td>① 선택 안 된 제품 탭 "ABAP" (<code>.ptab</code>)</td><td>탭 줄 #d2d6dd(측정 값은 #cfd3d9)</td>
+    <td><span class="tablist"><button class="ptab on" style="color:#0a62c9"><b>UI5</b></button><button class="ptab" style="color:#5f6b7e"><b>ABAP</b></button></span><br><span class="ratio fail">3.70 (측정 3.60)</span> <span class="badge b-fail">미달</span></td>
+    <td><span class="tablist"><button class="ptab on" style="color:#0a62c9"><b>UI5</b></button><button class="ptab" style="color:#4f5b6e"><b>ABAP</b></button></span><br><span class="ratio pass">4.72</span> <span class="badge b-pass">통과</span></td>
+  </tr>
+  <tr>
+    <td>② "UI5 버전" 라벨 (<code>.ver-pick label</code>, 13.6px)</td><td>머리줄 #e4e8ee</td>
+    <td><span class="hdr" style="color:#5f6b7e">UI5 버전</span><br><span class="ratio fail">4.39</span> <span class="badge b-fail">미달</span></td>
+    <td><span class="hdr" style="color:#4f5b6e">UI5 버전</span><br><span class="ratio pass">5.59</span> <span class="badge b-pass">통과</span></td>
+  </tr>
+  <tr>
+    <td>③ 범위 칩 "UI5 1.154.0" (<code>.scope-chip</code>, 13px)</td><td>머리줄 #e4e8ee</td>
+    <td><span class="hdr" style="color:#5f6b7e">UI5 <b>1.154.0</b></span><br><span class="ratio fail">4.39</span> <span class="badge b-fail">미달</span></td>
+    <td><span class="hdr" style="color:#4f5b6e">UI5 <b>1.154.0</b></span><br><span class="ratio pass">5.59</span> <span class="badge b-pass">통과</span></td>
+  </tr>
+  <tr>
+    <td>④ 칩 뒤쪽 "· 검색 1,906개 · 한국어 상세 96개…" (<code>.chip-extra</code>)</td><td>머리줄 #e4e8ee</td>
+    <td><span class="hdr" style="color:#5f6b7e">· 검색 1,906개 · 한국어 상세 96개</span><br><span class="ratio fail">4.39</span> <span class="badge b-fail">미달</span></td>
+    <td><span class="hdr" style="color:#4f5b6e">· 검색 1,906개 · 한국어 상세 96개</span><br><span class="ratio pass">5.59</span> <span class="badge b-pass">통과</span></td>
+  </tr>
+</table>
+<p class="note">다른 배경에서도 새 값은 통과합니다: 흰 패널 #fff 6.88, 앱 배경 #f6f7f9 6.41. 같은 색을 쓰는 다른 보조 글자는 모두 조금 진해집니다(전: 흰 패널 위 5.40 → 후 6.88).</p>
+
+<h2>2. 다크 테마: ABAP 그룹 칩의 개수 (<code>.gchip span</code>)</h2>
+<p class="note">제안: 투명도 <code>opacity: .75</code> → <b>.85</b> (색값 변경 없음).</p>
+<table>
+  <tr><th>곳</th><th>배경</th><th>전 (투명도 .75 → #7a8596)</th><th>후 (투명도 .85 → #8792a5)</th></tr>
+  <tr>
+    <td>ABAP 문법 그룹 칩 옆 숫자</td><td>#1a202b</td>
+    <td><span class="sample dark"><button class="gchip" style="color:#9aa6ba">문법 <span style="color:#7a8596">12</span></button></span><br><span class="ratio fail">4.37</span> <span class="badge b-fail">미달</span></td>
+    <td><span class="sample dark"><button class="gchip" style="color:#9aa6ba">문법 <span style="color:#8792a5">12</span></button></span><br><span class="ratio pass">5.20</span> <span class="badge b-pass">통과</span></td>
+  </tr>
+</table>
+
+<h2>3. 상세의 버전 점 (<code>.dot</code>): 터치 영역</h2>
+<p class="note">지금: 점 14×14px, 간격 3px(중심 간격 17px). 파란 원은 "24px 터치 영역"입니다. 이웃과 겹치면 기준 미달입니다. 점 모양과 색은 그대로 두는 안(A)과 점을 키우는 안(B)을 비교합니다. 20개 버전 기준, 좌우 폭 360px 상자 안.</p>
+<table>
+  <tr><th>안</th><th>그림 (빨간 원 = 겹침, 파란 원 = 정상)</th><th>효과·대가</th></tr>
+  <tr>
+    <td><b>전</b><br>점 14px, 간격 3px</td>
+    <td><div class="dots" id="d0"></div></td>
+    <td><span class="badge b-fail">미달</span> 24px 영역이 이웃과 겹침. 한 줄에 약 20개.</td>
+  </tr>
+  <tr>
+    <td><b>A (추천)</b><br>점 14px 그대로, 간격 10px → 중심 간격 24px</td>
+    <td><div class="dots" id="d1" style="gap:10px"></div></td>
+    <td><span class="badge b-pass">통과</span> 점 크기·색은 그대로. 점 줄이 약 40% 길어져 이 폭에서는 두 줄로 줄바꿈됨(세로 약 24px 증가).</td>
+  </tr>
+  <tr>
+    <td><b>B</b><br>점 24px, 간격 3px</td>
+    <td><div class="dots" id="d2" style="gap:3px"></div></td>
+    <td><span class="badge b-pass">통과</span> 점이 눈에 띄게 커짐(디자인 변화가 큼). 이 폭에서 두 줄.</td>
+  </tr>
+</table>
+<script>
+  const mk = (id, size, gapBad) => { const el = document.getElementById(id); for (let i = 0; i < 20; i++) { const d = document.createElement('div'); d.className = 'dot' + (i === 19 ? ' cur' : ''); d.style.width = d.style.height = size + 'px'; const h = document.createElement('div'); h.className = 'hit' + (gapBad ? ' bad' : ''); if (size >= 24) h.style.display = 'none'; d.appendChild(h); el.appendChild(d); if (size >= 24) { d.style.borderRadius = '6px'; } } };
+  mk('d0', 14, true); mk('d1', 14, false); mk('d2', 24, false);
+</script>
+</body>
+</html>
