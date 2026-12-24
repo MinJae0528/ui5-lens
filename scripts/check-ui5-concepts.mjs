@@ -48,7 +48,7 @@ export function conceptErrors(doc, official) {
     for (const l of e.links || []) if (!l.label || !/^[0-9a-f]{32}$/.test(l.topic)) errs.push(`${e.id}: 문서 주제 모양이 아님`);
     if (official) {
       for (const a of e.apis || []) if (!official.names.has(a.name)) errs.push(`${e.id}: 공식 자료에 없는 API ${a.name}`);
-      for (const l of e.links || []) if (!official.topics.has(l.topic)) errs.push(`${e.id}: 문서 목차에 없는 주제 ${l.topic}`);
+      for (const l of e.links || []) if (official.topics && !official.topics.has(l.topic)) errs.push(`${e.id}: 문서 목차에 없는 주제 ${l.topic}`);
     }
   }
   for (const id of ids) if (!linked.has(id)) errs.push(`${id}: 이어진 개념이 하나도 없음`);
@@ -68,19 +68,20 @@ export function conceptErrors(doc, official) {
 
 export function loadOfficial(dir) {
   const gz = (f) => JSON.parse(gunzipSync(readFileSync(`${dir}/${f}`)).toString('utf8'));
-  const topics = new Set();
-  const walk = (n) => { topics.add(n[0]); if (n[2]) n[2].forEach(walk); };
-  gz('topics.json.gz').forEach(walk);
+  // 문서 목차 파일이 없으면(저장소에 목차를 두지 않음) 주제 링크는 대조하지 못한다(topics=null).
+  let topics = null;
+  if (existsSync(`${dir}/topics.json.gz`)) { topics = new Set(); const walk = (n) => { topics.add(n[0]); if (n[2]) n[2].forEach(walk); }; gz('topics.json.gz').forEach(walk); }
   return { names: new Set(gz('index.json.gz').map((e) => e.n)), topics, docBase: JSON.parse(readFileSync(`${dir}/meta.json`, 'utf8')).docBase };
 }
 
 export function runConceptCheck(dataDir = 'public/data') {
   const doc = JSON.parse(readFileSync(FILE, 'utf8'));
   const dir = `${dataDir}/v/${doc.docVersion}`;
-  if (!existsSync(`${dir}/index.json.gz`) || !existsSync(`${dir}/topics.json.gz`)) throw new Error(`개념 점검에 필요한 UI5 ${doc.docVersion} 자료가 없습니다(${dir}).`);
-  const errs = conceptErrors(doc, loadOfficial(dir));
+  if (!existsSync(`${dir}/index.json.gz`)) throw new Error(`개념 점검에 필요한 UI5 ${doc.docVersion} 자료가 없습니다(${dir}).`);
+  const official = loadOfficial(dir);
+  const errs = conceptErrors(doc, official);
   if (errs.length) throw new Error(errs.join('\n'));
-  console.log(`UI5 개념 ${doc.entries.length}개 점검 통과`);
+  console.log(`UI5 개념 ${doc.entries.length}개 점검 통과${official.topics ? '' : ' (문서 목차가 없어 주제 링크 대조는 확인 못 함)'}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

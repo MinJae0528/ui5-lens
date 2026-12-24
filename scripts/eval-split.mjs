@@ -8,6 +8,7 @@ import { gunzipSync } from 'node:zlib';
 import { splitOf } from '../src/domain/evalSet.ts';
 import { expandMembers } from '../src/domain/memberIndex.ts';
 import { recPipeline } from './rec-pipeline.mjs';
+import { isSapui5Only } from './sapui5-only.mjs';
 
 const minor = '1.154';
 const gz = (p) => JSON.parse(gunzipSync(readFileSync(p)).toString('utf8'));
@@ -22,7 +23,9 @@ const KS = [1, 3, 5, 8];
 const mk = () => ({ n: 0, top1: 0, top3: 0, top5: 0, top8: 0 });
 const stat = { improve: { control: mk(), member: mk() }, hold: { control: mk(), member: mk() } };
 const fails = [];
+let sapOnly = 0; // 정답이 모두 SAPUI5 전용 클래스라 OpenUI5 자료에는 없는 질문(점수에서 뺌)
 for (const c of questions) {
+  if (c.answers.every(isSapui5Only)) { sapOnly++; continue; }
   const want = c.answers.filter((a) => (c.kind === 'control' ? names.has(a) : members.has(a)));
   if (!want.length) continue;
   const side = splitOf(c.q) === 'dev' ? 'improve' : 'hold';
@@ -34,6 +37,7 @@ for (const c of questions) {
 }
 const pct = (a, b) => `${String(a).padStart(3)}/${b} ${String(Math.round((a / b) * 100)).padStart(3)}%`;
 for (const side of ['improve', 'hold']) for (const [k, s] of Object.entries(stat[side])) console.log(`${side.padEnd(8)}${k.padEnd(8)} n=${String(s.n).padEnd(4)}` + KS.map((x) => `상위${x} ${pct(s['top' + x], s.n)}`).join('  '));
+console.log(`SAPUI5 전용 정답이라 뺀 질문 ${sapOnly}개`);
 if (process.argv.includes('--fails')) for (const f of fails) console.log(`[${f.kind}] ${f.q}\n   정답 ${f.want.join(', ')}\n   결과 ${f.got.join(', ')}`);
 const jo = process.argv.indexOf('--json');
-if (jo > 0) writeFileSync(jo + 1 && process.argv[jo + 1], JSON.stringify({ minor, at: new Date().toISOString(), ...stat }, null, 1));
+if (jo > 0) writeFileSync(jo + 1 && process.argv[jo + 1], JSON.stringify({ minor, at: new Date().toISOString(), ...stat, sapui5Only: sapOnly }, null, 1));

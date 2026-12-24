@@ -1,0 +1,31 @@
+ERP Lens (ui5-lens) NOTICE
+
+이 소프트웨어의 UI5 API 참조 데이터(클래스, 속성, 메서드, 이벤트, 설명, 버전 정보)는
+OpenUI5 (https://github.com/UI5/openui5) 의 소스 코드 주석(JSDoc)에서
+UI5 CLI 의 `ui5 build jsdoc` 으로 생성한 api.json 을 가져와 가공한 것입니다.
+소스는 npm 패키지 @openui5/* 입니다. 만든 방법은 scripts/gen-openui5-api.mjs 에 있고,
+결과는 data/openui5/<마이너 버전>/ 에 있습니다. 각 폴더의 manifest.json 에 npm 패치 버전과
+만든 날이 적혀 있습니다.
+
+OpenUI5
+Copyright 2026 SAP SE or an SAP affiliate company and OpenUI5 contributors.
+Licensed under the Apache License, Version 2.0.
+https://www.apache.org/licenses/LICENSE-2.0
+라이선스 전문은 이 저장소의 LICENSES/Apache-2.0.txt 에 있습니다
+(OpenUI5 의 LICENSE.txt 와 같은 내용, @openui5/sap.m 1.154.0 패키지에서 복사).
+
+변경 사항: 위 데이터를 이 앱의 색인 형식으로 변환하고(분류, 정렬, 압축),
+일부 설명의 첫 문장을 한국어로 번역했고(data/mt), 한국어 설명과 예제를 추가했습니다.
+번역과 한국어 설명은 AI 가 쓴 초안이며 SAP 나 OpenUI5 프로젝트의 공식 번역이 아닙니다.
+
+포함하지 않은 것: OpenUI5 저장소에 없는 SAPUI5 전용 라이브러리
+(sap.ushell, sap.suite, sap.fe, sap.gantt, sap.ui.comp 등)의 API 데이터는 이 앱에 없습니다.
+
+이 프로젝트는 SAP SE 와 관련이 없는 학생 프로젝트입니다.
+SAP, SAPUI5, OpenUI5 및 관련 이름은 SAP SE 의 상표 또는 등록 상표일 수 있습니다.
+화면의 "공식 페이지" 링크는 SAP 사이트로 이동하는 링크이며, 이 앱은 그 내용을 받아 오지 않습니다.
+예제 실행 화면은 방문자의 브라우저가 ui5.sap.com 에서 UI5 런타임을 불러옵니다.
+
+타사 모듈: OpenUI5 가 포함한 타사 모듈의 라이선스는 OpenUI5 의 THIRDPARTY.txt 를 따릅니다.
+이 앱은 그 모듈의 코드를 포함하지 않고 JSDoc 에서 추출한 설명 데이터만 사용합니다.
+(위 문장은 이 저장소의 데이터 파일 전체를 열어 확인한 것이 아니라 생성 방식에 근거한 설명입니다.)

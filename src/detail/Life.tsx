@@ -117,7 +117,7 @@ export function Availability({ name, g, current, onVersion }: { name: string; g:
           </button>
         ))}
       </div>
-      <p className="muted small">초록=있음 · 주황=deprecated 표시 · 회색=없음. 이 표시는 ERP Lens가 공식 api.json을 버전끼리 비교해 계산한 값입니다. 서버에 호스팅되지 않은 마이너 버전(예: 1.78)은 비교할 수 없어, 그 사이의 변경은 “사이에”로만 표기합니다. 칸을 누르면 같은 API를 그 버전으로 봅니다.</p>
+      <p className="muted small">초록=있음 · 주황=deprecated 표시 · 회색=없음. 이 표시는 ERP Lens가 공식 api.json을 버전끼리 비교해 계산한 값입니다. 앱에 담기지 않은 마이너 버전(예: 1.120)은 비교할 수 없어, 그 사이의 변경은 “사이에”로만 표기합니다. 칸을 누르면 같은 API를 그 버전으로 봅니다.</p>
     </div>
   );
 }

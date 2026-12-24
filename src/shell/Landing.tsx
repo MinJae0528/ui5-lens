@@ -54,10 +54,10 @@ export function Landing({ vd, g, mode, onQuick, onMode, onLib, onPick }: { vd: V
           <li>공식 <code>api.json</code>을 {g.versions.versions.length}개 UI5 버전에 걸쳐 정리해, <b>“이 API를 내 버전에서 쓸 수 있나?”</b>를 한국어로 빠르게 확인하게 돕는 학습자용 도구입니다.</li>
           <li>SAP와 관계없는 학생 프로젝트이며, SAP가 보증하거나 후원하지 않습니다. UI5는 API 찾기와 개념 익히기를, ABAP은 문법·tcode 사전과 헷갈리는 짝을 제공합니다(개념 설명과 ABAP 내용은 모두 AI 작성).</li>
           <li>공식 문서를 대체하지 않습니다. 항목마다 공식 원문 링크가 있고, 한국어는 AI 번역인지, AI 작성인지를 표시하고, ‘AI 검증 완료’는 Claude·Codex 두 AI가 공식 문서와 대조해 모두 통과한 문장에만 붙입니다.</li>
-          <li>공식 Demo Kit(<a href="https://ui5.sap.com" target="_blank" rel="noreferrer noopener">ui5.sap.com</a>)도 since·deprecated 색인을 제공합니다. ERP Lens는 같은 공식 자료를 한국어 검색과 버전 간 비교로 보완합니다. 코드를 대신 써 주는 AI 도구와 달리, 근거를 보며 직접 고르는 용도입니다.</li>
+          <li>공식 Demo Kit(<a href="https://ui5.sap.com" target="_blank" rel="noreferrer noopener">ui5.sap.com</a>)도 since·deprecated 색인을 제공합니다. ERP Lens는 OpenUI5 소스에서 만든 API 자료(SAPUI5 전용 라이브러리는 빠져 있음)를 한국어 검색과 버전 간 비교로 보완합니다. 코드를 대신 써 주는 AI 도구와 달리, 근거를 보며 직접 고르는 용도입니다.</li>
           {ev && <li>“하고 싶은 일로 찾기”는 생성형 AI가 아니라, 공식 이름·설명(한국어 번역 포함), 미리 정리한 작업 목록과 겹치는지 보고 고릅니다. 자체 평가에서 새 질문 {ev.fresh.n}개 중 {Math.round((ev.fresh.top3 / ev.fresh.n) * 100)}% 에서 상위 3개 안에 정답이 있었습니다(UI5 {ev.minor}, 컨트롤 기준). 못 찾는 표현도 많습니다.</li>}
         </ul>
-        <p className="muted small">데이터 기준: UI5 {meta.version} · 공식 자료 수집 {meta.fetchedAt.slice(0, 10)} · 메서드·속성 {meta.counts.members?.toLocaleString() ?? '—'}개 · 공식 문서 목차 {meta.counts.topics ? meta.counts.topics.toLocaleString() + '개' : '없음'} · 한국어 {ko.length}개 중 검토 완료 {meta.counts.reviewedKo}개</p>
+        <p className="muted small">데이터 기준: UI5 {meta.version} · 자료 생성 {meta.fetchedAt.slice(0, 10)} · 메서드·속성 {meta.counts.members?.toLocaleString() ?? '—'}개 · 공식 문서 목차 {meta.counts.topics ? meta.counts.topics.toLocaleString() + '개' : '없음'} · 한국어 {ko.length}개 중 검토 완료 {meta.counts.reviewedKo}개</p>
       </section>
     </div>
   );

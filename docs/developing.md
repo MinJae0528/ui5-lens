@@ -8,9 +8,9 @@ README 에서 옮긴 절입니다(내용은 그대로, 문서 안 상대 링크�
 
 ```bash
 npm install
-npm run discover:versions   # ui5.sap.com 에 실제 호스팅된 버전 탐색, data/versions.json 갱신 (최초/갱신 시)
-npm run fetch:api           # 전 버전 api.json 다운로드 (약 1GB 원본, gzip 캐시 약 110MB, 이어받기 가능)
-npm run fetch:topics        # 버전별 공식 문서 목차(약 140KB/버전). "공식 문서 목차" 화면이 쓴다. 본문은 받지 않는다
+npm run discover:versions   # (수동, ui5.sap.com 에 요청함) 호스팅된 버전 탐색 → data/versions.json. 새 마이너를 추가할 때만. `openui5: true` 표시는 직접 유지
+npm run gen:openui5         # 개발자 PC 에서만: OpenUI5 npm 패키지로 api.json 을 만들어 data/openui5/ 에 저장(버전당 몇 분). 배포 때는 안 함
+# npm run fetch:api / fetch:topics 는 더 이상 받지 않고 안내만 출력(옛 Build Command 호환용)
 npm run dev                 # 데이터 빌드(약 1~2분) + 개발 서버 http://localhost:5173
 npm run build               # 데이터 빌드 + 타입 검사 + 단위 테스트 + 정적 배포물 dist/ (약 170MB)
 npm run app                 # (데이터가 이미 있을 때) 빌드 후 미리보기 서버를 띄우고 브라우저를 자동으로 연다
@@ -18,7 +18,7 @@ npm run app                 # (데이터가 이미 있을 때) 빌드 후 미리
 
 Windows 에서는 `open-ui5-lens.cmd` 를 더블클릭해도 같은 일을 합니다.
 
-원본 캐시는 OneDrive 동기화를 피해 `%LOCALAPPDATA%\ui5-lens-cache` 에 저장됩니다(`UI5_LENS_CACHE` 환경변수로 변경). 일부 버전만 빠르게 빌드하려면 `node scripts/build-data.mjs 1.120 1.71`.
+API 원본(OpenUI5 로 만든 gzip `api.json`)은 저장소의 `data/openui5/<마이너>/` 에 있습니다(`UI5_LENS_CACHE` 환경변수로 다른 폴더를 읽게 할 수 있음). 일부 버전만 빠르게 빌드하려면 `node scripts/build-data.mjs 1.154 1.148`. 새 버전을 추가하려면 `data/versions.json` 의 그 마이너에 `"openui5": true` 를 넣고 `npm run gen:openui5 <마이너>` 로 만든 뒤 커밋합니다. `UI5 CLI 4.1.0` 으로 만들어지지 않는 버전(1.120, 1.71 확인)은 넣을 수 없습니다. 번역 캐시를 정리하려면 전체 빌드를 `MT_PRUNE=1 node scripts/build-data.mjs` 로 합니다(OpenUI5 자료에 안 쓰이는 줄을 `data/mt/ko.jsonl` 에서 뺌).
 
 ### 검증
 
@@ -46,8 +46,8 @@ node scripts/eval-model.mjs            # 분류기 + 이름 앵커 평가(dev �
 
 ### 버전 범위
 
-- `versionoverview.json` 의 마이너 112개 중 **31개만 ui5.sap.com 에 호스팅**되어 있습니다(1.38, 1.52, 1.71, 1.84, 1.96, 1.102, 1.108, 1.114, 1.120, 1.124, 1.129 … 1.154). 서버에 없는 나머지 81개(예: 1.78, 1.100)는 받을 방법이 없습니다.
-- 1.154 는 라이브러리 61개입니다(`public/data/v/1.154/meta.json`). 고유 심볼은 전 버전 합쳐 5,137개(2026-12 이전 기록, 이번에 다시 세지 않음).
+- 이전에는 `versionoverview.json` 의 마이너 112개 중 31개가 ui5.sap.com 에 호스팅돼 있었고 그 전부를 받았습니다. 지금은 그중 **OpenUI5 npm 패키지로 `api.json` 을 만든 20개**(1.130, 1.133, 1.135, 1.136, 1.139~1.154)만 담습니다(`data/versions.json` 의 `openui5: true`). 빠진 11개: 1.129, 1.124, 1.120, 1.114, 1.108, 1.102, 1.96, 1.84, 1.71, 1.52, 1.38. 이 중 1.120 과 1.71 은 `ui5 build jsdoc` 이 실패하는 것을 확인했고, 나머지는 시험하지 않았습니다(범위를 1.130 이상으로 정함).
+- 1.154 는 라이브러리 21개(OpenUI5 에 있는 것만)입니다(`public/data/v/1.154/meta.json`). SAPUI5 전용 라이브러리는 담지 않습니다.
 - 버전을 바꾸면 검색 결과·상세·상속이 그 버전의 공식 자료로 바뀝니다. 마지막 선택은 브라우저에 기억됩니다.
 - 상세의 "버전·deprecated" 탭에 **심볼 × 버전 존재 여부 표**(있음/deprecated/없음)가 있습니다.
 

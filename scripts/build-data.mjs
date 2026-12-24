@@ -1,4 +1,4 @@
-// 로컬 캐시(공식 api.json, 전 버전) + data/ko + data/aliases.json
+// 저장소의 data/openui5/ (OpenUI5 npm 패키지에서 만든 api.json, gzip) + data/ko + data/aliases.json
 //   → public/data/  (versions.json, availability.json, aliases.json, ko/*, v/<minor>/{meta.json,index.json.gz,lib/<lib>.json.gz})
 // 원칙: 사실(이름·자료형·기본값·상속·deprecated)은 공식 자료에서만, 한국어는 별도 층에서 결합.
 //   node scripts/build-data.mjs            # 캐시에 있는 모든 버전
@@ -18,10 +18,10 @@ const BASE_MINOR = '1.154'; // 한국어 층을 작성·대조한 기준 버전
 const enc = (n) => encodeURIComponent(n);
 const sha = (o) => createHash('sha256').update(JSON.stringify(o)).digest('hex').slice(0, 12);
 
-const allVersions = assertSafeVersions(JSON.parse(readFileSync('data/versions.json', 'utf8')).versions.filter((v) => v.hosted));
+const allVersions = assertSafeVersions(JSON.parse(readFileSync('data/versions.json', 'utf8')).versions.filter((v) => v.openui5));
 const only = process.argv.slice(2);
 const versions = allVersions.filter((v) => (!only.length || only.includes(v.minor)) && existsSync(join(CACHE_DIR, v.minor, 'manifest.json')));
-if (!versions.length) { console.error(`캐시(${CACHE_DIR})에 받아 둔 버전이 없습니다. 먼저 npm run fetch:api`); process.exit(1); }
+if (!versions.length) { console.error(`${CACHE_DIR} 에 만들어 둔 api.json 이 없습니다. 먼저 npm run gen:openui5`); process.exit(1); }
 if (!only.length) rmSync(OUT, { recursive: true, force: true });
 mkdirSync(`${OUT}/ko`, { recursive: true });
 const errors = [];
@@ -87,7 +87,8 @@ function classExtras(s, known) {
 // ---------- 자동 번역 캐시(data/mt/ko.jsonl): 영어 첫 문장 해시 → 한국어. 없으면 번역을 붙이지 않는다 ----------
 const mt = new Map();
 if (existsSync('data/mt/ko.jsonl')) for (const line of readFileSync('data/mt/ko.jsonl', 'utf8').split(/\r?\n/)) if (line.trim()) { try { const r = JSON.parse(line); mt.set(r.k, r.t); } catch { /* 깨진 줄 무시 */ } }
-const withKd = (o) => { const u = mtUnit(o.description); const t = u && mt.get(mtKey(u)); if (t) o.kd = t; };
+const usedMt = new Set(); // 이번 빌드에서 실제로 쓰인 번역 키(정리용)
+const withKd = (o) => { const u = mtUnit(o.description); const k = u && mtKey(u); const t = k && mt.get(k); if (t) { o.kd = t; usedMt.add(k); } };
 
 // ---------- 정규화 ----------
 function normalize(name, s, lib, known, docBase) {
@@ -151,15 +152,18 @@ const koBaseDoc = new Map(); // api → 기준 버전 정규화 문서 (멤버 �
 const memAvail = new Map(); // 심볼 → Map(멤버키 → { minor: 1|2 })
 const avail = new Map(); // name → { minor: 1(있음) | 2(deprecated) }
 const t0 = Date.now();
+const npmVersion = new Map(); // 마이너 → 자료를 만든 OpenUI5 npm 패치 버전
 for (const v of versions) {
   const dir = join(CACHE_DIR, v.minor);
   const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
-  const docBase = `https://ui5.sap.com/${manifest.path}`;
+  const docBase = `https://ui5.sap.com/${v.path}`; // 화면의 "공식 페이지" 링크용 주소(이동만 하고 내용을 받지 않음)
   const symbols = new Map();
+  npmVersion.set(v.minor, manifest.version);
   for (const f of readdirSync(dir).filter((f) => f.endsWith('.api.json.gz'))) {
     const lib = f.replace('.api.json.gz', '');
     const j = JSON.parse(gunzipSync(readFileSync(join(dir, f))).toString('utf8'));
-    for (const s of j.symbols || []) if (!symbols.has(s.name)) symbols.set(s.name, { s, lib });
+    // sap/f/gen/... 은 UI5 웹 컴포넌트 래퍼(restricted)로, 이전 자료(ui5.sap.com)에는 없던 항목이라 제외한다.
+    for (const s of j.symbols || []) if (!s.name.startsWith('module:sap/f/gen/') && !symbols.has(s.name)) symbols.set(s.name, { s, lib });
   }
   const known = new Set(symbols.keys());
   const vOut = `${OUT}/v/${v.minor}`;
@@ -236,7 +240,7 @@ for (const v of versions) {
   const pubCount = index.filter((i) => i.p !== 0).length;
   const libs = Object.fromEntries([...byLib].map(([l, a]) => [l, { symbols: a.length, apiJsonVersion: manifest.libraries[l]?.apiJsonVersion ?? null }]));
   const meta = {
-    minor: v.minor, version: manifest.version, fetchedAt: manifest.fetchedAt, builtAt: new Date().toISOString(),
+    minor: v.minor, version: manifest.version, source: manifest.source ?? null, fetchedAt: manifest.generatedAt, builtAt: new Date().toISOString(),
     docBase, libraries: libs, noApiJson: manifest.noApiJson ?? [],
     counts: { members: memberCount, topics: topicCount, searchable: pubCount, detailedKo: index.filter((i) => i.ko !== 'none' && i.p !== 0).length, reviewedKo: index.filter((i) => i.ko === 'reviewed').length },
     dataKind: 'official',
@@ -356,16 +360,27 @@ if (existsSync('data/recipes.json') && existsSync(`${OUT}/v/${BASE_MINOR}/member
   if (existsSync('data/external/test-result.json')) writeFileSync(`${OUT}/hybrid-eval.json`, readFileSync('data/external/test-result.json'));
 }
 
+// ---------- 라이선스 고지: 배포되는 사이트에도 NOTICE 와 Apache-2.0 전문을 함께 둔다 ----------
+writeFileSync(`${OUT}/NOTICE.txt`, readFileSync('NOTICE'));
+writeFileSync(`${OUT}/LICENSE-Apache-2.0.txt`, readFileSync('LICENSES/Apache-2.0.txt'));
+
 // ---------- 버전 목록·별칭 ----------
 const built = new Set(existsSync(`${OUT}/v`) ? readdirSync(`${OUT}/v`) : []);
 writeFileSync(`${OUT}/versions.json`, JSON.stringify({
   discoveredAt: JSON.parse(readFileSync('data/versions.json', 'utf8')).discoveredAt,
   baseMinor: BASE_MINOR,
-  versions: allVersions.filter((v) => built.has(v.minor)).map((v) => ({ minor: v.minor, version: v.version, support: v.support, lts: v.lts, eom: v.eom, eocp: v.eocp, sapuiversion: v.sapuiversion, frontendserver: v.frontendserver })),
+  versions: allVersions.filter((v) => built.has(v.minor)).map((v) => ({ minor: v.minor, version: npmVersion.get(v.minor) ?? v.version, support: v.support, lts: v.lts, eom: v.eom, eocp: v.eocp, sapuiversion: v.sapuiversion, frontendserver: v.frontendserver })),
 }));
 const aliasSrc = JSON.parse(readFileSync('data/aliases.json', 'utf8'));
 for (const a of aliasSrc.aliases) for (const api of a.apis) if (!symbolsOut[api]) errors.push(`aliases: "${a.term}" → ${api} 는 어느 버전에도 없음`);
 writeFileSync(`${OUT}/aliases.json`, JSON.stringify(aliasSrc));
+
+// 번역 캐시 정리: MT_PRUNE=1 로 전체 빌드하면, 이번 자료(OpenUI5)에 쓰이지 않는 번역 줄을 data/mt/ko.jsonl 에서 뺀다.
+if (process.env.MT_PRUNE === '1' && !only.length && !errors.length) {
+  const kept = readFileSync('data/mt/ko.jsonl', 'utf8').split(/\r?\n/).filter((l) => { if (!l.trim()) return false; try { return usedMt.has(JSON.parse(l).k); } catch { return false; } });
+  writeFileSync('data/mt/ko.jsonl', kept.join('\n') + '\n');
+  console.log(`번역 캐시 정리: ${mt.size}줄 → ${kept.length}줄`);
+}
 
 if (errors.length) { console.error('데이터 검증 실패:\n - ' + errors.join('\n - ')); process.exit(1); }
 console.log(`OK: 버전 ${versions.length}개 처리, 고유 심볼 ${avail.size}개, 한국어 ${koByApi.size}개 API (${((Date.now() - t0) / 1000).toFixed(0)}s)`);

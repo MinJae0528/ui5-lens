@@ -6,6 +6,7 @@
   "scripts": {
     "fetch:api": "node scripts/fetch-api.mjs",
     "fetch:topics": "node scripts/fetch-topics.mjs",
+    "gen:openui5": "node scripts/gen-openui5-api.mjs",
     "build:data": "node scripts/build-data.mjs",
     "dev": "npm run build:data && vite",
     "build": "npm run build:data && npm run typecheck && npm test && vite build",

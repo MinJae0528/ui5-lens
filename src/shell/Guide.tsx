@@ -52,7 +52,7 @@ export function Guide({ minor, hasTopics, tp, onTopic }: { minor: string; hasTop
 
   if (loading) return <p className="muted pad" role="status">문서 목차를 불러오는 중…</p>;
   if (error) return <div className="notice warn" role="alert">문서 목차를 불러오지 못했습니다.</div>;
-  if (!tree) return <div className="notice">UI5 {minor}의 문서 목차는 앱에 담겨 있지 않습니다(이 버전의 공식 사이트가 목차를 제공하지 않거나 형식이 달랐습니다). 다른 버전을 고르거나 공식 사이트를 이용하세요.</div>;
+  if (!tree) return <div className="notice">UI5 {minor}의 문서 목차는 앱에 담겨 있지 않습니다(이 앱은 SAP 사이트에서 목차를 자동으로 받지 않고, 저장소의 OpenUI5 자료에는 문서 목차가 없습니다). 공식 사이트를 이용하세요.</div>;
   return (
     <div className="guide">
       <div className="search-box">
