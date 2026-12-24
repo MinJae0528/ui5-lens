@@ -11,6 +11,8 @@ const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, '');
 export function search(index: IndexEntry[], aliases: Alias[], query: string): Candidate[] {
   const q = norm(query);
   if (!q) return [];
+  // 코드에서 복사한 모듈 경로(sap/m/Button, module:sap/m/Button)도 같은 클래스로 찾는다. 원래 입력으로 찾던 결과에는 더하기만 한다.
+  const qm = q.includes('/') ? q.replace(/^module:/, '').replace(/\//g, '.') : q;
   const aliasHits = new Map<string, string[]>(); // api → 일치한 별칭
   for (const a of aliases) {
     const t = norm(a.term);
@@ -27,9 +29,9 @@ export function search(index: IndexEntry[], aliases: Alias[], query: string): Ca
     const full = e.n.toLowerCase(), base = e.b.toLowerCase();
     const reasons: string[] = [];
     let tier: MatchTier | 0 = 0;
-    if (full === q) { tier = 1; reasons.push('전체 이름 일치'); }
-    else if (base === q) { tier = 2; reasons.push('이름 일치'); }
-    else if (full.includes(q) || base.includes(q)) { tier = 3; reasons.push('이름 일부 일치'); }
+    if (full === q || full === qm) { tier = 1; reasons.push('전체 이름 일치'); }
+    else if (base === q || base === qm) { tier = 2; reasons.push('이름 일치'); }
+    else if (full.includes(q) || base.includes(q) || (qm !== q && (full.includes(qm) || base.includes(qm)))) { tier = 3; reasons.push('이름 일부 일치'); }
     const al = aliasHits.get(e.n);
     if (al) { reasons.push(`별칭 “${al.join('”, “')}”`); if (!tier) tier = 3; }
     if (tier) out.push({ entry: e, tier, reasons });

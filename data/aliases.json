@@ -15,6 +15,16 @@
     { "term": "콤보박스", "apis": ["sap.m.ComboBox"] },
     { "term": "메시지 박스", "apis": ["sap.m.MessageBox"] },
     { "term": "알림창", "apis": ["sap.m.MessageBox"] },
-    { "term": "JSON 모델", "apis": ["sap.ui.model.json.JSONModel"] }
+    { "term": "JSON 모델", "apis": ["sap.ui.model.json.JSONModel"] },
+    { "term": "체크박스", "apis": ["sap.m.CheckBox"] },
+    { "term": "스위치", "apis": ["sap.m.Switch"] },
+    { "term": "이미지", "apis": ["sap.m.Image"] },
+    { "term": "링크", "apis": ["sap.m.Link"] },
+    { "term": "레이블", "apis": ["sap.m.Label"] },
+    { "term": "패널", "apis": ["sap.m.Panel"] },
+    { "term": "페이지", "apis": ["sap.m.Page"] },
+    { "term": "셀렉트", "apis": ["sap.m.Select"] },
+    { "term": "캘린더", "apis": ["sap.ui.unified.Calendar"] },
+    { "term": "라우터", "apis": ["sap.ui.core.routing.Router"] }
   ]
 }

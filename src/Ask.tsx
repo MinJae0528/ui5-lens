@@ -117,7 +117,7 @@ export function HybridSection({ res, onPick, onOpen }: { res: NonNullable<Hybrid
           const open = () => (p.ref.k && p.ref.n && KIND_CHAR_OF[p.ref.k] ? onOpen({ c: p.ref.c, k: KIND_CHAR_OF[p.ref.k], n: p.ref.n }) : onPick(p.ref.c));
           return (
             <li key={`${p.ref.c}#${p.ref.k}:${p.ref.n}`} className="card rec">
-              <button className="rec-btn" onClick={open} aria-label={`${p.ref.c} ${p.ref.n ?? ''} 열기`}>
+              <button className="rec-btn" onClick={open} aria-label={`${p.ref.c}${p.ref.n ? `#${p.ref.n}` : ''} 열기`}>
                 <div className="card-head"><span className="card-name"><span className="rank">{i + 1}</span>{label}</span>{p.ref.k && <span className="badge">{KIND_LABEL[KIND_CHAR_OF[p.ref.k]]}</span>}</div>
                 <div className="badges"><span className="badge mono-badge">{p.ref.c}</span></div>
                 <p className="reasons"><b>추천한 이유:</b> {p.why}</p>

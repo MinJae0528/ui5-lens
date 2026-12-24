@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>목업 · 이름으로 찾기에서 결과가 없을 때 추천 후보를 바로 보여 주기</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#fff; --ink:#1d2433; --muted:#5f6b7e; --line:#dde1e8; --accent:#0a62c9; --accent-bg:#e8f1fd; --warn-bg:#fff1dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 system-ui,"Malgun Gothic",sans-serif; padding:24px; }
+  h1 { font-size:1.1rem; margin:0 0 4px; } .note { color:var(--muted); font-size:.9rem; margin:0 0 20px; }
+  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:20px; align-items:start; }
+  .frame { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .frame > h2 { font-size:.8rem; letter-spacing:.04em; color:var(--muted); margin:0 0 10px; }
+  .input { border:1px solid var(--accent); border-radius:8px; padding:8px 10px; box-shadow:0 0 0 3px var(--accent-bg); margin-bottom:12px; }
+  .empty { background:var(--warn-bg); border-radius:8px; padding:10px 12px; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .btn { display:inline-block; border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 10px; margin-top:6px; }
+  .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .sugg { margin-top:12px; } .sugg h3 { font-size:.95rem; margin:0 0 6px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:6px; }
+  .card b { font-family:ui-monospace,Consolas,monospace; font-size:.92em; } .tag { font-size:.75rem; background:var(--accent-bg); color:var(--accent); border-radius:6px; padding:0 6px; margin-left:6px; }
+  .why { font-size:.82rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<h1>목업: “이름으로 찾기”에서 결과가 없을 때 추천 후보를 바로 보여 주기</h1>
+<p class="note">구현 전 승인용 그림입니다(코드 아님). 입력한 말 “날짜”는 실제로 이름 검색 결과가 0개이고, 오른쪽 후보 3개는 이 앱의 “하고 싶은 일로 찾기”가 실제로 내는 상위 3개(1.154)입니다. 추천 이유 문구는 그림용 예시입니다.</p>
+<div class="row">
+  <section class="frame">
+    <h2>지금 (이름 검색 결과 0개일 때)</h2>
+    <div class="input">날짜</div>
+    <div class="empty" role="status"><b>“날짜”</b>와 이름이 일치하는 클래스나 메서드는 이 앱에 담긴 UI5 자료에는 없습니다.
+      <p class="muted">존재하지 않는 API를 만들어 보여 주지 않습니다. 메서드 이름을 정확히 모르면 “하고 싶은 일로 찾기”에서 하고 싶은 일을 적어 보세요.</p>
+      <span class="btn primary">“날짜” 하고 싶은 일로 찾기</span></div>
+  </section>
+  <section class="frame">
+    <h2>제안 (같은 안내 + 후보 3개를 바로 아래에)</h2>
+    <div class="input">날짜</div>
+    <div class="empty" role="status"><b>“날짜”</b>와 이름이 일치하는 클래스나 메서드는 없습니다.</div>
+    <div class="sugg">
+      <h3>하고 싶은 일로 찾으면 이런 후보가 나옵니다 <span class="tag">이름 일치 아님</span></h3>
+      <div class="card"><b>sap.m.DateTimeField</b><div class="why">추천한 이유: 이름·설명의 낱말 일치</div></div>
+      <div class="card"><b>sap.m.DatePicker</b><div class="why">추천한 이유: 이름·설명의 낱말 일치</div></div>
+      <div class="card"><b>sap.m.DateTimePicker</b><div class="why">추천한 이유: 이름·설명의 낱말 일치</div></div>
+      <span class="btn">더 보기 (하고 싶은 일로 찾기로 이동)</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>
