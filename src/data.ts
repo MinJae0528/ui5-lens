@@ -1,6 +1,6 @@
 import { buildIndex, type CorpusEntry, type IntentEntry, type RecIndex } from './domain/recommend';
 import { buildAnchorIndex } from './domain/nameAnchor';
-import { prepareModel, type RecipeModel } from './domain/recipeModel';
+import { prepareModel, unpackModel, type PackedModel } from './domain/recipeModel';
 import type { HybridCtx } from './domain/hybrid';
 import type { Recipe } from './domain/recipes';
 import type { LifeContext } from './domain/life';
@@ -198,7 +198,7 @@ export function loadHybrid(minor: string): Promise<HybridCtx> {
   let p = hybridCache.get(minor);
   if (!p) {
     p = Promise.all([
-      getGz<RecipeModel>(`${BASE}/recipe-model.json.gz`),
+      getJson<PackedModel>(`${BASE}/recipe-model.v2.json`),
       getJson<{ recipes: Recipe[] }>(`${BASE}/recipes.json`),
       getGz<{ n: string; b: string; x: string | null; k: string }[]>(`${BASE}/v/${minor}/index.json.gz`),
       loadMemberRows(minor), loadIntents(),
@@ -206,7 +206,7 @@ export function loadHybrid(minor: string): Promise<HybridCtx> {
       const classes = new Set(idx.map((e) => e.n));
       const members = new Set(rows.map((r) => `${r.c}#${KIND_NAME[r.k]}:${r.n}`));
       return {
-        pm: prepareModel(model), recipes: rj!.recipes, anchors: buildAnchorIndex(idx, rows), intents,
+        pm: prepareModel(unpackModel(model!)), recipes: rj!.recipes, anchors: buildAnchorIndex(idx, rows), intents,
         hasClass: (c: string) => classes.has(c), hasMember: (c: string, k: string, n: string) => members.has(`${c}#${k}:${n}`),
       };
     });

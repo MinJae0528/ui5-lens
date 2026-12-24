@@ -61,3 +61,18 @@ test('data/recipe-model.json: 형식과 크기(전송 1MB·원본 4MB 미만), �
   assert.deepEqual(m.classes.map((c) => c.id).filter((id) => id !== '__none__').sort(), [...ids].sort()); // 해당 없음 분류는 있을 수도 없을 수도 있다
   assert.equal(m.vocab.length, m.idf.length);
 });
+
+test('내려받는 크기를 줄인 모양(v2)으로 묶었다 풀면 값이 하나도 달라지지 않는다', async () => {
+  const { packModel, unpackModel } = await import('../src/domain/recipeModel.ts');
+  const real = JSON.parse(readFileSync('data/recipe-model.json', 'utf8')) as RecipeModel;
+  assert.deepEqual(unpackModel(JSON.parse(JSON.stringify(packModel(real)))), real);
+  // 점수도 같다(질문 몇 개)
+  const a = prepareModel(real), b = prepareModel(unpackModel(JSON.parse(JSON.stringify(packModel(real)))));
+  for (const q of ['날짜 선택', '파일 업로드', '확인창 띄우기']) assert.deepEqual(scoreModel(a, q), scoreModel(b, q));
+});
+
+test('v2 로 묶기: 소수 셋째 자리를 넘는 가중치는 값이 바뀌므로 거부한다', async () => {
+  const { packModel } = await import('../src/domain/recipeModel.ts');
+  const m: RecipeModel = { v: 1, vocab: ['가나'], idf: [1.0005], classes: [] };
+  assert.throws(() => packModel(m));
+});

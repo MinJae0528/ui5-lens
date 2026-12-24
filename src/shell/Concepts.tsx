@@ -1,19 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { loadConcepts, type VersionData } from '../data';
+import type { VersionData } from '../data';
+import { useConcepts } from './conceptsData';
 import { backlinks, localGraph, matchConcept, outgoing, segments, type GraphNode, type Segment } from '../domain/concepts';
 import type { ConceptDoc, ConceptEntry } from '../types';
 import { Code } from '../ui';
 
-export function useConcepts(on: boolean): { doc: ConceptDoc | null; loading: boolean; error: boolean; retry: () => void } {
-  const [st, setSt] = useState<{ doc: ConceptDoc | null; error: boolean; done: boolean }>({ doc: null, error: false, done: false });
-  useEffect(() => {
-    if (!on || st.done) return;
-    let live = true;
-    loadConcepts().then((doc) => live && setSt({ doc, error: false, done: true })).catch(() => live && setSt({ doc: null, error: true, done: true }));
-    return () => { live = false; };
-  }, [on, st.done]);
-  return { doc: st.doc, loading: on && !st.done, error: st.error, retry: () => setSt({ doc: null, error: false, done: false }) };
-}
 type Res = ReturnType<typeof useConcepts>;
 
 const Counts = ({ doc, e }: { doc: ConceptDoc; e: ConceptEntry }) => <small className="cp-counts">가는 링크 {e.next.length} · 백링크 {backlinks(doc, e.id).length}</small>;

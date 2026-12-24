@@ -29,3 +29,21 @@ test('첫 화면 문서: 언어·설명·아이콘(404 방지)이 있고, 본문
   assert.match(html, /<link rel="icon" href="data:,"/); // data: 는 CSP img-src 에 허용돼 있다
   assert.match(readFileSync('src/App.tsx', 'utf8'), /<main className="work">/);
 });
+
+test('첫 번들 크기 보호: 큰 화면은 lazy.tsx 로만 불러오고 App 이 직접 가져오지 않는다', () => {
+  const app = readFileSync('src/App.tsx', 'utf8');
+  for (const heavy of ["'./detail/Detail'", "'./shell/Abap'", "'./shell/Concepts'", "'./shell/Guide'"]) {
+    // 타입만 가져오는 import 는 번들에 남지 않으므로 허용
+    const lines = app.split(/\r?\n/).filter((l) => l.includes(`from ${heavy}`) && !l.startsWith('import type'));
+    assert.deepEqual(lines, [], heavy);
+  }
+  assert.match(app, /from '\.\/shell\/lazy'/);
+});
+
+test('접근성: 보이지 않는 h1 이 있고, 추천 카드는 aria-label 대신 이름·설명을 연결한다', () => {
+  assert.match(readFileSync('src/App.tsx', 'utf8'), /<h1 className="sr-only">/);
+  const ask = readFileSync('src/Ask.tsx', 'utf8');
+  assert.doesNotMatch(ask, /rec-btn[^>]*aria-label=/);
+  assert.equal((ask.match(/aria-labelledby=/g) ?? []).length, 3);
+  assert.equal((ask.match(/aria-describedby=/g) ?? []).length, 3);
+});

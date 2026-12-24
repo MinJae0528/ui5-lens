@@ -75,7 +75,7 @@ export function NameResults(p: Props) {
 
       {(p.kf === 'all' || p.kf === 'c') && p.classList.length > 0 && (
         <section aria-label="클래스 결과">
-          <h3 className="sec-title">클래스·네임스페이스 ({p.classList.length})</h3>
+          <h3 className="sec-title" aria-level={2}>클래스·네임스페이스 ({p.classList.length})</h3>
           <ul id="cands" role="listbox" aria-label="API 검색 결과">
             {p.shownClasses.map((c, i) => <Card key={c.entry.n} c={c} i={i} q={p.q} active={i === p.active} selected={p.selected === c.entry.n} onHover={() => p.setActive(i)} onPick={() => p.select(c.entry.n)} />)}
           </ul>
@@ -85,7 +85,7 @@ export function NameResults(p: Props) {
 
       {p.kf !== 'c' && p.groups.length > 0 && (
         <section aria-label="메서드·속성·이벤트 결과">
-          <h3 className="sec-title">메서드·속성·이벤트 ({p.groups.length}) <small className="muted">— 같은 이름은 한 묶음</small></h3>
+          <h3 className="sec-title" aria-level={2}>메서드·속성·이벤트 ({p.groups.length}) <small className="muted">— 같은 이름은 한 묶음</small></h3>
           <ul role="listbox" aria-label="멤버 검색 결과" className="member-results">
             {p.shownGroups.map((g, j) => {
               const i = p.shownClasses.length + j;

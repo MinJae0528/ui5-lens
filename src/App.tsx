@@ -5,15 +5,15 @@ import { parse } from './controller/routeState';
 import { productOf, switchAbapZone, switchProduct, useRoute, type Product, type Route, type Ui5Mode } from './controller/route';
 import { useSearchController } from './controller/useSearchController';
 import { loadGlobal, loadVersion, type Global, type VersionData } from './data';
-import { Detail } from './detail/Detail';
 import { Browse } from './shell/Browse';
-import { ConceptDetail, ConceptList, useConcepts } from './shell/Concepts';
-import { Guide, GuidePage } from './shell/Guide';
+import { useConcepts } from './shell/conceptsData';
 import { HelpPanel } from './shell/Help';
 import { Landing } from './shell/Landing';
 import { ModeTabs } from './shell/ModeTabs';
 import { ProductTabs } from './shell/ProductTabs';
-import { AbapDetail, AbapGroups, AbapList, AbapZones, CompareDetail, CompareList, TcodeDetail, TcodeList, abapGroupCounts, abapNameHits, tcodeGroupCounts, useAbap, useCompare, useTcodes, type AbapZoneId } from './shell/Abap';
+import { abapGroupCounts, abapNameHits, tcodeGroupCounts, useAbap, useCompare, useTcodes } from './shell/abapData';
+import type { AbapZoneId } from './shell/Abap';
+import { AbapDetail, AbapGroups, AbapList, AbapZones, CompareDetail, CompareList, ConceptDetail, ConceptList, Detail, Guide, GuidePage, TcodeDetail, TcodeList } from './shell/lazy';
 import { NameResults } from './shell/NameResults';
 import { FEATURE_QUICK } from './shell/quick';
 import { Scope } from './shell/Scope';
@@ -144,6 +144,7 @@ function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global
     <div className={`app ${hasDetail ? 'has-detail' : ''}`} data-product={product} data-mode={mode}>
       {/* 머리 한 줄: 브랜드 · 제품(UI5|ABAP) · 전역 설정(UI5 버전·범위, 화면 밝기). 설정은 이 자리 한 곳에만 둔다(근접성). */}
       <header className="top">
+        <h1 className="sr-only">ERP Lens · UI5 API와 ABAP 기초를 한국어로</h1>
         <div className="brand"><span className="logo">ERP Lens</span><span className="tag">UI5 API와 ABAP 기초를 한국어로</span></div>
         <ProductTabs product={product} onProduct={onProduct} />
         <div className="global">
