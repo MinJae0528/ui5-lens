@@ -212,7 +212,7 @@ function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global
                   classList={c.classList} shownClasses={c.shownClasses} groups={c.groups} shownGroups={c.shownGroups} kindCounts={c.kindCounts} allGroupsCount={c.allGroups.length} allClassCount={c.results.length} items={c.items}
                   active={c.active} setActive={c.setActive} selected={route.api}
                   showAcc={c.showAcc} setShowAcc={c.setShowAcc} moreClasses={c.moreClasses} setMoreClasses={c.setMoreClasses} moreMembers={c.moreMembers} setMoreMembers={c.setMoreMembers}
-                  memberLoading={c.memberLoading} memberError={c.memberError} select={c.select} openMember={c.openMember} toFeature={() => c.quick(q, 'feature')}
+                  memberLoading={c.memberLoading} memberError={c.memberError} suggest={c.suggestOn ? c.suggest : null} select={c.select} openMember={c.openMember} toFeature={() => c.quick(q, 'feature')}
                 />
               )}
 

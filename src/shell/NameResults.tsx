@@ -3,6 +3,8 @@ import type { KindFilter } from '../controller/route';
 import type { Item } from '../controller/useSearchController';
 import { FLAG, KIND_LABEL, type KindChar, type MemberGroup, type MemberRow } from '../domain/memberIndex';
 import type { Candidate } from '../domain/search';
+import { recWhere } from '../domain/recWhere';
+import type { RecResult } from '../domain/recommend';
 import { DepBadge } from '../ui';
 import { Card } from './Card';
 
@@ -54,6 +56,8 @@ interface Props {
   active: number; setActive: (i: number) => void; selected: string | null;
   showAcc: boolean; setShowAcc: (b: boolean) => void; moreClasses: boolean; setMoreClasses: (b: boolean) => void; moreMembers: boolean; setMoreMembers: (b: boolean) => void;
   memberLoading: boolean; memberError: boolean; select: (n: string) => void; openMember: (r: MemberRow) => void; allClassCount: number; toFeature: () => void;
+  /** 결과가 0개일 때만 값이 있다(그 밖에는 null). 하고 싶은 일 추천 후보 */
+  suggest: { loading: boolean; error: boolean; res: RecResult | null } | null;
 }
 
 /** 이름·메서드 검색 결과: 클래스와 멤버(메서드·속성·이벤트…)를 나눠서 보여 준다. */
@@ -96,13 +100,39 @@ export function NameResults(p: Props) {
         </section>
       )}
 
-      {!p.memberLoading && p.items.length === 0 && (
-        <div className="empty" role="status">
-          <b>“{p.q}”</b>와 이름이 일치하는 클래스나 메서드는 이 앱에 담긴 UI5 자료에는 없습니다.
-          <p className="muted">존재하지 않는 API를 만들어 보여 주지 않습니다. 메서드 이름을 정확히 모르면 <b>“하고 싶은 일로 찾기”</b>에서 하고 싶은 일을 적어 보세요. 클래스를 지정하려면 <code>Button#setText</code>처럼 적습니다.</p>
-          <button className="btn primary" onClick={p.toFeature}>“{p.q}” 하고 싶은 일로 찾기</button>
-        </div>
-      )}
+      {!p.memberLoading && p.items.length === 0 && (() => {
+        const top = p.suggest?.res?.results.slice(0, 3) ?? [];
+        const short = top.length > 0 || !!p.suggest?.loading; // 후보가 있거나 받는 중이면 짧은 안내만(후보가 없다고 판명되면 아래 긴 안내로 바뀐다)
+        return (
+          <>
+            <div className="empty" role="status">
+              <b>“{p.q}”</b>와 이름이 일치하는 클래스나 메서드는 {short ? '없습니다.' : '이 앱에 담긴 UI5 자료에는 없습니다.'}
+              {!short && (
+                <>
+                  <p className="muted">존재하지 않는 API를 만들어 보여 주지 않습니다. 메서드 이름을 정확히 모르면 <b>“하고 싶은 일로 찾기”</b>에서 하고 싶은 일을 적어 보세요. 클래스를 지정하려면 <code>Button#setText</code>처럼 적습니다.</p>
+                  <button className="btn primary" onClick={p.toFeature}>“{p.q}” 하고 싶은 일로 찾기</button>
+                </>
+              )}
+            </div>
+            {top.length > 0 && (
+              <section className="rec-sec" aria-label="하고 싶은 일로 찾은 후보">
+                <h3 className="rec-title" aria-level={2}>하고 싶은 일로 찾으면 이런 후보가 나옵니다 <span className="badge b-off">이름 일치 아님</span></h3>
+                <ol className="rec-list">
+                  {top.map((r, i) => (
+                    <li key={r.c.n} className="card rec">
+                      <button className="rec-btn" onClick={() => p.select(r.c.n)} aria-labelledby={`ns${i}-n`} aria-describedby={`ns${i}-r`}>
+                        <div className="card-head"><span className="card-name" id={`ns${i}-n`}>{r.c.n}</span></div>
+                        <p className="reasons" id={`ns${i}-r`}><b>추천한 이유:</b> 질문과 겹친 것 — {recWhere(r).join(' · ')}</p>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+                <button className="btn" onClick={p.toFeature}>더 보기 (하고 싶은 일로 찾기로 이동)</button>
+              </section>
+            )}
+          </>
+        );
+      })()}
     </>
   );
 }

@@ -64,6 +64,10 @@ export function useSearchController({ g, vd, route, setRoute }: { g: Global; vd:
   const exact = results.filter((c) => c.tier <= 2);
   const siblings = exact.length > 1 ? exact : results.slice(0, 5);
 
+  // 이름 검색 결과(클래스·멤버)가 모두 0개일 때만 하고 싶은 일 추천 후보를 계산한다. 그때만 추천 자료를 받고, 하고 싶은 일 탭과 같은 캐시를 쓴다.
+  const suggestOn = nameActive && !!mem.rows && !mem.loading && !mem.error && results.length === 0 && allGroups.length === 0;
+  const suggest = useRec(meta.minor, q, suggestOn, retry);
+
   // ---- 기능 추천 모드: 컨트롤(클래스) + 메서드
   const featureOn = mode === 'feature' && !pending && !!q.trim();
   const rec = useRec(meta.minor, q, featureOn, retry);
@@ -106,7 +110,7 @@ export function useSearchController({ g, vd, route, setRoute }: { g: Global; vd:
     results, classList, groups, allGroups, kindCounts, kf, shownClasses, shownGroups, items, memberLoading: mem.loading, memberError: mem.error,
     showAcc, setShowAcc, moreClasses, setMoreClasses, moreMembers, setMoreMembers,
     // 기능 추천
-    rec, hybrid: hybrid.res, memberRec, memberRows: mem.rows, recFailed, retryLoad: () => setRetry((n) => n + 1),
+    suggest, suggestOn, rec, hybrid: hybrid.res, memberRec, memberRows: mem.rows, recFailed, retryLoad: () => setRetry((n) => n + 1),
     active, setActive, inputRef, listRef, onScroll: (top: number) => { scrollTop.current = top; }, onKey,
     select, openMember, openItem, setMode, setKind, quick,
   };
