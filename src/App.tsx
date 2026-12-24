@@ -181,7 +181,7 @@ function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global
       </section>
       {product === 'ui5' && showScope && <Scope g={g} vd={vd} onVersion={(m) => { onVersion(m); setShowScope(false); }} onPick={(n) => { c.select(n); setShowScope(false); }} />}
 
-      <div className="work">
+      <main className="work">
       <div className="panes">
         <section className="pane list-pane" aria-label="검색과 결과 목록" role="tabpanel" aria-labelledby={mode === 'abap' ? 'ptab-abap' : `mode-${mode}`}>
           {c.typed && (
@@ -191,7 +191,7 @@ function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global
                 id="q" ref={c.inputRef} autoFocus type="search" autoComplete="off" spellCheck={false}
                 placeholder={PLACEHOLDER[mode as 'name' | 'feature']}
                 value={c.draft} onChange={(e) => c.setDraft(e.target.value)} onKeyDown={c.onKey}
-                role="combobox" aria-expanded={c.items.length > 0} aria-controls="cands" aria-activedescendant={c.items.length ? `cand-${c.active}` : undefined}
+                role="combobox" aria-expanded={c.items.length > 0} aria-controls={mode === 'name' && c.items.length > 0 ? 'cands' : undefined} aria-activedescendant={c.items.length ? `cand-${c.active}` : undefined}
               />
               <div className="search-status" role="status" aria-live="polite">{status}</div>
             </div>
@@ -273,7 +273,7 @@ function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global
         </section>
       </div>
       {help && <HelpPanel version={route.v} onClose={closeHelp} />}
-      </div>
+      </main>
     </div>
   );
 }

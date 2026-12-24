@@ -47,3 +47,16 @@ test('빈 검색어는 후보가 없다', () => {
   assert.deepEqual(names(''), []);
   assert.deepEqual(names('   '), []);
 });
+
+test('코드에서 복사한 모듈 경로(sap/m/Button, module:sap/m/Button)도 같은 클래스를 찾는다', () => {
+  assert.equal(search(index, aliases, 'sap/m/Button')[0].entry.n, 'sap.m.Button');
+  assert.equal(search(index, aliases, 'sap/m/Button')[0].tier, 1);
+  assert.equal(search(index, aliases, 'module:sap/m/Button')[0].entry.n, 'sap.m.Button');
+  assert.equal(search(index, aliases, 'sap/m/button')[0].entry.n, 'sap.m.Button'); // 대소문자 무시
+});
+
+test('모듈 경로 변환은 원래 입력으로 찾던 결과를 없애지 않는다(이름에 슬래시가 있는 module: 항목)', () => {
+  const idx = [...index, e('module:sap/base/Log', { b: 'Log' })];
+  assert.deepEqual(search(idx, aliases, 'sap/base/Log').map((c) => c.entry.n), ['module:sap/base/Log']);
+  assert.ok(search(idx, aliases, 'module').some((c) => c.entry.n === 'module:sap/base/Log'));
+});
