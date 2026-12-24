@@ -1,6 +1,6 @@
 {
  "minor": "1.154",
- "at": "2026-12-24T01:22:23.640Z",
+ "at": "2026-12-24T01:44:37.471Z",
  "dev": {
   "n": 30,
   "top3": 28,
@@ -8,20 +8,20 @@
  },
  "fresh": {
   "n": 30,
-  "top3": 22,
-  "top8": 27
+  "top3": 24,
+  "top8": 30
  },
  "fresh2": {
   "n": 78,
-  "top1": 21,
-  "top3": 29,
-  "top8": 39
+  "top1": 24,
+  "top3": 38,
+  "top8": 47
  },
  "invalid": 0,
  "fresh2_old": {
   "n": 20,
-  "top3": 12,
-  "top8": 15
+  "top3": 13,
+  "top8": 16
  },
  "published": "data/external/holdout-codex.json"
 }

@@ -14,6 +14,16 @@
 - 확인하지 못한 것: 1.130 미만 버전 생성(1.120, 1.71 은 실패 확인), Vercel 실제 Build Command·빌드 시간 한도.
 - 버그 원인·SQL: 없음.
 
+## 2026-12-24 · 기능 추천 정확도 개선 2차: 한국어 설명 대체 경로, 길이별 가중치 (운영자 요청)
+
+- 무엇을: (1) `recommend.ts` — 사전·영어 낱말이 없는 질문도 한국어 설명 2-그램 겹침(`KO_ONLY_MIN` 0.12 이상)만으로 후보를 낸다(`koOnly`). (2) 한국어 설명 가중치를 질문 길이에 따라 30(짧은 질문) → 90(공백 뺀 16자 이상)으로 올린다(`koWeight`). (3) `memberRecommend.ts` — 같은 대체 경로(`MEMBER_KO_ONLY_MIN` 0.3)와 `M_KO` 25 → 40. (4) `data/intents.json` 에 3항목(별 모양→rating/star, 월 단위→month/calendar, 보조 정보 영역→side/content). 영어 용어는 각각 공식 설명(RatingIndicator "stars", CalendarMonthInterval "months", DynamicSideContent "side content")에 있는 말이며 빌드가 검증한다.
+- 왜: 평가 세트 `holdout-codex.json` 에서 컨트롤 상위3 63%, 메서드 35% 였고, 실패 상당수가 "사전에 없는 말 → 모르는 질문"으로 끝나거나 한국어 설명 신호가 약해 순위가 밀린 것이었다.
+- 평가 방식: `scripts/eval-split.mjs` 추가. 같은 세트를 `splitOf(질문)` 으로 개선용(dev, 컨트롤 59·메서드 47)과 보류용(test, 컨트롤 61·메서드 32)으로 나눈다. 보류용 질문은 출력하지 않는다. 보류용 점수가 오르거나 같을 때만 채택. 결과는 `data/recommend-split-result.json`.
+- 시험: `test/recommend.test.ts` 3개, `test/members-search.test.ts` 1개 추가(대체 경로 추천, 무관한 질문은 모름·빈 결과, 가중치 범위).
+- 알려진 한계: 보류용 메서드 질문 32개, 컨트롤 61개라 표본이 작아 ±1문항(3%p 안팎)은 잡음이다. 무관한 질문("오늘 점심 뭐 먹지")에 메서드가 우연히 걸리는 경우가 일부 남아 있다(개선 전에도 있었음). 화면에 공개하는 수치(`recommend-eval-result.json`)는 이번에 바꾸지 않았다(개선용 절반이 섞여 있어 부풀려지기 때문).
+- CI 보안 점검 실패 대응: `npm audit` 가 vite 8.3.0~8.3.6 의 개발 서버 원격 코드 실행 권고(GHSA-p4f5-76q4-ffq7, 높음 이상)를 새로 잡아 CI 가 실패했다. `npm audit fix` 로 `package-lock.json` 의 vite 를 8.4.5 로 올렸다(package.json 은 그대로). 배포 번들은 방문자에게 개발 서버를 노출하지 않으므로 실제 노출은 개발 중에만 해당. 이 변경으로 번들 JS 가 약 8 kB 줄었다(vite 내부 변화).
+- 실행한 SQL: 없음.
+
 ## 2026-12-17 · 검색창 조합 입력이 옛 값으로 덮이던 버그 수정 (운영자 승인)
 
 - 원인: `useSearchController` 가 입력 120ms 뒤 `q` 를 URL 에 쓰고, `useEffect(() => setDraft(q), [q])` 로 그 값을 입력창에 다시 썼다. 화면을 그리느라 바쁜 사이(첫 글자 뒤 멤버 색인 처리 등)에 다음 글자가 들어오면 옛 `q` 가 새 입력을 덮었고, 한글은 조합이 깨져 자모가 남았다.

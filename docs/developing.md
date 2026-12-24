@@ -38,6 +38,7 @@ npm run docs:screens        # (개발 서버 필요) 실제 화면을 docs/asset
 
 ```bash
 node scripts/eval-recommend.mjs        # 이전 방식(단어 일치)의 dev / test / fresh 적중률
+node scripts/eval-split.mjs [--fails]  # 새 평가 세트를 개선용/보류용으로 나눠 상위 1·3·5·8 적중률(--fails 는 개선용 실패만 출력)
 node scripts/eval-model.mjs            # 분류기 + 이름 앵커 평가(dev 질문). test 는 한 번만 측정하는 보호 장치가 있다
 ```
 

@@ -124,3 +124,11 @@ test('기능 추천 멤버: 이름이 질문과 정확히 겹치는 멤버가, �
   const r = recommendMembers(buildMemberRecIndex(rr), '열기', intents, 2);
   assert.equal(r.results[0].r.n, 'open');
 });
+
+test('기능 추천 멤버: 사전에 없는 말도 번역된 멤버 설명과 크게 겹치면 후보가 되고, 겹치지 않으면 비어 있다', () => {
+  const rr = expandMembers({ c: ['sap.m.A'], m: [[0, 'm', 'announce', 0, 0, 'Announces a text.'], [0, 'm', 'other', 0, 0, 'Other.']] });
+  rr[0].tk = '화면에 보이지 않는 문구를 스크린 리더로 읽어 알려 준다';
+  const idxRec = buildMemberRecIndex(rr);
+  assert.equal(recommendMembers(idxRec, '스크린 리더로 읽어 알려 주고 싶어요', [], 3).results[0]?.r.n, 'announce');
+  assert.deepEqual(recommendMembers(idxRec, '오늘 점심 뭐 먹지', [], 3).results, []);
+});

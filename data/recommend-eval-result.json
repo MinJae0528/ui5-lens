@@ -1,10 +1,10 @@
 {
  "minor": "1.154",
- "at": "2026-12-24T01:22:17.606Z",
+ "at": "2026-12-24T01:44:31.202Z",
  "dev": {
   "n": 33,
-  "top1": 31,
-  "top3": 32,
+  "top1": 30,
+  "top3": 31,
   "top8": 32
  },
  "test": {
@@ -15,15 +15,15 @@
  },
  "fresh": {
   "n": 113,
-  "top1": 46,
-  "top3": 70,
-  "top8": 84
+  "top1": 56,
+  "top3": 84,
+  "top8": 95
  },
  "all": {
   "n": 104,
-  "top1": 88,
+  "top1": 87,
   "top3": 92,
-  "top8": 92
+  "top8": 94
  },
  "invalid": 0,
  "sapui5Only": {
@@ -34,8 +34,8 @@
  "fresh_old": {
   "n": 36,
   "top1": 23,
-  "top3": 25,
-  "top8": 25
+  "top3": 26,
+  "top8": 27
  },
  "published": "data/external/holdout-codex.json"
 }
