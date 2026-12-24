@@ -4,6 +4,7 @@ import type { HybridResult } from './domain/hybrid';
 import { FLAG, KIND_CHAR_OF, KIND_LABEL, type MemberRow } from './domain/memberIndex';
 import type { MemberRecResult } from './domain/memberRecommend';
 import type { Rec, RecResult } from './domain/recommend';
+import { recWhere } from './domain/recWhere';
 import type { IndexEntry } from './types';
 import { DepBadge, KoBadge } from './ui';
 
@@ -14,7 +15,6 @@ function groupUsed(used: { ko: string; en: string[] }[]): string[] {
   return [...m].map(([en, kos]) => `${kos.map((k) => `“${k}”`).join(', ')} → ${en}`);
 }
 
-export const WHERE: Record<string, string> = { name: '이름', desc: '공식 설명', mem: '멤버(속성·메서드 등) 이름' };
 
 export function RecSection({ res, version, index, selected, onPick }: { res: RecResult; version: string; index: IndexEntry[]; selected: string | null; onPick: (name: string) => void }) {
   const [more, setMore] = useState(false);
@@ -43,9 +43,7 @@ export function RecSection({ res, version, index, selected, onPick }: { res: Rec
 }
 
 function RecCard({ rank, r, entry, selected, onPick }: { rank: number; r: Rec; entry?: IndexEntry; selected: boolean; onPick: () => void }) {
-  const where = (Object.keys(WHERE) as (keyof Rec['why'])[]).filter((k) => r.why[k].length).map((k) => `${WHERE[k]}: ${[...new Set(r.why[k])].join(', ')}`);
-  if (r.ko) where.push('한국어 설명의 비슷한 표현');
-  if (r.task) where.push('미리 정리한 작업 목록의 비슷한 작업');
+  const where = recWhere(r);
   return (
     <li className={`card rec ${selected ? 'selected' : ''}`}>
       <button className="rec-btn" onClick={onPick} aria-labelledby={`rc-c${rank}-n`} aria-describedby={`rc-c${rank}-s rc-c${rank}-r`}>

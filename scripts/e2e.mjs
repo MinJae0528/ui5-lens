@@ -71,6 +71,7 @@ check('짧은 이름 Dialog → sap.m.Dialog 상단', list.slice(0, 3).includes(
 
 // ---- 4. 없는 API
 await type(page, 'ZzzNotAnApi');
+await page.waitForFunction(() => document.querySelector('.empty')?.textContent.includes('이 앱에 담긴 UI5 자료에는 없습니다'), null, { timeout: 8000 }); // 추천 후보가 없다고 판명된 뒤의 안내
 check('결과 없음 상태: 안내 표시, 후보 0개', (await page.textContent('.empty')).includes('이 앱에 담긴 UI5 자료에는 없습니다') && (await names(page)).length === 0);
 await shot(page, '03-empty');
 
@@ -367,15 +368,38 @@ await page.waitForSelector('.member-card');
 }
 await page.context().close();
 
-// 17c. 이름 모드에서 문장을 쓰면 지어내지 않고 기능 추천으로 안내
-page = await fresh();
-await type(page, '댓글을 다는 기능을 추가하고 싶어');
-await page.waitForSelector('.empty');
-check('이름 모드에서 문장 입력: 추천을 몰래 섞지 않고 “하고 싶은 일로 찾기” 안내', (await page.$$('.rec-sec')).length === 0 && (await page.textContent('.empty')).includes('하고 싶은 일로 찾기'));
-await page.click('.empty .btn.primary');
-await page.waitForSelector('.rec-list .rec');
-check('안내 버튼 → 기능 추천 모드로 전환(같은 질문 유지)', (await page.evaluate(() => location.hash)).includes('m=feature') && (await page.inputValue('#q')).includes('댓글'));
-await page.context().close();
+// 17c. 이름 모드에서 결과가 0개이면 하고 싶은 일로 찾기 상위 3개를 바로 보여 준다(목업 docs/mockups/name-empty-suggest.html). 결과가 있으면 추천 자료를 받지도 않는다.
+{
+  const reqs = [];
+  page = await fresh();
+  page.on('request', (r) => reqs.push(r.url()));
+  const model = () => reqs.filter((u) => /recipe-model/.test(u)).length;
+  await type(page, 'Button');
+  await page.waitForTimeout(800);
+  check('이름 결과가 있으면 추천 후보 구역 없음, 추천 모델 파일도 받지 않음', (await page.$$('.empty')).length === 0 && (await page.$$('.rec-sec')).length === 0 && model() === 0, 'model requests ' + model());
+  await type(page, '날짜');
+  await page.waitForSelector('.rec-sec .rec-btn');
+  const cards = await page.$$eval('.rec-sec .rec-btn', (els) => els.map((e) => e.querySelector('.card-name').textContent));
+  const emptyText = await page.textContent('.empty');
+  check('결과 0개: 짧은 안내 + 후보 3개 + “이름 일치 아님” 표시', cards.length === 3 && cards.includes('sap.m.DatePicker') && emptyText.includes('이름이 일치하는 클래스나 메서드는 없습니다.') && (await page.textContent('.rec-sec .rec-title')).includes('이름 일치 아님'), cards.join(', '));
+  check('후보 구역에는 안내 버튼 한 개(“더 보기”)만, 옛 파란 버튼은 없음', (await page.$$('.empty .btn.primary')).length === 0 && (await page.textContent('.rec-sec > .btn')).includes('더 보기'));
+  check('접근성: 후보 버튼의 이름은 클래스 이름, 설명은 추천 이유', await page.$$eval('.rec-sec .rec-btn', (els) => els.every((e) => document.getElementById(e.getAttribute('aria-labelledby')).textContent === e.querySelector('.card-name').textContent && document.getElementById(e.getAttribute('aria-describedby')).textContent.includes('추천한 이유'))));
+  await page.click('.rec-sec .rec-btn');
+  await page.waitForFunction(() => location.hash.includes('api=sap'));
+  check('후보를 누르면 그 클래스 상세가 열림', (await page.evaluate(() => location.hash)).includes('api=sap.m.'), await page.evaluate(() => location.hash));
+  await page.goBack();
+  await page.waitForSelector('.rec-sec .rec-btn');
+  await page.click('.rec-sec > .btn');
+  await page.waitForSelector('.rec-list .rec');
+  check('“더 보기” → 하고 싶은 일로 찾기(같은 질문 유지)', (await page.evaluate(() => location.hash)).includes('m=feature') && (await page.inputValue('#q')) === '날짜');
+  await page.context().close();
+  // 후보도 없는 말은 옛 안내(파란 버튼 포함)로 끝난다
+  page = await fresh();
+  await type(page, 'ZzzNotAnApi');
+  await page.waitForFunction(() => document.querySelector('.empty .btn.primary'), null, { timeout: 8000 });
+  check('후보도 없는 입력: 옛 안내와 “하고 싶은 일로 찾기” 버튼', (await page.$$('.rec-sec')).length === 0);
+  await page.context().close();
+}
 
 // 17d. 기능 추천 모드: 컨트롤 3 + 메서드, 클릭하면 상세
 page = await fresh();
