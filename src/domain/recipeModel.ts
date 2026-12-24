@@ -10,6 +10,48 @@ export interface RecipeModel {
   classes: { id: string; centroid: [number, number][]; samples: [number, number][][] }[];
 }
 /** “해당 없음” 학습용 특수 분류. 1등이 이것이면 레시피를 쓰지 않는다(모르는 질문 거절). */
+/** 내려받는 크기를 줄인 모양(v2). 낱말 목록은 줄바꿈으로 이은 한 문자열, 가중치는 1000배 한 정수, 희소 벡터의 번호는 앞 번호와의 차이. 값은 하나도 바뀌지 않는다(가중치가 소수 셋째 자리까지만 쓰이기 때문). */
+export interface PackedModel {
+  v: 2;
+  vocab: string;
+  idf: number[];
+  classes: { id: string; c: [number[], number[]]; n: number[]; d: number[]; w: number[] }[];
+}
+const packVec = (v: [number, number][]): [number[], number[]] => {
+  let p = 0; const d: number[] = [], w: number[] = [];
+  for (const [i, x] of v) { d.push(i - p); p = i; w.push(Math.round(x * 1000)); }
+  return [d, w];
+};
+const unpackVec = (d: number[], w: number[], from = 0, len = d.length): [number, number][] => {
+  let p = 0; const out: [number, number][] = [];
+  for (let k = 0; k < len; k++) { p += d[from + k]; out.push([p, w[from + k] / 1000]); }
+  return out;
+};
+/** v1 → v2. 가중치가 소수 셋째 자리를 넘으면 값이 달라지므로 거부한다(학습 스크립트가 3자리로 반올림해 저장한다). */
+export function packModel(m: RecipeModel): PackedModel {
+  const exact = (x: number) => Math.abs(Math.round(x * 1000) / 1000 - x) < 1e-12;
+  if (!m.idf.every(exact)) throw new Error('idf 가 소수 셋째 자리를 넘는다');
+  return {
+    v: 2, vocab: m.vocab.join('\n'), idf: m.idf.map((x) => Math.round(x * 1000)),
+    classes: m.classes.map((c) => {
+      for (const v of [c.centroid, ...c.samples]) if (!v.every(([, x]) => exact(x))) throw new Error(c.id + ' 가중치가 소수 셋째 자리를 넘는다');
+      const e = c.samples.map(packVec);
+      return { id: c.id, c: packVec(c.centroid), n: e.map((x) => x[0].length), d: e.flatMap((x) => x[0]), w: e.flatMap((x) => x[1]) };
+    }),
+  };
+}
+/** v2 → v1. */
+export function unpackModel(p: PackedModel): RecipeModel {
+  return {
+    v: 1, vocab: p.vocab.split('\n'), idf: p.idf.map((x) => x / 1000),
+    classes: p.classes.map((c) => {
+      let at = 0;
+      const samples = c.n.map((len) => { const v = unpackVec(c.d, c.w, at, len); at += len; return v; });
+      return { id: c.id, centroid: unpackVec(c.c[0], c.c[1]), samples };
+    }),
+  };
+}
+
 export const NONE_ID = '__none__';
 export interface ModelScore { id: string; score: number; nearest: number; centroid: number }
 

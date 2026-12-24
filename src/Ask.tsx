@@ -25,7 +25,7 @@ export function RecSection({ res, version, index, selected, onPick }: { res: Rec
   const shown = more ? res.results : res.results.slice(0, 3);
   return (
     <section className="rec-sec" aria-label="기능 설명 기반 추천">
-      <h3 className="rec-title">이 API부터 살펴보세요 <span className="badge b-off">낱말 비교 결과 · 생성형 AI 아님</span></h3>
+      <h3 className="rec-title" aria-level={2}>이 API부터 살펴보세요 <span className="badge b-off">낱말 비교 결과 · 생성형 AI 아님</span></h3>
       <p className="muted small interp">
         {res.used.length > 0 && <>내 말에서 알아본 낱말: {groupUsed(res.used).join(' · ')}. </>}
         검색에 쓴 영어 낱말: <code>{[...res.terms.keys()].join(' ')}</code>
@@ -48,9 +48,9 @@ function RecCard({ rank, r, entry, selected, onPick }: { rank: number; r: Rec; e
   if (r.task) where.push('미리 정리한 작업 목록의 비슷한 작업');
   return (
     <li className={`card rec ${selected ? 'selected' : ''}`}>
-      <button className="rec-btn" onClick={onPick} aria-label={`${r.c.n} 열기`}>
+      <button className="rec-btn" onClick={onPick} aria-labelledby={`rc-c${rank}-n`} aria-describedby={`rc-c${rank}-s rc-c${rank}-r`}>
         <div className="card-head">
-          <span className="card-name"><span className="rank">{rank}</span>{r.c.n}</span>
+          <span className="card-name"><span className="rank">{rank}</span><span id={`rc-c${rank}-n`}>{r.c.n}</span></span>
           {selected && <span className="badge b-sel">선택됨</span>}
         </div>
         <div className="badges">
@@ -58,10 +58,10 @@ function RecCard({ rank, r, entry, selected, onPick }: { rank: number; r: Rec; e
           {entry && <DepBadge since={entry.d} />}{!entry && r.c.dp ? <DepBadge since={typeof r.c.dp === 'string' ? r.c.dp : true} /> : null}
           {entry && <KoBadge status={entry.ko} mt={!!entry.tk} />}
         </div>
-        <p className="card-sum">
+        <p className="card-sum" id={`rc-c${rank}-s`}>
           {entry?.kz ? entry.kz : entry?.tk ? <>{entry.tk} <span className="badge" title="AI 번역 · 첫 문장만. 전체는 영어 원문">AI 번역</span></> : <><span className="lang">영어 원문</span> {entry?.t || r.c.t.slice(0, 200) || '(공식 설명 없음)'}</>}
         </p>
-        <p className="reasons"><b>추천한 이유:</b> 질문과 겹친 것 — {where.join(' · ')}</p>
+        <p className="reasons" id={`rc-c${rank}-r`}><b>추천한 이유:</b> 질문과 겹친 것 — {where.join(' · ')}</p>
       </button>
     </li>
   );
@@ -77,7 +77,7 @@ export function MemberRecSection({ res, onOpen }: { res: MemberRecResult; onOpen
   const shown = more ? res.results : res.results.slice(0, 5);
   return (
     <section className="rec-sec" aria-label="추천 메서드">
-      <h3 className="rec-title">함께 쓸 만한 메서드·이벤트 <span className="badge b-off">낱말 비교 결과 · 생성형 AI 아님</span></h3>
+      <h3 className="rec-title" aria-level={2}>함께 쓸 만한 메서드·이벤트 <span className="badge b-off">낱말 비교 결과 · 생성형 AI 아님</span></h3>
       <ol className="rec-list">
         {shown.map((x, i) => {
           const where = (['name', 'desc', 'cls'] as const).filter((k) => x.why[k].length).map((k) => `${{ name: '이름', desc: '공식 설명', cls: '클래스 이름' }[k]}: ${[...new Set(x.why[k])].join(', ')}`);
@@ -86,11 +86,11 @@ export function MemberRecSection({ res, onOpen }: { res: MemberRecResult; onOpen
           if (x.task) where.push('미리 정리한 작업 목록의 비슷한 작업');
           return (
             <li key={`${x.r.c}#${x.r.n}`} className="card rec">
-              <button className="rec-btn" onClick={() => onOpen(x.r)} aria-label={`${x.r.c} ${x.r.n} 열기`}>
-                <div className="card-head"><span className="card-name"><span className="rank">{i + 1}</span>{x.r.n}</span><span className="badge">{KIND_LABEL[x.r.k]}</span></div>
-                <div className="badges"><span className="badge mono-badge">{x.r.c}</span>{x.classes > 1 && <span className="badge">같은 이름이 {x.classes}개 클래스에 있음</span>}{x.r.f & FLAG.accessor ? <span className="badge">자동으로 생기는 get/set 메서드</span> : null}{x.r.f & FLAG.deprecated ? <DepBadge since={true} /> : null}</div>
-                <p className="card-sum">{x.r.a ? <span className="muted">속성 “{x.r.a}”의 자동으로 생기는 get/set 메서드</span> : x.r.tk ? <>{x.r.tk} <span className="badge" title="AI 번역 · 첫 문장만. 전체는 영어 원문">AI 번역</span></> : <><span className="lang">영어 원문</span> {x.r.t || '(공식 설명 없음)'}</>}</p>
-                <p className="reasons"><b>추천한 이유:</b> 질문과 겹친 것 — {where.join(' · ')}</p>
+              <button className="rec-btn" onClick={() => onOpen(x.r)} aria-labelledby={`rc-m${i + 1}-n`} aria-describedby={`rc-m${i + 1}-c rc-m${i + 1}-s rc-m${i + 1}-r`}>
+                <div className="card-head"><span className="card-name"><span className="rank">{i + 1}</span><span id={`rc-m${i + 1}-n`}>{x.r.n}</span></span><span className="badge">{KIND_LABEL[x.r.k]}</span></div>
+                <div className="badges"><span className="badge mono-badge" id={`rc-m${i + 1}-c`}>{x.r.c}</span>{x.classes > 1 && <span className="badge">같은 이름이 {x.classes}개 클래스에 있음</span>}{x.r.f & FLAG.accessor ? <span className="badge">자동으로 생기는 get/set 메서드</span> : null}{x.r.f & FLAG.deprecated ? <DepBadge since={true} /> : null}</div>
+                <p className="card-sum" id={`rc-m${i + 1}-s`}>{x.r.a ? <span className="muted">속성 “{x.r.a}”의 자동으로 생기는 get/set 메서드</span> : x.r.tk ? <>{x.r.tk} <span className="badge" title="AI 번역 · 첫 문장만. 전체는 영어 원문">AI 번역</span></> : <><span className="lang">영어 원문</span> {x.r.t || '(공식 설명 없음)'}</>}</p>
+                <p className="reasons" id={`rc-m${i + 1}-r`}><b>추천한 이유:</b> 질문과 겹친 것 — {where.join(' · ')}</p>
               </button>
             </li>
           );
@@ -110,17 +110,17 @@ export function HybridSection({ res, onPick, onOpen }: { res: NonNullable<Hybrid
   const pct = (a: number, b: number) => Math.round((a / b) * 100);
   return (
     <section className="rec-sec" aria-label="먼저 확인할 것">
-      <h3 className="rec-title">먼저 확인할 것 <span className="badge b-off">{res.source === 'name' ? '이름 일치' : '미리 정리한 작업 목록 · 생성형 AI 아님'}</span></h3>
+      <h3 className="rec-title" aria-level={2}>먼저 확인할 것 <span className="badge b-off">{res.source === 'name' ? '이름 일치' : '미리 정리한 작업 목록 · 생성형 AI 아님'}</span></h3>
       <ol className="rec-list">
         {res.picks.map((p, i) => {
           const label = p.ref.n ? `${p.ref.c.split('.').pop()}#${p.ref.n}` : p.ref.c;
           const open = () => (p.ref.k && p.ref.n && KIND_CHAR_OF[p.ref.k] ? onOpen({ c: p.ref.c, k: KIND_CHAR_OF[p.ref.k], n: p.ref.n }) : onPick(p.ref.c));
           return (
             <li key={`${p.ref.c}#${p.ref.k}:${p.ref.n}`} className="card rec">
-              <button className="rec-btn" onClick={open} aria-label={`${p.ref.c}${p.ref.n ? `#${p.ref.n}` : ''} 열기`}>
-                <div className="card-head"><span className="card-name"><span className="rank">{i + 1}</span>{label}</span>{p.ref.k && <span className="badge">{KIND_LABEL[KIND_CHAR_OF[p.ref.k]]}</span>}</div>
-                <div className="badges"><span className="badge mono-badge">{p.ref.c}</span></div>
-                <p className="reasons"><b>추천한 이유:</b> {p.why}</p>
+              <button className="rec-btn" onClick={open} aria-labelledby={`rc-h${i + 1}-n`} aria-describedby={`rc-h${i + 1}-c rc-h${i + 1}-r`}>
+                <div className="card-head"><span className="card-name"><span className="rank">{i + 1}</span><span id={`rc-h${i + 1}-n`}>{label}</span></span>{p.ref.k && <span className="badge">{KIND_LABEL[KIND_CHAR_OF[p.ref.k]]}</span>}</div>
+                <div className="badges"><span className="badge mono-badge" id={`rc-h${i + 1}-c`}>{p.ref.c}</span></div>
+                <p className="reasons" id={`rc-h${i + 1}-r`}><b>추천한 이유:</b> {p.why}</p>
               </button>
             </li>
           );

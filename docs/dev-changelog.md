@@ -1,5 +1,12 @@
 # 개발 변경 기록
 
+## 2026-12-24 · 품질 2라운드: 첫 번들 줄이기, 추천 모델 파일 줄이기, 접근성 (운영자 위임, 화면 모양·동작 동일)
+
+- 무엇을: (1) 상세·ABAP·개념·문서 가이드 화면을 `src/shell/lazy.tsx` 로 쓸 때 따로 내려받게 하고, 그 화면들의 자료 불러오기 훅은 `abapData.ts`·`conceptsData.ts` 로 분리. (2) 추천 분류 모델을 무손실 v2 모양(`packModel`)으로 저장해 `recipe-model.v2.json`(압축하지 않은 JSON, 호스트가 브로틀리로 전송)로 배포. (3) 추천 카드 `aria-label` → `aria-labelledby`+`aria-describedby`, 보이지 않는 `h1`, 결과 구역 제목 `aria-level=2`.
+- 왜·수치: [quality-round2-2026-12-24.md](quality-round2-2026-12-24.md). 첫 JS 124KB → 98KB(전송), 하고 싶은 일 첫 검색 전송 1,540KB → 1,369KB(로컬 미리보기, gzip 전송 기준).
+- 시험: 단위 162 → 171개(모델 묶기·풀기 무손실, 첫 번들 보호, 접근성 속성). E2E 283개 모두 통과, 검색창 한글 조합 시험 통과. 추천 평가(`eval-split`) 전후 출력 동일.
+- 버그 원인: 설명서 버튼 초점 시험이 한 번 실패했다. `openHelp` 가 열자마자 닫기 버튼에 초점을 주는데 HelpPanel 을 lazy 로 바꾸면 아직 그려지기 전이라서. HelpPanel 은 lazy 에서 뺐다. 실행한 SQL: 없음.
+
 ## 2026-12-24 · 품질 1라운드: 접근성·검색·문서 정정 (운영자 위임, 화면 구조·디자인·문구 변경 없음)
 
 - 무엇을: `index.html` 에 빈 아이콘(`data:,`)·설명 메타, 본문 `div` → `main`, 검색창 `aria-controls` 는 목록이 있을 때만, 하이브리드 추천 카드 `aria-label` 이 보이는 글을 포함하도록, `search()` 가 모듈 경로(`sap/m/Button`)도 인식, `data/aliases.json` 별칭 10개(한글 소리 표기), README 숫자 정정.

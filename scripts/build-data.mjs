@@ -4,6 +4,7 @@
 //   node scripts/build-data.mjs            # 캐시에 있는 모든 버전
 //   node scripts/build-data.mjs 1.120 1.71 # 특정 마이너만 (빠른 개발용; availability 는 해당 버전 칸만 갱신)
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { packModel } from '../src/domain/recipeModel.ts';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { mtKey, mtUnit } from './mt-unit.mjs';
 import { createHash } from 'node:crypto';
@@ -356,7 +357,8 @@ if (existsSync('data/recipes.json') && existsSync(`${OUT}/v/${BASE_MINOR}/member
   writeFileSync(`${OUT}/recipes.json`, JSON.stringify(src));
   console.log(`레시피 ${src.recipes.length}개 검증`);
   // 소형 분류 모델(브라우저가 gzip 으로 내려받음)과 그 독립 평가 결과(화면에 정확도로 공개)
-  if (existsSync('data/recipe-model.json')) writeFileSync(`${OUT}/recipe-model.json.gz`, gzipSync(readFileSync('data/recipe-model.json'), { level: 9 }));
+  // 압축하지 않은 JSON 으로 둔다: 배포 호스트(Vercel)가 브로틀리로 보내 gzip 파일보다 작다. 내려받는 크기를 줄인 v2 모양(packModel)으로 저장.
+  if (existsSync('data/recipe-model.json')) writeFileSync(`${OUT}/recipe-model.v2.json`, JSON.stringify(packModel(JSON.parse(readFileSync('data/recipe-model.json', 'utf8')))));
   if (existsSync('data/external/test-result.json')) writeFileSync(`${OUT}/hybrid-eval.json`, readFileSync('data/external/test-result.json'));
 }
 
