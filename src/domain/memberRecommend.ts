@@ -51,6 +51,8 @@ export function classContext(rec: RecIndex, query: string, intents: IntentEntry[
 /** 점수 크기. 개발 질문(dev-codex.json)으로 정했다. */
 export const M_CONTEXT = 1.5, M_KO = 40, M_PRIOR = 60, M_EVENT = 2.5;
 /** 사전 낱말이 없는 질문에서 멤버 한국어 설명 겹침 점수가 이 값 이상이어야 후보로 인정한다. */
+/** 이름에 질문 낱말이 하나도 없는데 100개 이상의 클래스가 똑같이 선언한 멤버(getMetadata, extend 같은 틀 메서드)는 클래스 이름만 겹쳐서 올라오는 것이라 감점한다. */
+export const BOILERPLATE_DECL = 100, BOILERPLATE_PENALTY = 0.4;
 export const MEMBER_KO_ONLY_MIN = 0.3;
 export interface MemberContext { classes: Map<string, number>; prior?: Map<string, number> }
 
@@ -85,7 +87,9 @@ export function recommendMembers(index: MemberRecIndex, query: string, intents: 
     // 이름 정밀도: 이름을 이루는 낱말 중 질문과 겹치는 비율. 질문과 무관한 낱말이 많이 붙은 긴 이름(isActionAreaAlwaysVisible)보다 setVisible 이 앞서게 한다.
     if (terms.size) score *= 0.4 + 0.6 * (tokenHits / Math.max(1, d.nameList.length));
     // 공통 API 가산: 여러 클래스가 같은 이름을 선언하면 흔히 쓰는 API 일 가능성이 높다.
-    score *= 1 + 0.12 * Math.log(index.declCount.get(d.key) ?? 1);
+    const decl = index.declCount.get(d.key) ?? 1;
+    score *= 1 + 0.12 * Math.log(decl);
+    if (nameHits === 0 && decl >= BOILERPLATE_DECL) score *= BOILERPLATE_PENALTY;
     if (d.r.f & FLAG.deprecated) score *= 0.35;
     if (!isCore(d.r.c)) score *= 0.7;
     if (d.r.k === 'm' || d.r.k === 'e') score *= 1.1; // 하고 싶은 일에는 메서드·이벤트가 속성보다 직접적인 경우가 많다
