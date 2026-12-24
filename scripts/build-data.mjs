@@ -4,6 +4,7 @@
 //   node scripts/build-data.mjs            # 캐시에 있는 모든 버전
 //   node scripts/build-data.mjs 1.120 1.71 # 특정 마이너만 (빠른 개발용; availability 는 해당 버전 칸만 갱신)
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
+import { packLib, verifyPack } from './lib-pack.mjs';
 import { packModel } from '../src/domain/recipeModel.ts';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { mtKey, mtUnit } from './mt-unit.mjs';
@@ -195,7 +196,10 @@ for (const v of versions) {
       ...(ko ? { kz: ko.overview?.summary ?? null, ku: ko.overview?.whenToUse?.[0]?.text ?? null } : {}),
     });
   }
-  for (const [lib, arr] of byLib) writeFileSync(`${vOut}/lib/${enc(lib)}.json.gz`, gzipSync(JSON.stringify(arr), { level: 9 }));
+  // 클래스 상세는 블록 단위로 받는다(scripts/lib-pack.mjs). 색인은 버전마다 한 파일.
+  const blockIdx = {};
+  for (const [lib, arr] of byLib) { const { buf, blocks } = packLib(arr); verifyPack(arr, buf, blocks, `${v.minor}/${lib}`); writeFileSync(`${vOut}/lib/${enc(lib)}.pack`, buf); blockIdx[lib] = blocks; }
+  writeFileSync(`${vOut}/lib/blocks.json.gz`, gzipSync(JSON.stringify(blockIdx), { level: 9 }));
   // 기능 추천용 말뭉치: 공식 클래스(public)의 이름·설명 앞부분·멤버 이름. k 는 한국어 요약(직접 쓴 요약, 없으면 AI 번역 첫 문장)으로 낱말 겹침에만 쓴다. x 는 부모 클래스.
   const intent = [];
   for (const arr of byLib.values()) for (const d of arr) {
