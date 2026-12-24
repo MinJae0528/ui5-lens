@@ -1,0 +1,132 @@
+{
+ "minor": "1.130",
+ "version": "1.130.8",
+ "source": "openui5-npm",
+ "generator": "@ui5/cli 4.1.0 (ui5 build jsdoc)",
+ "generatedAt": "2026-12-24T00:43:48.726Z",
+ "libraries": {
+  "sap.f": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 91,
+   "sha256": "6ebcf266944f88cbf1e126f06c7cf274754cb7c52046807a92fb70e45b483a67",
+   "bytes": 877092
+  },
+  "sap.m": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 503,
+   "sha256": "573595026e1c22fbf02c20eba5edbd64975cd152e010fe5187d21f7903cdb504",
+   "bytes": 6248066
+  },
+  "sap.tnt": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 13,
+   "sha256": "454592bebc0bbed4cc960ba9485043fc2c3deea1a400f719a90ef569de5c4396",
+   "bytes": 101650
+  },
+  "sap.ui.codeeditor": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 2,
+   "sha256": "ad9f1fc3c51630e5ca23558004aa053db460e3413d05d9bee754efcb37f8f93a",
+   "bytes": 30076
+  },
+  "sap.ui.commons": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 128,
+   "sha256": "7ef7b6b5b961d4f35455c8362b649783a66a6fd0b1a809df743deb509ea34d26",
+   "bytes": 1075731
+  },
+  "sap.ui.core": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 726,
+   "sha256": "f84ebc0e5841637729e751838f84a4703368edcf7349c9507c6c0f551a4d3c11",
+   "bytes": 4109008
+  },
+  "sap.ui.documentation": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 2,
+   "sha256": "f34af1035182d9924dbed98cc592a724aa630307417cb04845183d6e7da62578",
+   "bytes": 2266
+  },
+  "sap.ui.dt": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 5,
+   "sha256": "d9a92c51f13921fef428d4fd0a4d599f4c980f4510eb412bb8b168089f402396",
+   "bytes": 10430
+  },
+  "sap.ui.fl": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 198,
+   "sha256": "d9e65c3c93cb1ea7b9aac5fee4da6e27e69ddd45459e614a7bd0295a8f4111c9",
+   "bytes": 438960
+  },
+  "sap.ui.integration": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 93,
+   "sha256": "3eac62291fba49c4bf0cd8c9d2b35fffc6bdfcf058e60c64921c975dfc2e472d",
+   "bytes": 527469
+  },
+  "sap.ui.layout": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 67,
+   "sha256": "8e081e4b1b31ba897fe538766d696dfeb3e175f6a224296e84bed8eda0d90159",
+   "bytes": 573538
+  },
+  "sap.ui.mdc": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 212,
+   "sha256": "d7df04276ea0b9012f4cf6ca2ee4f069a6174b8e986c2f670f031c971b313d62",
+   "bytes": 1317459
+  },
+  "sap.ui.rta": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 15,
+   "sha256": "5a54e96f8c11932260e5c845484170e3af23f7370e834dca559c6d5a60611556",
+   "bytes": 25106
+  },
+  "sap.ui.suite": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 4,
+   "sha256": "f66b3222a3da2d6e521ee91973f3032df8950fd0110b7ae921a8171b6102966f",
+   "bytes": 24596
+  },
+  "sap.ui.support": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 13,
+   "sha256": "a1ca6fb2b116ebd4359ca4ea2290fd550d1c6dc07e82634c90cff5e68ea6d9fe",
+   "bytes": 21133
+  },
+  "sap.ui.table": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 32,
+   "sha256": "2893f6bdacf97abfa5a39add41f5d34b3d2f42289f1bc1b430f9831d215cadf0",
+   "bytes": 468068
+  },
+  "sap.ui.testrecorder": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 1,
+   "sha256": "ba5a7ac263bf0579440a04abe5a319d535105e8232afbb653279887b21ca7678",
+   "bytes": 584
+  },
+  "sap.ui.unified": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 55,
+   "sha256": "69cee1f5557e647de0e48a75e04db31f43a09a7dbfd73f8c00830193247d6fe5",
+   "bytes": 811865
+  },
+  "sap.ui.ux3": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 41,
+   "sha256": "dd6289d45e9b26ba5291a22dd34474bf28a257c15996dc59886f2c90acd0b18c",
+   "bytes": 674294
+  },
+  "sap.uxap": {
+   "apiJsonVersion": "1.130.8",
+   "symbols": 28,
+   "sha256": "d84aeed25ef9ffdebc869a457bc37e75e459f22e8c7b867f402399b3a4ccc69e",
+   "bytes": 310371
+  }
+ },
+ "noApiJson": [
+  "sap.html"
+ ]
+}

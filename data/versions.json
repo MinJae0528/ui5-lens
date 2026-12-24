@@ -4,6 +4,7 @@
   {
    "minor": "1.154",
    "hosted": true,
+   "openui5": true,
    "path": "1.154.0",
    "version": "1.154.0",
    "support": "Maintenance",
@@ -17,6 +18,7 @@
   {
    "minor": "1.153",
    "hosted": true,
+   "openui5": true,
    "path": "1.153.0",
    "version": "1.153.0",
    "support": "Maintenance",
@@ -30,6 +32,7 @@
   {
    "minor": "1.152",
    "hosted": true,
+   "openui5": true,
    "path": "1.152.1",
    "version": "1.152.1",
    "support": "Out of maintenance",
@@ -43,6 +46,7 @@
   {
    "minor": "1.151",
    "hosted": true,
+   "openui5": true,
    "path": "1.151.1",
    "version": "1.151.1",
    "support": "Maintenance",
@@ -56,6 +60,7 @@
   {
    "minor": "1.150",
    "hosted": true,
+   "openui5": true,
    "path": "1.150.1",
    "version": "1.150.1",
    "support": "Out of maintenance",
@@ -69,6 +74,7 @@
   {
    "minor": "1.149",
    "hosted": true,
+   "openui5": true,
    "path": "1.149.1",
    "version": "1.149.1",
    "support": "Out of maintenance",
@@ -82,6 +88,7 @@
   {
    "minor": "1.148",
    "hosted": true,
+   "openui5": true,
    "path": "1.148",
    "version": "1.148.13",
    "support": "Maintenance",
@@ -95,6 +102,7 @@
   {
    "minor": "1.147",
    "hosted": true,
+   "openui5": true,
    "path": "1.147.2",
    "version": "1.147.2",
    "support": "Out of maintenance",
@@ -108,6 +116,7 @@
   {
    "minor": "1.146",
    "hosted": true,
+   "openui5": true,
    "path": "1.146.0",
    "version": "1.146.0",
    "support": "Out of maintenance",
@@ -121,6 +130,7 @@
   {
    "minor": "1.145",
    "hosted": true,
+   "openui5": true,
    "path": "1.145.3",
    "version": "1.145.3",
    "support": "Out of maintenance",
@@ -134,6 +144,7 @@
   {
    "minor": "1.144",
    "hosted": true,
+   "openui5": true,
    "path": "1.144.1",
    "version": "1.144.1",
    "support": "Out of maintenance",
@@ -147,6 +158,7 @@
   {
    "minor": "1.143",
    "hosted": true,
+   "openui5": true,
    "path": "1.143.2",
    "version": "1.143.2",
    "support": "Out of maintenance",
@@ -160,6 +172,7 @@
   {
    "minor": "1.142",
    "hosted": true,
+   "openui5": true,
    "path": "1.142.14",
    "version": "1.142.14",
    "support": "Out of maintenance",
@@ -173,6 +186,7 @@
   {
    "minor": "1.141",
    "hosted": true,
+   "openui5": true,
    "path": "1.141.4",
    "version": "1.141.4",
    "support": "Out of maintenance",
@@ -186,6 +200,7 @@
   {
    "minor": "1.140",
    "hosted": true,
+   "openui5": true,
    "path": "1.140.0",
    "version": "1.140.0",
    "support": "Out of maintenance",
@@ -199,6 +214,7 @@
   {
    "minor": "1.139",
    "hosted": true,
+   "openui5": true,
    "path": "1.139.4",
    "version": "1.139.4",
    "support": "Out of maintenance",
@@ -216,6 +232,7 @@
   {
    "minor": "1.136",
    "hosted": true,
+   "openui5": true,
    "path": "1.136",
    "version": "1.136.24",
    "support": "Out of maintenance",
@@ -229,6 +246,7 @@
   {
    "minor": "1.135",
    "hosted": true,
+   "openui5": true,
    "path": "1.135.0",
    "version": "1.135.0",
    "support": "Out of maintenance",
@@ -246,6 +264,7 @@
   {
    "minor": "1.133",
    "hosted": true,
+   "openui5": true,
    "path": "1.133.3",
    "version": "1.133.3",
    "support": "Out of Maintenance",
@@ -267,6 +286,7 @@
   {
    "minor": "1.130",
    "hosted": true,
+   "openui5": true,
    "path": "1.130.9",
    "version": "1.130.9",
    "support": "Out of maintenance",

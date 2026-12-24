@@ -1756,42 +1756,6 @@
    ]
   },
   {
-   "id": "chart",
-   "ko": [
-    "막대 그래프 차트",
-    "차트 그리기"
-   ],
-   "answers": [
-    {
-     "ref": "sap.viz.ui5.controls.VizFrame",
-     "why": "차트를 그리는 컨트롤입니다."
-    },
-    {
-     "ref": "sap.chart.Chart",
-     "why": "UI 에서 SmartChart 컨트롤은 툴바와 차트 영역으로 이루어집니다. 이 컨트롤은 차트 영역에 표시되는 sap.chart.Chart 컨트롤을 사용합니다.",
-     "whyOfficial": {
-      "en": "On the UI, the SmartChart control consists of a toolbar and a chart\n area. The control uses the sap.chart.Chart control, which is shown\n in the chart area.",
-      "url": "https://ui5.sap.com/1.154.0/docs/topics/7a32157697474864b041fa739fcc51ba.html",
-      "source": "https://ui5.sap.com/1.154.0/docs/topics/7a32157697474864b041fa739fcc51ba.html",
-      "evidenceId": "rpage:078cfd8424",
-      "kind": "AI 번역(공식 원문)",
-      "translatedBy": "claude-sonnet-5-5 (Claude Code, 작업자 세션)",
-      "translatedAt": "2026-12-10",
-      "check": {
-       "codex": {
-        "verdict": "same",
-        "note": "의미의 추가나 누락이 없고 API 이름과 코드 식별자도 동일합니다.",
-        "ranAt": "2026-12-10",
-        "model": "codex exec (ChatGPT 로그인 기본 모델)",
-        "checkedKo": "UI 에서 SmartChart 컨트롤은 툴바와 차트 영역으로 이루어집니다. 이 컨트롤은 차트 영역에 표시되는 sap.chart.Chart 컨트롤을 사용합니다."
-       }
-      },
-      "replacedBecause": "교차 검증 결과가 확인 필요(codex-recheck:wrong)였고, 그 인용이 공식 원문에 있음을 확인"
-     }
-    }
-   ]
-  },
-  {
    "id": "refresh-binding",
    "ko": [
     "목록을 새로고침",

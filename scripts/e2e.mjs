@@ -39,7 +39,7 @@ async function inl(page, text) {
 let page = await fresh();
 check('검색 전: 안내와 한국어 지원 범위 표시', (await page.textContent('.detail-empty .landing')).includes('한국어 설명(AI 작성)이 있습니다. AI 번역·AI 작성·AI 검증 완료 중 어느 것인지는 각 설명에 표시합니다') && (await page.textContent('.detail-empty .landing')).includes('영어 원문과 공식 링크'));
 check('범위 칩에 버전·개수 표시', /1\.154/.test(await page.textContent('.scope-chip')));
-check('버전 선택: 호스팅된 31개 버전', (await page.$$eval('#ver option', (o) => o.length)) === 31);
+check('버전 선택: 앱에 담긴 20개 버전(1.130~1.154)', (await page.$$eval('#ver option', (o) => o.length)) === 20);
 await shot(page, '01-initial');
 
 // ---- 2. Table 검색 → 동명 API 분리
@@ -223,22 +223,22 @@ await page.context().close();
 
 // ---- 14. 다중 버전
 page = await fresh();
-await page.selectOption('#ver', '1.71');
-await page.waitForFunction(() => document.querySelector('.scope-chip')?.textContent.includes('1.71.'));
-check('버전 전환: 1.71 로 바뀌고 URL(v) 반영', (await page.evaluate(() => location.hash)).includes('v=1.71'));
+await page.selectOption('#ver', '1.130');
+await page.waitForFunction(() => document.querySelector('.scope-chip')?.textContent.includes('1.130.'));
+check('버전 전환: 1.130 으로 바뀌고 URL(v) 반영', (await page.evaluate(() => location.hash)).includes('v=1.130'));
 await type(page, 'Table');
 list = await names(page);
-check('1.71 에서도 Table 검색 → 두 후보', list.includes('sap.m.Table') && list.includes('sap.ui.table.Table'), list.slice(0, 3).join(', '));
+check('1.130 에서도 Table 검색 → 두 후보', list.includes('sap.m.Table') && list.includes('sap.ui.table.Table'), list.slice(0, 3).join(', '));
 await page.click('#cands .card:has-text("sap.m.Table") >> nth=0');
 await page.waitForSelector('.api-name');
-check('1.71 상세: 대상 버전 1.71.x 표시', /UI5 1\.71\./.test(await page.textContent('.detail-head')));
-const note71 = await page.textContent('.tab-body');
-check('1.71: 한국어(1.154 기준)가 이 버전 원문과 달라 재검토 필요 경고', note71.includes('내용이 달라 다시 확인이 필요') && note71.includes('1.154'));
+check('1.130 상세: 대상 버전 1.130.x 표시', /UI5 1\.130\./.test(await page.textContent('.detail-head')));
+const note130 = await page.textContent('.tab-body');
+check('1.130: 한국어(1.154 기준)가 이 버전 원문과 달라 재검토 필요 경고', note130.includes('내용이 달라 다시 확인이 필요') && note130.includes('1.154'));
 await page.click('role=tab[name=/^버전/]');
-check('버전 탭: 버전별 존재 여부 매트릭스(31칸)', (await page.$$('.avail .av')).length === 31);
+check('버전 탭: 버전별 존재 여부 매트릭스(20칸)', (await page.$$('.avail .av')).length === 20);
 await page.reload();
 await page.waitForSelector('.api-name');
-check('새로고침 후에도 선택 버전 유지', /1\.71/.test(await page.inputValue('#ver')) );
+check('새로고침 후에도 선택 버전 유지', /1\.130/.test(await page.inputValue('#ver')) );
 await page.context().close();
 
 // 선택한 버전 기억(localStorage) — 같은 컨텍스트에서 다시 열면 마지막 버전
@@ -246,66 +246,66 @@ await page.context().close();
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
   const p1 = await ctx.newPage();
   await p1.goto(URL_); await p1.waitForSelector('#ver');
-  await p1.selectOption('#ver', '1.96');
-  await p1.waitForFunction(() => document.querySelector('.scope-chip')?.textContent.includes('1.96.'));
+  await p1.selectOption('#ver', '1.136');
+  await p1.waitForFunction(() => document.querySelector('.scope-chip')?.textContent.includes('1.136.'));
   const p2 = await ctx.newPage();
   await p2.goto(URL_); await p2.waitForSelector('#ver');
-  check('마지막으로 고른 버전을 기억(새 탭에서 1.96)', (await p2.inputValue('#ver')) === '1.96');
+  check('마지막으로 고른 버전을 기억(새 탭에서 1.136)', (await p2.inputValue('#ver')) === '1.136');
   await ctx.close();
 }
 
-// 버전에 따라 없는 API: rowmodes.Fixed 는 1.120 에 있고 1.114 에는 없다
+// 버전에 따라 없는 API: sap.f.HeroBanner 는 1.152 에 있고 1.151 에는 없다(OpenUI5 자료로 직접 확인한 값)
 page = await fresh();
-await page.goto(URL_ + '#?v=1.120&q=rowmodes&api=sap.ui.table.rowmodes.Fixed&tab=versions');
+await page.goto(URL_ + '#?v=1.152&q=HeroBanner&api=sap.f.HeroBanner&tab=versions');
 await page.waitForSelector('.avail');
 const cell = async (m) => page.$eval(`.avail .av:has(.av-v:text-is("${m}"))`, (e) => e.className);
-const c120 = await cell('1.120'), c114 = await cell('1.114');
-check('가용성: 1.120 은 있음(초록), 1.114 는 없음', c120.includes('av-1') && c114.includes('av-0'), `${c120} / ${c114}`);
-await page.click('.avail .av:has(.av-v:text-is("1.114"))');
+const c152 = await cell('1.152'), c151 = await cell('1.151');
+check('가용성: 1.152 는 있음(초록), 1.151 은 없음', c152.includes('av-1') && c151.includes('av-0'), `${c152} / ${c151}`);
+await page.click('.avail .av:has(.av-v:text-is("1.151"))');
 await page.waitForSelector('[role=alert]:has-text("공식 자료에 없습니다")');
 check('없는 버전으로 전환: “없음” 안내, 내용을 지어내지 않음', (await page.textContent('[role=alert]')).includes('추측하지 않습니다'));
 await shot(page, '12-not-in-version');
 await page.click('[role=alert] .btn:has-text("로 보기") >> nth=0');
 await page.waitForSelector('.api-name');
-check('“로 보기” 로 존재하는 버전에 복귀', (await page.textContent('.api-name')) === 'sap.ui.table.rowmodes.Fixed');
+check('“로 보기” 로 존재하는 버전에 복귀', (await page.textContent('.api-name')) === 'sap.f.HeroBanner');
 await page.context().close();
 
-// 가장 오래된 버전(1.38)과 범위 패널
+// 가장 오래된 버전(1.130)과 범위 패널
 page = await fresh();
-await page.selectOption('#ver', '1.38');
-await page.waitForFunction(() => document.querySelector('.scope-chip')?.textContent.includes('1.38.'));
+await page.selectOption('#ver', '1.130');
+await page.waitForFunction(() => document.querySelector('.scope-chip')?.textContent.includes('1.130.'));
 await type(page, 'Button');
-check('1.38 에서 sap.m.Button 검색 가능', (await names(page)).includes('sap.m.Button'));
+check('1.130 에서 sap.m.Button 검색 가능', (await names(page)).includes('sap.m.Button'));
 await page.click('.scope-chip');
-check('범위 패널: 앱에 담긴 버전 31개와 미호스팅 안내', (await page.textContent('.scope')).includes('31개') && (await page.textContent('.scope')).includes('호스팅'));
+check('범위 패널: 앱에 담긴 버전 20개와 목록에 없는 버전 안내', (await page.textContent('.scope')).includes('20개') && (await page.textContent('.scope')).includes('목록에 없는 마이너 버전'));
 await shot(page, '13-scope');
 await page.context().close();
 
 // ---- 15. 멤버 단위 버전 판정
 page = await fresh();
-// 1.71 에는 없는 sap.m.Table 의 autoPopinMode (since 1.52 가 아님 → 최근 도입)
-await page.goto(URL_ + '#?v=1.120&q=Table&api=sap.m.Table&tab=property&mq=autoPopinMode');
+// 1.130 에는 없는 sap.m.Button 의 badgeStyle (최근 도입, OpenUI5 자료로 확인한 값)
+await page.goto(URL_ + '#?v=1.154&q=Button&api=sap.m.Button&tab=property&mq=badgeStyle');
 await page.waitForSelector('.member-head');
 await page.click('.member-head >> nth=0');
 await page.waitForSelector('.life .avail .av');
-const life120 = await page.textContent('.life');
-check('멤버 판정: 1.120 에서 autoPopinMode 사용 가능', life120.includes('사용 가능'), life120.slice(0, 120));
-check('멤버 판정: 앱에 담긴 31개 버전 칸', (await page.$$('.life .avail .av')).length === 31);
-const c71 = await page.$eval('.life .av:has(.av-v:text-is("1.71"))', (e) => e.className);
+const life154 = await page.textContent('.life');
+check('멤버 판정: 1.154 에서 badgeStyle 사용 가능', life154.includes('사용 가능'), life154.slice(0, 120));
+check('멤버 판정: 앱에 담긴 20개 버전 칸', (await page.$$('.life .avail .av')).length === 20);
+const c130 = await page.$eval('.life .av:has(.av-v:text-is("1.130"))', (e) => e.className);
 const c154 = await page.$eval('.life .av:has(.av-v:text-is("1.154"))', (e) => e.className);
-check('멤버 판정: autoPopinMode 1.71 없음 / 1.154 있음', c71.includes('av-0') && c154.includes('av-1'), `${c71} / ${c154}`);
-await page.click('.life .av:has(.av-v:text-is("1.71"))');
-await page.waitForFunction(() => document.querySelector('.scope-chip')?.textContent.includes('1.71.'));
-// 1.71 로 바꾸면 이 항목은 목록에 없다(그 버전 자료에 없음) → 상세 탭에서 “다른 버전에 있는 항목” 확인
-await page.goto(URL_ + '#?v=1.71&q=Table&api=sap.m.Table&tab=versions');
+check('멤버 판정: badgeStyle 1.130 없음 / 1.154 있음', c130.includes('av-0') && c154.includes('av-1'), `${c130} / ${c154}`);
+await page.click('.life .av:has(.av-v:text-is("1.130"))');
+await page.waitForFunction(() => document.querySelector('.scope-chip')?.textContent.includes('1.130.'));
+// 1.130 으로 바꾸면 이 항목은 목록에 없다(그 버전 자료에 없음) → 상세 탭에서 “다른 버전에 있는 항목” 확인
+await page.goto(URL_ + '#?v=1.130&q=Button&api=sap.m.Button&tab=versions');
 await page.waitForSelector('text=지금 버전');
-await page.waitForFunction(() => document.querySelector('.tab-body')?.textContent.includes('autoPopinMode'));
+await page.waitForFunction(() => document.querySelector('.tab-body')?.textContent.includes('badgeStyle'));
 {
   // 표의 해당 행을 직접 본다(설명 문단에도 같은 문구가 있어 페이지 전체 텍스트로는 검증이 안 된다).
-  const row = page.locator('tr[data-relation]:has(td.mono:text-is("autoPopinMode"))');
-  check('1.71 버전 탭: autoPopinMode 는 “이 버전 이후 버전에서 도입됨”(아직 도입 전)', (await row.getAttribute('data-relation')) === 'not-yet' && (await row.textContent()).includes('이 버전 이후 버전에서 도입됨'));
+  const row = page.locator('tr[data-relation]:has(td.mono:text-is("badgeStyle"))');
+  check('1.130 버전 탭: badgeStyle 은 “이 버전 이후 버전에서 도입됨”(아직 도입 전)', (await row.getAttribute('data-relation')) === 'not-yet' && (await row.textContent()).includes('이 버전 이후 버전에서 도입됨'));
 }
-// 최신 1.154 에서 사라진 메서드: sap.m.Table.enhanceAccessibilityState (1.52~1.130)
+// 최신 1.154 에서 사라진 메서드: sap.m.Table.enhanceAccessibilityState (앱에 담긴 버전 중 1.130 에만 있음)
 await page.goto(URL_ + '#?v=1.154&q=Table&api=sap.m.Table&tab=versions');
 await page.waitForFunction(() => document.querySelector('.tab-body')?.textContent.includes('enhanceAccessibilityState'));
 {
@@ -321,9 +321,9 @@ check('기본 선택 버전이 1.154', (await page.inputValue('#ver')) === '1.15
 await page.goto(URL_ + '#?v=1.154&q=Table&api=sap.m.Table&tab=overview');
 await page.waitForSelector('.api-name');
 check('1.154 에서는 한국어 “재검토 필요” 경고가 없음', !(await page.textContent('.tab-body')).includes('내용이 달라 다시 확인이 필요'));
-await page.goto(URL_ + '#?v=1.120&q=Table&api=sap.m.Table&tab=overview');
-await page.waitForFunction(() => document.querySelector('.scope-chip')?.textContent.includes('1.120.'));
-check('1.120 에서는 기준(1.154)과 달라 경고', (await page.textContent('.tab-body')).includes('내용이 달라 다시 확인이 필요'));
+await page.goto(URL_ + '#?v=1.130&q=Table&api=sap.m.Table&tab=overview');
+await page.waitForFunction(() => document.querySelector('.scope-chip')?.textContent.includes('1.130.'));
+check('1.130 에서는 기준(1.154)과 달라 경고', (await page.textContent('.tab-body')).includes('내용이 달라 다시 확인이 필요'));
 await page.context().close();
 
 // ---- 17. 4개 모드: 이름·메서드 검색 / 기능 추천 / API 탐색 / 문서 가이드
@@ -347,7 +347,7 @@ await page.click('.member-page .tabs [role=tab]:has-text(\"사용법·예제\")'
 check('사용법 탭: 호출 형태와 sap.ui.define(모듈 경로)', await page.waitForSelector('.tab-body pre').then(async () => { const t = await page.textContent('.tab-body'); return t.includes('setText(') && t.includes('sap.ui.define') && t.includes('sap/m/Button'); }));
 await page.click('.member-page .tabs [role=tab]:has-text(\"버전\")');
 await page.waitForSelector('.life .avail .av');
-check('버전 탭: 31개 버전 칸', (await page.$$('.life .avail .av')).length === 31);
+check('버전 탭: 20개 버전 칸', (await page.$$('.life .avail .av')).length === 20);
 await page.click('.member-page .tabs [role=tab]:has-text(\"쓸 수 있는 클래스\")');
 await page.waitForSelector('text=상속받아 쓸 수 있는 클래스');
 check('쓸 수 있는 클래스: 선언 클래스와 상속 클래스(ToggleButton) 표시', (await page.textContent('.tab-body')).includes('sap.m.Button') && (await page.textContent('.tab-body')).includes('sap.m.ToggleButton'));
@@ -439,20 +439,12 @@ await page.waitForSelector('text=써 보기');
 check('개요 써 보기(sap.m.routing.Targets): sap.ui.define 형태에도 필수 인자가 보임', (await page.textContent('.tab-body')).includes('new Targets(/* oOptions: object */)'));
 await page.context().close();
 
-// 17g. 문서 가이드 모드: 목차 트리·제목 검색·공식 문서 링크, 목차 없는 버전 안내
+// 17g. 문서 가이드 모드: 목차 파일이 저장소에 없으므로 모든 버전에서 “앱에 담겨 있지 않음” 안내가 나온다(불러오기 실패와 구분).
+// (목차 트리·제목 검색·공식 문서 링크 시험은 목차 자료가 없어 뺐다. 그 로직은 test/browse-topics-snippets.test.ts 의 단위 시험이 계속 본다.)
 page = await fresh();
 await page.click('#mode-guide');
-await page.waitForSelector('.tree');
-check('문서 가이드: 목차 트리(Developing Apps)', (await page.textContent('.tree')).includes('Developing Apps'));
-await page.fill('#gq', 'data binding');
-await page.waitForSelector('.topic-hits .class-row');
-await page.click('.topic-hits .class-row >> nth=0');
-await page.waitForSelector('.guide-page');
-const guideHref = await page.$eval('.guide-page a.btn.primary', (a) => a.href);
-check('문서 가이드: 공식 문서로 가는 링크(ui5.sap.com/#/topic/<키>), 본문은 복사하지 않음', /^https:\/\/ui5\.sap\.com\/[^/]+\/#\/topic\/[0-9a-f]{32}$/.test(guideHref) && (await page.textContent('.guide-page')).includes('목차만'), guideHref);
-await page.goto(URL_ + '#?v=1.38&m=guide');
 await page.waitForSelector('.notice');
-check('목차가 없는 버전(1.38): 없음 안내(불러오기 실패와 구분)', (await page.textContent('.guide, .cands')).includes('문서 목차는 앱에 담겨 있지 않습니다'));
+check('문서 가이드: 목차가 없으면 “앱에 담겨 있지 않음” 안내(불러오기 실패와 구분)', (await page.textContent('.guide, .cands')).includes('문서 목차는 앱에 담겨 있지 않습니다') && !(await page.$('[role=alert]')));
 await page.context().close();
 
 // 17h. 한국어 자료: “준비 안 됨(404)” 과 “조회 실패” 를 구분
@@ -490,7 +482,7 @@ check('기능 추천 첫 화면 예시 클릭 → 바로 추천 결과', (await 
 await page.goto(URL_ + '#?v=1.154&q=Table&api=sap.m.Table');
 await page.waitForSelector('.glance');
 const gl = await page.textContent('.glance');
-check('상세 맨 위 한눈에 보기: “1.154 에서 사용 가능”과 31개 점', gl.includes('1.154에서 사용 가능') && (await page.$$('.glance .dot')).length === 31);
+check('상세 맨 위 한눈에 보기: “1.154 에서 사용 가능”과 20개 점', gl.includes('1.154에서 사용 가능') && (await page.$$('.glance .dot')).length === 20);
 await page.click('.glance .dot >> nth=3');
 await page.waitForFunction(() => !document.querySelector('.scope-chip')?.textContent.includes('1.154.'));
 check('점을 누르면 그 버전으로 전환', !(await page.textContent('.scope-chip')).includes('1.154.'));
@@ -498,12 +490,12 @@ await page.goto(URL_ + '#?v=1.154&q=Table&api=sap.m.Table&tab=versions');
 await page.waitForSelector('.life-list');
 const vt = await page.textContent('.tab-body');
 check('클래스 버전 탭: 도입 표기(≤ 또는 정확한 도입)와 계산값 고지', (vt.includes('≤') || vt.includes('에서 도입') || vt.includes('사이에 도입')) && vt.includes('ERP Lens가 공식 api.json을 버전끼리 비교해 계산'));
-await page.goto(URL_ + '#?v=1.154&q=Table&api=sap.m.Table&tab=property&mq=autoPopinMode');
+await page.goto(URL_ + '#?v=1.154&q=Button&api=sap.m.Button&tab=property&mq=badgeStyle');
 await page.waitForSelector('.member-head');
 await page.click('.member-head >> nth=0');
 await page.waitForSelector('.life .life-list');
 const lt = await page.textContent('.life');
-check('멤버: autoPopinMode 는 1.71(없음)·1.84(있음) 사이 도입으로 표기(그 사이 버전은 서버에 없음)', lt.includes('사이에 도입') && lt.includes('1.71') && lt.includes('1.84'), lt.slice(0, 220));
+check('멤버: badgeStyle 은 1.130(없음)·1.133(있음) 사이 도입으로 표기(그 사이 버전은 앱에 없음)', lt.includes('사이에 도입') && lt.includes('1.130') && lt.includes('1.133'), lt.slice(0, 220));
 await page.goto(URL_ + '#?v=1.154&q=Table&api=sap.m.Table&tab=method&mq=enhanceAccessibilityState');
 await page.context().close();
 
@@ -667,7 +659,7 @@ await page.context().close();
     await mp.goto(URL_ + h); await mp.reload();
     // 화면마다 그리는 요소가 달라 공통으로 칸(.pane)이 생긴 뒤 자료가 그려질 때까지 잠시 기다린다
     await mp.waitForSelector('.pane', { state: 'attached' }); await mp.waitForTimeout(1800);
-    if (!(await mp.$('.pane .api-name, .pane .card, .pane .member-head, .pane .class-row, .pane .lib-row, .pane .tree, .pane .cp-list, .pane .cp-detail'))) bad.push(`${h} 내용 없음`);
+    if (!(await mp.$('.pane .api-name, .pane .card, .pane .member-head, .pane .class-row, .pane .lib-row, .pane .tree, .pane .cp-list, .pane .cp-detail, .pane .notice'))) bad.push(`${h} 내용 없음`);
     const r = await mp.evaluate(() => ({ doc: document.documentElement.scrollWidth - window.innerWidth, pane: Math.max(0, ...[...document.querySelectorAll('.pane')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => e.scrollWidth - e.clientWidth)), arrows: (document.body.innerText.match(/↗/g) ?? []).length }));
     if (r.doc > 1 || r.pane > 1 || r.arrows > 0) bad.push(`${h} ${JSON.stringify(r)}`);
   }
@@ -1188,12 +1180,12 @@ await page.context().close();
 
   await p.click('.help a[href*="q=Table"]');
   await p.waitForSelector('#ver');
-  await p.selectOption('#ver', '1.120');
-  await p.waitForFunction(() => document.querySelector('.scope-chip')?.textContent.includes('1.120'));
+  await p.selectOption('#ver', '1.136');
+  await p.waitForFunction(() => document.querySelector('.scope-chip')?.textContent.includes('1.136'));
   check('설명서: UI5 버전을 바꿔도 열린 채로 남음', await open());
   await p.click('.help a[href*="q=Table"]');
   await p.waitForFunction(() => location.hash.includes('q=Table'));
-  check('설명서: 바로가기는 고른 버전을 유지', (await p.evaluate(() => location.hash)).startsWith('#?v=1.120&') && (await p.inputValue('#ver')) === '1.120', await p.evaluate(() => location.hash));
+  check('설명서: 바로가기는 고른 버전을 유지', (await p.evaluate(() => location.hash)).startsWith('#?v=1.136&') && (await p.inputValue('#ver')) === '1.136', await p.evaluate(() => location.hash));
   await shot(p, '21-help-wide');
   await p.context().close();
 }

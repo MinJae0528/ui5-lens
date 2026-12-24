@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expandMembers } from '../src/domain/memberIndex.ts';
 import { recPipeline } from './rec-pipeline.mjs';
+import { isSapui5Only } from './sapui5-only.mjs';
 import { matchRecipes, parseRef, pickAnswers } from '../src/domain/recipes.ts';
 
 const minor = '1.154', verbose = process.argv.includes('-v');
@@ -21,7 +22,9 @@ const hit = (pat, c, k, n) => {
   return pat === c || pat === base(c);
 };
 const stat = { covered: { n: 0, hit: 0, viaRecipe: 0, recipeHit: 0 }, uncovered: { n: 0, hit: 0, viaRecipe: 0, recipeHit: 0 } };
+let sapOnly = 0; // 정답이 모두 SAPUI5 전용 클래스인 질문(점수에서 뺌)
 for (const c of cases) {
+  if (c.expect.every(isSapui5Only)) { sapOnly++; continue; }
   const s = stat[c.kind]; s.n++;
   const picks = pickAnswers(matchRecipes(recipes, c.q), 3).map((a) => parseRef(a.ref));
   let ok, via;
@@ -36,6 +39,6 @@ for (const c of cases) {
   if (verbose || !ok) console.log(`${ok ? 'PASS' : 'FAIL'} [${c.kind}/${via}] ${c.q}   기대: ${c.expect.join(' | ')}${picks.length ? '   레시피 정답: ' + picks.map((r) => `${base(r.c)}${r.n ? '#' + r.n : ''}`).join(', ') : ''}`);
 }
 const pct = (a, b) => (b ? `${Math.round((a / b) * 100)}%` : '-');
-console.log(`\nUI5 ${minor} · 하이브리드 추천 평가 (질문 ${cases.length}개, 한 번 측정)`);
+console.log(`\nUI5 ${minor} · 하이브리드 추천 평가 (질문 ${cases.length - sapOnly}개, SAPUI5 전용 정답 ${sapOnly}개 제외, 한 번 측정)`);
 for (const [k, v] of Object.entries(stat)) console.log(`${k.padEnd(10)} n=${String(v.n).padStart(2)}  적중 ${v.hit} (${pct(v.hit, v.n)})  레시피 적용 ${v.viaRecipe}개 중 적중 ${v.recipeHit}`);
 if (jsonOut) writeFileSync(jsonOut, JSON.stringify({ minor, at: new Date().toISOString(), covered: stat.covered, uncovered: stat.uncovered }, null, 1));

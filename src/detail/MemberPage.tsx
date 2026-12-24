@@ -104,7 +104,7 @@ export function MemberPage({ p, chain, ko, kind, name, back }: { p: DetailProps;
         {tab === 'mver' && (
           <div className="stack">
             <MemberLifeView symbol={it.definedIn} memberKey={memberKey(kind, name)} since={m.since} g={g} minor={vd.meta.minor} onVersion={p.onVersion} />
-            <p className="muted small">정의된 클래스({it.definedIn})의 공식 api.json을 앱에 담긴 버전마다 비교한 결과입니다. 서버에 없는 마이너 버전은 비교하지 못해 “사이에”로 표기합니다.</p>
+            <p className="muted small">정의된 클래스({it.definedIn})의 공식 api.json을 앱에 담긴 버전마다 비교한 결과입니다. 앱에 담기지 않은 마이너 버전은 비교하지 못해 “사이에”로 표기합니다.</p>
           </div>
         )}
         {tab === 'mclasses' && <Classes p={p} it={it} kind={kind} name={name} onOpen={(cls) => setRoute({ api: cls, mem: `${kind}:${name}`, tab: 'mclasses' }, true)} />}

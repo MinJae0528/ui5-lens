@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expandMembers } from '../src/domain/memberIndex.ts';
 import { recPipeline } from './rec-pipeline.mjs';
+import { isSapui5Only } from './sapui5-only.mjs';
 
 const minor = '1.154';
 const gz = (p) => JSON.parse(gunzipSync(readFileSync(p)).toString('utf8'));
@@ -19,8 +20,9 @@ const members = new Set(rows.filter((r) => r.k === 'm' || r.k === 'e').map((r) =
 const { questions } = JSON.parse(readFileSync('data/external/holdout-codex.json', 'utf8'));
 
 const stat = { control: { n: 0, top1: 0, top3: 0, top8: 0 }, member: { n: 0, top1: 0, top3: 0, top8: 0 } };
-let invalid = 0;
+let invalid = 0, sapOnly = 0; // sapOnly: 정답이 모두 SAPUI5 전용 클래스라 OpenUI5 자료에는 없는 질문(따로 세고 점수에서 뺌)
 for (const c of questions) {
+  if (c.answers.every(isSapui5Only)) { sapOnly++; continue; }
   // 1.154 공식 자료에 없는 정답은 버린다. 남는 정답이 없으면 그 질문은 세지 않는다.
   const want = c.answers.filter((a) => (c.kind === 'control' ? names.has(a) : members.has(a)));
   if (!want.length) { invalid++; continue; }
@@ -35,7 +37,7 @@ for (const c of questions) {
 }
 const pct = (a, b) => `${a}/${b} (${Math.round((a / b) * 100)}%)`;
 for (const [k, s] of Object.entries(stat)) console.log(`${k.padEnd(8)} 상위1 ${pct(s.top1, s.n)}  상위3 ${pct(s.top3, s.n)}  상위8 ${pct(s.top8, s.n)}`);
-console.log(`정답 이름이 공식 자료에 없어 뺀 질문 ${invalid}개`);
+console.log(`정답 이름이 공식 자료에 없어 뺀 질문 ${invalid}개 · SAPUI5 전용 정답이라 뺀 질문 ${sapOnly}개`);
 const jo = process.argv.indexOf('--json');
 if (jo > 0) writeFileSync(process.argv[jo + 1], JSON.stringify({ minor, at: new Date().toISOString(), ...stat, invalid }, null, 1));
 if (process.argv.includes('--publish')) {

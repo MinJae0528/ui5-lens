@@ -1,5 +1,19 @@
 # 개발 변경 기록
 
+## 2026-12-24 · API 자료 출처를 OpenUI5 로 변경, 배포 때 외부 수집 중단 (운영자 승인: "추천대로 옮겨줘")
+
+- 왜: SAP 이용 약관 제4항(자동 수집·저장·재배포 금지)과 부딪힐 수 있어서([자료 출처와 이용 조건](data-sources-and-terms.md)). 조사와 계획: [openui5-migration-plan-2026-12-24.md](openui5-migration-plan-2026-12-24.md).
+- 바꿈:
+  - `scripts/gen-openui5-api.mjs` 새로 만듦: `@openui5/*` npm 패키지(UI5 CLI 4.1.0 의 `ui5 build jsdoc`)로 `api.json` 을 만들어 `data/openui5/<마이너>/` 에 gzip 저장. 20개 마이너(1.130, 1.133, 1.135, 1.136, 1.139~1.154) 전부 성공. `data/versions.json` 에 `openui5: true` 표시를 추가하고 `build-data` 는 그 표시가 있는 버전만 쓴다. `hosted` 는 "ui5.sap.com 이 호스팅했던 버전"이라는 옛 뜻 그대로(예제 실행 주소 경로용)다.
+  - `scripts/paths.mjs`: 원본 위치를 로컬 캐시에서 `data/openui5` 로. `scripts/fetch-api.mjs`, `fetch-topics.mjs` 는 안내만 출력하고 성공 종료(옛 Build Command 가 그대로 성공하도록). 문서 목차는 저장소에 없다.
+  - `scripts/build-data.mjs`: `module:sap/f/gen/...`(UI5 웹 컴포넌트 래퍼, restricted)는 이전 자료에 없던 항목이라 제외. `MT_PRUNE=1` 로 쓰이지 않는 번역 줄을 정리하는 기능 추가. `NOTICE`·Apache-2.0 전문을 `data/` 에 복사. `scripts/check-ui5-concepts.mjs`: 목차 파일이 없으면 주제 링크 대조를 건너뜀(확인 못 함으로 출력).
+  - `data/mt/ko.jsonl` 44,877줄 → 19,600줄(SAPUI5 전용 클래스와 20개 버전에 안 쓰이는 번역 제거). `data/recipes.json` 의 `chart` 레시피 삭제(정답 `sap.viz.ui5.controls.VizFrame`·`sap.chart.Chart` 가 SAPUI5 전용이고, OpenUI5 안에 대체로 쓸 근거가 확인된 클래스 없음: `sap.ui.mdc.Chart` 는 내부 차트 프레임워크를 감싸는 래퍼라고 설명돼 대체로 보지 않음). 학습 표현·모델(`recipe-train.json`, `data/external/train-codex.json`, `recipe-model.json` 재학습)에서도 제거. `data/intents.json` 에서 SAPUI5 전용 용어 vizframe, backend, timeline, barcode, scan, donut 와 그것만 가리키던 항목(타임라인, 시간 순서 2개, 바코드, 도넛) 삭제.
+  - 평가: `scripts/sapui5-only.mjs` 로 정답이 모두 SAPUI5 전용인 질문을 따로 세고 점수에서 뺌(`eval-recommend/-member-recommend/-holdout/-hybrid`). 화면에 보이는 평가 결과(`data/recommend-eval-result.json`, `recommend-members-eval-result.json`)는 다시 측정해 바꿈. `data/external/test-result.json`(하이브리드, 한 번만 재는 시험)은 다시 재지 않음.
+  - 화면 문구(구조·디자인 그대로): Guide.tsx 목차 없음 안내, Landing.tsx "공식 자료 수집"→"자료 생성"과 출처 문구, Scope.tsx 버전 안내, Life.tsx·MemberPage.tsx·Versions.tsx 의 "서버에 없는/호스팅되지 않은" 표현.
+  - `scripts/e2e.mjs`: 31개 버전·1.71·1.38·1.120 등에 묶인 시험을 20개 버전(1.130~1.154)과 새 기준(sap.f.HeroBanner 1.152, sap.m.Button badgeStyle 1.133)으로 바꿈. 문서 가이드 목차 트리 시험은 목차 자료가 없어 "없음 안내" 시험으로 대체.
+- 확인하지 못한 것: 1.130 미만 버전 생성(1.120, 1.71 은 실패 확인), Vercel 실제 Build Command·빌드 시간 한도.
+- 버그 원인·SQL: 없음.
+
 ## 2026-12-17 · 검색창 조합 입력이 옛 값으로 덮이던 버그 수정 (운영자 승인)
 
 - 원인: `useSearchController` 가 입력 120ms 뒤 `q` 를 URL 에 쓰고, `useEffect(() => setDraft(q), [q])` 로 그 값을 입력창에 다시 썼다. 화면을 그리느라 바쁜 사이(첫 글자 뒤 멤버 색인 처리 등)에 다음 글자가 들어오면 옛 `q` 가 새 입력을 덮었고, 한글은 조합이 깨져 자모가 남았다.
