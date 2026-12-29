@@ -1,5 +1,10 @@
 # 개발 변경 기록
 
+## 2026-12-29 · 검색 카드 반복 문장 제거 (7라운드, 주인 승인, 목업 round6-card-and-tabs.html 대로)
+
+- 무엇을: `Card.tsx` 에서 사용 상황 설명(ku)이 없고 한국어 요약(tk)만 있는 카드는 `card-use` 줄을 그리지 않음. ku 가 있거나 tk 도 없는 카드는 그대로.
+- 측정(Chrome): 카드 높이 171→125px(상세 없음, 요약 있음), 195→148px. 화면 안에 완전히 보이는 카드 수 2→3. 캡처 docs/screenshots/cards-*.png
+
 ## 2026-12-29 · 긴 꼬리 2차: 한국어→영어 용어 연관 사전 (운영자 지시, 화면·문구 변경 없음)
 
 - 무엇을: 공식 영어 설명과 번역된 한국어 설명의 정렬 쌍 10,718개에서 한국어 2-그램→영어 낱말 연관(PMI 형태)을 빌드 때 학습해 `public/data/assoc.json`(gzip 33KB)으로 배포(`src/domain/assoc.ts`, `build-data.mjs`). 추천(`recommend.ts` `P.exp`, `memberRecommend.ts` `MP.exp` = 1)이 질문의 한국어 조각에서 영어 낱말을 만들어 기존 영어 이름·설명 점수식으로 더한다. 파일이 없으면 이전과 같다.
