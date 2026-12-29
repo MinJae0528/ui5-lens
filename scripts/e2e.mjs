@@ -276,6 +276,22 @@ await page.context().close();
   await ctx.close();
 }
 
+// 11e. 주소의 버전·개념·ABAP 항목이 앱에 없으면 한 줄로 알린다(말없이 첫 화면으로 가지 않음). 있는 주소에는 안내가 없다
+{
+  const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+  const p = await ctx.newPage();
+  const note = async () => p.$eval('.detail-pane > .notice[role=status]', (e) => e.textContent).catch(() => null);
+  await p.goto(URL_ + '#?v=9.99&q=Button&api=sap.m.Button'); await p.waitForSelector('.api-name');
+  check('없는 버전 주소: 기준 버전으로 열었다고 알림', /UI5 9\.99 자료가 없어 1\.154로 열었습니다/.test((await note()) ?? ''), String(await note()));
+  await p.goto(URL_ + '#?m=concept&cp=nope'); await p.waitForSelector('.detail-pane > .notice[role=status]', { timeout: 10000 }).catch(() => {});
+  check('없는 개념 주소: 항목을 찾지 못했다고 알림', /“nope” 항목을 찾지 못했습니다/.test((await note()) ?? ''), String(await note()));
+  await p.goto(URL_ + '#?m=abap&ab=nope'); await p.waitForSelector('.detail-pane > .notice[role=status]', { timeout: 10000 }).catch(() => {});
+  check('없는 ABAP 항목 주소: 항목을 찾지 못했다고 알림', /“nope” 항목을 찾지 못했습니다/.test((await note()) ?? ''), String(await note()));
+  await p.goto(URL_ + '#?v=1.154&q=Button&api=sap.m.Button'); await p.waitForSelector('.api-name'); await p.waitForTimeout(500);
+  check('있는 주소에는 안내가 없음', (await note()) === null);
+  await ctx.close();
+}
+
 // ---- 12. 작은 화면: 목록 복귀 시 검색어·스크롤 유지
 page = await fresh({ width: 420, height: 800 });
 await type(page, 'a'); // 결과가 많은 검색

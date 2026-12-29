@@ -127,6 +127,13 @@ function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global
   useEffect(() => { if (product === 'ui5') lastUi5.current = mode as Ui5Mode; }, [product, mode]);
   const onProduct = (p: Product) => { if (p !== product) setRoute(switchProduct(p, lastUi5.current), true); };
   const abapGroups = useMemo(() => abapGroupCounts(abap.doc?.entries ?? []), [abap.doc]);
+  // 주소의 개념·ABAP 항목·버전이 앱에 없으면 말없이 첫 화면으로 가지 않고 한 줄로 알린다. 자료가 아직 오는 중이면 알리지 않는다.
+  const abapDocNow = route.az === 'tcode' ? tcodes.doc : route.az === 'compare' ? compares.doc : abap.doc;
+  const missing =
+    route.v && g && !g.versions.versions.some((x) => x.minor === route.v) ? `UI5 ${route.v} 자료가 없어 ${meta.minor}로 열었습니다.`
+    : mode === 'concept' && route.cp && concepts.doc && !cpEntry ? `“${route.cp}” 항목을 찾지 못했습니다.`
+    : mode === 'abap' && route.ab && abapDocNow && !abapDocNow.entries.some((e) => e.id === route.ab) ? `“${route.ab}” 항목을 찾지 못했습니다.`
+    : null;
   const zone: AbapZoneId = route.az === 'tcode' ? 'tcode' : route.az === 'compare' ? 'compare' : 'syntax'; // ABAP 안의 구역(문법 사전 | tcode 사전 | 헷갈리는 짝)
   const tcodeGroups = useMemo(() => tcodeGroupCounts(tcodes.doc), [tcodes.doc]);
   const zoneGroups = zone === 'tcode' ? tcodeGroups : zone === 'compare' ? [] : abapGroups; // 헷갈리는 짝은 그룹 칩이 없다
@@ -254,6 +261,7 @@ function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global
         </section>
 
         <section className="pane detail-pane" aria-label="상세" ref={detailRef}>
+          {missing && <p className="notice" role="status">{missing}</p>}
           {route.api ? (
             <Detail
               key={`${meta.minor}/${route.api}`} name={route.api} g={g} vd={vd} known={c.known} route={route} setRoute={setRoute} siblings={c.siblings}
