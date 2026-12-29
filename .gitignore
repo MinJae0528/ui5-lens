@@ -18,3 +18,4 @@ scripts/exp/.model-var.json
 scripts/exp/.tune-*.txt
 scripts/exp/.*.txt
 scripts/exp/.tail-*.json
+scripts/exp/.assoc*.json

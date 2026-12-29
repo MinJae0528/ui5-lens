@@ -22,6 +22,16 @@ export function autoPieces(text: string | undefined, mode: number): string[] {
   return t.split(/[.。;,，]\s*|\s+(?:그리고|또는|및)\s+/).map((s) => s.trim()).filter((s) => s.length >= 4).slice(0, 6);
 }
 
+/** 한국어→영어 연관 사전(assoc.json): 질문의 2-그램마다 붙은 영어 낱말 가중치를 모아 낱말별 증거(0~1)로 만든다. 사전에 없는 말은 건너뛴다. */
+export type Assoc = Record<string, [string, number][]>;
+export function expandAssoc(assoc: Assoc | undefined, query: string, skip?: Map<string, number>): Map<string, number> {
+  const acc = new Map<string, number>();
+  if (!assoc) return acc;
+  for (const g of grams(query)) for (const [e, w] of assoc[g] ?? []) if (!skip?.has(e)) acc.set(e, (acc.get(e) ?? 0) + w);
+  for (const [e, v] of acc) acc.set(e, Math.min(1, v));
+  return acc;
+}
+
 export interface GramIndex { post: Map<string, number[]>; len: number[]; N: number }
 export function gramIndex(texts: string[]): GramIndex {
   const post = new Map<string, number[]>();

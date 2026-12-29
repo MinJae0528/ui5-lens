@@ -13,8 +13,9 @@ const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
 export function recPipeline(minor) {
   const dir = `public/data/v/${minor}`;
   const syn = existsSync('public/data/rec-syn.json') && !process.env.NO_SYN ? json('public/data/rec-syn.json') : null;
-  const clsIdx = buildIndex(gz(`${dir}/intent.json.gz`), syn?.c);
-  const memIdx = buildMemberRecIndex(expandMembers(gz(`${dir}/members.json.gz`), gz(`${dir}/members-ko.json.gz`)), syn?.m);
+  const assoc = existsSync('public/data/assoc.json') && !process.env.NO_ASSOC ? json('public/data/assoc.json') : undefined;
+  const clsIdx = buildIndex(gz(`${dir}/intent.json.gz`), syn?.c, undefined, assoc);
+  const memIdx = buildMemberRecIndex(expandMembers(gz(`${dir}/members.json.gz`), gz(`${dir}/members-ko.json.gz`)), syn?.m, undefined, assoc);
   const intents = json('public/data/intents.json').intents;
   const recipes = json('public/data/recipes.json').recipes;
   const pm = prepareModel(roundModel(json('data/recipe-model.json')));

@@ -11,8 +11,9 @@ const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
 export function fastPipe(minor, modelPath = 'data/recipe-model.json') {
   const dir = `public/data/v/${minor}`;
   const syn = !process.env.NO_SYN ? json('public/data/rec-syn.json') : null;
-  const clsIdx = buildIndex(gz(`${dir}/intent.json.gz`), syn?.c, process.env.AUTO === undefined ? undefined : +process.env.AUTO);
-  const memIdx = buildMemberRecIndex(expandMembers(gz(`${dir}/members.json.gz`), gz(`${dir}/members-ko.json.gz`)), syn?.m);
+  const assoc = process.env.NO_ASSOC ? undefined : json(process.env.ASSOC ?? 'public/data/assoc.json');
+  const clsIdx = buildIndex(gz(`${dir}/intent.json.gz`), syn?.c, undefined, assoc);
+  const memIdx = buildMemberRecIndex(expandMembers(gz(`${dir}/members.json.gz`), gz(`${dir}/members-ko.json.gz`)), syn?.m, undefined, assoc);
   const intents = json('public/data/intents.json').intents;
   const recipes = json('public/data/recipes.json').recipes;
   const pm = prepareModel(roundModel(json(modelPath)));
