@@ -4,6 +4,12 @@
 
 - 무엇을: `App.tsx` 에서 route.v 가 버전 목록에 없거나, 개념·ABAP 항목 자료를 받은 뒤에도 id 가 없으면 상세 영역 맨 위에 `.notice[role=status]` 한 줄. 문서 가이드(tp)는 목차 자료가 앱에 없어(topics 0, OpenUI5 전환 때문) 대상에서 제외.
 - 발견: 모든 버전의 meta.counts.topics 가 0 이라 "공식 문서 목차" 모드에는 목록이 없고 안내만 나옴(다음 후보).
+## 2026-12-29 · 목차 자료 0개일 때 "공식 문서 목차" 방식 숨기기 (8라운드, 자율)
+
+- 원인: 12/24 OpenUI5 이전(PR #43)부터 `fetch:topics` 가 안내만 출력해 모든 버전의 `meta.counts.topics` 가 0. 화면은 빈 목록과 모순된 안내문("왼쪽에서 항목을 고르면…")을 보였다.
+- 무엇을: `App.tsx` 의 `guideOn = (meta.counts.topics ?? 0) > 0` 로 `ModeTabs`, `Landing`(다른 방법·데이터 기준 줄), `Help`(표·절 제목·바로가기)에서 숨김. 자료가 생기면 자동으로 다시 나타남. `m=guide` 주소는 왼쪽 칸 한 줄 안내(`.notice role=status`)와 첫 화면. 공식 문서 링크는 그대로.
+- 시험: E2E 탭 4개·사용법 바로가기 10개·17g(숨김과 주소 안내)로 고침. 캡처 docs/screenshots/hideguide-*.png.
+- 조사(구현 안 함): 목차를 다시 채울 합법 출처 후보는 SAP-docs/sapui5(CC-BY-4.0)의 docs/index.md. OpenUI5 저장소 docs/ 에는 개발자 가이드 목차가 없음.
 
 ## 2026-12-29 · 검색 카드 반복 문장 제거 (7라운드, 주인 승인, 목업 round6-card-and-tabs.html 대로)
 
