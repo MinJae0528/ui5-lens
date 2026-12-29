@@ -51,6 +51,17 @@ test('vercel.json 의 헤더가 단일 출처 값과 같고, 러너만 같은 �
   assert.equal(get('/example-runner.html', 'X-Frame-Options'), undefined); // 러너는 앱 안에서 열려야 하므로 DENY 를 걸면 안 된다
 });
 
+test('모든 경로(404 포함)에 CSP 가 아닌 안전 헤더: vercel.json 의 첫 규칙이고 러너의 더 엄격한 Referrer-Policy 보다 앞에 있다', () => {
+  const v = JSON.parse(read('vercel.json')) as { headers: { source: string; headers: { key: string; value: string }[] }[] };
+  assert.equal(v.headers[0].source, '/(.*)'); // 뒤의 규칙이 같은 키를 덮어쓰므로 가장 앞
+  const get = (key: string) => v.headers[0].headers.find((x) => x.key === key)?.value;
+  assert.equal(get('X-Content-Type-Options'), 'nosniff');
+  assert.equal(get('Referrer-Policy'), 'strict-origin-when-cross-origin');
+  assert.equal(get('Permissions-Policy'), PERMISSIONS_POLICY);
+  assert.equal(v.headers[0].headers.some((x) => /Content-Security-Policy|X-Frame-Options/.test(x.key)), false); // CSP·프레임 금지는 전체에 걸면 러너가 깨진다
+  assert.match(read('public/_headers'), /^\/\*\r?\n  X-Content-Type-Options: nosniff/m);
+});
+
 test('예제 iframe 의 sandbox 속성값은 정확히 allow-scripts 뿐이다(코드 확인)', () => {
   const src = read('src/detail/Examples.tsx');
   const values = [...src.matchAll(/sandbox="([^"]*)"/g)].map((m) => m[1]);
