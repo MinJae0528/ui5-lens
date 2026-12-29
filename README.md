@@ -97,7 +97,7 @@ flowchart LR
 | **버전** | 20개 마이너(1.130, 1.133, 1.135, 1.136, 1.139~1.154)만 됩니다. 이 목록은 이전에 ui5.sap.com 에 호스팅돼 있던 버전 목록()에서 1.130 이상만 고른 것입니다. OpenUI5 npm 패키지에서 `api.json` 을 만들 수 있었던 버전이며, 1.120 이하는 같은 방법으로 만들어지지 않아 뺐습니다. 한국어는 1.154 기준으로 대조합니다 |
 | **OpenUI5 범위와 SAPUI5 전용 라이브러리** | API 자료는 OpenUI5(Apache-2.0)의 npm 패키지에서 만든 것이라 **OpenUI5 에 없는 SAPUI5 전용 라이브러리(`sap.ushell`, `sap.suite`, `sap.fe`, `sap.gantt`, `sap.ui.comp`, `sap.viz` 등)는 빠져 있습니다**(1.154 기준 공개 심볼 약 46% 가 SAPUI5 전용이었음). 배포 때 SAP 사이트에서 자료를 자동으로 받지 않습니다. 다만 예제 실행 화면은 방문자의 브라우저가 ui5.sap.com 에서 UI5 런타임을 불러오고, 기존 한국어 설명(`data/ko`)은 이전에 ui5.sap.com 자료를 바탕으로 쓴 것입니다. 법적으로 충족하는지는 판단하지 않았습니다([자료 출처와 이용 조건](docs/data-sources-and-terms.md), 법률 자문 아님) |
 | **예제** | 데이터 파일의 예제만 실행됩니다. 예제 실행은 ui5.sap.com 의 UI5 CDN 에서 스크립트를 SRI 없이 불러옵니다([SECURITY.md](SECURITY.md)) |
-| **시험 범위** | E2E 는 내 PC 에서만 돌고 CI 에는 없습니다. 배포 서버의 보안 헤더는 2026-12-24 에 `curl -I` 로 `/`(CSP·X-Frame-Options·Referrer-Policy 등)와 `/example-runner.html`(예제 전용 CSP)에서 붙어 있는 것을 확인했습니다. 다른 경로의 헤더는 확인하지 않았습니다 |
+| **시험 범위** | E2E(화면 전체 시험 약 290개)는 CI 에서도 Chrome 으로 돌아갑니다(2026-12-29 부터, 실제 자료로 빌드한 결과물 기준). 배포 서버의 보안 헤더는 2026-12-24 에 `curl -I` 로 `/`(CSP·X-Frame-Options·Referrer-Policy 등)와 `/example-runner.html`(예제 전용 CSP)에서 붙어 있는 것을 확인했습니다. 다른 경로의 헤더는 확인하지 않았습니다 |
 | **라이선스** | 코드 라이선스는 아직 정하지 않았습니다 |
 
 ## 문서 안내
