@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { loadHybrid, loadIntents, loadRecIndex } from '../data';
+import { loadHybrid, loadIntents, loadRecIndex, loadRecSyn } from '../data';
+import type { RecSyn } from '../domain/recSyn';
 import { recipePrior, type HybridCtx } from '../domain/hybrid';
 import type { MemberRow } from '../domain/memberIndex';
 import { buildMemberRecIndex, classContext, recommendMembers, type MemberRecResult } from '../domain/memberRecommend';
@@ -23,7 +24,15 @@ export function useMemberRec(minor: string, rows: MemberRow[] | null, q: string,
     Promise.all([loadRecIndex(minor).catch(() => null), loadHybrid(minor).catch(() => null)]).then(([rec, hy]) => live && setExtra({ minor, rec, hy }));
     return () => { live = false; };
   }, [need, minor, retry]);
-  const index = useMemo(() => (rows && enabled ? buildMemberRecIndex(rows) : null), [rows, enabled]);
+  // 합성 질문은 점수를 보태는 자료라 못 불러와도(null) 이전처럼 추천한다. 불러오기를 마친 뒤에 색인을 만들어 순서가 바뀌며 깜빡이지 않게 한다.
+  const [syn, setSyn] = useState<RecSyn | null | undefined>(undefined);
+  useEffect(() => {
+    if (!need || syn !== undefined) return;
+    let live = true;
+    loadRecSyn().then((s) => live && setSyn(s));
+    return () => { live = false; };
+  }, [need, syn, retry]);
+  const index = useMemo(() => (rows && enabled && syn !== undefined ? buildMemberRecIndex(rows, syn?.m) : null), [rows, enabled, syn]);
   const res = useMemo(() => {
     if (!need || !index || !st.intents || extra?.minor !== minor) return null;
     const prior = extra.hy ? recipePrior(extra.hy.pm, extra.hy.recipes, q) : undefined;

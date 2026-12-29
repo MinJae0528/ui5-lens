@@ -4,6 +4,7 @@ import { findBlock, type LibBlock } from './domain/libPack';
 import { prepareModel, unpackModel, type PackedModel } from './domain/recipeModel';
 import type { HybridCtx } from './domain/hybrid';
 import type { Recipe } from './domain/recipes';
+import type { RecSyn } from './domain/recSyn';
 import type { LifeContext } from './domain/life';
 import { expandMembers, KIND_NAME, type MemberRow, type RawMembers } from './domain/memberIndex';
 import type { AbapDoc, CompareDoc, ConceptDoc, Alias, ApiDoc, Availability, IndexEntry, KoDoc, Meta, TcodeDoc, TopicNode, VersionList } from './types';
@@ -146,8 +147,14 @@ export async function loadMemberLife(symbol: string): Promise<MemberLife | null>
 const intentCache = new Map<string, Promise<RecIndex>>();
 export function loadRecIndex(minor: string): Promise<RecIndex> {
   let p = intentCache.get(minor);
-  if (!p) { p = getGz<CorpusEntry[]>(`${BASE}/v/${minor}/intent.json.gz`).then(buildIndex); p.catch(() => intentCache.delete(minor)); intentCache.set(minor, p); }
+  if (!p) { p = Promise.all([getGz<CorpusEntry[]>(`${BASE}/v/${minor}/intent.json.gz`), loadRecSyn()]).then(([c, s]) => buildIndex(c, s?.c)); p.catch(() => intentCache.delete(minor)); intentCache.set(minor, p); }
   return p;
+}
+/** 합성 학습 질문(버전과 무관, 기준 버전에서 이름 검증). 못 불러오면 null 로 두어 질문 문장 없이 이전처럼 추천한다. */
+let synP: Promise<RecSyn | null> | null = null;
+export function loadRecSyn(): Promise<RecSyn | null> {
+  if (!synP) synP = getJson<RecSyn>(`${BASE}/rec-syn.json`).catch(() => null);
+  return synP;
 }
 let intentsP: Promise<IntentEntry[]> | null = null;
 export function loadIntents(): Promise<IntentEntry[]> {

@@ -1,0 +1,444 @@
+# 합성 학습 질문(메서드·이벤트·속성, AI 작성, 평가에는 쓰지 않음). 형식: 클래스#멤버,멤버 | 질문 ; 질문 (클래스는 sap. 를 뺀 이름)
+# 근거: 공식 멤버 이름과 속성 이름. 평가 질문(holdout-codex.json, dev-codex.json)은 열어 보지 않고 썼고, 평가에서 틀린 문항을 보고 고치지 않았다.
+m.Button#press,attachPress | 버튼을 눌렀을 때 실행할 함수를 연결하고 싶어요 ; 클릭 이벤트 핸들러 등록 ; 버튼 탭 시 처리
+m.Button#setText,text | 버튼에 보이는 글자를 코드로 바꾸려면 ; 버튼 라벨 변경
+m.Button#setIcon,icon | 버튼에 아이콘을 붙이거나 바꾸려면
+m.Button#setType,type | 버튼 스타일을 강조 거절 같은 종류로 바꾸려면
+m.Button#setEnabled,enabled | 버튼을 눌리지 않게 비활성화하려면 ; 버튼을 다시 활성화
+m.Button#setWidth,width | 버튼 너비를 정하려면
+m.Button#setBadgeMaxValue,setBadgeMinValue | 버튼 위 배지 숫자의 범위를 제한하려면
+m.InputBase#change,attachChange | 입력칸 값 변경이 확정됐을 때 처리하려면 ; 입력 후 포커스를 벗어나거나 엔터를 눌렀을 때 감지
+m.InputBase#setValue,value | 입력칸에 값을 코드로 채워 넣으려면 ; 입력 필드 내용 설정
+m.InputBase#getValue | 입력칸의 현재 값을 읽어 오려면
+m.InputBase#setPlaceholder,placeholder | 입력칸이 비어 있을 때 보이는 안내 문구를 정하려면
+m.InputBase#setEditable,editable | 입력칸을 읽기 전용으로 바꾸려면 ; 수정 가능 여부 전환
+m.InputBase#setEnabled,enabled | 입력칸을 비활성화
+m.InputBase#setValueState,valueState | 입력칸 테두리를 오류나 경고 색으로 표시하려면 ; 검증 결과 상태 표시
+m.InputBase#setValueStateText,valueStateText | 입력 오류 설명 문구를 정하려면
+m.InputBase#setRequired,required | 필수 입력 표시를 켜려면
+m.InputBase#selectText | 입력칸 글자 일부를 코드로 선택 상태로 만들려면
+m.InputBase#getSelectedText | 입력칸에서 사용자가 드래그해 선택한 글자를 얻으려면
+m.Input#liveChange,attachLiveChange | 글자를 칠 때마다 실시간으로 이벤트를 받고 싶어요 ; 키 입력할 때마다 감지
+m.Input#submit,attachSubmit | 입력칸에서 엔터를 눌렀을 때 처리하려면
+m.Input#suggest,attachSuggest | 입력 중 추천어를 서버에서 가져올 시점을 알려면 ; 자동완성 목록을 채울 타이밍
+m.Input#suggestionItemSelected | 자동완성 추천 항목을 골랐을 때 처리하려면
+m.Input#valueHelpRequest,attachValueHelpRequest | 값 도움말 아이콘을 눌렀을 때 선택 창을 열려면
+m.Input#setShowValueHelp,showValueHelp | 입력칸 오른쪽 값 도움말 아이콘을 켜려면
+m.Input#setShowSuggestion,showSuggestion | 입력 제안 목록을 사용하도록 켜려면
+m.Input#setMaxLength,maxLength | 입력 가능한 글자 수를 제한하려면
+m.Input#setType,type | 입력칸을 비밀번호 이메일 숫자 같은 종류로 바꾸려면
+m.Input#setFilterFunction | 제안 항목을 거르는 사용자 규칙 함수를 정하려면
+m.Input#closeSuggestions | 열려 있는 제안 목록을 코드로 닫으려면
+m.Input#setSelectedKey,selectedKey | 입력칸에 선택된 키를 지정하려면
+m.Input#setShowClearIcon,showClearIcon | 입력 내용을 한 번에 지우는 X 아이콘을 보이게 하려면
+m.Select#change,attachChange | 드롭다운에서 선택 항목이 바뀌었을 때 처리하려면 ; 선택 변경 이벤트
+m.Select#setSelectedKey,selectedKey | 드롭다운에서 키 값으로 항목을 선택하려면 ; 기본 선택값 지정
+m.Select#getSelectedKey | 선택된 항목의 키를 읽으려면
+m.Select#getSelectedItem,selectedItem | 선택된 항목 객체를 얻으려면
+m.Select#setSelectedItem | 항목 객체로 선택 지정
+m.Select#open | 드롭다운 목록을 코드로 펼치려면
+m.Select#close | 열린 드롭다운을 닫으려면
+m.Select#getItemByKey | 키로 목록 항목을 찾으려면
+m.Select#getFirstItem,getLastItem,getItemAt | 선택 목록의 첫 항목 마지막 항목 위치로 얻기
+m.Select#addItem,removeItem,removeAllItems,insertItem,destroyItems | 드롭다운에 항목을 추가하거나 지우려면
+m.Select#setForceSelection,forceSelection | 선택값이 없을 때 첫 항목이 자동 선택되게 할지 정하려면
+m.Select#setEnabled,enabled | 선택 상자를 비활성화
+m.ComboBox#selectionChange,attachSelectionChange | 콤보박스에서 항목을 골랐을 때 처리하려면
+m.ComboBox#change,attachChange | 콤보박스에 입력하고 확정했을 때 감지하려면
+m.ComboBox#clearSelection | 콤보박스의 선택을 비우려면
+m.ComboBox#setSelectedKey,selectedKey | 콤보박스 선택을 키로 지정
+m.ComboBox#open | 콤보박스 목록을 열기
+m.MultiComboBox#selectionChange,attachSelectionChange | 다중 선택 상자에서 체크가 바뀔 때마다 알림을 받으려면
+m.MultiComboBox#selectionFinish,attachSelectionFinish | 다중 선택 목록을 닫고 선택을 마친 시점을 받으려면
+m.MultiComboBox#setSelectedKeys,selectedKeys | 여러 키를 한 번에 선택 상태로 만들려면
+m.MultiComboBox#getSelectedKeys | 선택된 키 배열을 얻으려면
+m.MultiComboBox#getSelectedItems | 선택된 항목 객체들을 가져오려면
+m.MultiComboBox#addSelectedKeys,removeSelectedKeys | 선택 키를 추가하거나 빼려면
+m.MultiComboBox#setSelectedItems,removeAllSelectedItems | 선택 항목 전체 교체 또는 해제
+m.MultiInput#tokenUpdate,attachTokenUpdate | 토큰이 추가되거나 삭제될 때 처리하려면
+m.MultiInput#setTokens,addToken,removeToken,removeAllTokens,getTokens | 입력창의 토큰들을 코드로 넣거나 읽고 지우려면
+m.MultiInput#addValidator | 토큰으로 바꾸기 전 입력 문자열을 검증하려면
+m.CheckBox#select,attachSelect | 체크박스를 켜고 껐을 때 이벤트를 받으려면
+m.CheckBox#setSelected,selected | 체크박스를 코드로 체크 상태로 바꾸려면
+m.CheckBox#getSelected | 체크되어 있는지 읽으려면
+m.CheckBox#setPartiallySelected,partiallySelected | 일부만 선택된 중간 상태로 표시하려면
+m.RadioButton#select,attachSelect | 라디오 버튼 선택이 바뀔 때 처리
+m.RadioButton#setSelected,selected | 라디오 버튼을 코드로 선택
+m.RadioButton#setGroupName,groupName | 라디오 버튼들을 한 그룹으로 묶으려면
+m.Switch#change,attachChange | 스위치를 켜고 끌 때 처리하려면
+m.Switch#setState,state | 스위치 상태를 코드로 켜짐으로 바꾸려면
+m.Switch#getState | 스위치 상태를 읽으려면
+m.Switch#setCustomTextOn,setCustomTextOff | 스위치에 켬 끔 대신 다른 글자를 표시하려면
+m.Slider#change,attachChange | 슬라이더 손잡이를 놓았을 때 값 변경을 받으려면
+m.Slider#liveChange,attachLiveChange | 슬라이더를 끄는 동안 값이 바뀔 때마다 처리하려면
+m.Slider#setValue,value | 슬라이더 값을 코드로 지정하려면
+m.Slider#getValue | 슬라이더의 현재 값을 읽으려면
+m.Slider#setMin,setMax,setStep | 슬라이더 최소 최대 간격을 정하려면
+m.Slider#stepUp,stepDown | 슬라이더 값을 한 단계 올리거나 내리려면
+m.StepInput#change,attachChange | 숫자 증감 입력의 값이 바뀔 때 처리하려면
+m.StepInput#setValue,value | 수량 입력칸의 숫자를 코드로 지정
+m.StepInput#getValue | 수량 입력의 현재 값 읽기
+m.StepInput#setStep | 증감 입력의 최소 최대 증가량 설정
+m.DatePicker#change | 날짜를 골랐을 때 이벤트를 받으려면
+m.DatePicker#getDateValue | 날짜를 자바스크립트 Date 객체로 넣고 읽으려면
+m.DatePicker#setValue,getValue | 날짜 입력칸의 텍스트 값을 지정하거나 읽으려면
+m.DatePicker#setMinDate,minDate | 선택할 수 있는 가장 이른 날짜를 제한하려면 ; 오늘 이전 날짜 막기
+m.DatePicker#setMaxDate,maxDate | 선택할 수 있는 가장 늦은 날짜를 제한하려면
+m.DatePicker#setDisplayFormat | 날짜를 화면에 yyyy-MM-dd 같은 형식으로 표시하려면
+m.DatePicker#openBy | 달력 팝업을 코드로 열려면
+m.DatePicker#addSpecialDate | 특정 날짜에 휴일 같은 특별 표시를 하려면
+m.DateRangeSelection#setDateValue,getDateValue | 기간의 시작일을 Date 로 지정하고 읽으려면
+m.DateRangeSelection#setSecondDateValue,getSecondDateValue,secondDateValue | 기간의 종료일을 Date 로 지정하고 읽으려면
+m.DateRangeSelection#setDelimiter,delimiter | 시작일과 종료일 사이 구분 문자를 바꾸려면
+m.TimePicker#change | 시간을 선택해 확정했을 때 처리하려면
+m.TextArea#liveChange,attachLiveChange | 여러 줄 입력에서 타이핑할 때마다 처리하려면
+m.TextArea#setRows,rows | 입력 상자의 보이는 줄 수를 정하려면
+m.TextArea#setMaxLength,maxLength | 최대 글자 수를 제한하려면
+m.TextArea#setGrowing,growing | 내용에 따라 높이가 자동으로 늘어나게 하려면
+m.SearchField#search,attachSearch | 검색 버튼이나 엔터를 눌렀을 때 검색을 실행하려면
+m.SearchField#liveChange,attachLiveChange | 검색어를 입력하는 동안 즉시 목록을 걸러내려면
+m.SearchField#suggest,attachSuggest | 검색어 추천 목록을 보여 줄 시점을 알려면
+m.SearchField#setValue,getValue,value | 검색창 값을 지정하거나 읽으려면
+m.Dialog#open | 만들어 둔 대화상자를 화면에 띄우려면 ; 팝업 창을 열기
+m.Dialog#close | 대화상자를 코드로 닫으려면
+m.Dialog#afterClose,attachAfterClose | 대화상자가 완전히 닫힌 뒤 정리 작업을 하려면
+m.Dialog#beforeClose,attachBeforeClose | 닫히기 직전에 가로채려면
+m.Dialog#afterOpen,attachAfterOpen | 대화상자가 열린 직후 처리
+m.Dialog#beforeOpen,attachBeforeOpen | 대화상자가 열리기 직전 처리
+m.Dialog#isOpen | 대화상자가 열려 있는지 확인
+m.Dialog#setTitle,title | 대화상자 제목을 정하려면
+m.Dialog#setBeginButton,setEndButton,beginButton,endButton | 대화상자 아래쪽에 확인 취소 버튼을 넣으려면
+m.Dialog#setContentWidth,setContentHeight | 대화상자 내용 크기를 정하려면
+m.Dialog#setType,type | 대화상자를 표준 메시지 형태로 바꾸려면
+m.Dialog#setState,state | 대화상자 상태를 오류 경고 성공 색으로 표시하려면
+m.Dialog#setResizable,setDraggable | 대화상자를 끌어 옮기거나 크기를 조절하게 하려면
+m.Popover#openBy | 팝오버를 특정 버튼에 붙여서 열려면 ; 누른 컨트롤 옆에 작은 창 띄우기
+m.Popover#close | 팝오버를 닫으려면
+m.Popover#afterClose,attachAfterClose | 팝오버가 닫힌 뒤 처리
+m.Popover#setPlacement,placement | 팝오버가 나타나는 방향을 위쪽 아래쪽으로 정하려면
+m.Popover#setShowHeader,showHeader | 팝오버 머리글을 숨기려면
+m.Popover#isOpen | 팝오버가 열려 있는지 알려면
+m.ResponsivePopover#openBy | 반응형 팝업을 어느 컨트롤 옆에 열려면
+m.ResponsivePopover#close | 반응형 팝업을 닫으려면
+m.ListBase#selectionChange,attachSelectionChange | 목록에서 선택이 바뀔 때 처리하려면 ; 행 선택 변화 감지
+m.ListBase#itemPress,attachItemPress | 목록의 행을 눌렀을 때 상세로 이동하는 처리를 하려면
+m.ListBase#updateFinished,attachUpdateFinished | 목록 데이터가 다 그려진 뒤 건수를 표시하려면 ; 항목 갱신이 끝난 시점
+m.ListBase#updateStarted,attachUpdateStarted | 목록 갱신이 시작될 때
+m.ListBase#delete,attachDelete | 삭제 모드에서 삭제 버튼을 눌렀을 때 처리하려면
+m.ListBase#swipe,attachSwipe | 목록 행을 옆으로 밀었을 때 처리
+m.ListBase#getSelectedItem | 목록에서 선택된 항목 하나를 가져오려면
+m.ListBase#getSelectedItems | 여러 개 선택된 행을 모두 얻으려면
+m.ListBase#getSelectedContexts | 선택된 행에 연결된 데이터 컨텍스트를 얻으려면
+m.ListBase#setSelectedItem | 목록의 특정 행을 코드로 선택 상태로 만들려면
+m.ListBase#setSelectedItemById | 아이디로 행을 선택
+m.ListBase#removeSelections | 목록의 선택을 모두 해제하려면
+m.ListBase#selectAll | 목록 모든 행을 선택하려면
+m.ListBase#setMode,mode | 목록 선택 모드를 단일 선택 다중 선택 삭제로 바꾸려면
+m.ListBase#setNoDataText,noDataText | 목록이 비었을 때 보이는 문구를 정하려면
+m.ListBase#setGrowing,growing | 목록에 더 보기 버튼으로 항목을 나눠 불러오게 하려면
+m.ListBase#setGrowingThreshold,growingThreshold | 한 번에 불러올 항목 수를 정하려면
+m.ListBase#setHeaderText,headerText | 목록 위 제목 글자를 정하려면
+m.ListBase#scrollToIndex | 목록을 특정 행 위치로 스크롤하려면
+m.ListBase#getItems,addItem,removeItem,insertItem,removeAllItems,destroyItems,indexOfItem | 목록 항목을 코드로 추가하거나 제거하려면
+m.ListBase#bindItems | 모델 데이터로 목록 항목을 채우려면 ; 목록에 바인딩 연결
+m.ListItemBase#press,attachPress | 목록의 행 하나를 눌렀을 때 이벤트
+m.ListItemBase#setType,type | 행의 모양을 눌러 이동 가능한 화살표 형태로 바꾸려면
+m.ListItemBase#setSelected,selected | 특정 행을 선택 상태로
+m.ListItemBase#setVisible,visible | 목록 행을 숨기려면
+m.StandardListItem#setTitle,title | 목록 줄의 제목 글자를 코드로 바꾸려면
+m.StandardListItem#setDescription,description | 목록 줄의 설명 글자를 바꾸려면
+m.StandardListItem#setIcon,icon | 목록 줄의 아이콘을 지정
+m.Table#popinChanged,attachPopinChanged | 좁은 화면에서 열이 아래로 접힐 때 감지하려면
+m.Table#addColumn,getColumns,removeColumn,insertColumn,removeAllColumns,destroyColumns | 표의 열을 동적으로 추가하고 지우려면
+m.Table#setFixedLayout,fixedLayout | 표 열 너비 계산 방식을 고정으로 하려면
+m.Table#setAutoPopinMode,autoPopinMode | 열을 폭에 따라 자동으로 접게 하려면
+m.Column#setVisible,visible | 표의 열을 숨기거나 보이게 하려면
+m.Column#setWidth,width | 표 열 너비를 정하려면
+m.Column#setHAlign,hAlign | 열 안 글자 정렬을 오른쪽으로 하려면
+m.Column#setDemandPopin,demandPopin,setMinScreenWidth,minScreenWidth | 화면이 좁으면 열이 아래 줄로 내려가게 하려면
+m.Column#setSortIndicator,sortIndicator | 열 머리글에 정렬 화살표를 표시하려면
+m.Column#setHeader | 열 머리글 컨트롤을 지정하려면
+m.ColumnListItem#addCell,getCells,removeCell,insertCell,removeAllCells,destroyCells | 표 행에 셀을 넣거나 빼려면
+m.Tree#expandToLevel | 트리를 지정한 깊이까지 한꺼번에 펼치려면
+m.Tree#expand | 트리의 특정 노드를 펼치려면 ; 항목 인덱스로 노드 열기
+m.Tree#collapse | 트리의 특정 노드를 접으려면
+m.Tree#collapseAll | 트리 전체를 접으려면
+m.Tree#toggleOpenState,attachToggleOpenState | 트리 노드가 열리고 닫힐 때 하위 데이터를 불러오려면
+m.Page#navButtonPress,attachNavButtonPress | 페이지 왼쪽 위 뒤로 가기 버튼을 눌렀을 때 처리하려면
+m.Page#setShowNavButton,showNavButton | 페이지에 뒤로 가기 버튼을 표시하려면
+m.Page#setTitle,title | 페이지 제목을 정하려면
+m.Page#setShowHeader,showHeader | 페이지 머리글을 숨기려면
+m.Page#setShowFooter,showFooter | 페이지 아래 푸터 영역을 보이게 하려면
+m.Page#scrollTo | 페이지 내용을 특정 위치로 스크롤하려면
+m.Page#scrollToElement | 특정 컨트롤이 보이게 스크롤하려면
+m.Page#setEnableScrolling,enableScrolling | 페이지 스크롤을 끄려면
+m.Panel#expand,attachExpand | 패널이 접히거나 펼쳐질 때 처리하려면
+m.Panel#setExpanded,expanded | 패널을 코드로 펼치거나 접으려면
+m.Panel#setExpandable,expandable | 패널을 접을 수 있게 하려면
+m.Panel#setHeaderText,headerText | 패널 제목 글자를 정하려면
+m.IconTabBar#select,attachSelect | 탭을 눌러 바꿀 때 이벤트를 받으려면
+m.IconTabBar#setSelectedKey,selectedKey | 코드로 특정 탭을 선택하려면
+m.IconTabBar#setExpanded,expanded | 탭 내용 영역을 접거나 펼치려면
+m.NavContainer#to | 이미 넣어 둔 다른 페이지로 이동하려면 ; 아이디로 화면 전환
+m.NavContainer#back | 이동 기록에서 이전 페이지로 돌아가려면
+m.NavContainer#backToPage | 지정한 페이지까지 한 번에 뒤로 가려면
+m.NavContainer#backToTop | 맨 처음 페이지로 돌아가려면
+m.NavContainer#getCurrentPage | 지금 보이는 페이지를 얻으려면
+m.NavContainer#getPreviousPage | 이전 페이지를 얻으려면
+m.NavContainer#addPage,getPages,removePage,insertPage,removeAllPages,indexOfPage | 컨테이너에 페이지를 추가하려면
+m.NavContainer#navigate,afterNavigate,attachNavigate,attachAfterNavigate | 페이지 이동이 일어날 때나 끝난 뒤 처리하려면
+m.Carousel#pageChanged,attachPageChanged | 캐러셀에서 보이는 페이지가 바뀐 뒤 처리
+m.Carousel#next | 다음 슬라이드로 넘기려면
+m.Carousel#previous | 이전 슬라이드로 돌아가려면
+m.Carousel#setActivePage,getActivePage,activePage | 캐러셀의 현재 페이지를 코드로 바꾸려면
+m.ObjectStatus#setState,state | 상태 글자 색을 성공 오류 경고로 바꾸려면
+m.ObjectStatus#setText,text | 상태 텍스트를 바꾸려면
+m.Link#press,attachPress | 링크를 눌렀을 때 처리하려면
+m.Link#setHref,href | 링크 이동 주소를 정하려면
+m.Link#setText,text | 링크 글자를 바꾸려면
+m.Link#setTarget,target | 링크를 새 탭에서 열게 하려면
+m.Text#setText,text | 텍스트 컨트롤의 내용을 바꾸려면
+m.Text#setMaxLines,maxLines | 글을 몇 줄까지만 보이고 줄이려면
+m.Label#setText,text | 라벨 글자를 바꾸려면
+m.Label#setRequired,required | 라벨에 필수 별표를 붙이려면
+m.Label#setLabelFor,labelFor | 라벨이 어느 입력 컨트롤의 이름인지 연결하려면 ; 접근성용 라벨 연결
+m.Title#setText,text | 제목 글자를 바꾸려면
+m.Title#setLevel,level | 제목 헤딩 수준을 정하려면
+m.FlexBox#setDirection,direction | 상자 안 요소를 가로나 세로로 배치하려면
+m.FlexBox#setJustifyContent,justifyContent | 상자 안 요소를 가운데 정렬 또는 양 끝 정렬로
+m.FlexBox#setAlignItems,alignItems | 교차 축 정렬 방식을 정하려면
+m.Toolbar#addContent,getContent,removeContent,insertContent,removeAllContent,destroyContent | 도구 모음에 버튼을 동적으로 넣으려면
+m.Menu#openBy | 메뉴를 어떤 컨트롤 옆에 열려면
+m.Menu#itemSelected,attachItemSelected | 메뉴 항목을 골랐을 때 처리하려면
+m.Menu#close | 메뉴를 닫으려면
+m.Menu#addItem,getItems,removeItem,insertItem,removeAllItems,destroyItems | 메뉴에 항목을 추가하려면
+m.MenuButton#defaultAction,attachDefaultAction | 메뉴 버튼의 기본 동작 부분을 눌렀을 때
+m.MenuButton#setMenu,menu | 메뉴 버튼에 펼쳐질 메뉴를 연결하려면
+m.ProgressIndicator#setPercentValue,percentValue | 진행 막대의 퍼센트를 바꾸려면 ; 진행률 값 설정
+m.ProgressIndicator#setDisplayValue,displayValue | 진행 막대 안 글자를 정하려면
+m.ProgressIndicator#setState,state | 진행 바 색 상태를 바꾸려면
+m.BusyDialog#open | 로딩 대화상자를 띄우려면
+m.BusyDialog#close | 로딩 대화상자를 닫으려면
+m.BusyDialog#setText,text | 로딩 대화상자의 안내 글자를 정하려면
+m.BusyIndicator#setText,text | 로딩 표시 아래 글자를 바꾸려면
+m.SelectDialog#open | 선택 대화상자를 열려면 ; 검색어를 미리 넣고 열기
+m.SelectDialog#confirm,attachConfirm | 선택 대화상자에서 확인으로 선택이 끝났을 때 선택한 항목을 얻으려면
+m.SelectDialog#cancel,attachCancel | 선택 대화상자를 취소로 닫았을 때
+m.SelectDialog#search,attachSearch | 선택 대화상자 검색을 실행했을 때 목록을 걸러내려면
+m.SelectDialog#liveChange,attachLiveChange | 검색어를 입력하는 동안 목록을 바로 걸러내려면
+m.SelectDialog#setMultiSelect,multiSelect | 선택 대화상자에서 여러 항목을 고를 수 있게 하려면
+m.SelectDialog#clearSelection | 선택 대화상자의 선택 항목을 비우려면
+m.TableSelectDialog#open | 표형 선택 대화상자 열기
+m.TableSelectDialog#confirm,attachConfirm | 표형 선택 대화상자에서 확인한 행을 받으려면
+m.ViewSettingsDialog#open | 정렬 필터 설정 대화상자를 열려면
+m.ViewSettingsDialog#confirm,attachConfirm | 정렬 필터 설정에서 확인을 눌렀을 때 선택된 정렬과 필터를 얻으려면
+m.ViewSettingsDialog#getSelectedFilterItems,getSelectedFilterString | 선택된 필터 항목들을 읽으려면
+m.Wizard#nextStep | 마법사 다음 단계로 진행하려면
+m.Wizard#previousStep | 마법사 이전 단계로 돌아가려면
+m.Wizard#goToStep | 마법사의 특정 단계로 이동하려면
+m.Wizard#validateStep,invalidateStep | 마법사 단계의 입력이 올바른지 표시하려면
+m.Wizard#complete,attachComplete | 마법사의 마지막 단계에서 완료를 눌렀을 때
+m.Wizard#getProgress,getProgressStep | 마법사의 현재 진행 단계를 알아내려면
+m.upload.UploadSet#upload | 선택해 둔 파일들을 업로드를 시작하려면
+m.upload.UploadSet#afterItemAdded,attachAfterItemAdded | 파일이 목록에 추가된 뒤 처리하려면
+m.upload.UploadSet#uploadCompleted,attachUploadCompleted | 업로드가 끝난 시점을 받으려면
+m.upload.UploadSet#beforeUploadStarts,attachBeforeUploadStarts | 업로드 시작 직전에 헤더를 붙이려면
+m.upload.UploadSet#setUploadUrl,uploadUrl | 업로드할 서버 주소를 정하려면
+m.upload.UploadSet#fileTypeMismatch,fileSizeExceeded,fileNameLengthExceeded | 허용되지 않은 파일 형식이나 큰 파일이 들어왔을 때 처리하려면
+m.Token#delete,attachDelete | 토큰의 X를 눌러 삭제할 때 처리
+m.MessageStrip#close,attachClose | 메시지 띠가 닫힐 때
+m.MessageStrip#setText,text | 알림 띠 문구를 바꾸려면
+m.MessageStrip#setType,type | 알림 종류를 정보 경고 오류로 바꾸려면
+m.MessagePopover#openBy | 메시지 팝오버를 버튼 옆에 열려면
+m.MessagePopover#toggle | 메시지 팝오버를 열고 닫기를 번갈아 하려면
+m.MessagePopover#addItem,getItems,removeItem,removeAllItems | 메시지 팝오버에 메시지를 추가하려면
+m.MessageBox#show,alert,confirm,error,information,success,warning | 메시지 창을 띄워 사용자에게 알리려면 ; 확인 취소를 묻는 대화상자를 코드로 열기 ; 오류 경고 성공 정보 창
+m.MessageToast#show | 잠깐 나타나는 안내 문구를 띄우려면 ; 토스트 메시지 보이기
+m.SplitContainer#toDetail | 상세 쪽 화면을 다른 페이지로 바꾸려면
+m.SplitContainer#toMaster | 마스터 쪽 화면을 바꾸려면
+m.SplitContainer#showMaster,hideMaster,isMasterShown | 마스터 영역을 보이거나 숨기려면
+m.SplitContainer#backDetail,backMaster | 상세나 마스터 영역에서 이전 화면으로 가려면
+m.SplitContainer#addDetailPage,addMasterPage | 마스터와 상세 쪽에 페이지를 추가하려면
+m.Image#press,attachPress | 이미지를 눌렀을 때 처리
+m.Image#load,attachLoad | 이미지가 다 로드되었을 때
+m.Image#error,attachError | 이미지 로드가 실패했을 때
+m.Image#setSrc,src | 이미지 주소를 바꾸려면
+m.Image#setWidth,setHeight | 이미지 크기를 정하려면
+m.GenericTile#press,attachPress | 타일을 눌렀을 때 처리하려면
+m.GenericTile#setHeader,header | 타일 제목을 정하려면
+m.GenericTile#setSubheader,subheader | 타일 부제목을 정하려면
+m.RatingIndicator#change,attachChange | 별점을 선택했을 때 값을 받으려면
+m.RatingIndicator#setValue,getValue,value | 별점 값을 코드로 지정하거나 읽으려면
+m.RatingIndicator#setMaxValue,maxValue | 별 개수를 몇 개로 할지 정하려면
+m.SegmentedButton#selectionChange,attachSelectionChange | 분할 버튼에서 항목을 바꿨을 때
+m.SegmentedButton#setSelectedKey,selectedKey | 분할 버튼에서 선택 항목을 키로 지정하려면
+m.SegmentedButton#getSelectedKey | 분할 버튼의 선택값 읽기
+m.ToggleButton#setPressed,pressed | 토글 버튼을 눌린 상태로 바꾸려면
+m.ToggleButton#getPressed | 토글 버튼이 눌려 있는지 읽으려면
+m.PlanningCalendar#appointmentSelect,attachAppointmentSelect | 일정 칸을 눌렀을 때 처리하려면
+m.PlanningCalendar#startDateChange,attachStartDateChange | 보이는 기간이 이동했을 때
+m.PlanningCalendar#viewChange,attachViewChange | 보기 단위가 일에서 월 등으로 바뀔 때
+m.PlanningCalendar#setStartDate,startDate | 달력의 시작 날짜를 코드로 정하려면
+m.PlanningCalendar#setViewKey,viewKey | 보기 방식을 코드로 바꾸려면
+m.PlanningCalendar#getSelectedAppointments | 선택한 일정들을 얻으려면
+m.TabContainer#itemSelect,attachItemSelect | 탭이 바뀔 때
+m.TabContainer#itemClose,attachItemClose | 탭의 닫기를 눌렀을 때 닫을지 결정하려면
+m.TabContainer#addNewButtonPress,attachAddNewButtonPress | 새 탭 추가 버튼을 눌렀을 때
+m.OverflowToolbar#closeOverflow | 넘친 항목을 모은 팝업을 코드로 닫으려면
+m.SelectList#selectionChange,attachSelectionChange | 선택 목록의 선택이 바뀔 때
+m.FeedInput#post,attachPost | 게시 버튼을 눌러 입력한 글을 올릴 때 처리하려면
+ui.base.ManagedObject#setModel,getModel | 화면이나 컨트롤에 데이터 모델을 연결하려면 ; 이름 있는 모델을 컨트롤에 붙이기 ; 컨트롤에 연결된 모델을 가져오려면
+ui.base.ManagedObject#bindProperty | 컨트롤 속성 하나를 모델 경로와 연결하려면 ; 코드로 속성 바인딩 만들기
+ui.base.ManagedObject#bindAggregation | 컨트롤의 하위 항목 목록을 모델 배열과 연결하려면 ; 코드로 집합 관계 바인딩
+ui.base.ManagedObject#bindObject | 컨트롤 하위 전체가 특정 데이터 객체 경로를 기준으로 쓰게 하려면 ; 상대 경로의 기준 지정
+ui.base.ManagedObject#getBinding | 컨트롤 속성에 연결된 바인딩 객체를 꺼내려면
+ui.base.ManagedObject#getBindingContext | 컨트롤에 연결된 바인딩 컨텍스트를 얻으려면 ; 선택한 항목의 데이터 컨텍스트 가져오기
+ui.base.ManagedObject#setBindingContext | 컨트롤에 바인딩 컨텍스트를 직접 지정하려면
+ui.base.ManagedObject#getProperty,setProperty | 컨트롤의 속성 값을 이름으로 읽거나 바꾸려면
+ui.base.ManagedObject#getParent | 컨트롤의 부모 컨트롤을 얻으려면
+ui.base.ManagedObject#getId | 컨트롤의 아이디를 읽으려면
+ui.base.ManagedObject#destroy | 컨트롤을 완전히 제거하고 정리하려면 ; 컨트롤 파괴
+ui.base.ManagedObject#clone | 컨트롤을 똑같이 복제하려면
+ui.base.ManagedObject#getAggregation,addAggregation,removeAggregation,destroyAggregation | 컨트롤의 하위 항목 집합을 코드로 다루려면
+ui.base.ManagedObject#validationError,attachValidationError | 입력 검증이 실패했을 때 처리하려면
+ui.base.ManagedObject#invalidate | 컨트롤을 다시 그리도록 표시하려면
+ui.core.Element#addEventDelegate | 컨트롤을 상속하지 않고 렌더링 전후 같은 이벤트에 끼어들려면
+ui.core.Element#getDomRef | 컨트롤이 그려진 HTML 요소를 얻으려면
+ui.core.Element#data | 컨트롤에 사용자 정의 데이터를 붙이거나 읽으려면
+ui.core.Element#bindElement | 컨트롤을 모델의 한 객체에 연결해 상대 경로로 쓰려면
+ui.core.Element#setTooltip,getTooltip | 컨트롤에 마우스를 올렸을 때 설명 말풍선을 붙이려면
+ui.core.Element#focus | 컨트롤에 포커스를 주려면
+ui.core.Element#getElementById | 아이디로 컨트롤 인스턴스를 찾으려면
+ui.core.Control#setVisible,getVisible,visible | 컨트롤을 화면에서 숨기거나 보이게 하려면 ; 공통 숨김 메서드
+ui.core.Control#setBusy,busy | 컨트롤 위에 로딩 중 표시를 덮으려면
+ui.core.Control#setBusyIndicatorDelay | 로딩 표시가 나타나기 전 지연 시간을 정하려면
+ui.core.Control#addStyleClass | 컨트롤에 CSS 클래스를 붙이려면
+ui.core.Control#removeStyleClass | 컨트롤에서 CSS 클래스를 빼려면
+ui.core.Control#toggleStyleClass | CSS 클래스를 켜고 끄려면
+ui.core.Control#hasStyleClass | CSS 클래스가 붙어 있는지 확인하려면
+ui.core.Control#placeAt | 컨트롤을 페이지의 특정 HTML 영역에 올려 렌더링하려면
+ui.core.Control#onBeforeRendering | 컨트롤이 그려지기 직전 처리
+ui.core.Control#onAfterRendering | 컨트롤이 그려진 직후 DOM을 만지려면
+ui.core.Control#rerender,invalidate | 컨트롤을 즉시 다시 그리려면
+ui.core.mvc.Controller#onInit | 컨트롤러가 처음 만들어질 때 한 번 초기 설정을 하려면
+ui.core.mvc.Controller#onExit | 뷰가 사라질 때 정리 작업을 하려면
+ui.core.mvc.Controller#onBeforeRendering | 뷰가 그려지기 전에 준비 작업을 하려면
+ui.core.mvc.Controller#onAfterRendering | 뷰가 그려진 뒤 화면 요소를 만지려면
+ui.core.mvc.Controller#byId | 컨트롤러에서 뷰 안의 컨트롤을 아이디로 찾으려면
+ui.core.mvc.Controller#getView | 컨트롤러가 속한 뷰를 얻으려면
+ui.core.mvc.Controller#getOwnerComponent | 컨트롤러에서 앱 컴포넌트를 가져오려면
+ui.core.mvc.Controller#loadFragment | 컨트롤러에서 프래그먼트를 불러오려면
+ui.core.mvc.Controller#createId | 컨트롤러에서 뷰 접두사가 붙은 아이디를 만들려면
+ui.core.mvc.View#byId | 뷰 안에서 컨트롤을 아이디로 찾으려면
+ui.core.mvc.View#getController | 뷰와 연결된 컨트롤러를 얻으려면
+ui.core.mvc.View#loaded | 뷰가 비동기로 생성되는 것을 약속으로 기다리려면
+ui.core.mvc.View#afterInit,attachAfterInit | 뷰가 초기화된 뒤 처리
+ui.core.mvc.View#getViewData | 뷰에 넘겨준 데이터를 읽으려면
+ui.core.mvc.XMLView#create | XML 뷰를 비동기로 만들려면
+ui.core.UIComponent#getRouter | 컴포넌트의 라우터를 얻으려면
+ui.core.UIComponent#init | 컴포넌트 시작 때 라우터를 초기화하려면
+ui.core.UIComponent#createContent | 컴포넌트의 루트 화면을 만들려면
+ui.core.Component#getManifestEntry | 앱 설명 파일의 값을 읽으려면
+ui.core.Component#getEventBus | 컴포넌트 사이 메시지를 주고받는 이벤트 버스를 얻으려면
+ui.core.Component#getService | 컴포넌트가 제공하는 서비스를 가져오려면
+ui.core.Component#create | 컴포넌트 인스턴스를 비동기로 만들려면
+ui.core.routing.Router#navTo | 이름을 가진 라우트로 화면을 이동시키려면 ; 파라미터를 넘기며 페이지 전환
+ui.core.routing.Router#getRoute | 라우트 이름으로 라우트 객체를 얻으려면
+ui.core.routing.Router#initialize | 라우터를 시작해 현재 주소를 처리하게 하려면
+ui.core.routing.Router#attachRouteMatched,routeMatched | 라우트가 일치할 때 처리하려면
+ui.core.routing.Router#attachBypassed,bypassed | 어떤 라우트와도 일치하지 않는 주소를 처리하려면
+ui.core.routing.Router#getTargets | 라우터의 타깃 모음을 얻으려면
+ui.core.routing.Router#getHashChanger | 라우터가 쓰는 주소 해시 관리자를 얻으려면
+ui.core.routing.Router#getURL | 라우트 이름으로 주소 문자열을 만들려면
+ui.core.routing.Route#attachPatternMatched,patternMatched | 특정 라우트 주소 패턴이 일치할 때 처리하려면 ; 상세 화면 진입 시 파라미터 읽기
+ui.core.routing.Route#attachMatched,matched | 라우트가 매치된 시점을 받으려면
+ui.core.routing.HashChanger#setHash | 브라우저 주소 해시를 바꾸고 이력을 남기려면
+ui.core.routing.HashChanger#replaceHash | 브라우저 이력을 남기지 않고 해시만 바꾸려면
+ui.core.routing.HashChanger#getHash | 현재 주소의 해시를 읽으려면
+ui.core.routing.HashChanger#getInstance | 해시 변경 관리자 인스턴스를 얻으려면
+ui.core.routing.History#getPreviousHash | 이전에 방문한 주소의 해시를 알려면 ; 뒤로 갈 곳이 있는지 판단
+ui.core.routing.History#getDirection | 이동 방향이 앞인지 뒤인지 알려면
+ui.core.routing.Targets#display | 라우터 없이 타깃을 직접 보여 주려면
+ui.model.Model#refresh | 모델에 연결된 바인딩들에게 새로 갱신하라고 알리려면
+ui.model.Model#setSizeLimit | 목록 바인딩의 기본 항목 수 제한을 늘리려면
+ui.model.Model#getProperty | 모델의 경로로 값을 읽으려면
+ui.model.Model#bindList | 모델에서 목록 바인딩을 직접 만들려면
+ui.model.Model#bindProperty | 모델에서 속성 바인딩을 만들려면
+ui.model.Model#bindContext | 모델에서 컨텍스트 바인딩을 만들려면
+ui.model.Model#createBindingContext | 모델 경로로 컨텍스트를 만들려면
+ui.model.Model#attachRequestCompleted,requestCompleted | 모델 요청이 끝났을 때 처리하려면
+ui.model.Model#attachRequestFailed,requestFailed | 데이터 요청이 실패했을 때 처리
+ui.model.Model#setDefaultBindingMode | 모델의 기본 바인딩 방향을 단방향 양방향으로 정하려면
+ui.model.Model#getObject | 경로에 해당하는 객체 통째로 읽기
+ui.model.json.JSONModel#loadData | JSON 모델에 주소에서 데이터를 불러오려면 ; 파일에서 JSON을 읽어 들이기
+ui.model.json.JSONModel#setData | JSON 모델에 자바스크립트 객체를 통째로 넣으려면
+ui.model.json.JSONModel#setProperty | JSON 모델의 경로 하나에 값을 쓰려면
+ui.model.json.JSONModel#getProperty | JSON 모델의 경로 하나에 해당하는 값을 읽으려면
+ui.model.json.JSONModel#setJSON,getJSON | JSON 문자열을 모델에 넣거나 꺼내려면
+ui.model.json.JSONModel#dataLoaded | JSON 데이터 로딩이 끝나기를 기다리려면
+ui.model.resource.ResourceModel#getResourceBundle | 번역 텍스트 번들을 얻어 코드에서 문구를 읽으려면 ; i18n 문구 가져오기
+ui.model.odata.v2.ODataModel#submitChanges | 보류된 변경 내용을 서버로 보내려면
+ui.model.odata.v2.ODataModel#read | 오데이터 서비스에서 데이터를 읽는 요청을 보내려면
+ui.model.odata.v2.ODataModel#create | 오데이터 서비스에 새 항목을 만드는 요청을 보내려면
+ui.model.odata.v2.ODataModel#update | 오데이터 서비스의 항목을 수정하는 요청을 보내려면
+ui.model.odata.v2.ODataModel#remove | 오데이터 서비스에서 항목을 삭제하려면
+ui.model.odata.v2.ODataModel#callFunction | 오데이터 함수 임포트를 호출하려면
+ui.model.odata.v2.ODataModel#metadataLoaded,attachMetadataLoaded | 서비스 메타데이터가 로드된 뒤 처리하려면
+ui.model.odata.v2.ODataModel#setDeferredGroups,setChangeGroups | 변경을 묶어서 한 번에 보내기 위해 그룹을 정하려면
+ui.model.odata.v2.ODataModel#hasPendingChanges,resetChanges | 아직 저장하지 않은 변경이 있는지 확인하거나 되돌리려면
+ui.model.odata.v4.ODataModel#submitBatch | 지정한 그룹의 배치 요청을 서버로 보내려면
+ui.model.odata.v4.ODataModel#bindList | 화면 컨트롤 없이 목록 바인딩 객체를 만들려면
+ui.model.odata.v4.ODataModel#hasPendingChanges | 저장 안 한 변경이 있는지 확인하려면
+ui.model.odata.v4.ODataModel#resetChanges | 변경 내용을 취소하려면
+ui.model.odata.v4.ODataModel#delete | 컨텍스트를 서버에서 삭제하려면
+ui.model.odata.v4.ODataModel#requestSideEffects | 서버 쪽 부수 효과를 반영해 다시 읽으려면
+ui.model.odata.v4.ODataModel#getMetaModel | 서비스의 메타 모델을 얻으려면
+ui.model.odata.v4.ODataListBinding#create | 목록 바인딩에 새 행을 만들려면
+ui.model.odata.v4.ODataListBinding#getContexts,requestContexts | 목록의 일부 행 컨텍스트를 범위로 가져오려면
+ui.model.odata.v4.ODataListBinding#filter,sort | 목록에 필터나 정렬을 적용하려면
+ui.model.odata.v4.Context#delete | 한 행 컨텍스트를 삭제하려면
+ui.model.odata.v4.Context#setProperty | 컨텍스트의 속성 값을 바꾸려면
+ui.model.odata.v4.Context#getObject | 컨텍스트의 데이터 객체를 읽으려면
+ui.model.odata.v4.Context#requestObject | 컨텍스트 데이터를 비동기로 요청해 얻으려면
+ui.model.Binding#attachChange,change | 바인딩 값이 바뀔 때 알림 받으려면
+ui.model.Binding#refresh | 바인딩을 서버에서 다시 읽게 하려면
+ui.model.Binding#getModel | 바인딩이 속한 모델을 얻으려면
+ui.model.Binding#getPath | 바인딩 경로를 읽으려면
+ui.model.Binding#getContext | 바인딩의 상대 경로 기준 컨텍스트를 얻으려면
+ui.model.Binding#suspend,resume | 바인딩 갱신을 잠시 멈췄다가 다시 시작하려면
+ui.model.ListBinding#getContexts | 목록 바인딩에서 시작 위치와 개수를 정해 행 컨텍스트들을 얻으려면
+ui.model.ListBinding#filter | 목록 바인딩에 필터를 적용하려면 ; 조건으로 행을 걸러내기
+ui.model.ListBinding#sort | 목록 바인딩에 정렬을 걸려면
+ui.model.ListBinding#getLength | 목록 바인딩의 전체 행 수를 알려면
+ui.model.ListBinding#getCurrentContexts | 현재 읽어 둔 행 컨텍스트들을 얻으려면
+ui.model.ListBinding#getDistinctValues | 열의 중복 없는 값 목록을 얻으려면
+ui.model.Context#getObject | 컨텍스트가 가리키는 데이터 객체를 읽으려면
+ui.model.Context#getProperty | 컨텍스트 기준으로 속성 하나를 읽으려면
+ui.model.Context#getPath | 컨텍스트의 모델 경로 문자열을 얻으려면
+ui.model.Context#getModel | 컨텍스트가 속한 모델을 얻으려면
+ui.model.Filter#getOperator | 필터의 비교 연산자를 읽으려면
+ui.model.Filter#getPath | 필터가 걸린 속성 경로를 읽으려면
+ui.model.Sorter#getPath | 정렬 기준 경로를 얻으려면
+ui.core.Fragment#load | 프래그먼트 파일을 비동기로 불러와 컨트롤을 만들려면 ; 팝업 화면 조각 로드
+ui.core.Fragment#byId | 프래그먼트 안의 컨트롤을 아이디로 찾으려면
+ui.core.Core#ready | UI5 코어가 준비된 뒤 코드를 실행하려면
+ui.base.EventProvider#attachEvent | 객체에 이벤트 핸들러를 등록하려면
+ui.base.EventProvider#attachEventOnce | 이벤트가 여러 번 나도 핸들러는 첫 번째에만 실행되게 하려면
+ui.base.EventProvider#detachEvent | 등록한 이벤트 핸들러를 해제하려면
+ui.base.EventProvider#fireEvent | 사용자 정의 이벤트를 발생시키려면
+ui.core.format.NumberFormat#format | 숫자를 화면 표시용 문자열로 바꾸려면 ; 천 단위 구분 쉼표 넣기
+ui.core.format.NumberFormat#getIntegerInstance,getFloatInstance | 숫자 포매터 객체를 만들려면
+ui.core.format.NumberFormat#getCurrencyInstance | 통화 형식 포매터를 만들려면
+ui.core.format.NumberFormat#parse | 표시된 숫자 문자열을 숫자로 되돌리려면
+ui.core.format.DateFormat#format | 날짜 객체를 보기 좋은 문자열로 바꾸려면
+ui.core.format.DateFormat#getDateInstance,getDateTimeInstance | 날짜 형식 포매터를 만들려면
+ui.core.format.DateFormat#parse | 날짜 문자열을 Date 로 읽어 들이려면
+ui.core.message.MessageManager#addMessages | 화면에 표시될 메시지를 등록하려면
+ui.core.message.MessageManager#removeAllMessages | 모든 메시지를 지우려면
+ui.core.InvisibleMessage#announce | 화면에 보이지 않게 스크린 리더에 문구를 읽어 주려면 ; 저장 결과를 접근성으로 알리기
+ui.core.theming.Parameters#get | 현재 테마의 색상이나 크기 값을 코드에서 읽으려면
+ui.model.ClientModel#getData | 클라이언트 모델의 데이터 전체를 얻으려면 ; 모델에 들어 있는 객체를 통째로 읽기
+m.DateTimeField#setDateValue,getDateValue,dateValue | 날짜를 자바스크립트 Date 객체로 넣고 읽으려면 ; 날짜 입력칸의 값을 Date 로 다루기
+m.DateTimeField#setDisplayFormat,displayFormat | 날짜를 화면에 yyyy-MM-dd 같은 형식으로 표시하려면
+m.DateTimeField#setValueFormat,valueFormat | 값으로 주고받는 날짜 문자열 형식을 정하려면
+ui.core.Element#addDependent | 컨트롤과 수명을 같이 가는 종속 객체를 붙이려면 ; 팝업을 뷰의 모델을 따라가게 연결

@@ -14,3 +14,6 @@ Thumbs.db
 
 # 수업 서버 고유 이름 점검 목록(로컬 전용)
 data/abap/forbidden.local.txt
+scripts/exp/.model-var.json
+scripts/exp/.tune-*.txt
+scripts/exp/.*.txt
