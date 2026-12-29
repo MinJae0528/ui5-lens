@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { loadHybrid, loadIntents, loadRecIndex, loadRecSyn } from '../data';
+import { loadAssoc, loadHybrid, loadIntents, loadRecIndex, loadRecSyn } from '../data';
+import type { Assoc } from '../domain/koMatch';
 import type { RecSyn } from '../domain/recSyn';
 import { recipePrior, type HybridCtx } from '../domain/hybrid';
 import type { MemberRow } from '../domain/memberIndex';
@@ -26,13 +27,15 @@ export function useMemberRec(minor: string, rows: MemberRow[] | null, q: string,
   }, [need, minor, retry]);
   // 합성 질문은 점수를 보태는 자료라 못 불러와도(null) 이전처럼 추천한다. 불러오기를 마친 뒤에 색인을 만들어 순서가 바뀌며 깜빡이지 않게 한다.
   const [syn, setSyn] = useState<RecSyn | null | undefined>(undefined);
+  const [assoc, setAssoc] = useState<Assoc | null | undefined>(undefined);
   useEffect(() => {
-    if (!need || syn !== undefined) return;
+    if (!need || (syn !== undefined && assoc !== undefined)) return;
     let live = true;
     loadRecSyn().then((s) => live && setSyn(s));
+    loadAssoc().then((a) => live && setAssoc(a));
     return () => { live = false; };
-  }, [need, syn, retry]);
-  const index = useMemo(() => (rows && enabled && syn !== undefined ? buildMemberRecIndex(rows, syn?.m) : null), [rows, enabled, syn]);
+  }, [need, syn, assoc, retry]);
+  const index = useMemo(() => (rows && enabled && syn !== undefined && assoc !== undefined ? buildMemberRecIndex(rows, syn?.m, undefined, assoc ?? undefined) : null), [rows, enabled, syn, assoc]);
   const res = useMemo(() => {
     if (!need || !index || !st.intents || extra?.minor !== minor) return null;
     const prior = extra.hy ? recipePrior(extra.hy.pm, extra.hy.recipes, q) : undefined;

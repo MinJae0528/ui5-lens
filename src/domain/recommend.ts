@@ -1,6 +1,6 @@
 // 기능 설명 → 추천 API. 외부 AI 없이, 선택한 버전의 "공식" 이름·설명·멤버 이름과의 일치로 점수를 매긴다.
 // 한국어 질문은 data/intents.json(한국어→영어 용어 사전)으로 영어 용어에 연결한다.
-import { autoPieces, gramIndex, gramScores, type GramIndex } from './koMatch.ts';
+import { autoPieces, expandAssoc, gramIndex, gramScores, type Assoc, type GramIndex } from './koMatch.ts';
 // 순수 함수(브라우저·네트워크 비의존)라 앱, Node 평가 스크립트, 단위 테스트가 같은 코드를 쓴다.
 
 /** m: 메서드·이벤트 추천에서만 쓰는 동작 낱말(추가→add 등). */
@@ -11,7 +11,7 @@ export interface Rec { c: CorpusEntry; score: number; why: { name: string[]; des
 export interface UsedIntent { ko: string; en: string[] }
 export interface RecResult { results: Rec[]; used: UsedIntent[]; terms: Map<string, number>; unknown: boolean; hasKorean: boolean }
 interface Doc { c: CorpusEntry; base: string; name: Set<string>; desc: string[]; mem: Set<string> }
-export interface RecIndex { docs: Doc[]; df: Map<string, number>; N: number; ko: GramIndex; ext: Map<string, string | undefined>; syn: GramIndex; synOf: number[]; auto: GramIndex; autoOf: number[] }
+export interface RecIndex { docs: Doc[]; df: Map<string, number>; N: number; ko: GramIndex; ext: Map<string, string | undefined>; syn: GramIndex; synOf: number[]; auto: GramIndex; autoOf: number[]; assoc?: Assoc }
 
 const STOP = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'for', 'and', 'or', 'with', 'how', 'do', 'i', 'want', 'add', 'make', 'create', 'show', 'use', 'can', 'is', 'it', 'my', 'that', 'this', 'when', 'user', 'users', 'which', 'what', 'need', 'api', 'ui5', 'not', 'no', 'be', 'are', 'was', 'you', 'your', 'from', 'but', 'if', 'as', 'at', 'by', 'so', 'any', 'all', 'will', 'should', 'would', 'has', 'have', 'had', 'get', 'put', 'out', 'up', 'one']);
 
@@ -74,8 +74,10 @@ export const SYN_WEIGHT = 1.5;
 
 /** syn: 클래스 전체 이름 → 합성 질문들. 없으면 이전과 똑같이 동작한다. */
 /** 합성 질문이 없는 클래스는 공식 한국어 설명을 절 단위로 잘라(AUTO_MODE 2) 합성 질문과 같은 방식으로 겹침을 잰다. 합성 질문이 있는 클래스만 유리해지는 쏠림을 줄이되 정답이 이미 합성된 흔한 질문을 밀어내지 않도록 0.8 배로 센다. */
+/** 연관 사전(assoc.json)으로 넓힌 영어 낱말 점수의 크기. 사전이 없으면 0 점이라 이전과 같다. */
+export const EXP_WEIGHT = 1;
 export const AUTO_MODE = 2, AUTO_WEIGHT = 1, AUTO_TAU = 0.25;
-export function buildIndex(corpus: CorpusEntry[], syn?: Record<string, string[]>, auto = AUTO_MODE): RecIndex {
+export function buildIndex(corpus: CorpusEntry[], syn?: Record<string, string[]>, auto = AUTO_MODE, assoc?: Assoc): RecIndex {
   const docs: Doc[] = corpus.map((c) => {
     const base = c.n.split('.').pop() as string;
     return { c, base: base.toLowerCase(), name: new Set([...tokens(base), base.toLowerCase()]), desc: tokens(c.t), mem: new Set(tokens(c.m)) };
@@ -86,7 +88,7 @@ export function buildIndex(corpus: CorpusEntry[], syn?: Record<string, string[]>
   corpus.forEach((c, i) => { for (const q of syn?.[c.n] ?? []) { synText.push(q); synOf.push(i); } });
   const autoText: string[] = [], autoOf: number[] = [];
   if (auto) corpus.forEach((c, i) => { if (!syn?.[c.n]?.length) for (const q of autoPieces(c.k, auto)) { autoText.push(q); autoOf.push(i); } });
-  return { docs, df, N: docs.length, ko: gramIndex(corpus.map((c) => c.k ?? '')), ext: new Map(corpus.map((c) => [c.n, c.x])), syn: gramIndex(synText), synOf, auto: gramIndex(autoText), autoOf };
+  return { docs, df, N: docs.length, ko: gramIndex(corpus.map((c) => c.k ?? '')), ext: new Map(corpus.map((c) => [c.n, c.x])), syn: gramIndex(synText), synOf, auto: gramIndex(autoText), autoOf, ...(assoc ? { assoc } : {}) };
 }
 
 /** 질문이 길수록(공백 뺀 글자 수 LONG_FROM → LONG_TO) 한국어 설명 겹침 가중치를 KO_WEIGHT 에서 KO_WEIGHT_LONG 로 올린다. 서술형 질문은 설명 문장과 겹치는 낱말이 많아 믿을 만하다. */
@@ -102,7 +104,7 @@ export const KO_WEIGHT = 30, KO_WEIGHT_LONG = 90, PRIOR_WEIGHT = 25, SAPM = 1.15
 export const P = {
   ko: KO_WEIGHT, koLong: KO_WEIGHT_LONG, prior: PRIOR_WEIGHT, sapm: SAPM,
   name: 3, base: 3, desc: 0.8, mem: 0.6, matchedMix: 0.5, nameMix: 0.6,
-  control: 1.25, other: 1, cls: 0.7, dep: 0.35, nonCore: 0.7, syn: SYN_WEIGHT, autoW: AUTO_WEIGHT, autoTau: AUTO_TAU,
+  control: 1.25, other: 1, cls: 0.7, dep: 0.35, nonCore: 0.7, syn: SYN_WEIGHT, autoW: AUTO_WEIGHT, autoTau: AUTO_TAU, exp: EXP_WEIGHT, expMin: 0,
 };
 
 /** 사전 낱말이 없는 질문에서 한국어 설명 겹침 점수가 이 값 이상인 후보만 인정한다. */
@@ -134,11 +136,23 @@ export function recommend(index: RecIndex, query: string, intents: IntentEntry[]
     if (!noAuto && index.autoOf.length && top < P.autoTau) for (const [j, v] of gramScores(index.auto, query)) { const i = index.autoOf[j]; const x = v * P.syn * P.autoW; if (x > (ko.get(i) ?? 0)) ko.set(i, x); }
   }
   // 사전·영어 낱말이 없어도, 공식 설명의 한국어 번역과 충분히 겹치면 그것만으로 후보를 낸다(KO_ONLY_MIN 미만이면 모르는 질문).
-  if (terms.size === 0) return koOnly(query, index, ko, used, terms, hasKorean, limit);
+  const ex = expandAssoc(index.assoc, query, terms);
+  for (const [e, v] of ex) if (v < P.expMin) ex.delete(e);
+  if (terms.size === 0 && !(P.exp && ex.size)) return koOnly(query, index, ko, used, terms, hasKorean, limit);
   const out: Rec[] = [];
   for (const [i, d] of index.docs.entries()) {
     let score = 0, matched = 0, nameHits = 0;
     const why = { name: [] as string[], desc: [] as string[], mem: [] as string[] };
+    let es = 0;
+    if (P.exp) for (const [t, w] of ex) {
+      const idf = Math.log(1 + index.N / (1 + (index.df.get(t) ?? 0)));
+      let s = 0;
+      if (d.name.has(t)) s += P.name;
+      const tf = d.desc.filter((x) => x === t).length;
+      if (tf) s += P.desc * Math.min(tf, 2);
+      if (d.mem.has(t)) s += P.mem;
+      es += idf * w * s;
+    }
     for (const [t, w] of terms) {
       const idf = Math.log(1 + index.N / (1 + (index.df.get(t) ?? 0)));
       let s = 0;
@@ -151,12 +165,12 @@ export function recommend(index: RecIndex, query: string, intents: IntentEntry[]
     // 사전이 붙인 용어는 서로 대체 가능한 동의어라 하나만 겹쳐도 된다. 사전 해석이 없는 자유 영어 입력(3단어 이상)만 최소 2개 겹침을 요구한다.
     const k = ko.get(i) ?? 0, p = prior?.get(d.c.n) ?? 0;
     if (used.length === 0 && terms.size >= 3 && matched < 2 && !p) continue;
-    if (!matched && !p && k < 0.25) continue;
+    if (!matched && !p && k < 0.25 && !es) continue;
     if (matched) {
       score *= (1 - P.matchedMix) + P.matchedMix * (matched / terms.size);
       score *= 1 + P.nameMix * (nameHits / terms.size);
     }
-    score += koWeight(query) * k + P.prior * p;
+    score += koWeight(query) * k + P.prior * p + P.exp * es;
     if (d.c.n.startsWith('sap.m.')) score *= P.sapm;
     score *= d.c.c === 1 ? P.control : d.c.c === 2 || d.c.c === 3 ? P.other : P.cls;
     if (d.c.dp) score *= P.dep;

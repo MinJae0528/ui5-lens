@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, existsSync
 import { packLib, verifyPack } from './lib-pack.mjs';
 import { packModel, roundModel } from '../src/domain/recipeModel.ts';
 import { parseSynText } from '../src/domain/recSyn.ts';
+import { assocPairs, learnAssoc } from '../src/domain/assoc.ts';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { mtKey, mtUnit } from './mt-unit.mjs';
 import { createHash } from 'node:crypto';
@@ -383,6 +384,16 @@ if (existsSync('data/synthetic/class-questions.txt') && existsSync(`${OUT}/v/${B
   // 압축하지 않은 JSON 으로 둔다(배포 호스트가 브로틀리로 보낸다).
   writeFileSync(`${OUT}/rec-syn.json`, JSON.stringify(syn));
   console.log(`합성 질문 검증: 클래스 ${Object.keys(syn.c).length}개, 멤버 묶음 ${syn.m.length}개`);
+}
+
+// ---------- 한국어→영어 용어 연관 사전: 기준 버전의 영어 설명과 번역된 한국어 설명 쌍에서 학습해 assoc.json 으로 배포 ----------
+if (existsSync(`${OUT}/v/${BASE_MINOR}/members-ko.json.gz`)) {
+  const rd = (f) => JSON.parse(gunzipSync(readFileSync(`${OUT}/v/${BASE_MINOR}/${f}`)).toString('utf8'));
+  const pairs = assocPairs(rd('intent.json.gz'), rd('members.json.gz'), rd('members-ko.json.gz'));
+  const dict = learnAssoc(pairs);
+  // 압축하지 않은 JSON 으로 둔다(배포 호스트가 브로틀리로 보낸다).
+  writeFileSync(`${OUT}/assoc.json`, JSON.stringify(dict));
+  console.log(`연관 사전: 정렬 쌍 ${pairs.length}개 → 한국어 조각 ${Object.keys(dict).length}개`);
 }
 
 // ---------- 라이선스 고지: 배포되는 사이트에도 NOTICE 와 Apache-2.0 전문을 함께 둔다 ----------

@@ -59,6 +59,8 @@
 - 재현: `node scripts/exp/tailreport.mjs`(점수), `node scripts/exp/tailverify.mjs`(정답 존재 검증), `node scripts/exp/autosweep.mjs`(가중·문턱 표).
 - 화면에 공개되는 정확도 숫자 파일은 갱신하지 않았다(운영자 결정 전).
 
+> 2차 시도(연관 사전, 선택 편향 누적 약 50개)는 [longtail-assoc-2026-12-29.md](longtail-assoc-2026-12-29.md).
+
 ## 7. 남은 일
 
 - 긴 꼬리를 올리려면 합성 질문을 전 클래스·멤버로 넓히는 길이 있으나 AI 생성량(1,000 클래스 + 수천 멤버)과 방문자 전송(현재 합성 질문 19KB brotli, 선형 증가 시 수백 KB)이 크다. 자동 파생(이번 채택)으로 전송 증가 없이 1/3 쯤 얻었다.

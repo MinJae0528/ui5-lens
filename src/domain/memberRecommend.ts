@@ -1,12 +1,12 @@
 // 기능 설명 → 추천 멤버(메서드·이벤트·속성). 클래스 추천(recommend.ts)과 같은 해석(한국어→영어 용어)을 쓰고,
 // 멤버 이름·설명 첫 문장·소속 클래스 이름과의 겹침으로 점수를 매긴다. AI 호출 없음.
 // 같은 (종류, 이름) 은 한 줄로 묶어 가장 점수가 높은 클래스를 대표로 보여 주고, 같은 이름을 선언한 클래스 수를 함께 알려 준다.
-import { autoPieces, gramIndex, gramScores, type GramIndex } from './koMatch.ts';
-import { AUTO_MODE, interpret, isCore, recommend, tokens, type IntentEntry, type RecIndex, type UsedIntent } from './recommend.ts';
+import { autoPieces, expandAssoc, gramIndex, gramScores, type Assoc, type GramIndex } from './koMatch.ts';
+import { AUTO_MODE, EXP_WEIGHT, interpret, isCore, recommend, tokens, type IntentEntry, type RecIndex, type UsedIntent } from './recommend.ts';
 import { FLAG, type MemberRow } from './memberIndex.ts';
 
 interface Doc { r: MemberRow; name: Set<string>; nameList: string[]; desc: string[]; cls: Set<string>; key: string }
-export interface MemberRecIndex { docs: Doc[]; df: Map<string, number>; N: number; declCount: Map<string, number>; ko: GramIndex; syn?: GramIndex; synOf?: number[]; auto?: GramIndex; autoOf?: number[] }
+export interface MemberRecIndex { docs: Doc[]; df: Map<string, number>; N: number; declCount: Map<string, number>; ko: GramIndex; syn?: GramIndex; synOf?: number[]; auto?: GramIndex; autoOf?: number[]; assoc?: Assoc }
 export interface MemberRec { r: MemberRow; score: number; why: { name: string[]; desc: string[]; cls: string[] }; classes: number; ko?: boolean; task?: boolean; near?: boolean }
 export interface MemberRecResult { results: MemberRec[]; used: UsedIntent[]; terms: Map<string, number> }
 
@@ -15,7 +15,7 @@ export interface MemberRecResult { results: MemberRec[]; used: UsedIntent[]; ter
  * (setVisible → 속성 visible). 사용자가 흔히 찾는 것이 접근자인 경우가 많기 때문이다.
  */
 /** syn: [클래스 전체 이름, 멤버 이름들, 합성 질문들]. 이름이 일치하는 멤버 줄마다 그 질문들을 단다. 없으면 이전과 똑같이 동작한다. */
-export function buildMemberRecIndex(rows: MemberRow[], syn?: [string, string[], string[]][], auto = AUTO_MODE): MemberRecIndex {
+export function buildMemberRecIndex(rows: MemberRow[], syn?: [string, string[], string[]][], auto = AUTO_MODE, assoc?: Assoc): MemberRecIndex {
   const docs: Doc[] = [];
   const declCount = new Map<string, number>();
   for (const r of rows) {
@@ -35,7 +35,7 @@ export function buildMemberRecIndex(rows: MemberRow[], syn?: [string, string[], 
   }
   const autoText: string[] = [], autoOf: number[] = [];
   if (auto) { const has = new Set(synOf); docs.forEach((d, i) => { if (!has.has(i)) for (const q of autoPieces(d.r.tk, auto)) { autoText.push(q); autoOf.push(i); } }); }
-  return { docs, df, N: docs.length, declCount, ...(autoOf.length ? { auto: gramIndex(autoText), autoOf } : {}), ko: gramIndex(rows.map((r) => r.tk ?? '')), ...(synOf.length ? { syn: gramIndex(synText), synOf } : {}) };
+  return { docs, df, N: docs.length, declCount, ...(assoc ? { assoc } : {}), ...(autoOf.length ? { auto: gramIndex(autoText), autoOf } : {}), ko: gramIndex(rows.map((r) => r.tk ?? '')), ...(synOf.length ? { syn: gramIndex(synText), synOf } : {}) };
 }
 
 // 모든 컨트롤이 물려받는 뿌리 클래스. 어느 컨트롤을 물어도 따라오므로 문맥 점수를 작게 준다.
@@ -64,7 +64,7 @@ export const M_SYN = 3;
 /** 점수 계수 모음(기본값은 위 상수와 같다). 실험 스크립트만 값을 바꾼다. */
 export const MP = {
   context: M_CONTEXT, ko: M_KO, prior: M_PRIOR, event: M_EVENT,
-  name: 3, desc: 0.8, cls: 1.2, matchedMix: 0.5, nameMix: 0.6, prec: 0.6, decl: 0.12, dep: 0.35, nonCore: 0.7, me: 1.1, auto: 0.4, syn: M_SYN, gate: 0.4, autoW: 1, autoTau: 0.25,
+  name: 3, desc: 0.8, cls: 1.2, matchedMix: 0.5, nameMix: 0.6, prec: 0.6, decl: 0.12, dep: 0.35, nonCore: 0.7, me: 1.1, auto: 0.4, syn: M_SYN, gate: 0.4, autoW: 1, autoTau: 0.25, exp: EXP_WEIGHT, expMin: 0,
 };
 /** 사전 낱말이 없는 질문에서 멤버 한국어 설명 겹침 점수가 이 값 이상이어야 후보로 인정한다. */
 export const MEMBER_KO_ONLY_MIN = 0.3;
@@ -79,13 +79,25 @@ export function recommendMembers(index: MemberRecIndex, query: string, intents: 
     for (const [j, v] of gramScores(index.syn, query)) { if (v > top) top = v; const i = index.synOf[j]; const x = v * MP.syn; if (x > (ko.get(i) ?? 0)) ko.set(i, x); }
     if (index.auto && index.autoOf && top < MP.autoTau) for (const [j, v] of gramScores(index.auto, query)) { const i = index.autoOf[j]; const x = v * MP.syn * MP.autoW; if (x > (ko.get(i) ?? 0)) ko.set(i, x); }
   }
+  const ex = expandAssoc(index.assoc, query, terms);
+  for (const [e, v] of ex) if (v < MP.expMin) ex.delete(e);
   const wantsEvent = EVENT_CUE.test(query);
   // 사전·영어 낱말이 없으면 한국어 설명 겹침만으로 후보를 낸다(MEMBER_KO_ONLY_MIN 미만은 제외). 한 곳에서 이름 겹침 계산은 건너뛴다.
-  const koOnly = terms.size === 0;
+  const koOnly = terms.size === 0 && !(MP.exp && ex.size);
   if (koOnly && ko.size === 0) return { results: [], used, terms };
   for (const [i, d] of index.docs.entries()) {
     let score = 0, matched = 0, nameHits = 0, tokenHits = 0;
     const why = { name: [] as string[], desc: [] as string[], cls: [] as string[] };
+    let es = 0;
+    if (MP.exp) for (const [t, w] of ex) {
+      const idf = Math.log(1 + index.N / (1 + (index.df.get(t) ?? 0)));
+      let s = 0;
+      if (d.name.has(t)) s += MP.name;
+      const tf = d.desc.filter((x) => x === t).length;
+      if (tf) s += MP.desc * Math.min(tf, 2);
+      if (d.cls.has(t)) s += MP.cls;
+      es += idf * w * s;
+    }
     for (const [t, w] of terms) {
       const idf = Math.log(1 + index.N / (1 + (index.df.get(t) ?? 0)));
       let s = 0;
@@ -100,7 +112,7 @@ export function recommendMembers(index: MemberRecIndex, query: string, intents: 
     if (koOnly && k < MEMBER_KO_ONLY_MIN && !p) continue;
     if (koOnly && k >= MEMBER_KO_ONLY_MIN) { matched = 1; }
     // 낱말이 하나도 안 겹쳐도 한국어 설명·합성 질문과 충분히 겹치면(MP.gate 이상) 후보로 둔다.
-    if ((!matched && !p && k < MP.gate) || (!koOnly && used.length === 0 && terms.size >= 3 && matched < 2 && !p && k < MP.gate)) continue;
+    if ((!matched && !p && !es && k < MP.gate) || (!koOnly && used.length === 0 && terms.size >= 3 && matched < 2 && !p && k < MP.gate)) continue;
     if (terms.size) {
       score *= (1 - MP.matchedMix) + MP.matchedMix * (matched / terms.size);
       score *= 1 + MP.nameMix * (nameHits / terms.size);
@@ -113,7 +125,7 @@ export function recommendMembers(index: MemberRecIndex, query: string, intents: 
     if (!isCore(d.r.c)) score *= MP.nonCore;
     if (d.r.k === 'm' || d.r.k === 'e') score *= MP.me; // 하고 싶은 일에는 메서드·이벤트가 속성보다 직접적인 경우가 많다
     if (wantsEvent && d.r.k === 'e') score *= MP.event;
-    score += MP.ko * k;
+    score += MP.ko * k + MP.exp * es;
     score *= 1 + MP.context * cw;
     // 이벤트마다 자동으로 생기는 detachX·fireX 는 "해제"나 "발생"을 말한 질문이 아니면 뒤로 보낸다(목록이 같은 이벤트의 변형으로 차지 않게).
     const auto = d.r.f & FLAG.accessor ? d.nameList[0] : '';
