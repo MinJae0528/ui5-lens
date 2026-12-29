@@ -60,3 +60,12 @@ test('모듈 경로 변환은 원래 입력으로 찾던 결과를 없애지 않
   assert.deepEqual(search(idx, aliases, 'sap/base/Log').map((c) => c.entry.n), ['module:sap/base/Log']);
   assert.ok(search(idx, aliases, 'module').some((c) => c.entry.n === 'module:sap/base/Log'));
 });
+
+test('한 글자 별칭(표)은 낱말이 똑같을 때만 맞는다: "표시", "표준" 은 Table 이 아니다', () => {
+  assert.ok(names('표').includes('sap.m.Table'));
+  assert.ok(names('표 만들기').includes('sap.m.Table'));
+  assert.ok(!names('표시').includes('sap.m.Table'));
+  assert.ok(!names('표준').includes('sap.m.Table'));
+  // 두 글자 이상 별칭은 그대로: "팝업창" 은 "팝업" 으로 찾는다
+  assert.ok(names('팝업창').includes('sap.m.Dialog'));
+});

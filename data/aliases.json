@@ -25,6 +25,10 @@
     { "term": "페이지", "apis": ["sap.m.Page"] },
     { "term": "셀렉트", "apis": ["sap.m.Select"] },
     { "term": "캘린더", "apis": ["sap.ui.unified.Calendar"] },
-    { "term": "라우터", "apis": ["sap.ui.core.routing.Router"] }
+    { "term": "라우터", "apis": ["sap.ui.core.routing.Router"] },
+    { "term": "탭", "apis": ["sap.m.IconTabBar", "sap.m.TabContainer"] },
+    { "term": "폼", "apis": ["sap.ui.layout.form.SimpleForm", "sap.ui.layout.form.Form"] },
+    { "term": "앱", "apis": ["sap.m.App"] },
+    { "term": "뷰", "apis": ["sap.ui.core.mvc.View", "sap.ui.core.mvc.XMLView"] }
   ]
 }

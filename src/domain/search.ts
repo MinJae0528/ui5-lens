@@ -14,9 +14,12 @@ export function search(index: IndexEntry[], aliases: Alias[], query: string): Ca
   // 코드에서 복사한 모듈 경로(sap/m/Button, module:sap/m/Button)도 같은 클래스로 찾는다. 원래 입력으로 찾던 결과에는 더하기만 한다.
   const qm = q.includes('/') ? q.replace(/^module:/, '').replace(/\//g, '.') : q;
   const aliasHits = new Map<string, string[]>(); // api → 일치한 별칭
+  const words = query.trim().toLowerCase().split(/\s+/);
   for (const a of aliases) {
     const t = norm(a.term);
-    if (t === q || t.includes(q) || (q.length >= 2 && q.includes(t))) {
+    // 한 글자 별칭(표, 탭 등)은 검색어의 낱말과 똑같을 때만 맞는 것으로 본다. 안 그러면 "표시", "표준" 이 "표" 로, "플랫폼" 이 "폼" 으로 잘못 맞는다.
+    const inQuery = t.length >= 2 ? q.length >= 2 && q.includes(t) : words.includes(t);
+    if (t === q || t.includes(q) || inQuery) {
       for (const api of a.apis) {
         const list = aliasHits.get(api) ?? [];
         list.push(a.term);
