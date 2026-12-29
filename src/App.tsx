@@ -4,7 +4,7 @@ import { HybridSection, MemberRecSection, RecSection } from './Ask';
 import { parse } from './controller/routeState';
 import { productOf, switchAbapZone, switchProduct, useRoute, type Product, type Route, type Ui5Mode } from './controller/route';
 import { useSearchController } from './controller/useSearchController';
-import { loadGlobal, loadVersion, type Global, type VersionData } from './data';
+import { loadGlobal, loadVersion, warmDetail, type Global, type VersionData } from './data';
 import { Browse } from './shell/Browse';
 import { useConcepts } from './shell/conceptsData';
 import { HelpPanel } from './shell/Help';
@@ -13,7 +13,7 @@ import { ModeTabs } from './shell/ModeTabs';
 import { ProductTabs } from './shell/ProductTabs';
 import { abapGroupCounts, abapNameHits, tcodeGroupCounts, useAbap, useCompare, useTcodes } from './shell/abapData';
 import type { AbapZoneId } from './shell/Abap';
-import { AbapDetail, AbapGroups, AbapList, AbapZones, CompareDetail, CompareList, ConceptDetail, ConceptList, Detail, Guide, GuidePage, TcodeDetail, TcodeList } from './shell/lazy';
+import { AbapDetail, AbapGroups, AbapList, AbapZones, CompareDetail, CompareList, ConceptDetail, ConceptList, Detail, Guide, GuidePage, TcodeDetail, TcodeList, warmDetailChunk } from './shell/lazy';
 import { NameResults } from './shell/NameResults';
 import { FEATURE_QUICK } from './shell/quick';
 import { Scope } from './shell/Scope';
@@ -34,6 +34,7 @@ export function App() {
   // 설명서 열림은 여기 둔다. 버전을 바꾸면 Shell 이 새로 만들어져도 열린 채로 남아야 한다.
   const [help, setHelp] = useState(false);
 
+  useEffect(() => { if (route.api) warmDetailChunk(); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- 처음 한 번만
   useEffect(() => { setGErr(null); loadGlobal(attempt > 0).then(setG).catch((e) => setGErr(String(e.message ?? e))); }, [attempt]);
 
   // 현재 버전: URL(v) → 마지막 선택(localStorage) → 한국어 기준 버전. 목록에 없는 값이면 기준 버전.
@@ -47,6 +48,7 @@ export function App() {
     if (!minor) return;
     let alive = true;
     setVd(null); setVErr(null);
+    if (route.api) warmDetail(minor);
     loadVersion(minor, attempt > 0).then((d) => alive && setVd(d)).catch((e) => alive && setVErr(String(e.message ?? e)));
     return () => { alive = false; };
   }, [minor, attempt]);
