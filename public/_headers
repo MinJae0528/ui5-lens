@@ -1,5 +1,10 @@
 # Netlify / Cloudflare Pages 용 보안 헤더. (다른 호스트는 같은 값을 호스트 설정에 옮기면 된다.)
 # 값은 src/security/csp.ts 가 단일 출처이고 test/csp.test.ts 가 일치 여부를 검사한다.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+
 /
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Frame-Options: DENY
