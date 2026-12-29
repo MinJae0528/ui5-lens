@@ -51,7 +51,7 @@ export function useSearchController({ g, vd, route, setRoute }: { g: Global; vd:
   // ---- 이름·메서드 검색 모드
   const results: Candidate[] = useMemo(() => (mode === 'name' ? search(searchable, g.aliases, q) : []), [mode, searchable, g.aliases, q]);
   const nameActive = mode === 'name' && !!q.trim() && !pending;
-  const mem = useMemberRows(meta.minor, nameActive || (mode === 'feature' && !!q.trim()), retry);
+  const mem = useMemberRows(meta.minor, nameActive || (mode === 'feature' && !!q.trim()), retry, !!route.api);
   const allGroups: MemberGroup[] = useMemo(() => (nameActive && mem.rows ? searchMembers(mem.rows, q, { includeAccessors: showAcc, limit: 1000 }) : []), [nameActive, mem.rows, q, showAcc]);
   const kindCounts = useMemo(() => countByKind(allGroups), [allGroups]);
   const kf = route.kf;

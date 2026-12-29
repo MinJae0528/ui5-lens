@@ -11,6 +11,8 @@ function split<P extends object>(load: () => Promise<ComponentType<P>>): Compone
 }
 
 export const Detail = split(() => import('../detail/Detail').then((m) => m.Detail));
+/** 주소로 상세를 바로 열 때 화면 조각을 미리 받아 둔다(같은 조각이라 두 번 받지 않는다). */
+export const warmDetailChunk = () => { void import('../detail/Detail').catch(() => undefined); };
 export const Guide = split(() => import('./Guide').then((m) => m.Guide));
 export const GuidePage = split(() => import('./Guide').then((m) => m.GuidePage));
 export const ConceptList = split(() => import('./Concepts').then((m) => m.ConceptList));

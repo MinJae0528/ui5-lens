@@ -225,18 +225,38 @@ await page.context().close();
   await page.click('text=다시 시도');
   await page.waitForFunction(() => document.querySelector('.api-name')?.textContent === 'sap.m.Button');
   check('잘린 응답: 오류 안내 → 다시 시도로 복구', true);
-  // 오프라인: 아직 받지 않은 블록이면 오류 안내, 연결이 돌아오면 다시 시도로 복구
+  // 오프라인(앞 시험에서 전체 받기 대체 경로로 바뀐 상태라 sap.m 파일은 이미 메모리에 있어 아직 받지 않은 라이브러리로 시험): 받지 않은 블록이면 오류 안내, 연결이 돌아오면 다시 시도로 복구
   await type(page, 'ZoomNope');
-  await type(page, 'sap.m.Dialog');
+  await type(page, 'sap.ui.table.Table');
   await page.context().setOffline(true);
-  await page.click('#cands .card:has-text("sap.m.Dialog") >> nth=0');
+  await page.click('#cands .card:has-text("sap.ui.table.Table") >> nth=0');
   await page.waitForSelector('[role=alert]:has-text("공식 자료를 불러오지 못했습니다")');
   check('오프라인: 받지 않은 블록은 오류 안내(가짜 내용 없음)', (await page.textContent('[role=alert]')).includes('불러오지 못한 내용은 지어내지 않습니다'));
   await page.context().setOffline(false);
   await page.click('text=다시 시도');
-  await page.waitForFunction(() => document.querySelector('.api-name')?.textContent === 'sap.m.Dialog');
+  await page.waitForFunction(() => document.querySelector('.api-name')?.textContent === 'sap.ui.table.Table');
   check('연결이 돌아오면 다시 시도로 복구', true);
   await page.context().close();
+}
+
+// 11c. 주소로 상세를 바로 열 때: 상속 체인 블록을 한꺼번에 받고, 이름 검색용 멤버 색인은 상세가 끝난 뒤에 받는다. 결과 화면은 같다.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+  const p = await ctx.newPage();
+  const ev = [];
+  const t0 = Date.now();
+  p.on('request', (r) => { const u = r.url(); if (/\/lib\/.*\.pack$/.test(u)) ev.push({ k: 'pack-start', t: Date.now() - t0 }); if (/members\.json\.gz$/.test(u)) ev.push({ k: 'members-start', t: Date.now() - t0 }); });
+  p.on('response', (r) => { if (/\/lib\/.*\.pack$/.test(r.url())) ev.push({ k: 'pack-end', t: Date.now() - t0 }); });
+  await p.goto(URL_ + '#?v=1.154&q=Button&api=sap.m.Button&tab=property');
+  await p.waitForSelector('.m-name');
+  await p.waitForFunction(() => /메서드·속성·이벤트 1\d\d/.test(document.body.textContent), null, { timeout: 15000 }).catch(() => {});
+  const packEnd = Math.max(...ev.filter((e) => e.k === 'pack-end').map((e) => e.t));
+  const memStart = ev.find((e) => e.k === 'members-start')?.t;
+  const packStarts = ev.filter((e) => e.k === 'pack-start').map((e) => e.t);
+  check('바로 열기: 이름 검색용 멤버 색인은 상세 블록을 다 받은 뒤에 요청', memStart !== undefined && memStart >= packEnd, JSON.stringify({ packEnd, memStart }));
+  check('바로 열기: 조상 클래스 블록을 순서대로가 아니라 거의 동시에 요청(첫 요청과 마지막 요청 간격 300ms 이내)', packStarts.length >= 3 && Math.max(...packStarts) - Math.min(...packStarts) < 300, JSON.stringify(packStarts));
+  check('바로 열기: 상세와 왼쪽 목록(메서드·속성·이벤트 개수)이 모두 표시', (await p.textContent('.api-name')) === 'sap.m.Button' && /메서드·속성·이벤트 1\d\d/.test(await p.textContent('body')));
+  await ctx.close();
 }
 
 // ---- 12. 작은 화면: 목록 복귀 시 검색어·스크롤 유지

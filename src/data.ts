@@ -63,6 +63,8 @@ function loadBlockIdx(minor: string): Promise<Record<string, LibBlock[]>> {
   }
   return p;
 }
+/** 주소로 상세를 바로 열 때, 색인을 받는 동안 블록 위치표(수 KB)를 미리 받아 둔다. 상세를 안 여는 화면에서는 부르지 않는다. */
+export function warmDetail(minor: string): void { loadBlockIdx(minor).catch(() => undefined); }
 const blockCache = new Map<string, Promise<Map<string, ApiDoc>>>();
 function loadBlock(minor: string, lib: string, blk: LibBlock): Promise<Map<string, ApiDoc>> {
   const key = `${minor}/${lib}@${blk[1]}`;
@@ -89,16 +91,31 @@ async function fetchBlock(url: string, blk: LibBlock): Promise<ApiDoc[]> {
     }
     rangeBroken = true;
   }
-  const res = await fetch(url);
-  if (!res.ok) throw new HttpError(res.status, url);
-  const all = new Uint8Array(await res.arrayBuffer());
-  if (all.length < off + len) throw new Error(`블록 위치가 파일 밖입니다 · ${url}`);
+  const all = await fetchWhole(url);
+  if (all.length < off + len) { wholeCache.delete(url); throw new Error(`블록 위치가 파일 밖입니다 · ${url}`); }
   return gunzipJson<ApiDoc[]>(all.subarray(off, off + len));
+}
+/** 전체 받기 대체 경로. 같은 파일을 동시에 여러 번 받지 않도록 요청을 공유한다. */
+const wholeCache = new Map<string, Promise<Uint8Array<ArrayBuffer>>>();
+function fetchWhole(url: string): Promise<Uint8Array<ArrayBuffer>> {
+  let p = wholeCache.get(url);
+  if (!p) {
+    p = fetch(url).then(async (res) => { if (!res.ok) throw new HttpError(res.status, url); return new Uint8Array(await res.arrayBuffer()); });
+    p.catch(() => wholeCache.delete(url));
+    wholeCache.set(url, p);
+  }
+  return p;
 }
 class HttpError extends Error { constructor(status: number, url: string) { super(`HTTP ${status} · ${url}`); } }
 async function gunzipJson<T>(buf: Uint8Array<ArrayBuffer>): Promise<T> {
   const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
   return new Response(stream).json();
+}
+const indexNames = new WeakMap<IndexEntry[], Map<string, IndexEntry>>();
+function indexByName(v: VersionData): Map<string, IndexEntry> {
+  let m = indexNames.get(v.index);
+  if (!m) { m = new Map(v.index.map((e) => [e.n, e])); indexNames.set(v.index, m); }
+  return m;
 }
 export class NotInVersion extends Error {}
 export async function loadApi(v: VersionData, name: string): Promise<ApiDoc> {
@@ -115,13 +132,35 @@ export async function loadKo(name: string): Promise<KoDoc | null> {
 /** koError: 한국어 자료를 불러오다 실패한 이유(없으면 null). ko 가 null 이고 koError 도 null 이면 “아직 준비되지 않음”이다. */
 export interface Detail { chain: ApiDoc[]; ko: KoDoc | null; koError: string | null; chainErrors: string[] }
 /** 선택한 API + 부모 체인 + 한국어 층. 자기 자신의 조회가 실패하면 throw (가짜 데이터로 대체하지 않음). */
-export async function loadDetail(v: VersionData, name: string): Promise<Detail> {
-  const self = await loadApi(v, name);
+/** 클래스 상세 요청이 끝난 횟수. 이름 검색용 멤버 색인(수백 KB)은 주소로 상세를 바로 열 때 상세가 먼저 그려지도록 첫 상세가 끝난 뒤에 받는다. */
+let detailSettled = 0;
+const detailWaiters: (() => void)[] = [];
+export function loadDetail(v: VersionData, name: string): Promise<Detail> {
+  return loadDetailNow(v, name).finally(() => { detailSettled++; detailWaiters.splice(0).forEach((f) => f()); });
+}
+/** expectDetail 이 true 면 첫 상세가 끝날 때까지(최대 4초) 기다린다. 시간 제한이 있어 상세가 안 열리는 화면에서도 막히지 않는다. */
+function afterDetail(expectDetail: boolean): Promise<void> {
+  if (!expectDetail || detailSettled > 0) return Promise.resolve();
+  return new Promise((resolve) => {
+    const t = setTimeout(resolve, 4000);
+    detailWaiters.push(() => { clearTimeout(t); resolve(); });
+  });
+}
+async function loadDetailNow(v: VersionData, name: string): Promise<Detail> {
+  // 부모 이름은 색인(x)에 이미 있으므로 조상 블록을 한꺼번에 요청한다. 색인과 실제 문서가 다르면 아래 반복이 하나씩 받아 바로잡는다.
+  const early = new Map<string, Promise<ApiDoc>>();
+  const byName = indexByName(v);
+  for (let n: string | null | undefined = name, i = 0; n && i < 30 && !early.has(n); n = byName.get(n)?.x, i++) {
+    const pr = loadApi(v, n); pr.catch(() => undefined); // 실패는 아래에서 처리한다(처리 안 된 거부 방지)
+    early.set(n, pr);
+  }
+  const get = (n: string) => early.get(n) ?? loadApi(v, n);
+  const self = await get(name);
   const chain = [self];
   const chainErrors: string[] = [];
   let cur = self.extends;
   while (cur) {
-    try { const p = await loadApi(v, cur); chain.push(p); cur = p.extends; }
+    try { const p = await get(cur); chain.push(p); cur = p.extends; }
     catch (e) { chainErrors.push(`${cur}: ${(e as Error).message}`); break; }
   }
   // 한국어 파일이 있는지는 색인(ko 상태)이 알려 준다. 파일이 없는 API 는 요청하지 않으므로, 개발 서버처럼 없는 파일에 HTML 을 돌려주는
@@ -192,10 +231,10 @@ async function getGzOptional<T>(url: string): Promise<T | null> {
 
 /** 선택한 버전의 멤버 색인(메서드·속성·이벤트 이름 검색, 기능 추천 멤버용). 처음 필요할 때 한 번만 불러온다. */
 const memberCache = new Map<string, Promise<MemberRow[]>>();
-export function loadMemberRows(minor: string): Promise<MemberRow[]> {
+export function loadMemberRows(minor: string, waitDetail = false): Promise<MemberRow[]> {
   let p = memberCache.get(minor);
   if (!p) {
-    p = Promise.all([getGz<RawMembers>(`${BASE}/v/${minor}/members.json.gz`), getGz<string[]>(`${BASE}/v/${minor}/members-ko.json.gz`).catch(() => null)]).then(([raw, ko]) => expandMembers(raw, ko));
+    p = afterDetail(waitDetail).then(() => Promise.all([getGz<RawMembers>(`${BASE}/v/${minor}/members.json.gz`), getGz<string[]>(`${BASE}/v/${minor}/members-ko.json.gz`).catch(() => null)]).then(([raw, ko]) => expandMembers(raw, ko)));
     p.catch(() => memberCache.delete(minor));
     memberCache.set(minor, p);
   }

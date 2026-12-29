@@ -58,6 +58,7 @@ ERP Lens는 UI5 API 후보를 검색하고, 선택한 API의 구조·사용 조�
 | [추천 정확도 개선](recommend-accuracy-2026-12-29.md) | 합성 질문·점수 시도 기록(채택/기각), 개선용·보류용 전후, 크기, 한계 |
 | [목업: 글자 대비·버전 점 터치 영역](mockups/contrast-and-touch.html) | 구현 전 전·후 그림과 대비비 수치(승인 대기) |
 | [다음 라운드 후보](quality-next-candidates-2026-12-24.md) | 3라운드 끝 시점의 자체 진단과 우선순위 |
+| [품질 4라운드(1): 상세 직접 열기 순서](quality-round4-detail-order-2026-12-29.md) | 상세 표시 −34%, 총량 동일, 시도해서 접은 안 |
 | [설계안: 클래스 상세 단위 내려받기](design-detail-split-2026-12-24.md) | 구현 전 설계(승인 대기) |
 | [ABAP 자료 작성 기록](abap-data-history.md) | ABAP 안내 상자에 있던 날짜별 작성 기록 |
 
