@@ -6,6 +6,7 @@ import type { HybridCtx } from './domain/hybrid';
 import type { Recipe } from './domain/recipes';
 import type { RecSyn } from './domain/recSyn';
 import type { Assoc } from './domain/koMatch';
+import { parseEmbed, type EmbedModel } from './domain/embed';
 import type { LifeContext } from './domain/life';
 import { expandMembers, KIND_NAME, type MemberRow, type RawMembers } from './domain/memberIndex';
 import type { AbapDoc, CompareDoc, ConceptDoc, Alias, ApiDoc, Availability, IndexEntry, KoDoc, Meta, TcodeDoc, TopicNode, VersionList } from './types';
@@ -187,7 +188,7 @@ export async function loadMemberLife(symbol: string): Promise<MemberLife | null>
 const intentCache = new Map<string, Promise<RecIndex>>();
 export function loadRecIndex(minor: string): Promise<RecIndex> {
   let p = intentCache.get(minor);
-  if (!p) { p = Promise.all([getGz<CorpusEntry[]>(`${BASE}/v/${minor}/intent.json.gz`), loadRecSyn(), loadAssoc()]).then(([c, s, a]) => buildIndex(c, s?.c, undefined, a ?? undefined)); p.catch(() => intentCache.delete(minor)); intentCache.set(minor, p); }
+  if (!p) { p = Promise.all([getGz<CorpusEntry[]>(`${BASE}/v/${minor}/intent.json.gz`), loadRecSyn(), loadAssoc(), loadEmbed()]).then(([c, s, a, e]) => buildIndex(c, s?.c, undefined, a ?? undefined, e ?? undefined)); p.catch(() => intentCache.delete(minor)); intentCache.set(minor, p); }
   return p;
 }
 /** 합성 학습 질문(버전과 무관, 기준 버전에서 이름 검증). 못 불러오면 null 로 두어 질문 문장 없이 이전처럼 추천한다. */
@@ -201,6 +202,17 @@ let assocP: Promise<Assoc | null> | null = null;
 export function loadAssoc(): Promise<Assoc | null> {
   if (!assocP) assocP = getJson<Assoc>(`${BASE}/assoc.json`).catch(() => null);
   return assocP;
+}
+/** 작은 정적 임베딩(순수 JS 내적용, 0.6MB). 하고 싶은 일로 찾기를 처음 쓸 때만 받는다. 못 불러오면 null 로 두어 임베딩 없이 이전처럼 추천한다. */
+let embedP: Promise<EmbedModel | null> | null = null;
+export function loadEmbed(): Promise<EmbedModel | null> {
+  if (!embedP) embedP = fetch(`${BASE}/embed-model.bin.gz`).then(async (res) => {
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const buf = new Uint8Array(await res.arrayBuffer());
+    const raw = buf[0] === 0x1f && buf[1] === 0x8b ? await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length);
+    return parseEmbed(raw as ArrayBuffer);
+  }).catch(() => null);
+  return embedP;
 }
 let intentsP: Promise<IntentEntry[]> | null = null;
 export function loadIntents(): Promise<IntentEntry[]> {

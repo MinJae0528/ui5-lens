@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { loadAssoc, loadHybrid, loadIntents, loadRecIndex, loadRecSyn } from '../data';
+import { loadAssoc, loadEmbed, loadHybrid, loadIntents, loadRecIndex, loadRecSyn } from '../data';
 import type { Assoc } from '../domain/koMatch';
+import type { EmbedModel } from '../domain/embed';
 import type { RecSyn } from '../domain/recSyn';
 import { recipePrior, type HybridCtx } from '../domain/hybrid';
 import type { MemberRow } from '../domain/memberIndex';
@@ -28,14 +29,16 @@ export function useMemberRec(minor: string, rows: MemberRow[] | null, q: string,
   // 합성 질문은 점수를 보태는 자료라 못 불러와도(null) 이전처럼 추천한다. 불러오기를 마친 뒤에 색인을 만들어 순서가 바뀌며 깜빡이지 않게 한다.
   const [syn, setSyn] = useState<RecSyn | null | undefined>(undefined);
   const [assoc, setAssoc] = useState<Assoc | null | undefined>(undefined);
+  const [embed, setEmbed] = useState<EmbedModel | null | undefined>(undefined);
   useEffect(() => {
-    if (!need || (syn !== undefined && assoc !== undefined)) return;
+    if (!need || (syn !== undefined && assoc !== undefined && embed !== undefined)) return;
     let live = true;
     loadRecSyn().then((s) => live && setSyn(s));
     loadAssoc().then((a) => live && setAssoc(a));
+    loadEmbed().then((e) => live && setEmbed(e));
     return () => { live = false; };
-  }, [need, syn, assoc, retry]);
-  const index = useMemo(() => (rows && enabled && syn !== undefined && assoc !== undefined ? buildMemberRecIndex(rows, syn?.m, undefined, assoc ?? undefined) : null), [rows, enabled, syn, assoc]);
+  }, [need, syn, assoc, embed, retry]);
+  const index = useMemo(() => (rows && enabled && syn !== undefined && assoc !== undefined && embed !== undefined ? buildMemberRecIndex(rows, syn?.m, undefined, assoc ?? undefined, embed ?? undefined) : null), [rows, enabled, syn, assoc, embed]);
   const res = useMemo(() => {
     if (!need || !index || !st.intents || extra?.minor !== minor) return null;
     const prior = extra.hy ? recipePrior(extra.hy.pm, extra.hy.recipes, q) : undefined;

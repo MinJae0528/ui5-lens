@@ -1,5 +1,6 @@
 // 기능 설명 → 추천 API. 외부 AI 없이, 선택한 버전의 "공식" 이름·설명·멤버 이름과의 일치로 점수를 매긴다.
 // 한국어 질문은 data/intents.json(한국어→영어 용어 사전)으로 영어 용어에 연결한다.
+import { dot, embedDocs, embedQuery, type EmbedModel } from './embed.ts';
 import { autoPieces, expandAssoc, gramIndex, gramScores, type Assoc, type GramIndex } from './koMatch.ts';
 // 순수 함수(브라우저·네트워크 비의존)라 앱, Node 평가 스크립트, 단위 테스트가 같은 코드를 쓴다.
 
@@ -11,7 +12,7 @@ export interface Rec { c: CorpusEntry; score: number; why: { name: string[]; des
 export interface UsedIntent { ko: string; en: string[] }
 export interface RecResult { results: Rec[]; used: UsedIntent[]; terms: Map<string, number>; unknown: boolean; hasKorean: boolean }
 interface Doc { c: CorpusEntry; base: string; name: Set<string>; desc: string[]; mem: Set<string> }
-export interface RecIndex { docs: Doc[]; df: Map<string, number>; N: number; ko: GramIndex; ext: Map<string, string | undefined>; syn: GramIndex; synOf: number[]; auto: GramIndex; autoOf: number[]; assoc?: Assoc }
+export interface RecIndex { docs: Doc[]; df: Map<string, number>; N: number; ko: GramIndex; ext: Map<string, string | undefined>; syn: GramIndex; synOf: number[]; auto: GramIndex; autoOf: number[]; assoc?: Assoc; emb?: { m: EmbedModel; docs: Float32Array } }
 
 const STOP = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'for', 'and', 'or', 'with', 'how', 'do', 'i', 'want', 'add', 'make', 'create', 'show', 'use', 'can', 'is', 'it', 'my', 'that', 'this', 'when', 'user', 'users', 'which', 'what', 'need', 'api', 'ui5', 'not', 'no', 'be', 'are', 'was', 'you', 'your', 'from', 'but', 'if', 'as', 'at', 'by', 'so', 'any', 'all', 'will', 'should', 'would', 'has', 'have', 'had', 'get', 'put', 'out', 'up', 'one']);
 
@@ -76,8 +77,10 @@ export const SYN_WEIGHT = 1.5;
 /** 합성 질문이 없는 클래스는 공식 한국어 설명을 절 단위로 잘라(AUTO_MODE 2) 합성 질문과 같은 방식으로 겹침을 잰다. 합성 질문이 있는 클래스만 유리해지는 쏠림을 줄이되 정답이 이미 합성된 흔한 질문을 밀어내지 않도록 0.8 배로 센다. */
 /** 연관 사전(assoc.json)으로 넓힌 영어 낱말 점수의 크기. 사전이 없으면 0 점이라 이전과 같다. */
 export const EXP_WEIGHT = 1;
+/** 정적 임베딩 코사인 결합 가중(컨트롤). 튜닝 풀(improve+dev) top-3 가 최고에서 1문항 이내인 가장 큰 값을 골랐다. 임베딩 파일이 없으면 0 점이라 이전과 같다. */
+export const EMB_WEIGHT = 2;
 export const AUTO_MODE = 2, AUTO_WEIGHT = 1, AUTO_TAU = 0.25;
-export function buildIndex(corpus: CorpusEntry[], syn?: Record<string, string[]>, auto = AUTO_MODE, assoc?: Assoc): RecIndex {
+export function buildIndex(corpus: CorpusEntry[], syn?: Record<string, string[]>, auto = AUTO_MODE, assoc?: Assoc, embed?: EmbedModel): RecIndex {
   const docs: Doc[] = corpus.map((c) => {
     const base = c.n.split('.').pop() as string;
     return { c, base: base.toLowerCase(), name: new Set([...tokens(base), base.toLowerCase()]), desc: tokens(c.t), mem: new Set(tokens(c.m)) };
@@ -88,7 +91,7 @@ export function buildIndex(corpus: CorpusEntry[], syn?: Record<string, string[]>
   corpus.forEach((c, i) => { for (const q of syn?.[c.n] ?? []) { synText.push(q); synOf.push(i); } });
   const autoText: string[] = [], autoOf: number[] = [];
   if (auto) corpus.forEach((c, i) => { if (!syn?.[c.n]?.length) for (const q of autoPieces(c.k, auto)) { autoText.push(q); autoOf.push(i); } });
-  return { docs, df, N: docs.length, ko: gramIndex(corpus.map((c) => c.k ?? '')), ext: new Map(corpus.map((c) => [c.n, c.x])), syn: gramIndex(synText), synOf, auto: gramIndex(autoText), autoOf, ...(assoc ? { assoc } : {}) };
+  return { docs, df, N: docs.length, ko: gramIndex(corpus.map((c) => c.k ?? '')), ext: new Map(corpus.map((c) => [c.n, c.x])), syn: gramIndex(synText), synOf, auto: gramIndex(autoText), autoOf, ...(assoc ? { assoc } : {}), ...(embed ? { emb: { m: embed, docs: embedDocs(embed, corpus.map((c) => `${c.n.split('.').pop()}: ${(c.t ?? '').slice(0, 400)}`)) } } : {}) };
 }
 
 /** 질문이 길수록(공백 뺀 글자 수 LONG_FROM → LONG_TO) 한국어 설명 겹침 가중치를 KO_WEIGHT 에서 KO_WEIGHT_LONG 로 올린다. 서술형 질문은 설명 문장과 겹치는 낱말이 많아 믿을 만하다. */
@@ -104,7 +107,7 @@ export const KO_WEIGHT = 30, KO_WEIGHT_LONG = 90, PRIOR_WEIGHT = 25, SAPM = 1.15
 export const P = {
   ko: KO_WEIGHT, koLong: KO_WEIGHT_LONG, prior: PRIOR_WEIGHT, sapm: SAPM,
   name: 3, base: 3, desc: 0.8, mem: 0.6, matchedMix: 0.5, nameMix: 0.6,
-  control: 1.25, other: 1, cls: 0.7, dep: 0.35, nonCore: 0.7, syn: SYN_WEIGHT, autoW: AUTO_WEIGHT, autoTau: AUTO_TAU, exp: EXP_WEIGHT, expMin: 0,
+  control: 1.25, other: 1, cls: 0.7, dep: 0.35, nonCore: 0.7, syn: SYN_WEIGHT, autoW: AUTO_WEIGHT, autoTau: AUTO_TAU, exp: EXP_WEIGHT, expMin: 0, emb: EMB_WEIGHT, embNew: 30,
 };
 
 /** 사전 낱말이 없는 질문에서 한국어 설명 겹침 점수가 이 값 이상인 후보만 인정한다. */
@@ -123,6 +126,21 @@ function koOnly(query: string, index: RecIndex, ko: Map<number, number>, used: U
   }
   out.sort((a, b) => b.score - a.score || a.c.n.localeCompare(b.c.n));
   return { results: out.slice(0, limit), used, terms, unknown: out.length === 0, hasKorean };
+}
+
+/** 임베딩 결합: 점수/최고점 + 가중 × 코사인. 후보에 없던 문서도 코사인이 높은 상위 몇 개는 후보로 올린다(표시는 "한국어 설명의 비슷한 표현"). */
+function blendEmbedding(index: RecIndex, query: string, out: Rec[]): void {
+  const e = index.emb!, qv = embedQuery(e.m, query);
+  if (!qv) return;
+  let top = 0; for (const r of out) if (r.score > top) top = r.score;
+  const have = new Map<string, Rec>(out.map((r) => [r.c.n, r]));
+  const extra: [number, number][] = [];
+  index.docs.forEach((d, i) => {
+    const cs = dot(e.docs, i, qv, e.m.K), r = have.get(d.c.n);
+    if (r) { r.score = (top ? r.score / top : 0) + P.emb * cs; } else extra.push([i, cs]);
+  });
+  extra.sort((a, b) => b[1] - a[1]);
+  for (const [i, cs] of extra.slice(0, P.embNew)) out.push({ c: index.docs[i].c, score: P.emb * cs, why: { name: [], desc: [], mem: [] }, matched: 0, ko: true });
 }
 
 export function recommend(index: RecIndex, query: string, intents: IntentEntry[], limit = 8, prior?: Map<string, number>, noAuto = false): RecResult {
@@ -177,6 +195,7 @@ export function recommend(index: RecIndex, query: string, intents: IntentEntry[]
     if (!isCore(d.c.n)) score *= P.nonCore;
     out.push({ c: d.c, score, why, matched, ...(k >= 0.1 ? { ko: true } : {}), ...(p ? { task: true } : {}) });
   }
+  if (!noAuto && P.emb && index.emb && out.length) blendEmbedding(index, query, out); // 낱말 후보가 하나도 없는 질문은 그대로 "모름"으로 둔다
   out.sort((a, b) => b.score - a.score || a.c.n.localeCompare(b.c.n));
   return { results: out.slice(0, limit), used, terms, unknown: false, hasKorean };
 }

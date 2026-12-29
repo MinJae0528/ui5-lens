@@ -1,5 +1,10 @@
 # 개발 변경 기록
 
+## 2026-12-29 · 긴 꼬리 3차: 자체 학습 정적 임베딩 (운영자 지시, 화면·문구 변경 없음)
+
+- 무엇을: `train-embed.mjs` 가 공식 영어·한국어 설명 쌍과 합성 질문으로 64차원 정적 임베딩(`data/embed-model.bin`)을 학습, `build-data.mjs` 가 `embed-model.bin.gz`(245KB)로 배포. `src/domain/embed.ts`, `recommend.ts` `P.emb`, `memberRecommend.ts` `MP.emb` 가 어휘 점수에 코사인을 선형 결합. 어휘 후보가 없으면 결합 안 함, 로드 실패 시 이전과 동일. CSP·wasm 변경 없음.
+- 왜·수치: [embed-static-2026-12-29.md](embed-static-2026-12-29.md). 긴 꼬리 top-3 컨트롤 22→40/97, 메서드 42→53/123. 메서드 보류 25→24/31(-1, 기준 미달 표기). 첫 검색 전송 +241KB.
+- 시험: 단위 184→190, E2E 296/296, 한글 조합 통과. 실행한 SQL: 없음. 긴 꼬리를 보고 고른 설정 누적 약 60개.
 ## 2026-12-29 · 문서 목차 복원 (9라운드, 자율, 주인이 SAP-docs/sapui5 CC-BY-4.0 확인)
 
 - 무엇을: `scripts/gen-topics-sapui5.mjs` 로 SAP-docs/sapui5 `docs/index.md` 의 제목·계층과 각 파일 첫 줄 loio 키만 뽑아 `data/openui5/1.154/topics.index.json.gz`(53KB) 로 커밋. 기존 `build-data.mjs` 가 이 파일을 읽어 `topics.json.gz`(방문 시 목차 탭을 열 때만 받음)와 `counts.topics` 를 만든다. 배포·빌드 중 외부 요청 없음. 첫 화면 다운로드 변화 없음.
