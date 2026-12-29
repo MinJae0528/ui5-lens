@@ -1,5 +1,11 @@
 # 개발 변경 기록
 
+## 2026-12-29 · 작은 단추 누르는 범위 확대 (10라운드, 자율)
+
+- 무엇을: `styles.css` 의 `.tt-btn::after`(30x30 → 누르는 범위 44x44, `inset:-7px`)와 `.tog::after`(22x25 → 가로 28px, `inset:0 -3px`). 보이는 모양 변화 없음(캡처 비교).
+- 한계: 목차 펼침 표시는 줄 높이가 25px 이라 세로를 늘리면 옆 줄과 겹쳐(시험해 보니 아래 줄이 클릭을 가져감) 가로만 넓혔다. WCAG 2.2 최소 24px 기준은 충족, 44px 권장에는 못 미침.
+- 시험: 위 범위 가장자리 클릭이 그 단추만 동작함을 Playwright 로 확인, E2E 306/306.
+
 ## 2026-12-29 · 긴 꼬리 3차: 자체 학습 정적 임베딩 (운영자 지시, 화면·문구 변경 없음)
 
 - 무엇을: `train-embed.mjs` 가 공식 영어·한국어 설명 쌍과 합성 질문으로 64차원 정적 임베딩(`data/embed-model.bin`)을 학습, `build-data.mjs` 가 `embed-model.bin.gz`(245KB)로 배포. `src/domain/embed.ts`, `recommend.ts` `P.emb`, `memberRecommend.ts` `MP.emb` 가 어휘 점수에 코사인을 선형 결합. 어휘 후보가 없으면 결합 안 함, 로드 실패 시 이전과 동일. CSP·wasm 변경 없음.

@@ -18,6 +18,8 @@
 .theme-toggle { margin-left: auto; display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
 .tt-btn { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 .tt-btn:hover { color: var(--ink); }
+/* 모양은 그대로 두고 누르는 범위만 44x44px 로 넓힌다(보이지 않는 영역) */
+.tt-btn { position: relative; } .tt-btn::after { content: ""; position: absolute; inset: -7px; }
 .tt-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
@@ -235,7 +237,8 @@ tr.cur td { background: var(--accent-bg); }
 .class-row .cname { font-weight: 600; } .class-row .csum { flex-basis: 100%; color: var(--muted); font-size: .82rem; line-height: 1.35; max-height: 2.7em; overflow: hidden; }
 .lib-title { margin: 8px 0 4px; font-size: 1.05rem; }
 .tnode { display: flex; align-items: baseline; gap: 4px; border-radius: 6px; } .tnode.sel { background: var(--accent-bg); }
-.tog, .tog-sp { width: 22px; flex: 0 0 22px; text-align: center; } .tog { border: 0; background: none; color: var(--muted); cursor: pointer; font: inherit; }
+.tog, .tog-sp { width: 22px; flex: 0 0 22px; text-align: center; } .tog { border: 0; background: none; color: var(--muted); cursor: pointer; font: inherit; position: relative; }
+.tog::after { content: ""; position: absolute; inset: 0 -3px; } /* 보이는 크기는 그대로, 누르는 범위만 가로 28px(WCAG 2.2 의 24px 기준). 세로는 옆 줄과 겹치므로 그대로 */
 .tlabel { border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; padding: 5px 4px; flex: 1; } .tlabel:hover { text-decoration: underline; }
 .guide-wrap { text-align: left; padding: 24px 30px; color: var(--ink); max-width: 860px; margin: 0 auto; }
 .guide-page .btn.primary { display: inline-block; }
