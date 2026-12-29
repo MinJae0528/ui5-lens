@@ -14,6 +14,14 @@ export function grams(text: string): Set<string> {
   return out;
 }
 
+/** 합성 질문이 없는 항목의 공식 한국어 설명을 합성 문장 대신 쓸 조각으로 나눈다(mode 1: 통째, 2: 절 단위). 공식 설명에서 자동으로 만든다. */
+export function autoPieces(text: string | undefined, mode: number): string[] {
+  const t = (text ?? '').trim();
+  if (!t || !mode) return [];
+  if (mode === 1) return [t];
+  return t.split(/[.。;,，]\s*|\s+(?:그리고|또는|및)\s+/).map((s) => s.trim()).filter((s) => s.length >= 4).slice(0, 6);
+}
+
 export interface GramIndex { post: Map<string, number[]>; len: number[]; N: number }
 export function gramIndex(texts: string[]): GramIndex {
   const post = new Map<string, number[]>();

@@ -28,3 +28,5 @@ const dc = JSON.parse(readFileSync('data/external/dev-codex.json', 'utf8')).ques
 export const holdoutAll = norm(hc, (q) => (splitOf(q) === 'dev' ? 'improve' : 'hold'));
 export const devCodex = norm(dc, () => 'devcodex');
 export { minor };
+// 긴 꼬리 평가 전용 세트(학습·튜닝 금지). 점수 보고에만 쓴다.
+export const tailAll = norm(JSON.parse(readFileSync('data/external/tail-codex.json', 'utf8')).questions, () => 'tail');

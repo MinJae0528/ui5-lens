@@ -17,3 +17,4 @@ data/abap/forbidden.local.txt
 scripts/exp/.model-var.json
 scripts/exp/.tune-*.txt
 scripts/exp/.*.txt
+scripts/exp/.tail-*.json
