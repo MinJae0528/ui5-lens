@@ -214,6 +214,10 @@ export function loadEmbed(): Promise<EmbedModel | null> {
   }).catch(() => null);
   return embedP;
 }
+/** 하고 싶은 일 탭을 열 때 부르는 미리 받기. 입력 전에 모델과 사전을 받아 두어 첫 검색 지연을 줄인다. 실패하면 null 로 두어 이전처럼 동작한다. 첫 화면·이름 검색에서는 부르지 않는다. */
+export function preloadFeature(): void {
+  void loadEmbed(); void loadRecSyn(); void loadAssoc();
+}
 let intentsP: Promise<IntentEntry[]> | null = null;
 export function loadIntents(): Promise<IntentEntry[]> {
   if (!intentsP) { intentsP = getJson<{ intents: IntentEntry[] }>(`${BASE}/intents.json`).then((j) => j!.intents); intentsP.catch(() => { intentsP = null; }); }
