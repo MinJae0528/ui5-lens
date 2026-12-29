@@ -259,6 +259,23 @@ await page.context().close();
   await ctx.close();
 }
 
+// 11d. 내용이 없는 "쓰기 전 확인"·"예제" 탭은 숨기고, 내용이 있거나 주소로 연 경우는 보인다
+{
+  const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+  const p = await ctx.newPage();
+  const tabsOf = async () => p.$$eval('.detail-pane [role=tab]', (e) => e.map((x) => x.textContent.replace(/\s+/g, ' ').trim()));
+  await p.goto(URL_ + '#?v=1.154&q=Card&api=sap.f.Card'); await p.waitForSelector('.api-name');
+  let t = await tabsOf();
+  check('내용 없는 클래스(sap.f.Card): 쓰기 전 확인·예제 탭이 없음', !t.some((x) => /^쓰기 전 확인/.test(x)) && !t.some((x) => /^예제/.test(x)) && t.some((x) => /^상속/.test(x)) && t.some((x) => /^버전/.test(x)), t.join('|'));
+  await p.goto(URL_ + '#?v=1.154&q=Table&api=sap.m.Table'); await p.waitForFunction(() => document.querySelector('.api-name')?.textContent === 'sap.m.Table');
+  t = await tabsOf();
+  check('내용 있는 클래스(sap.m.Table): 쓰기 전 확인·예제 탭이 그대로 있음', t.some((x) => /^쓰기 전 확인/.test(x)) && t.some((x) => /^예제/.test(x)), t.join('|'));
+  await p.goto(URL_ + '#?v=1.154&q=Card&api=sap.f.Card&tab=examples'); await p.waitForSelector('[role=tab][aria-selected=true]:has-text("예제")', { timeout: 10000 }).catch(() => {});
+  t = await tabsOf();
+  check('주소로 예제 탭을 연 경우: 내용이 없어도 그 탭이 보이고 선택됨(예전 주소가 깨지지 않음)', t.some((x) => /^예제/.test(x)) && (await p.$eval('.detail-pane [role=tab][aria-selected=true]', (e) => e.textContent)).startsWith('예제'));
+  await ctx.close();
+}
+
 // ---- 12. 작은 화면: 목록 복귀 시 검색어·스크롤 유지
 page = await fresh({ width: 420, height: 800 });
 await type(page, 'a'); // 결과가 많은 검색

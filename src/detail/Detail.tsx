@@ -57,6 +57,8 @@ export function Detail(p: DetailProps) {
   const koStatus = koStatusFor(ko, p.vd.meta.minor);
   const others = p.siblings.filter((c) => c.entry.n !== name);
   const hasCtor = doc.kind === 'class' && !!doc.ctor;
+  const hasUsage = !!ko && (ko.usage.prerequisites.length > 0 || ko.usage.exampleFlow.length > 0 || ko.usage.recommended.length > 0);
+  const hasExamples = examplesMark(ko, false) === '있음';
   const tab = VALID_TABS.includes(route.tab) && (route.tab !== 'ctor' || hasCtor) ? route.tab : 'overview';
   const goTab = (t: string) => setRoute({ tab: t, mq: '' }, true);
   const onRef = (api: string, member: string | null) => (member ? setRoute({ api, mem: '', tab: 'method', mq: member }, true) : p.onApi(api));
@@ -111,8 +113,9 @@ export function Detail(p: DetailProps) {
           return { id: k.id, label: <>{k.label} <small>{!k.label.includes('(') && <span className="en">{k.en} · </span>}{c.own}{c.merged > c.own ? `+${c.merged - c.own}` : ''}</small></> };
         }),
         { id: 'inheritance', label: '상속' },
-        { id: 'usage', label: '쓰기 전 확인' },
-        { id: 'examples', label: <>예제{examplesMark(ko, !!koError) && <> <small>{examplesMark(ko, !!koError)}</small></>}</> },
+        // 내용이 없는 "쓰기 전 확인"·"예제" 탭은 숨긴다(공개 클래스 대부분). 한국어 자료를 못 불러왔을 때와, 주소로 이미 그 탭을 연 경우는 그대로 둔다.
+        ...(hasUsage || !!koError || tab === 'usage' ? [{ id: 'usage', label: '쓰기 전 확인' }] : []),
+        ...(hasExamples || !!koError || tab === 'examples' ? [{ id: 'examples', label: <>예제{examplesMark(ko, !!koError) && <> <small>{examplesMark(ko, !!koError)}</small></>}</> }] : []),
         { id: 'versions', label: '버전·deprecated' },
       ]} />
 

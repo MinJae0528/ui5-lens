@@ -5,6 +5,11 @@
 - 무엇을: `Card.tsx` 에서 사용 상황 설명(ku)이 없고 한국어 요약(tk)만 있는 카드는 `card-use` 줄을 그리지 않음. ku 가 있거나 tk 도 없는 카드는 그대로.
 - 측정(Chrome): 카드 높이 171→125px(상세 없음, 요약 있음), 195→148px. 화면 안에 완전히 보이는 카드 수 2→3. 캡처 docs/screenshots/cards-*.png
 
+## 2026-12-29 · 내용 없는 쓰기 전 확인·예제 탭 숨기기 (7라운드, 주인 승인, 목업 round6-card-and-tabs.html 대로)
+
+- 무엇을: `Detail.tsx` 에서 한국어 자료에 사용 조건(usage 세 목록 중 하나)·예제가 있을 때만 탭을 그림. 한국어 자료를 못 불러온 경우(koError)와 주소로 그 탭을 연 경우는 보임.
+- 시험: E2E 11d 3건(sap.f.Card 9개, sap.m.Table 11개, tab=examples 주소). 캡처 docs/screenshots/tabs-*.png
+
 ## 2026-12-29 · 긴 꼬리 2차: 한국어→영어 용어 연관 사전 (운영자 지시, 화면·문구 변경 없음)
 
 - 무엇을: 공식 영어 설명과 번역된 한국어 설명의 정렬 쌍 10,718개에서 한국어 2-그램→영어 낱말 연관(PMI 형태)을 빌드 때 학습해 `public/data/assoc.json`(gzip 33KB)으로 배포(`src/domain/assoc.ts`, `build-data.mjs`). 추천(`recommend.ts` `P.exp`, `memberRecommend.ts` `MP.exp` = 1)이 질문의 한국어 조각에서 영어 낱말을 만들어 기존 영어 이름·설명 점수식으로 더한다. 파일이 없으면 이전과 같다.
