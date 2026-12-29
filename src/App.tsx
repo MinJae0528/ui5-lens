@@ -4,7 +4,7 @@ import { HybridSection, MemberRecSection, RecSection } from './Ask';
 import { parse } from './controller/routeState';
 import { productOf, switchAbapZone, switchProduct, useRoute, type Product, type Route, type Ui5Mode } from './controller/route';
 import { useSearchController } from './controller/useSearchController';
-import { loadGlobal, loadVersion, warmDetail, type Global, type VersionData } from './data';
+import { loadGlobal, loadVersion, preloadFeature, warmDetail, type Global, type VersionData } from './data';
 import { Browse } from './shell/Browse';
 import { useConcepts } from './shell/conceptsData';
 import { HelpPanel } from './shell/Help';
@@ -92,6 +92,7 @@ function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global
   const recReady = !!(rec.res && rec.res.results.length > 0);
   const memberRecReady = !!(c.memberRec && c.memberRec.results.length > 0);
   const hybridReady = !!c.hybrid;
+  useEffect(() => { if (mode === 'feature') preloadFeature(); }, [mode]);
   const abap = useAbap(mode === 'abap' || (mode === 'name' && !!q));
   const tcodes = useTcodes(mode === 'abap');
   const compares = useCompare(mode === 'abap');
