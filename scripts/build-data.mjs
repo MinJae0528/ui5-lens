@@ -396,6 +396,13 @@ if (existsSync(`${OUT}/v/${BASE_MINOR}/members-ko.json.gz`)) {
   console.log(`연관 사전: 정렬 쌍 ${pairs.length}개 → 한국어 조각 ${Object.keys(dict).length}개`);
 }
 
+// ---------- 작은 정적 임베딩 (data/embed-model.bin, scripts/train-embed.mjs 가 만든 학습 결과): gzip 으로 배포 ----------
+if (existsSync('data/embed-model.bin')) {
+  const bin = readFileSync('data/embed-model.bin');
+  writeFileSync(`${OUT}/embed-model.bin.gz`, gzipSync(bin, { level: 9 }));
+  console.log(`임베딩 모델: ${bin.length}B → gzip ${gzipSync(bin, { level: 9 }).length}B`);
+}
+
 // ---------- 라이선스 고지: 배포되는 사이트에도 NOTICE 와 Apache-2.0 전문을 함께 둔다 ----------
 writeFileSync(`${OUT}/NOTICE.txt`, readFileSync('NOTICE'));
 writeFileSync(`${OUT}/LICENSE-Apache-2.0.txt`, readFileSync('LICENSES/Apache-2.0.txt'));
