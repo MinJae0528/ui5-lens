@@ -39,5 +39,15 @@ jobs:
           npx vite preview --port 4173 --strictPort > preview.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:4173/ > /dev/null && break; sleep 1; done
           node scripts/test-sanitize.mjs http://localhost:4173/ /sanitize-test.js
+      - name: 화면 전체 시험(E2E, 실제 자료로 빌드한 결과물을 vite preview 로 서빙)
+        env:
+          BROWSER_CHANNEL: chrome
+        run: |
+          npm run build:data
+          npx vite build
+          npx vite preview --port 4175 --strictPort --bypass-lock > e2e-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:4175/ > /dev/null && break; sleep 1; done
+          curl -sf http://localhost:4175/ > /dev/null || { cat e2e-preview.log; exit 1; }
+          node scripts/e2e.mjs http://localhost:4175/
       - name: 의존성 취약점(높음 이상이면 실패)
         run: npm audit --audit-level=high

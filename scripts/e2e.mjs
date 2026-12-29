@@ -6,7 +6,7 @@ import { createServer } from 'node:http';
 const URL_ = process.argv[2] ?? 'http://localhost:5173/';
 const SHOTS = process.argv[3];
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'msedge', headless: true });
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  — ' + extra : ''}`); };
 const names = (page) => page.$$eval('#cands .card-name', (els) => els.map((e) => e.textContent));
@@ -1275,6 +1275,7 @@ for (const [width, scheme] of [[390, 'light'], [390, 'dark'], [320, 'light'], [1
   if (width === 390 && scheme === 'light') {
     await p.click('.help a[href*="q=Table"]');
     await p.waitForFunction(() => !document.querySelector('.help'));
+    await p.waitForFunction(() => document.querySelector('#q')?.value === 'Table', null, { timeout: 5000 }).catch(() => {}); // 닫힌 직후 입력창 반영이 한 박자 늦을 수 있다
     check('설명서 휴대폰 폭: 바로가기를 누르면 패널이 닫히고 화면이 열림', (await p.inputValue('#q')) === 'Table');
   }
   await p.context().close();
