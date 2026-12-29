@@ -22,6 +22,15 @@ test('별칭 사전: 한국어 음역(체크박스·스위치 …)은 같은 이
   }
 });
 
+test('별칭 사전: 한 글자 음역(탭·폼·앱·뷰)은 이름에 그 영어 낱말이 들어 있는 클래스만 가리킨다', () => {
+  const want: Record<string, string> = { 탭: 'Tab', 폼: 'Form', 앱: 'App', 뷰: 'View' };
+  for (const [term, word] of Object.entries(want)) {
+    const a = aliases.find((x) => x.term === term);
+    assert.ok(a, term);
+    for (const api of a.apis) assert.ok(api.split('.').pop()!.includes(word), term + ' → ' + api);
+  }
+});
+
 test('첫 화면 문서: 언어·설명·아이콘(404 방지)이 있고, 본문은 main 영역이다', () => {
   const html = readFileSync('index.html', 'utf8');
   assert.match(html, /<html lang="ko">/);

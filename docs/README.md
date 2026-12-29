@@ -62,6 +62,7 @@ ERP Lens는 UI5 API 후보를 검색하고, 선택한 API의 구조·사용 조�
 | [다음 라운드 후보](quality-next-candidates-2026-12-24.md) | 3라운드 끝 시점의 자체 진단과 우선순위 |
 | [품질 4라운드(1): 상세 직접 열기 순서](quality-round4-detail-order-2026-12-29.md) | 상세 표시 −34%, 총량 동일, 시도해서 접은 안 |
 | [품질 5라운드: 첫 화면 레이아웃 이동 제거](quality-round5-cls-2026-12-29.md) | CLS 0.061→0, 접은 안 |
+| [품질 6라운드: 사용자 체감 품질 진단](quality-round6-diagnosis-2026-12-29.md) | 한국어 비율, 0건 검색, 오류 경로 수치표와 화면 변경 제안 순위 |
 | [설계안: 클래스 상세 단위 내려받기](design-detail-split-2026-12-24.md) | 구현 전 설계(승인 대기) |
 | [ABAP 자료 작성 기록](abap-data-history.md) | ABAP 안내 상자에 있던 날짜별 작성 기록 |
 
