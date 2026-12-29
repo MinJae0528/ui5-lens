@@ -273,6 +273,9 @@ await page.context().close();
   await p.goto(URL_ + '#?v=1.154&q=Card&api=sap.f.Card&tab=examples'); await p.waitForSelector('[role=tab][aria-selected=true]:has-text("예제")', { timeout: 10000 }).catch(() => {});
   t = await tabsOf();
   check('주소로 예제 탭을 연 경우: 내용이 없어도 그 탭이 보이고 선택됨(예전 주소가 깨지지 않음)', t.some((x) => /^예제/.test(x)) && (await p.$eval('.detail-pane [role=tab][aria-selected=true]', (e) => e.textContent)).startsWith('예제'));
+  await ctx.close();
+}
+
 // 11e. 주소의 버전·개념·ABAP 항목이 앱에 없으면 한 줄로 알린다(말없이 첫 화면으로 가지 않음). 있는 주소에는 안내가 없다
 {
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
