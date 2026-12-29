@@ -17,6 +17,12 @@ export interface PackedModel {
   idf: number[];
   classes: { id: string; c: [number[], number[]]; n: number[]; d: number[]; w: number[] }[];
 }
+/** 가중치를 소수 둘째 자리로 줄인다. 배포 파일이 작아지고(브로틀리 약 66KB 감소), 추천 점수 시험에서는 순위가 하나도 바뀌지 않았다. 평가 스크립트도 같은 모델을 쓰도록 이 함수를 거친다. */
+export function roundModel(m: RecipeModel, digits = 2): RecipeModel {
+  const q = (x: number) => +x.toFixed(digits);
+  const vec = (v: [number, number][]): [number, number][] => v.map(([i, w]): [number, number] => [i, q(w)]).filter(([, w]) => w > 0);
+  return { ...m, idf: m.idf.map(q), classes: m.classes.map((c) => ({ id: c.id, centroid: vec(c.centroid), samples: c.samples.map(vec).filter((s) => s.length) })) };
+}
 const packVec = (v: [number, number][]): [number[], number[]] => {
   let p = 0; const d: number[] = [], w: number[] = [];
   for (const [i, x] of v) { d.push(i - p); p = i; w.push(Math.round(x * 1000)); }

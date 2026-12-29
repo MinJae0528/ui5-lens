@@ -11,7 +11,7 @@ export interface Rec { c: CorpusEntry; score: number; why: { name: string[]; des
 export interface UsedIntent { ko: string; en: string[] }
 export interface RecResult { results: Rec[]; used: UsedIntent[]; terms: Map<string, number>; unknown: boolean; hasKorean: boolean }
 interface Doc { c: CorpusEntry; base: string; name: Set<string>; desc: string[]; mem: Set<string> }
-export interface RecIndex { docs: Doc[]; df: Map<string, number>; N: number; ko: GramIndex; ext: Map<string, string | undefined> }
+export interface RecIndex { docs: Doc[]; df: Map<string, number>; N: number; ko: GramIndex; ext: Map<string, string | undefined>; syn: GramIndex; synOf: number[] }
 
 const STOP = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'for', 'and', 'or', 'with', 'how', 'do', 'i', 'want', 'add', 'make', 'create', 'show', 'use', 'can', 'is', 'it', 'my', 'that', 'this', 'when', 'user', 'users', 'which', 'what', 'need', 'api', 'ui5', 'not', 'no', 'be', 'are', 'was', 'you', 'your', 'from', 'but', 'if', 'as', 'at', 'by', 'so', 'any', 'all', 'will', 'should', 'would', 'has', 'have', 'had', 'get', 'put', 'out', 'up', 'one']);
 
@@ -69,25 +69,37 @@ export function interpret(query: string, intents: IntentEntry[], verbs = false):
 export const CORE_PREFIXES = ['sap.m.', 'sap.f.', 'sap.ui.core.', 'sap.ui.table.', 'sap.ui.layout.', 'sap.ui.unified.', 'sap.uxap.', 'sap.tnt.', 'sap.ui.model.', 'sap.ui.codeeditor.', 'sap.ui.integration.', 'sap.viz.', 'sap.chart.', 'sap.suite.ui.microchart.'];
 export const isCore = (name: string): boolean => CORE_PREFIXES.some((p) => name.startsWith(p));
 
-export function buildIndex(corpus: CorpusEntry[]): RecIndex {
+/** 합성 질문(recSyn.ts)이 한국어 설명 겹침 점수를 대신할 때 곱하는 값. 개선용 질문의 점수가 가장 높았던 값(1.5)이다. */
+export const SYN_WEIGHT = 1.5;
+
+/** syn: 클래스 전체 이름 → 합성 질문들. 없으면 이전과 똑같이 동작한다. */
+export function buildIndex(corpus: CorpusEntry[], syn?: Record<string, string[]>): RecIndex {
   const docs: Doc[] = corpus.map((c) => {
     const base = c.n.split('.').pop() as string;
     return { c, base: base.toLowerCase(), name: new Set([...tokens(base), base.toLowerCase()]), desc: tokens(c.t), mem: new Set(tokens(c.m)) };
   });
   const df = new Map<string, number>();
   for (const d of docs) for (const t of new Set([...d.name, ...d.desc, ...d.mem])) df.set(t, (df.get(t) ?? 0) + 1);
-  return { docs, df, N: docs.length, ko: gramIndex(corpus.map((c) => c.k ?? '')), ext: new Map(corpus.map((c) => [c.n, c.x])) };
+  const synText: string[] = [], synOf: number[] = [];
+  corpus.forEach((c, i) => { for (const q of syn?.[c.n] ?? []) { synText.push(q); synOf.push(i); } });
+  return { docs, df, N: docs.length, ko: gramIndex(corpus.map((c) => c.k ?? '')), ext: new Map(corpus.map((c) => [c.n, c.x])), syn: gramIndex(synText), synOf };
 }
 
 /** 질문이 길수록(공백 뺀 글자 수 LONG_FROM → LONG_TO) 한국어 설명 겹침 가중치를 KO_WEIGHT 에서 KO_WEIGHT_LONG 로 올린다. 서술형 질문은 설명 문장과 겹치는 낱말이 많아 믿을 만하다. */
 export const LONG_FROM = 10, LONG_TO = 16;
 export function koWeight(query: string): number {
   const n = query.replace(/\s+/g, '').length;
-  return KO_WEIGHT + (KO_WEIGHT_LONG - KO_WEIGHT) * Math.min(1, Math.max(0, (n - LONG_FROM) / (LONG_TO - LONG_FROM)));
+  return P.ko + (P.koLong - P.ko) * Math.min(1, Math.max(0, (n - LONG_FROM) / (LONG_TO - LONG_FROM)));
 }
 
 /** 한국어 설명 겹침과 작업 분류기(prior: 클래스 → 0~1)가 점수에 더하는 크기. 개발 질문(dev-codex.json)으로 정했다. */
 export const KO_WEIGHT = 30, KO_WEIGHT_LONG = 90, PRIOR_WEIGHT = 25, SAPM = 1.15;
+/** 점수 계수 모음. 기본값은 위 상수와 같고, 실험 스크립트(scripts/exp)만 값을 바꾼다. 화면은 기본값을 쓴다. */
+export const P = {
+  ko: KO_WEIGHT, koLong: KO_WEIGHT_LONG, prior: PRIOR_WEIGHT, sapm: SAPM,
+  name: 3, base: 3, desc: 0.8, mem: 0.6, matchedMix: 0.5, nameMix: 0.6,
+  control: 1.25, other: 1, cls: 0.7, dep: 0.35, nonCore: 0.7, syn: SYN_WEIGHT,
+};
 
 /** 사전 낱말이 없는 질문에서 한국어 설명 겹침 점수가 이 값 이상인 후보만 인정한다. */
 export const KO_ONLY_MIN = 0.12;
@@ -97,10 +109,10 @@ function koOnly(query: string, index: RecIndex, ko: Map<number, number>, used: U
     const d = index.docs[i];
     if (k < KO_ONLY_MIN) continue;
     let score = koWeight(query) * k;
-    if (d.c.n.startsWith('sap.m.')) score *= SAPM;
-    score *= d.c.c === 1 ? 1.25 : d.c.c === 2 || d.c.c === 3 ? 1 : 0.7;
-    if (d.c.dp) score *= 0.35;
-    if (!isCore(d.c.n)) score *= 0.7;
+    if (d.c.n.startsWith('sap.m.')) score *= P.sapm;
+    score *= d.c.c === 1 ? P.control : d.c.c === 2 || d.c.c === 3 ? P.other : P.cls;
+    if (d.c.dp) score *= P.dep;
+    if (!isCore(d.c.n)) score *= P.nonCore;
     out.push({ c: d.c, score, why: { name: [], desc: [], mem: [] }, matched: 0, ko: true });
   }
   out.sort((a, b) => b.score - a.score || a.c.n.localeCompare(b.c.n));
@@ -111,6 +123,7 @@ export function recommend(index: RecIndex, query: string, intents: IntentEntry[]
   const { terms, used, hasKorean } = interpret(query, intents);
   // 사전 낱말도 영어 낱말도 없으면 모르는 질문으로 본다(한국어 설명의 우연한 겹침만으로는 지어내지 않는다).
   const ko = gramScores(index.ko, query);
+  if (P.syn && index.synOf.length) for (const [j, v] of gramScores(index.syn, query)) { const i = index.synOf[j]; const x = v * P.syn; if (x > (ko.get(i) ?? 0)) ko.set(i, x); }
   // 사전·영어 낱말이 없어도, 공식 설명의 한국어 번역과 충분히 겹치면 그것만으로 후보를 낸다(KO_ONLY_MIN 미만이면 모르는 질문).
   if (terms.size === 0) return koOnly(query, index, ko, used, terms, hasKorean, limit);
   const out: Rec[] = [];
@@ -120,10 +133,10 @@ export function recommend(index: RecIndex, query: string, intents: IntentEntry[]
     for (const [t, w] of terms) {
       const idf = Math.log(1 + index.N / (1 + (index.df.get(t) ?? 0)));
       let s = 0;
-      if (d.name.has(t)) { nameHits++; s += 3; why.name.push(t); if (t === d.base) s += 3; }
+      if (d.name.has(t)) { nameHits++; s += P.name; why.name.push(t); if (t === d.base) s += P.base; }
       const tf = d.desc.filter((x) => x === t).length;
-      if (tf) { s += 0.8 * Math.min(tf, 2); why.desc.push(t); }
-      if (d.mem.has(t)) { s += 0.6; why.mem.push(t); }
+      if (tf) { s += P.desc * Math.min(tf, 2); why.desc.push(t); }
+      if (d.mem.has(t)) { s += P.mem; why.mem.push(t); }
       if (s) { matched++; score += idf * w * s; }
     }
     // 사전이 붙인 용어는 서로 대체 가능한 동의어라 하나만 겹쳐도 된다. 사전 해석이 없는 자유 영어 입력(3단어 이상)만 최소 2개 겹침을 요구한다.
@@ -131,14 +144,14 @@ export function recommend(index: RecIndex, query: string, intents: IntentEntry[]
     if (used.length === 0 && terms.size >= 3 && matched < 2 && !p) continue;
     if (!matched && !p && k < 0.25) continue;
     if (matched) {
-      score *= 0.5 + 0.5 * (matched / terms.size);
-      score *= 1 + 0.6 * (nameHits / terms.size);
+      score *= (1 - P.matchedMix) + P.matchedMix * (matched / terms.size);
+      score *= 1 + P.nameMix * (nameHits / terms.size);
     }
-    score += koWeight(query) * k + PRIOR_WEIGHT * p;
-    if (d.c.n.startsWith('sap.m.')) score *= SAPM;
-    score *= d.c.c === 1 ? 1.25 : d.c.c === 2 || d.c.c === 3 ? 1 : 0.7;
-    if (d.c.dp) score *= 0.35;
-    if (!isCore(d.c.n)) score *= 0.7;
+    score += koWeight(query) * k + P.prior * p;
+    if (d.c.n.startsWith('sap.m.')) score *= P.sapm;
+    score *= d.c.c === 1 ? P.control : d.c.c === 2 || d.c.c === 3 ? P.other : P.cls;
+    if (d.c.dp) score *= P.dep;
+    if (!isCore(d.c.n)) score *= P.nonCore;
     out.push({ c: d.c, score, why, matched, ...(k >= 0.1 ? { ko: true } : {}), ...(p ? { task: true } : {}) });
   }
   out.sort((a, b) => b.score - a.score || a.c.n.localeCompare(b.c.n));

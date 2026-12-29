@@ -5,7 +5,8 @@
 //   node scripts/build-data.mjs 1.120 1.71 # 특정 마이너만 (빠른 개발용; availability 는 해당 버전 칸만 갱신)
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { packLib, verifyPack } from './lib-pack.mjs';
-import { packModel } from '../src/domain/recipeModel.ts';
+import { packModel, roundModel } from '../src/domain/recipeModel.ts';
+import { parseSynText } from '../src/domain/recSyn.ts';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { mtKey, mtUnit } from './mt-unit.mjs';
 import { createHash } from 'node:crypto';
@@ -362,8 +363,26 @@ if (existsSync('data/recipes.json') && existsSync(`${OUT}/v/${BASE_MINOR}/member
   console.log(`레시피 ${src.recipes.length}개 검증`);
   // 소형 분류 모델(브라우저가 gzip 으로 내려받음)과 그 독립 평가 결과(화면에 정확도로 공개)
   // 압축하지 않은 JSON 으로 둔다: 배포 호스트(Vercel)가 브로틀리로 보내 gzip 파일보다 작다. 내려받는 크기를 줄인 v2 모양(packModel)으로 저장.
-  if (existsSync('data/recipe-model.json')) writeFileSync(`${OUT}/recipe-model.v2.json`, JSON.stringify(packModel(JSON.parse(readFileSync('data/recipe-model.json', 'utf8')))));
+  if (existsSync('data/recipe-model.json')) writeFileSync(`${OUT}/recipe-model.v2.json`, JSON.stringify(packModel(roundModel(JSON.parse(readFileSync('data/recipe-model.json', 'utf8'))))));
   if (existsSync('data/external/test-result.json')) writeFileSync(`${OUT}/hybrid-eval.json`, readFileSync('data/external/test-result.json'));
+}
+
+// ---------- 합성 학습 질문 (data/synthetic/*.txt): 이름이 기준 버전 공식 자료에 실제로 있는지 검증하고 rec-syn.json 으로 배포 ----------
+if (existsSync('data/synthetic/class-questions.txt') && existsSync(`${OUT}/v/${BASE_MINOR}/members.json.gz`)) {
+  const rd = (p) => readFileSync(p, 'utf8');
+  const syn = parseSynText([
+    ...readdirSync('data/synthetic').filter((f) => /^class-questions.*\.txt$/.test(f)).sort().map((f) => ({ text: rd(`data/synthetic/${f}`), kind: 'class' })),
+    ...readdirSync('data/synthetic').filter((f) => /^member-questions.*\.txt$/.test(f)).sort().map((f) => ({ text: rd(`data/synthetic/${f}`), kind: 'member' })),
+  ]);
+  const idx = JSON.parse(gunzipSync(readFileSync(`${OUT}/v/${BASE_MINOR}/intent.json.gz`)).toString('utf8'));
+  const mem = JSON.parse(gunzipSync(readFileSync(`${OUT}/v/${BASE_MINOR}/members.json.gz`)).toString('utf8'));
+  const classes = new Set(idx.map((e) => e.n));
+  const rows = new Set(mem.m.map(([ci, , n]) => `${mem.c[ci]}#${n}`));
+  for (const c of Object.keys(syn.c)) if (!classes.has(c)) errors.push(`synthetic: 클래스 ${c} 가 ${BASE_MINOR} 공식 자료에 없음`);
+  for (const [c, names] of syn.m) for (const n of names) if (!rows.has(`${c}#${n}`)) errors.push(`synthetic: ${c}#${n} 가 ${BASE_MINOR} 공식 자료에 없음`);
+  // 압축하지 않은 JSON 으로 둔다(배포 호스트가 브로틀리로 보낸다).
+  writeFileSync(`${OUT}/rec-syn.json`, JSON.stringify(syn));
+  console.log(`합성 질문 검증: 클래스 ${Object.keys(syn.c).length}개, 멤버 묶음 ${syn.m.length}개`);
 }
 
 // ---------- 라이선스 고지: 배포되는 사이트에도 NOTICE 와 Apache-2.0 전문을 함께 둔다 ----------
