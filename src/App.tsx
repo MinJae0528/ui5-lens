@@ -266,7 +266,7 @@ function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global
           {route.api ? (
             <Detail
               key={`${meta.minor}/${route.api}`} name={route.api} g={g} vd={vd} known={c.known} route={route} setRoute={setRoute} siblings={c.siblings}
-              onBack={closeApi} backLabel={mode === 'concept' && route.cp ? '← 개념으로' : undefined}
+              onBack={closeApi} backLabel={mode === 'concept' && route.cp ? '개념으로' : undefined}
               onApi={c.select} onVersion={onVersion}
             />
           ) : mode === 'concept' ? (

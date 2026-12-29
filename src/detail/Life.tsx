@@ -83,7 +83,7 @@ export function VersionGlance({ name, g, current, deprecated, since, onVersion, 
         <span className="muted small"> · {d.intro.startsWith('≤') ? `도입 ${d.intro.split(' — ')[0]}` : d.introExact ? `도입 ${d.oldest.m}` : '도입 시점은 “버전” 탭 참고'}{d.removed ? ' · 이후 사라짐' : ''}{since ? ` · 공식 since ${since}` : ''}</span>
         <button className="link small" onClick={onMore}>자세히</button>
       </div>
-      <div className="dots" role="group" aria-label="버전별 존재 여부(오래된 버전 → 최신)">
+      <div className="dots" role="group" aria-label="버전별 존재 여부(오래된 버전부터 최신까지)">
         {[...d.cells].reverse().map((c) => (
           <button key={c.m} className={`dot av-${c.st} ${c.m === current ? 'cur' : ''}`} onClick={() => onVersion(c.m)}
             title={`${c.version}: ${stLabel(c.st)}`} aria-label={`${c.m} ${stLabel(c.st)}`} />
@@ -138,7 +138,7 @@ export function MemberGlance({ symbol, memberKey, since, g, current, onVersion, 
         <span className="muted small"> · {d.intro.startsWith('≤') ? `도입 ${d.intro.split(' — ')[0]}` : d.introExact ? `도입 ${d.oldest.m}` : '도입 시점은 “버전” 탭 참고'}{d.removed ? ' · 이후 사라짐' : ''}{since ? ` · 공식 since ${since}` : ''}</span>
         <button className="link small" onClick={onMore}>자세히</button>
       </div>
-      <div className="dots" role="group" aria-label="버전별 존재 여부(오래된 버전 → 최신)">
+      <div className="dots" role="group" aria-label="버전별 존재 여부(오래된 버전부터 최신까지)">
         {[...d.cells].reverse().map((c) => (
           <button key={c.m} className={`dot av-${c.st} ${c.m === current ? 'cur' : ''}`} onClick={() => onVersion(c.m)} title={`${c.version}: ${stLabel(c.st)}`} aria-label={`${c.m} ${stLabel(c.st)}`} />
         ))}

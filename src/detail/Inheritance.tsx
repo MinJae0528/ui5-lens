@@ -10,7 +10,7 @@ export function Inheritance({ chain, p }: { chain: ApiDoc[]; p: DetailProps }) {
           {chain.map((d, i) => (
             <li key={d.name} className={i === 0 ? 'self' : ''}>
               {i === 0 ? <b className="mono">{d.name}</b> : p.known.has(d.name) ? <button className="link mono" onClick={() => p.onApi(d.name)}>{d.name}</button> : <span className="mono">{d.name}</span>}
-              <span className="muted small"> {i === 0 ? '← 지금 보는 클래스' : '부모'} · 속성 {d.properties.length} · 메서드 {d.methods.length} · 이벤트 {d.events.length} · 구성 요소 {d.aggregations.length} · 연결 {d.associations.length}</span>
+              <span className="muted small"> {i === 0 ? '지금 보는 클래스' : '부모'} · 속성 {d.properties.length} · 메서드 {d.methods.length} · 이벤트 {d.events.length} · 구성 요소 {d.aggregations.length} · 연결 {d.associations.length}</span>
             </li>
           ))}
         </ol>

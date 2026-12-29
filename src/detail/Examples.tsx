@@ -47,7 +47,7 @@ export function Examples({ ko, minor, officialUrl }: { ko: KoDoc | null; minor: 
             {v.status === 'passed' && <p className="muted small">확인 방법: 실제 UI5 {v.actualVersion}을 브라우저(Edge)에 로드해 예제를 실행했고, 오류 없이 {v.check}가 렌더링됨을 확인했습니다. (화면 렌더링 확인이며 사용자 조작 시나리오까지 확인한 것은 아닙니다.)</p>}
             <Code code={ex.code} label="JavaScript (sap.ui.require)" />
             <div className="row">
-              <button className="btn" onClick={() => setRun(run === ex.id ? null : ex.id)}>{run === ex.id ? '실행 닫기' : '▶ 실행해 보기 (인터넷 필요 · 공식 UI5 서버에서 불러옴)'}</button>
+              <button className="btn" onClick={() => setRun(run === ex.id ? null : ex.id)}>{run === ex.id ? '실행 닫기' : '실행해 보기 (인터넷 필요 · 공식 UI5 서버에서 불러옴)'}</button>
             </div>
             {run === ex.id && <ExampleFrame code={ex.code} title={ex.title} />}
           </article>

@@ -33,7 +33,7 @@ export function Landing({ vd, g, mode, onQuick, onMode, onLib, onPick, guide }: 
       </>}
       {mode === 'browse' && <>
         <h2>라이브러리별 보기</h2>
-        <p className="lead">ui5.sap.com의 API Reference 처럼 라이브러리 → 클래스 순으로 훑어봅니다. 왼쪽에서 라이브러리를 고르고, 클래스를 누르면 탭(개요·생성자·속성·구성 요소·연결·이벤트·메서드·상속·버전)으로 오가며 볼 수 있습니다.</p>
+        <p className="lead">ui5.sap.com의 API Reference 처럼 라이브러리, 클래스 순으로 훑어봅니다. 왼쪽에서 라이브러리를 고르고, 클래스를 누르면 탭(개요·생성자·속성·구성 요소·연결·이벤트·메서드·상속·버전)으로 오가며 볼 수 있습니다.</p>
         <div className="try"><h3>자주 쓰는 라이브러리</h3>
           <div className="chips">{topLibs.map((l) => <button key={l.lib} className="chip mono-chip" onClick={() => onLib(l.lib)}>{l.lib} <small>{l.count}</small></button>)}</div></div>
       </>}

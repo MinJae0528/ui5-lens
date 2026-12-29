@@ -34,7 +34,7 @@ export function Detail(p: DetailProps) {
     return () => { alive = false; };
   }, [name, attempt]);
 
-  const back = <button className="btn back" onClick={p.onBack}>{p.backLabel ?? '← 검색 결과'}</button>;
+  const back = <button className="btn back" onClick={p.onBack}>{p.backLabel ?? '검색 결과'}</button>;
 
   if (state.status === 'loading') return (
     <div className="detail"><div className="detail-bar">{back}</div>

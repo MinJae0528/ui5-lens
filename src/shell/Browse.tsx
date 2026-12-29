@@ -51,7 +51,7 @@ export function Browse({ index, lib, selected, onLib, onPick }: { index: IndexEn
   return (
     <div className="browse">
       <div className="search-box">
-        <button className="btn small" onClick={() => onLib('')}>← 라이브러리 목록</button>
+        <button className="btn small" onClick={() => onLib('')}>라이브러리 목록</button>
         <h3 className="lib-title mono">{lib}</h3>
         <label htmlFor="clsq" className="sr-only">{lib} 안에서 이름 검색</label>
         <input id="clsq" type="search" placeholder={`${lib} 안에서 이름 검색`} value={filter} onChange={(e) => { setFilter(e.target.value); setLimit(150); }} autoComplete="off" spellCheck={false} />

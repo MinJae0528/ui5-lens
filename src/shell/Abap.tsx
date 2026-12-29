@@ -101,7 +101,7 @@ export function AbapDetail({ res, ab, onBack, tcodes, onTcode, compares, onCompa
   }
   return (
     <div className="stack">
-      <button className="btn small only-narrow" onClick={onBack}>← 목록</button>
+      <button className="btn small only-narrow" onClick={onBack}>목록</button>
       <header className="detail-head">
         <div className="eyebrow">ABAP · {e.group}</div>
         <h2 className="api-name">{e.term}</h2>
@@ -120,7 +120,7 @@ export function AbapDetail({ res, ab, onBack, tcodes, onTcode, compares, onCompa
       {relCmp.length > 0 && onCompare && (
         <section>
           <h3>이 항목과 헷갈리는 짝</h3>
-          <div className="relchips">{relCmp.map((c) => <button key={c.id} className="relchip" onClick={() => onCompare(c.id)}>{c.title} →</button>)}</div>
+          <div className="relchips">{relCmp.map((c) => <button key={c.id} className="relchip" onClick={() => onCompare(c.id)}>{c.title}</button>)}</div>
         </section>
       )}
       <section>
@@ -188,7 +188,7 @@ export function TcodeDetail({ res, ab, onBack, onTcode, onConcept, syntax }: { r
   const conceptTitle = e.concept ? syntax?.entries.find((x) => x.id === e.concept!.id)?.term ?? e.concept.label : '';
   return (
     <div className="stack">
-      <button className="btn small only-narrow" onClick={onBack}>← 목록</button>
+      <button className="btn small only-narrow" onClick={onBack}>목록</button>
       <header className="detail-head">
         <div className="eyebrow">ABAP · tcode 사전 · {e.group}</div>
         <h2 className="api-name">{e.kind === 'command' ? e.name : `${e.code} · ${e.name}`}</h2>
@@ -293,7 +293,7 @@ export function CompareDetail({ res, ab, onBack, onSyntax, syntax }: { res: Retu
   const known = new Set(syntax?.entries.map((e) => e.id) ?? []);
   return (
     <div className="stack">
-      <button className="btn small only-narrow" onClick={onBack}>← 목록</button>
+      <button className="btn small only-narrow" onClick={onBack}>목록</button>
       <header className="detail-head">
         <div className="eyebrow">ABAP · 헷갈리는 짝</div>
         <h2 className="api-name">{c.title}</h2>
@@ -311,7 +311,7 @@ export function CompareDetail({ res, ab, onBack, onSyntax, syntax }: { res: Retu
       </section>
       <section>
         <h3>자세히 보기 <small className="muted">(문법 사전의 해당 항목)</small></h3>
-        <div className="relchips">{c.related.filter(([id]) => !syntax || known.has(id)).map(([id, label]) => <button key={id} className="relchip" onClick={() => onSyntax(id)}>{label} →</button>)}</div>
+        <div className="relchips">{c.related.filter(([id]) => !syntax || known.has(id)).map(([id, label]) => <button key={id} className="relchip" onClick={() => onSyntax(id)}>{label}</button>)}</div>
         <p className="muted small">이 비교는 공식 문서를 번역한 것이 아니라 AI가 문법 사전의 내용에서 차이만 모은 요약입니다. 정확한 내용은 문법 사전 항목의 공식 문서 링크와 시스템 화면이 기준입니다.</p>
       </section>
     </div>

@@ -64,9 +64,9 @@ export function MemberPage({ p, chain, ko, kind, name, back }: { p: DetailProps;
       <header className="detail-head">
         <div className="crumb" aria-label="위치">
           <button className="link mono" onClick={() => setRoute({ mem: '', tab: 'overview', mq: '' }, true)}>{doc.name}</button>
-          <span aria-hidden="true"> › </span>
+          <span aria-hidden="true"> / </span>
           <button className="link" onClick={goClass}>{spec.label}</button>
-          <span aria-hidden="true"> › </span><b>{name}</b>
+          <span aria-hidden="true"> / </span><b>{name}</b>
         </div>
         <h2 className="api-name">{name}<span className="sig">{signature(kind, m)}</span></h2>
         <div className="badges">
