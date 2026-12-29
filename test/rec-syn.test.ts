@@ -58,3 +58,20 @@ test('roundModel: 가중치를 소수 둘째 자리로 줄이고, 0 이 된 항�
   assert.deepEqual(r.classes[0].samples, [[[0, 0.12]]]);
   assert.deepEqual(roundModel(r), r);
 });
+
+test('자동 파생: 합성 질문이 없는 항목은 공식 한국어 설명 조각으로 겹침을 재고, 합성 질문이 잘 맞는 질문에는 끼어들지 않는다', async () => {
+  const { autoPieces } = await import('../src/domain/koMatch.ts');
+  assert.deepEqual(autoPieces('', 2), []);
+  assert.deepEqual(autoPieces('가나다라 마바사아, 자차카타. 짧다', 2), ['가나다라 마바사아', '자차카타']);
+  assert.deepEqual(autoPieces('가나다라 마바사아, 자차카타', 1), ['가나다라 마바사아, 자차카타']);
+  const mk = (n: string, k: string): CorpusEntry => ({ n, c: 1, k, t: '', m: '', x: '' } as CorpusEntry);
+  const cs = [mk('sap.x.Alpha', '달력에서 날짜 범위를 고르는 컨트롤'), mk('sap.x.Beta', '표 머리글을 고정하는 컨트롤')];
+  const q = '날짜 범위를 고르고 싶어요';
+  const off = recommend(buildIndex(cs, { 'sap.x.Beta': ['표 머리글 고정'] }, 0), q, [], 2);
+  const on = recommend(buildIndex(cs, { 'sap.x.Beta': ['표 머리글 고정'] }, 2), q, [], 2);
+  assert.ok(on.results.length >= 1 && on.results[0].c.n === 'sap.x.Alpha');
+  assert.ok((on.results[0].score ?? 0) >= (off.results[0]?.score ?? 0));
+  // 합성 질문이 질문과 거의 같으면(top >= AUTO_TAU) 자동 파생 점수는 쓰지 않는다
+  const near = recommend(buildIndex(cs, { 'sap.x.Beta': [q] }, 2), q, [], 2);
+  assert.equal(near.results[0].c.n, 'sap.x.Beta');
+});

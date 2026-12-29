@@ -1,0 +1,1096 @@
+{
+ "cls": [
+  {
+   "n": "sap.ui.mdc.Field",
+   "t": "The Field control is used to bind its value to data of a certain data type. Based on the data type settings, a default control is rendered by the Field as follows: In display mode, usually a Text control is rendered. If multipleLines is set, an ExpandableText control is rendered. If fieldInfo is set and it is configured to be triggerable, a Link control is rendered. The multipleLines property is forwarded to the wrap"
+  },
+  {
+   "n": "sap.ui.integration.Host",
+   "t": "Provides application-level functions and services to an integration card. Examples may include, but are not limited to options like: share a card, remove a card."
+  },
+  {
+   "n": "sap.m.p13n.FilterController",
+   "t": "The FilterController entity serves as a base class to create personalization implementations that are specific to filtering."
+  },
+  {
+   "n": "sap.ui.mdc.Table",
+   "t": "A metadata-driven table to simplify the usage of existing tables, such as the ResponsiveTable and GridTable controls. The metadata needs to be provided via the TableDelegate implementation as sap.ui.mdc.table.PropertyInfo and sap.ui.mdc.table.ComplexPropertyInfo . Note: Read and write access to internal elements is not permitted. Such elements are, for example, the inner table including its children. This is independ"
+  },
+  {
+   "n": "sap.ui.model.odata.ODataMessageParser",
+   "t": "OData implementation of the sap.ui.core.message.MessageParser class. Parses message responses from the back end."
+  },
+  {
+   "n": "sap.ui.layout.BlockLayoutRow",
+   "t": "The BlockLayoutRow is used as an aggregation to the BlockLayout. It aggregates Block Layout cells. The BlockLayoutRow has 2 rendering modes - scrollable and non scrollable."
+  },
+  {
+   "n": "sap.f.semantic.SendMessageAction",
+   "t": "A semantic-specific button, eligible for the sendMessageAction aggregation of the sap.f.semantic.SemanticPage to be placed in the share menu within its title."
+  },
+  {
+   "n": "sap.ui.mdc.filterbar.IFilterContainer",
+   "t": "The IFilterContainer is the base container for the visualization of the filter items in the FilterBar control."
+  },
+  {
+   "n": "sap.m.ImageContent",
+   "t": "This control can be used to display image content in a GenericTile."
+  },
+  {
+   "n": "sap.m.upload.ActionsPlaceholder",
+   "t": "The control acts as placeholder to position specific action controls (Upload, Upload from cloud) on headertoolbar of table with connected plugin UploadSetwithTable Plugin. The type of action control placed on the headertoolbar is determined by the UploadSetwithTableActionPlaceHolder enum set. This control is supposed to be used only within the association of the UploadSetwithTable Plugin."
+  },
+  {
+   "n": "sap.f.semantic.FooterMainAction",
+   "t": "A semantic-specific button, eligible for the footerMainAction aggregation of the sap.f.semantic.SemanticPage to be placed in its footer."
+  },
+  {
+   "n": "sap.ui.core.util.MockServer",
+   "t": "Class to mock http requests made to a remote server supporting the OData V2 REST protocol."
+  },
+  {
+   "n": "sap.ui.layout.cssgrid.GridSettings",
+   "t": "Holds a set of CSS display:grid properties"
+  },
+  {
+   "n": "sap.ui.fl.variants.VariantManagement",
+   "t": "Can be used to manage variants. You can use this control in most controls that are enabled for key user adaptation . Note: On the user interface, variants are generally referred to as \"views\"."
+  },
+  {
+   "n": "sap.f.GridContainerSettings",
+   "t": "Holds a set of settings that define the dimensions of sap.f.GridContainer . Can be used to define the sizes of columns and rows for different screen sizes, by using the layout aggregations of sap.f.GridContainer ."
+  },
+  {
+   "n": "sap.f.AvatarGroupItem",
+   "t": "Represents a single avatar item displayed in the sap.f.AvatarGroup control. Overview The AvatarGroupItem control allows you to define additional properties that are applied when rendering each AvatarGroupItem instance in the sap.f.AvatarGroup control."
+  },
+  {
+   "n": "sap.m.semantic.DiscussInJamAction",
+   "t": "A DiscussInJamAction button has default semantic-specific properties and is eligible for aggregation content of a sap.m.semantic.SemanticPage ."
+  },
+  {
+   "n": "sap.ui.mdc.table.ColumnSettings",
+   "t": "The table type info class for the metadata-driven table."
+  },
+  {
+   "n": "sap.m.LightBoxItem",
+   "t": "Represents an item which is displayed within an sap.m.LightBox. This item holds all properties of the image as well as the title and subtitle."
+  },
+  {
+   "n": "module:sap/ui/core/date/UI5Date",
+   "t": "A date implementation considering the configured time zone A subclass of JavaScript Date that considers the configured time zone, see Localization.getTimezone . All JavaScript Date functions that use the local browser time zone, like getDate , setDate , and toString , are overwritten and use the configured time zone to compute the values. Use module:sap/ui/core/date/UI5Date.getInstance to create new date instances. N"
+  },
+  {
+   "n": "sap.m.MenuItemGroup",
+   "t": "Group item to be used inside a menu. Represents a collection of menu items that can have the same selection mode (e.g. sap.ui.core.ItemSelectionMode.None , sap.ui.core.ItemSelectionMode.SingleSelect , or sap.ui.core.ItemSelectionMode.MultiSelect )."
+  },
+  {
+   "n": "sap.ui.model.odata.v4.ODataContextBinding",
+   "t": "Context binding for an OData V4 model. An event handler can only be attached to this binding for the following events: 'AggregatedDataStateChange', 'change', 'dataReceived', 'dataRequested', 'DataStateChange', 'patchCompleted', and 'patchSent'. For other events, an error is thrown. A context binding can also be used as an operation binding to support bound actions, action imports, bound functions and function imports"
+  },
+  {
+   "n": "module:sap/base/i18n/ResourceBundle",
+   "t": "Contains locale-specific texts. If you need a locale-specific text within your application, you can use the resource bundle to load the locale-specific file from the server and access the texts of it. Use module:sap/base/i18n/ResourceBundle.create to create an instance of sap/base/i18n/ResourceBundle (.properties without any locale information, e.g. \"mybundle.properties\"), and optionally a locale. The locale is defin"
+  },
+  {
+   "n": "sap.ui.core.routing.Targets",
+   "t": "Provides a convenient way for placing views into the correct containers of your application. The main benefit of Targets is lazy loading: you do not have to create the views until you really need them. If you are using the mobile library, please use sap.m.routing.Targets instead of this class."
+  },
+  {
+   "n": "sap.ui.layout.cssgrid.ResponsiveColumnItemLayoutData",
+   "t": "Holds layout data for an item inside a responsive column layout."
+  },
+  {
+   "n": "sap.ui.unified.calendar.Month",
+   "t": "renders a month with ItemNavigation This is used inside the calendar. Not for stand alone usage If used inside the calendar the properties and aggregation are directly taken from the parent (To not duplicate and sync DateRanges and so on...)"
+  },
+  {
+   "n": "sap.ui.layout.SplitterLayoutData",
+   "t": "Holds layout data for the splitter contents."
+  },
+  {
+   "n": "sap.f.routing.Targets",
+   "t": "Provides a convenient way for placing views into the correct containers of your app. The sap.f extension of Targets also handles the triggering of page navigation when the target control is an sap.f.FlexibleColumnLayout . Other controls are also allowed, but the extra parameters level , transition , and transitionParameters are ignored and it behaves as sap.ui.core.routing.Targets . When a target is displayed, dialog"
+  },
+  {
+   "n": "jQuery.Event",
+   "t": "Check the jQuery.Event class documentation available at jquery.com for details."
+  },
+  {
+   "n": "sap.ui.core.support.RuleEngineOpaExtension",
+   "t": "This class represents an extension for OPA tests which allows running Support Assistant checks. It enriches the OPA assertions with the methods described in sap.ui.core.support.RuleEngineOpaAssertions . For more information, see Integrating the Support Assistant in OPA Tests ."
+  },
+  {
+   "n": "sap.ui.model.odata.type.Unit",
+   "t": "This class represents the Unit composite type with the parts measure, unit, and unit customizing. The type may only be used for measure and unit parts from a sap.ui.model.odata.v4.ODataModel or a sap.ui.model.odata.v2.ODataModel . The measure part is formatted according to the customizing for the unit. Use the result of the promise returned by sap.ui.model.odata.v4.ODataMetaModel#requestUnitsOfMeasure for OData V4 or"
+  },
+  {
+   "n": "sap.ui.unified.RecurringCalendarAppointment",
+   "t": "An appointment for use in a PlanningCalendar or similar. The rendering must be done in the Row collecting the appointments. (Because there are different visualizations possible.) Applications could inherit from this element to add own fields."
+  },
+  {
+   "n": "sap.m.semantic.PrintAction",
+   "t": "A PrintAction button has default semantic-specific properties and is eligible for aggregation content of a sap.m.semantic.SemanticPage ."
+  },
+  {
+   "n": "sap.m.table.columnmenu.QuickTotalItem",
+   "t": "The QuickTotalItem class is used for items for the sap.m.table.columnmenu.QuickTotal . It can be used to specify control- and application-specific items for totaling."
+  },
+  {
+   "n": "sap.ui.mdc.Control",
+   "t": "The base class for controls in the sap.ui.mdc library providing delegate-related functionality (see sap.ui.mdc.mixin.DelegateMixin )."
+  },
+  {
+   "n": "module:sap/base/util/Deferred",
+   "t": "Creates a Deferred instance which represents a future value. While a Promise can only be resolved or rejected by calling the respective methods in its constructor, a Deferred can be resolved or rejected via resolve or reject methods at any point. A Deferred object creates a Promise instance which functions as a proxy for the future result. This Promise object can be accessed via the promise property of the Deferred o"
+  },
+  {
+   "n": "sap.ui.test.matchers.AggregationEmpty",
+   "t": "Checks if an aggregation is empty. As of version 1.72, it is available as a declarative matcher with the following syntax: { aggregationEmpty: { name: \"string\" } }"
+  },
+  {
+   "n": "sap.ui.core.IntervalTrigger",
+   "t": "Provides a trigger that triggers in a set interval and calls all registered listeners. If the interval is <= 0 the trigger is switched off and won't trigger at all."
+  },
+  {
+   "n": "sap.ui.model.odata.type.Boolean",
+   "t": "This class represents the OData primitive type Edm.Boolean , see type definition for OData V4.01 or type definition for OData V2 . In both sap.ui.model.odata.v2.ODataModel and sap.ui.model.odata.v4.ODataModel this type is represented as a boolean ."
+  },
+  {
+   "n": "sap.ui.model.odata.type.Stream",
+   "t": "This class represents the OData V4 primitive type Edm.Stream . The values for stream properties do not appear in the entity payload. Instead, the values are read or written through URLs. This type only supports reading streams. For this purpose bind the stream property to a control property of type sap.ui.core.URI . {#formatValue} will then deliver the correct URL to read the stream."
+  },
+  {
+   "n": "module:sap/base/i18n/LanguageTag",
+   "t": "Creates an LanguageTag instance. LanguageTag represents a BCP-47 language tag, consisting of a language, script, region, variants, extensions and private use section."
+  },
+  {
+   "n": "sap.m.ListItemBase",
+   "t": "ListItemBase contains the base features of all specific list items. Note: If not mentioned otherwise in the individual subclasses, list items must only be used in the items aggregation of sap.m.ListBase controls."
+  },
+  {
+   "n": "sap.ui.layout.form.SemanticFormElement",
+   "t": "A SemanticFormElement element is a special FormElement that contains semantically connected fields. These field controls are divided by delimiter controls. In display mode, they are rendered as one condensed string, in edit mode as separate fields. Only controls implementing the ISemanticFormContent interface are supported. Note: Please use the ColumnLayout as layout of the Form . For other layouts, the field arrange"
+  },
+  {
+   "n": "sap.uxap.ObjectPageHeaderActionButton",
+   "t": "A Button that is used in the actions aggregation of the sap.uxap.ObjectPageHeader . The button is designed to be used with sap.uxap.ObjectPageHeader and any usage outside the intended context is not recommended."
+  },
+  {
+   "n": "sap.ui.test.actions.Press",
+   "t": "The Press action is used to simulate a press interaction with a control. Most controls are supported, for example buttons, links, list items, tables, filters, and form controls. The Press action can also simulate right-click (context menu) interactions by setting the rightClick property to true. This is useful for testing controls with custom context menus, such as sap.ui.table.Table and sap.m.Table . The Press actio"
+  },
+  {
+   "n": "sap.m.routing.Router",
+   "t": "The sap.m.routing.Router is a specialized extension of sap.ui.core.routing.Router , designed specifically for the following containers in the sap.m library: sap.m.App , sap.m.SplitApp , or sap.m.NavContainer . It provides additional target and route configuration options that are optimized for the containers, including support for animated transitions and navigation hierarchy levels. Compared to sap.ui.core.routing.R"
+  },
+  {
+   "n": "sap.ui.table.plugins.ODataV4MultiSelection",
+   "t": "Integrates the selection of the sap.ui.model.odata.v4.ODataListBinding and the table. Works only in combination with a sap.ui.model.odata.v4.ODataModel . The selection of a context that is not selectable is not allowed. The following contexts are not selectable: Header context Contexts that represent group headers Contexts that contain totals All binding-related limitations also apply in the context of this plugin. F"
+  },
+  {
+   "n": "sap.ui.model.Type",
+   "t": "This is an abstract base class for type objects."
+  },
+  {
+   "n": "sap.m.plugins.ContextMenuSetting",
+   "t": "Provides configuration options and an extended behavior for the context menu that is applied to the related control."
+  },
+  {
+   "n": "sap.uxap.ObjectPageSectionBase",
+   "t": "An abstract container for sections and subsections in the sap.uxap.ObjectPageLayout ."
+  },
+  {
+   "n": "sap.ui.unified.calendar.MonthPicker",
+   "t": "renders a MonthPicker with ItemNavigation This is used inside the calendar. Not for stand alone usage"
+  },
+  {
+   "n": "sap.m.semantic.SendMessageAction",
+   "t": "A SendMessageAction button has default semantic-specific properties and is eligible for aggregation content of a sap.m.semantic.SemanticPage ."
+  },
+  {
+   "n": "sap.m.BadgeCustomData",
+   "t": "Contains a single key/value pair of custom data attached to an Element . For more information, see Element.prototype.data and Custom Data - Attaching Data Objects to Controls ."
+  },
+  {
+   "n": "sap.m.p13n.SortController",
+   "t": "The SortController entity serves as a base class to create personalization implementations that are specific to sorting."
+  },
+  {
+   "n": "sap.m.PlanningCalendarView",
+   "t": "View of the sap.m.PlanningCalendar . The PlanningCalendarView defines the type of the intervals (hours, days, months) and how many intervals are displayed."
+  },
+  {
+   "n": "sap.ui.model.type.Integer",
+   "t": "This class represents integer simple types."
+  },
+  {
+   "n": "sap.m.p13n.SortPanel",
+   "t": "This control can be used to customize personalization content for sorting for an associated control instance."
+  },
+  {
+   "n": "sap.ui.core.message.ControlMessageProcessor",
+   "t": "The ControlMessageProcessor implementation. This MessageProcessor is able to handle Messages with the following target syntax: 'ControlID/PropertyName'. Creating an instance of this class using the \"new\" keyword always results in the same instance (Singleton)."
+  },
+  {
+   "n": "sap.ui.layout.ResponsiveFlowLayout",
+   "t": "This is a layout where several controls can be added. These controls are blown up to fit in an entire row. If the window resizes, the controls are moved between the rows and resized again."
+  },
+  {
+   "n": "sap.uxap.ObjectPageHeaderContent",
+   "t": "Header content for the classic header of the sap.uxap.ObjectPageLayout . Overview The ObjectPageHeaderContent represents the movable part of the ObjectPageLayout 's classic header. It can contain any control and scrolls along with the content of the page until it disappears (collapsed header). When scrolled back to the top it becomes visible again (expanded header). It contains all the additional information of the o"
+  },
+  {
+   "n": "sap.m.CarouselLayout",
+   "t": "Applies a sap.m.CarouselLayout to a provided DOM element or Control."
+  },
+  {
+   "n": "sap.ui.model.odata.type.Double",
+   "t": "This class represents the OData primitive type Edm.Double , see type definition for OData V4.01 or type definition for OData V2 . In both sap.ui.model.odata.v2.ODataModel and sap.ui.model.odata.v4.ODataModel this type is represented as a number ."
+  },
+  {
+   "n": "sap.m.FeedContent",
+   "t": "Displays a tile containing the text of the feed, a subheader, and a numeric value."
+  },
+  {
+   "n": "sap.ui.mdc.table.RowActionItem",
+   "t": "The RowActionItem control represents a action for a row. This control can only be used in the context of sap.ui.mdc.Table control to define row actions."
+  },
+  {
+   "n": "sap.f.FlexibleColumnLayoutData",
+   "t": "Holds layout data for sap.f.FlexibleColumnLayout . Allows LayoutData of type sap.f.FlexibleColumnLayoutDataForDesktop or sap.f.FlexibleColumnLayoutDataForTablet"
+  },
+  {
+   "n": "sap.f.cards.NumericSideIndicator",
+   "t": "Holds a set of side indicator attributes used in the sap.f.cards.NumericHeader control."
+  },
+  {
+   "n": "sap.ui.core.ResizeHandler",
+   "t": "Regularly checks the width and height of registered DOM elements or controls and fires resize events to registered listeners when a change is detected. Note : The public usage of the constructor is deprecated since 1.103.0. Please use the static methods of the module export only and do not expect the module export to be a class (do not subclass it, do not create instances, do not call inherited methods)."
+  },
+  {
+   "n": "sap.ui.layout.SplitPane",
+   "t": "SplitPane is a container of a single control in a responsive splitter. Could be used as an aggregation of a PaneContainer . The behavior of the Split Panes is handled by the following properties: requiredParentWidth - determines the minimum width of the parent container (in pixels). When it is reached, the pane will be hidden from the screen. demandPane - determines if the pane is reachable via the pagination bar aft"
+  },
+  {
+   "n": "sap.m.TimePickerSliders",
+   "t": "A picker list container control used inside the sap.m.TimePicker or standalone to hold all the sliders."
+  },
+  {
+   "n": "sap.ui.model.PropertyBinding",
+   "t": "The PropertyBinding is used to access single data values in the data model."
+  },
+  {
+   "n": "sap.ui.mdc.table.RowSettings",
+   "t": "The RowSettings control is used to configure a row. This control can only be used in the context of the sap.ui.mdc.Table control to define row settings."
+  },
+  {
+   "n": "sap.m.OverflowToolbarTokenizer",
+   "t": "Represents an sap.m.Button that shows its text only when in the overflow area of an sap.m.OverflowToolbar . Note: This control is intended to be used exclusively in the context of sap.m.Toolbar and sap.m.OverflowToolbar . Using more than one tokenizer in the same toolbar is not recomended, as it may lead to unexpected behavior. Do not use tokenizers within a toolbar if its active property is set to true ."
+  },
+  {
+   "n": "sap.f.semantic.MessagesIndicator",
+   "t": "A semantic-specific button, eligible for the messagesIndicator aggregation of the sap.f.semantic.SemanticPage to be placed in its footer."
+  },
+  {
+   "n": "sap.m.semantic.FavoriteAction",
+   "t": "A FavoriteAction button has default semantic-specific properties and is eligible for aggregation content of a sap.m.semantic.SemanticPage ."
+  },
+  {
+   "n": "sap.ui.model.analytics.odata4analytics.FilterExpression",
+   "t": "Representation of a $filter expression for an OData entity type."
+  },
+  {
+   "n": "sap.m.semantic.SemanticSelect",
+   "t": "A semantic select is a sap.m.Select eligible for aggregation content of a sap.m.semantic.SemanticPage ."
+  },
+  {
+   "n": "sap.m.p13n.BasePanel",
+   "t": "This control serves as base class for personalization implementations. This faceless class serves as a way to implement control-specific personalization panels."
+  },
+  {
+   "n": "sap.ui.model.odata.type.Int32",
+   "t": "This class represents the OData primitive type Edm.Int32 , see type definition for OData V4.01 or type definition for OData V2 . In both sap.ui.model.odata.v2.ODataModel and sap.ui.model.odata.v4.ODataModel this type is represented as a number ."
+  },
+  {
+   "n": "sap.m.DynamicDate",
+   "t": "This class represents the dynamic date range type. Model values should be in the following format: { operator: \"KEY\", values: [param1, param2] }. Where the supported parameters are timestamps, month indexes and numbers (all three are numbers). Their type is defined by the corresponding DynamicDateOption instance identified by the same \"KEY\". This class is capable of formatting only the value parameters expected by th"
+  },
+  {
+   "n": "sap.ui.model.odata.type.DateTimeOffset",
+   "t": "This class represents the OData primitive type Edm.DateTimeOffset , see type definition for OData V4.01 or type definition for OData V2 . In sap.ui.model.odata.v2.ODataModel this type is represented as a Date instance in local time. In sap.ui.model.odata.v4.ODataModel this type is represented as a string like \"1970-12-31T23:59:58Z\". See parameter oConstraints.V4 for more information."
+  },
+  {
+   "n": "sap.m.DynamicDateFormat",
+   "t": "The DynamicDateFormat is a static class for formatting and parsing an array of strings in a locale-sensitive manner according to a set of format options."
+  },
+  {
+   "n": "sap.uxap.ObjectPageDynamicHeaderTitle",
+   "t": "Represents the static part (header title) of the dynamic header of the sap.uxap.ObjectPageLayout . Overview The ObjectPageDynamicHeaderTitle is used to represent the most important details of the displayed business object, such as the object title and actions that the user can perform. Note: The ObjectPageDynamicHeaderTitle is meant to be used inside the ObjectPageLayout control. Any other usage is not supported and "
+  },
+  {
+   "n": "sap.m.semantic.DetailPage",
+   "t": "A DetailPage is a sap.m.semantic.ShareMenuPage that supports semantic content of the following types: sap.m.semantic.AddAction sap.m.semantic.MainAction sap.m.semantic.PositiveAction sap.m.semantic.NegativeAction sap.m.semantic.ForwardAction sap.m.semantic.EditAction sap.m.semantic.SaveAction sap.m.semantic.DeleteAction sap.m.semantic.CancelAction sap.m.semantic.FlagAction sap.m.semantic.FavoriteAction sap.m.semantic"
+  },
+  {
+   "n": "sap.ui.test.RecordReplay",
+   "t": "Record-and-replay implementation for OPA5."
+  },
+  {
+   "n": "sap.ui.model.analytics.odata4analytics.QueryResult",
+   "t": "Representation of an entity type annotated with sap:semantics=\"aggregate\"."
+  },
+  {
+   "n": "sap.f.GridContainerItemLayoutData",
+   "t": "Holds layout data for an item inside a sap.f.GridContainer ."
+  },
+  {
+   "n": "sap.m.table.columnmenu.Menu",
+   "t": "The Menu control is a popover, intended to be used by a table. It serves as an entry point for the table personalization via the column headers. The menu is separated into two sections: quick actions and menu items. The top section of the popover contains contextual quick actions for the column the menu was triggered from. The lower section contains menu items related to generic and global table settings. There are c"
+  },
+  {
+   "n": "sap.ui.model.ContextBinding",
+   "t": "The ContextBinding is a specific binding for a setting context for the model"
+  },
+  {
+   "n": "sap.m.upload.FilePreviewDialog",
+   "t": "Overview Dialog with a carousel to preview files uploaded using the UploadSetwithTable control. This Element should only be used within the UploadSetwithTable Plugin as an association. Supported File Types for Preview The following file types are supported for preview: Image (PNG, JPEG, BMP, GIF) PDF Text (Txt) Video (MP4, QuickTime, WebM, OGG) — playback depends on browser codec support. SAP 3D Visual models (VDS) —"
+  },
+  {
+   "n": "sap.m.DateTimeField",
+   "t": "The sap.m.DateTimeField control provides a basic functionality for date/time input controls. To be extended by date and time picker controls. For internal use only."
+  },
+  {
+   "n": "sap.ui.test.actions.EnterText",
+   "t": "The EnterText action is used to simulate a user entering texts to inputs. EnterText will be executed on a control's focus dom ref. Supported controls are (for other controls this action still might work): sap.m.Input sap.m.SearchField sap.m.TextArea"
+  },
+  {
+   "n": "sap.ui.core.routing.HashChanger",
+   "t": "Class for manipulating and receiving changes of the browser hash with hasher framework. IMPORTANT: To set or replace the current browser hash, use setHash or replaceHash and do NOT interact with the hasher framework directly in order to have the navigation direction calculated as accurate as possible. Fires a hashChanged event if the browser hash changes."
+  },
+  {
+   "n": "sap.ui.mdc.chart.ChartSelectionDetails",
+   "t": "The ChartSelectionDetails control creates a sap.m.SelectionDetails popover based on metadata and the configuration specified."
+  },
+  {
+   "n": "sap.m.table.columnmenu.MenuBase",
+   "t": "This control serves as base class for column menus. It implements the sap.m.table.IColumnHeaderMenu interface."
+  },
+  {
+   "n": "sap.ui.base.Interface",
+   "t": "A class whose instances act as a facade for other objects. Note: If a class returns a facade in its constructor, only the defined functions will be visible, no internals of the class can be accessed."
+  },
+  {
+   "n": "sap.ui.model.analytics.odata4analytics.Parameterization",
+   "t": "Representation of an entity type annotated with sap:semantics=\"parameters\"."
+  },
+  {
+   "n": "sap.ui.model.odata.type.Int64",
+   "t": "This class represents the OData primitive type Edm.Int64 , see type definition for OData V4.01 or type definition for OData V2 . In both sap.ui.model.odata.v2.ODataModel and sap.ui.model.odata.v4.ODataModel this type is represented as a string ."
+  },
+  {
+   "n": "sap.ui.mdc.MultiValueField",
+   "t": "A MultiValueField control can hold multiple values. The values are stored as items. A MultiValueField control can be used to bind its items to data of a certain data type. Based on the data type settings, a default control is rendered by the MultiValueField control as follows: In display mode, usually a Tokenizer control is rendered. If multipleLines is set, an ExpandableText control is rendered. In edit mode, usuall"
+  },
+  {
+   "n": "sap.ui.core.dnd.DragDropBase",
+   "t": "Provides the base class for all drag-and-drop configurations. This feature enables a native HTML5 drag-and-drop API for the controls, therefore it is limited to browser support. Restrictions There is no accessible alternative for drag and drop. Applications which use the drag-and-drop functionality must provide an accessible alternative UI (for example, action buttons or menus) to perform the same operations. Transpa"
+  },
+  {
+   "n": "sap.f.semantic.AddAction",
+   "t": "A semantic-specific button, eligible for the addAction aggregation of the sap.f.semantic.SemanticPage to be placed in its title."
+  },
+  {
+   "n": "sap.f.dnd.GridDropInfo",
+   "t": "Provides enhanced configuration for drop operations inside grid-based controls. If drop position is Between and drop layout is Horizontal , this drop configuration will provide enhanced visualization and interaction, better suited for grid items. It will show a drop indicator which mimics the size of the dragged item and shows the potential drop position inside the grid. The indicator will push away other grid items,"
+  },
+  {
+   "n": "sap.ui.mdc.table.ResponsiveColumnSettings",
+   "t": "The table type info class for the metadata-driven table."
+  },
+  {
+   "n": "sap.ui.model.odata.type.Int16",
+   "t": "This class represents the OData primitive type Edm.Int16 , see type definition for OData V4.01 or type definition for OData V2 . In both sap.ui.model.odata.v2.ODataModel and sap.ui.model.odata.v4.ODataModel this type is represented as a number ."
+  },
+  {
+   "n": "sap.m.table.columnmenu.QuickGroup",
+   "t": "The QuickGroup class is used for quick grouping for the sap.m.table.columnmenu.Menu . It can be used to specify control- and application-specific quick actions for grouping."
+  },
+  {
+   "n": "sap.m.plugins.UploadSetwithTable",
+   "t": "The UploadSetwithTable plugin enables uploading within a table when it is added as a dependent to the table control. This plugin provides an Upload button to upload files from the local file system. To do so, the user of the plugin must place Actions Placeholder control at the desired table area and then associate the actions of the plugin with the placeholder. The plugin provides the ability to upload files from the"
+  },
+  {
+   "n": "sap.ui.model.SelectionModel",
+   "t": "This artefact is used by the table controls for handling selections. It is not associated with the model layer of UI5."
+  },
+  {
+   "n": "sap.m.OverflowToolbarToggleButton",
+   "t": "Represents an sap.m.ToggleButton that shows its text only when in the overflow area of an sap.m.OverflowToolbar . Note: This control is intended to be used exclusively in the context of the OverflowToolbar , whenever it is required to have buttons that show only an icon in the toolbar, but icon and text in the overflow menu."
+  },
+  {
+   "n": "sap.ui.core.dnd.DropInfo",
+   "t": "Provides the configuration for drop operations. Note: This configuration might be ignored due to control metadata restrictions."
+  },
+  {
+   "n": "sap.m.SelectDialogBase",
+   "t": "The sap.m.SelectDialogBase control provides a base functionality of the sap.m.SelectDialog and sap.m.TableSelectDialog controls."
+  },
+  {
+   "n": "sap.ui.model.odata.type.Single",
+   "t": "This class represents the OData primitive type Edm.Single , see type definition for OData V4.01 or type definition for OData V2 . In both sap.ui.model.odata.v2.ODataModel and sap.ui.model.odata.v4.ODataModel this type is represented as a number ."
+  }
+ ],
+ "mem": [
+  {
+   "n": "sap.ui.integration.widgets.CardFacade#hideLoadingPlaceholders",
+   "k": "method",
+   "t": "Hides the loading placeholders on the whole card, or a particular section of the card."
+  },
+  {
+   "n": "module:sap/base/i18n/Localization#change",
+   "k": "event",
+   "t": "The change event is fired, when the configuration options are changed."
+  },
+  {
+   "n": "sap.ui.ux3.Shell#getSearchField",
+   "k": "method",
+   "t": "Returns the SearchField control which is used in the Search Tool."
+  },
+  {
+   "n": "sap.m.VariantManagement#manage",
+   "k": "event",
+   "t": "This event is fired when users apply changes variant information in the Manage Views dialog."
+  },
+  {
+   "n": "sap.ui.model.Model#isBindingModeSupported",
+   "k": "method",
+   "t": "Check if the specified binding mode is supported by the model."
+  },
+  {
+   "n": "sap.m.MultiInput#removeAllValidators",
+   "k": "method",
+   "t": "Function removes all validation callbacks."
+  },
+  {
+   "n": "sap.ui.model.odata.v4.ODataContextBinding#setParameter",
+   "k": "method",
+   "t": "Sets a parameter for an operation call."
+  },
+  {
+   "n": "sap.m.NotificationListGroup#onCollapse",
+   "k": "event",
+   "t": "onCollapse event is called when collapse property value is changed"
+  },
+  {
+   "n": "sap.m.MultiInput#ontap",
+   "k": "method",
+   "t": "When tap on text field, deselect all tokens"
+  },
+  {
+   "n": "sap.m.Column#getCssAlign",
+   "k": "method",
+   "t": "Returns CSS alignment according to column hAlign setting or given parameter for Begin/End values checks the locale settings"
+  },
+  {
+   "n": "sap.ui.core.Popup#setPosition",
+   "k": "method",
+   "t": "Sets the position of the Popup (if you refer to a Control as anchor then do not use the DOMRef of the control which might change after re-re"
+  },
+  {
+   "n": "module:sap/base/security/URLListValidator#entries",
+   "k": "method",
+   "t": "Gets the list of allowed entries."
+  },
+  {
+   "n": "jQuery.sap.storage#remove",
+   "k": "method",
+   "t": "Deletes the state string stored in the session under the key sStorageKeyPrefix + sId.s sStorageKeyPrefix is the id prefix defined for the st"
+  },
+  {
+   "n": "sap.m.VariantManagement#select",
+   "k": "event",
+   "t": "This event is fired when a new variant is selected."
+  },
+  {
+   "n": "sap.f.FlexibleColumnLayout#stateChange",
+   "k": "event",
+   "t": "Fired when there is a change in the layout property or in the maximum number of columns that can be displayed at once."
+  },
+  {
+   "n": "sap.ui.core.ws.WebSocket#getReadyState",
+   "k": "method",
+   "t": "Getter for WebSocket readyState."
+  },
+  {
+   "n": "sap.ui.model.Filter#getComparator",
+   "k": "method",
+   "t": "Returns the comparator function as provided on construction of this filter, see sap.ui.model.Filter#constructor , parameter vFilterInfo.comp"
+  },
+  {
+   "n": "sap.ui.mdc.util.DragDropConfigBase#dragEnd",
+   "k": "event",
+   "t": "This event is fired when the drag operation is ended, if the draggable property is set to true ."
+  },
+  {
+   "n": "sap.ui.ux3.Feed#search",
+   "k": "event",
+   "t": "Event is fired when the search function on SearchField is triggered"
+  },
+  {
+   "n": "sap.ui.model.analytics.odata4analytics.QueryResult#getTotaledPropertiesListProperty",
+   "k": "method",
+   "t": "Get property holding the totaled property list"
+  },
+  {
+   "n": "sap.ui.ux3.Shell#logout",
+   "k": "event",
+   "t": "Fired when the user clicks the \"Log-off\" button"
+  },
+  {
+   "n": "sap.ui.core.RenderManager#renderControl",
+   "k": "method",
+   "t": "Turns the given control into its HTML representation and appends it to the rendering buffer."
+  },
+  {
+   "n": "sap.m.IllustrationPool#getIllustrationSetMetadata",
+   "k": "method",
+   "t": "Returns the metadata of an Illustration Set."
+  },
+  {
+   "n": "sap.m.table.columnmenu.MenuBase#beforeOpen",
+   "k": "event",
+   "t": "Fired before the column menu is opened."
+  },
+  {
+   "n": "sap.ui.core.UIArea#isActive",
+   "k": "method",
+   "t": "Checks whether the control is still valid (is in the DOM)"
+  },
+  {
+   "n": "sap.ui.model.Filter#getCondition",
+   "k": "method",
+   "t": "Returns the filter instance which is used as the condition for lambda operators, see sap.ui.model.Filter#constructor , parameter vFilterInfo"
+  },
+  {
+   "n": "sap.ui.core.Lib#load",
+   "k": "method",
+   "t": "Loads the given library and its dependencies and makes its content available to the application."
+  },
+  {
+   "n": "sap.m.table.columnmenu.ItemBase#getEffectiveItems",
+   "k": "method",
+   "t": "Retrieves the effective items of the item."
+  },
+  {
+   "n": "sap.m.P13nFilterPanel#removeInvalidConditions",
+   "k": "method",
+   "t": "Removes all invalid conditions."
+  },
+  {
+   "n": "sap.ui.ux3.Notifier#messageSelected",
+   "k": "event",
+   "t": "Event is fired when a message of the notifiers was selected."
+  },
+  {
+   "n": "sap.ui.mdc.valuehelp.base.ITypeaheadContent#removeVisualFocus",
+   "k": "method",
+   "t": "The focus visualization of the field help needs to be removed as the user starts typing into the source control."
+  },
+  {
+   "n": "sap.ui.model.odata.v4.Context#created",
+   "k": "method",
+   "t": "Returns a promise that is resolved without data when the entity represented by this context has been created in the back end and all selecte"
+  },
+  {
+   "n": "sap.m.RadioButtonGroup#setSelectedButton",
+   "k": "method",
+   "t": "Sets the selected sap.m.RadioButton using sap.m.RadioButton."
+  },
+  {
+   "n": "sap.ui.model.odata.AnnotationHelper#isMultiple",
+   "k": "method",
+   "t": "A formatter function to be used in a complex binding inside an XML template view in order to interpret OData V4 annotations."
+  },
+  {
+   "n": "sap.m.SinglePlanningCalendar#appointmentDrop",
+   "k": "event",
+   "t": "Fired if an appointment is dropped."
+  },
+  {
+   "n": "module:sap/ui/performance/Measurement#getActive",
+   "k": "method",
+   "t": "Gets the current state of the performance measurement functionality."
+  },
+  {
+   "n": "sap.ui.base.ManagedObject#isTreeBinding",
+   "k": "method",
+   "t": "This method is used internally and should only be overridden by a tree managed object which utilizes the tree binding."
+  },
+  {
+   "n": "sap.ui.core.Element#enhanceAccessibilityState",
+   "k": "method",
+   "t": "Allows the parent of a control to enhance the ARIA information during rendering."
+  },
+  {
+   "n": "sap.m.PDFViewer#loaded",
+   "k": "event",
+   "t": "This event is fired when a PDF file is loaded."
+  },
+  {
+   "n": "module:sap/ui/mdc/ChartDelegate#changedNoDataStruct",
+   "k": "method",
+   "t": "This method is called to update the no data structure."
+  },
+  {
+   "n": "sap.ui.model.odata.v2.ODataModel#setDefaultCountMode",
+   "k": "method",
+   "t": "Sets the default mode how to retrieve the item count for a collection in this model."
+  },
+  {
+   "n": "module:sap/ui/mdc/util/TypeMap#getBaseTypeForType",
+   "k": "method",
+   "t": "Convenience method to retrieve the BaseType for a given SimpleType ."
+  },
+  {
+   "n": "sap.ui.core.Component#onActivate",
+   "k": "method",
+   "t": "This method is called after the component is activated"
+  },
+  {
+   "n": "sap.ui.model.analytics.odata4analytics.QueryResultRequest#includeMeasureRawFormattedValueUnit",
+   "k": "method",
+   "t": "Specify which measure components shall be included in the query result."
+  },
+  {
+   "n": "sap.ui.base.ManagedObject#resetProperty",
+   "k": "method",
+   "t": "Resets the given property to the default value and also restores the \"initial\" state (like it has never been set)."
+  },
+  {
+   "n": "sap.m.Select#getAccessibilityInfo",
+   "k": "method",
+   "t": "Returns the sap.m.Select accessibility information."
+  },
+  {
+   "n": "sap.ui.core.routing.Views#getView",
+   "k": "method",
+   "t": "Returns a cached view, for a given name."
+  },
+  {
+   "n": "sap.m.SelectDialog#toggleStyleClass",
+   "k": "method",
+   "t": "Forward method to the inner dialog: toggleStyleClass."
+  },
+  {
+   "n": "sap.ui.core.IconPool#getIconInfo",
+   "k": "method",
+   "t": "Returns an info object for the icon with the given iconName and collectionName ."
+  },
+  {
+   "n": "sap.m.upload.UploadSetItem#getUploadType",
+   "k": "method",
+   "t": "Returns the upload type of the item The method by default returns Native It is recommended to use this method, when the user has uploded the"
+  },
+  {
+   "n": "sap.ui.layout.cssgrid.CSSGrid#getGridLayoutConfiguration",
+   "k": "method",
+   "t": "Returns the layout configuration of the CSSGrid ."
+  },
+  {
+   "n": "sap.m.ActionSheet#afterClose",
+   "k": "event",
+   "t": "This event will be fired after the ActionSheet is closed."
+  },
+  {
+   "n": "sap.ui.commons.Slider#change",
+   "k": "event",
+   "t": "Value was changed. This event is fired if the value has changed by a user action."
+  },
+  {
+   "n": "sap.ui.core.format.NumberFormat#getScale",
+   "k": "method",
+   "t": "Returns the scaling factor which is calculated based on the format options and the current locale being used."
+  },
+  {
+   "n": "module:sap/base/i18n/Formatting#setABAPTimeFormat",
+   "k": "method",
+   "t": "Allows to specify one of the ABAP time formats."
+  },
+  {
+   "n": "sap.m.TimePickerSliders#collapseAll",
+   "k": "method",
+   "t": "Collapses all the slider controls."
+  },
+  {
+   "n": "sap.ui.mdc.valuehelp.base.Container#getUIAreaForContent",
+   "k": "method",
+   "t": "Returns the UIArea of the content."
+  },
+  {
+   "n": "sap.ui.model.odata.v4.ODataContextBinding#change",
+   "k": "event",
+   "t": "The 'change' event is fired when the binding is initialized or its parent context is changed."
+  },
+  {
+   "n": "sap.ui.model.CompositeBinding#updateRequired",
+   "k": "method",
+   "t": "Determines if the property bindings in the composite binding should be updated by calling updateRequired on all property bindings with the s"
+  },
+  {
+   "n": "sap.ui.model.analytics.odata4analytics.RecursiveHierarchy#getNodeValueProperty",
+   "k": "method",
+   "t": "Get the property holding the value that is structurally organized by the hierarchy"
+  },
+  {
+   "n": "sap.ui.commons.ComboBox#getF4ButtonDomRef",
+   "k": "method",
+   "t": "Returns the DOM element which represents the icon for value help."
+  },
+  {
+   "n": "sap.ui.commons.SearchField#suggest",
+   "k": "event",
+   "t": "Event which is fired when new suggest values are required."
+  },
+  {
+   "n": "sap.ui.commons.SearchField#suggest",
+   "k": "method",
+   "t": "Callback function used to provide the suggest values in the handler of the suggest event (only in list suggestion mode)"
+  },
+  {
+   "n": "sap.m.ListItemBase#detailPress",
+   "k": "event",
+   "t": "Fires when the user clicks on the detail button of the control."
+  },
+  {
+   "n": "sap.m.PlanningCalendar#getVisibleIntervalsCount",
+   "k": "method",
+   "t": "Getter for how many intervals are currently displayed"
+  },
+  {
+   "n": "sap.ui.core.Element#isFocusable",
+   "k": "method",
+   "t": "Checks whether an element is able to get the focus after focus is called."
+  },
+  {
+   "n": "sap.ui.model.Binding#DataStateChange",
+   "k": "event",
+   "t": "The DataStateChange event is fired when the DataState of the binding has changed."
+  },
+  {
+   "n": "sap.ui.model.odata.v4.ODataListBinding#selectionChanged",
+   "k": "event",
+   "t": "The 'selectionChanged' event is fired if the selection state of a context changes; for more information see sap.ui.model.odata.v4.Context#se"
+  },
+  {
+   "n": "sap.m.Input#onsapenter",
+   "k": "method",
+   "t": "Keyboard handler for enter key."
+  },
+  {
+   "n": "sap.ui.table.Table#firstVisibleRowChanged",
+   "k": "event",
+   "t": "This event gets fired when the first visible row is changed."
+  },
+  {
+   "n": "sap.m.Menu#beforeClose",
+   "k": "event",
+   "t": "Fired before the menu is closed."
+  },
+  {
+   "n": "sap.m.SelectionDetailsFacade#close",
+   "k": "method",
+   "t": "Closes SelectionDetails if open."
+  },
+  {
+   "n": "jQuery.sap.util.ResourceBundle#getText",
+   "k": "method",
+   "t": "Returns a locale-specific string value for the given key sKey."
+  },
+  {
+   "n": "sap.ui.model.odata.ODataMetaModel#getODataEntitySet",
+   "k": "method",
+   "t": "Returns the OData entity set with the given simple name from the default entity container."
+  },
+  {
+   "n": "sap.ui.commons.FileUploader#uploadProgress",
+   "k": "event",
+   "t": "Event is fired after the upload has started and before the upload is completed."
+  },
+  {
+   "n": "sap.ui.test.actions.Press#executeOn",
+   "k": "method",
+   "t": "Sets focus on given control and triggers a 'tap' event on it (which is internally translated into a 'press' event)."
+  },
+  {
+   "n": "sap.ui.mdc.field.FieldBase#isInvalidInput",
+   "k": "method",
+   "t": "Checks if there is invalid input."
+  },
+  {
+   "n": "sap.ui.commons.ApplicationHeader#logoff",
+   "k": "event",
+   "t": "Fires an event to log off the user from the application."
+  },
+  {
+   "n": "sap.m.GenericTile#getGridItemRole",
+   "k": "method",
+   "t": "Returns the accessibility role for the sap.f.GridContainer item."
+  },
+  {
+   "n": "sap.ui.mdc.field.FieldBase#resetValueStateForAllContent",
+   "k": "method",
+   "t": "Resets the ValueState for content controls"
+  },
+  {
+   "n": "sap.ui.model.analytics.odata4analytics.RecursiveHierarchy#isLeveledHierarchy",
+   "k": "method",
+   "t": "Get indicator if this is a leveled hierarchy"
+  },
+  {
+   "n": "sap.m.PlanningCalendar#getEndDate",
+   "k": "method",
+   "t": "Getter for the end point in time of the shown interval"
+  },
+  {
+   "n": "sap.ui.test.gherkin.dataTableUtils.normalization#hyphenated",
+   "k": "method",
+   "t": "For example: \"First Name\" -> \"first-name\""
+  },
+  {
+   "n": "jQuery.sap.storage#get",
+   "k": "method",
+   "t": "Retrieves the state string stored in the session under the key sStorageKeyPrefix + sId."
+  },
+  {
+   "n": "sap.m.Slider#forwardProperties",
+   "k": "method",
+   "t": "Forwards properties to a given control"
+  },
+  {
+   "n": "sap.m.SplitContainer#addPage",
+   "k": "method",
+   "t": "Adds a content entity either to master area or detail area depending on the master parameter."
+  },
+  {
+   "n": "sap.ui.ux3.ActionBar#feedSubmit",
+   "k": "event",
+   "t": "Fired when a new feed entry is submitted."
+  },
+  {
+   "n": "module:sap/ui/mdc/AggregationBaseDelegate#fetchProperties",
+   "k": "method",
+   "t": "Retrieves the relevant metadata for a given payload and returns the property info array."
+  },
+  {
+   "n": "module:sap/ui/model/FilterProcessor#groupFilters",
+   "k": "method",
+   "t": "Groups filters according to their path and combines filters on the same path using \"OR\" and filters on different paths using \"AND\", all mult"
+  },
+  {
+   "n": "sap.ui.commons.ListBox#getSelectedIndex",
+   "k": "method",
+   "t": "Zero-based index of selected item."
+  },
+  {
+   "n": "module:sap/ui/mdc/field/FieldBaseDelegate#getDescription",
+   "k": "method",
+   "t": "Determines the description for a given key."
+  },
+  {
+   "n": "sap.m.TableSelectDialog#removeStyleClass",
+   "k": "method",
+   "t": "Transfers method to the inner dialog: removeStyleClass"
+  },
+  {
+   "n": "sap.ui.model.odata.v2.ODataTreeBinding#getChildCount",
+   "k": "method",
+   "t": "Returns the number of child nodes."
+  },
+  {
+   "n": "sap.ui.model.odata.v4.ODataUtils#parseSystemQueryOption",
+   "k": "method",
+   "t": "Parses a system query option \"$select\" or \"$expand\" into an object representation."
+  },
+  {
+   "n": "sap.ui.mdc.valuehelp.base.FilterableListContent#applyFilters",
+   "k": "method",
+   "t": "Applies the filter to the content control."
+  },
+  {
+   "n": "sap.m.Input#getSuggestionItemByKey",
+   "k": "method",
+   "t": "Gets the item with the given key from the aggregation suggestionItems ."
+  },
+  {
+   "n": "sap.ui.core.LocaleData#getLanguages",
+   "k": "method",
+   "t": "Gets locale-specific language names, as available in the CLDR raw data."
+  },
+  {
+   "n": "sap.ui.model.CompositeBinding#setType",
+   "k": "method",
+   "t": "Sets the optional type and internal type for the binding."
+  },
+  {
+   "n": "module:sap/base/i18n/Formatting#getTrailingCurrencyCode",
+   "k": "method",
+   "t": "Returns current trailingCurrencyCode configuration for new NumberFormatter instances"
+  },
+  {
+   "n": "sap.m.DateRangeSelection#fireChange",
+   "k": "method",
+   "t": "Fire event change to attached listeners."
+  },
+  {
+   "n": "sap.m.TableSelectDialog#setBindingContext",
+   "k": "method",
+   "t": "Set the binding context for the internal table AND the current control so that both controls can be used with the context."
+  },
+  {
+   "n": "sap.ui.model.analytics.odata4analytics.QueryResult#getEntityType",
+   "k": "method",
+   "t": "Get the entity type defining the type of this query result in the OData model"
+  },
+  {
+   "n": "sap.ui.core.routing.HashChanger#replaceHashChanger",
+   "k": "method",
+   "t": "Sets the hashChanger to a new instance, destroys the old one and copies all its event listeners to the new one"
+  },
+  {
+   "n": "sap.m.SplitContainer#afterMasterOpen",
+   "k": "event",
+   "t": "Fires when the master area is fully opened after animation if any."
+  },
+  {
+   "n": "sap.ui.test.RecordReplay#findControlSelectorByDOMElement",
+   "k": "method",
+   "t": "Find the best control selector for a DOM element."
+  },
+  {
+   "n": "sap.ui.integration.widgets.CardFacade#getManifestEntry",
+   "k": "method",
+   "t": "Returns a value from the Manifest based on the specified path."
+  },
+  {
+   "n": "sap.f.FlexibleColumnLayout#backToTopEndColumn",
+   "k": "method",
+   "t": "Navigates back to the initial/top level of End column (this is the element aggregated as \"initialPage\", or the first added element)."
+  },
+  {
+   "n": "sap.ui.model.odata.ODataModel#addBatchReadOperations",
+   "k": "method",
+   "t": "Appends the read batch operations to the end of the batch stack."
+  },
+  {
+   "n": "sap.m.DynamicDateFormat#parse",
+   "k": "method",
+   "t": "Parses a given list string into an array."
+  },
+  {
+   "n": "sap.ui.core.LocaleData#getCombinedDateTimePattern",
+   "k": "method",
+   "t": "Get combined datetime pattern with given date and time style."
+  },
+  {
+   "n": "sap.ui.model.analytics.odata4analytics.Parameterization#getAllParameterNames",
+   "k": "method",
+   "t": "Get the names of all parameters part of the parameterization"
+  },
+  {
+   "n": "sap.m.Column#setOrder",
+   "k": "method",
+   "t": "Sets the order of the column Does not do the visual effect Table should be invalidate to re-render"
+  },
+  {
+   "n": "sap.ui.model.analytics.odata4analytics.QueryResultRequest#getResultPageBoundaries",
+   "k": "method",
+   "t": "Returns the current page boundaries as object with properties start and end ."
+  },
+  {
+   "n": "sap.ui.commons.layout.BorderLayout#removeAllContent",
+   "k": "method",
+   "t": "Removes all content from an area."
+  },
+  {
+   "n": "sap.ui.model.odata.v2.ODataAnnotations#success",
+   "k": "event",
+   "t": "The success event is fired, whenever a source has been successfully (loaded,) parsed and merged into the annotation data."
+  },
+  {
+   "n": "sap.ui.core.Configuration.FormatSettings#setLegacyNumberFormat",
+   "k": "method",
+   "t": "Allows to specify one of the legacy ABAP number format."
+  },
+  {
+   "n": "module:sap/base/util/Properties#create",
+   "k": "method",
+   "t": "Creates and returns a new instance of module:sap/base/util/Properties ."
+  },
+  {
+   "n": "sap.ui.mdc.ValueHelp#isValidationSupported",
+   "k": "method",
+   "t": "Defines if the value help can be used for input validation."
+  },
+  {
+   "n": "module:sap/ui/util/Storage#getType",
+   "k": "method",
+   "t": "Returns the type of this storage."
+  },
+  {
+   "n": "module:sap/ui/util/Storage#getType",
+   "k": "method",
+   "t": "Returns the type of this storage."
+  },
+  {
+   "n": "sap.ui.model.odata.v4.ODataMetaModel#requestUI5Type",
+   "k": "method",
+   "t": "Requests the UI5 type for the given property path that formats and parses corresponding to the property's EDM type and constraints."
+  },
+  {
+   "n": "sap.m.Select#addItemGroup",
+   "k": "method",
+   "t": "Creates a sap.ui.core.SeparatorItem group header and adds it to the items aggregation, allowing the dropdown to display items organized in n"
+  },
+  {
+   "n": "sap.ui.base.ManagedObjectMetadata#getPropertyLikeSetting",
+   "k": "method",
+   "t": "Returns an info object for a public setting with the given name that either is a public property or a public aggregation of cardinality 0..1"
+  },
+  {
+   "n": "sap.m.MessagePopover#activeTitlePress",
+   "k": "event",
+   "t": "Event fired when an active title of a MessageItem is clicked."
+  },
+  {
+   "n": "sap.ui.table.plugins.ODataV4SingleSelection#findOn",
+   "k": "method",
+   "t": "Searches a plugin of the corresponding type in the aggregations of the given Table instance."
+  },
+  {
+   "n": "sap.ui.unified.Menu#getSelectedItems",
+   "k": "method",
+   "t": "Returns all items that have selected properties set to true ."
+  },
+  {
+   "n": "sap.m.UploadCollection#setSelectedItem",
+   "k": "method",
+   "t": "Selects or deselects the given list item."
+  },
+  {
+   "n": "sap.ui.base.ManagedObjectMetadata#getDefaultAggregationName",
+   "k": "method",
+   "t": "Returns the name of the default aggregation of the described class."
+  },
+  {
+   "n": "sap.ui.core.Popup#getWithinArea",
+   "k": "method",
+   "t": "Returns the value that has been set by sap.ui.core.Popup.setWithinArea ."
+  },
+  {
+   "n": "sap.m.InputBase#getValueStateLinksShortcutsId",
+   "k": "method",
+   "t": "Gets the ID of the hidden value state message related to value state links"
+  }
+ ]
+}

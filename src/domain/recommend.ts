@@ -1,6 +1,6 @@
 // 기능 설명 → 추천 API. 외부 AI 없이, 선택한 버전의 "공식" 이름·설명·멤버 이름과의 일치로 점수를 매긴다.
 // 한국어 질문은 data/intents.json(한국어→영어 용어 사전)으로 영어 용어에 연결한다.
-import { gramIndex, gramScores, type GramIndex } from './koMatch.ts';
+import { autoPieces, gramIndex, gramScores, type GramIndex } from './koMatch.ts';
 // 순수 함수(브라우저·네트워크 비의존)라 앱, Node 평가 스크립트, 단위 테스트가 같은 코드를 쓴다.
 
 /** m: 메서드·이벤트 추천에서만 쓰는 동작 낱말(추가→add 등). */
@@ -11,7 +11,7 @@ export interface Rec { c: CorpusEntry; score: number; why: { name: string[]; des
 export interface UsedIntent { ko: string; en: string[] }
 export interface RecResult { results: Rec[]; used: UsedIntent[]; terms: Map<string, number>; unknown: boolean; hasKorean: boolean }
 interface Doc { c: CorpusEntry; base: string; name: Set<string>; desc: string[]; mem: Set<string> }
-export interface RecIndex { docs: Doc[]; df: Map<string, number>; N: number; ko: GramIndex; ext: Map<string, string | undefined>; syn: GramIndex; synOf: number[] }
+export interface RecIndex { docs: Doc[]; df: Map<string, number>; N: number; ko: GramIndex; ext: Map<string, string | undefined>; syn: GramIndex; synOf: number[]; auto: GramIndex; autoOf: number[] }
 
 const STOP = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'for', 'and', 'or', 'with', 'how', 'do', 'i', 'want', 'add', 'make', 'create', 'show', 'use', 'can', 'is', 'it', 'my', 'that', 'this', 'when', 'user', 'users', 'which', 'what', 'need', 'api', 'ui5', 'not', 'no', 'be', 'are', 'was', 'you', 'your', 'from', 'but', 'if', 'as', 'at', 'by', 'so', 'any', 'all', 'will', 'should', 'would', 'has', 'have', 'had', 'get', 'put', 'out', 'up', 'one']);
 
@@ -73,7 +73,9 @@ export const isCore = (name: string): boolean => CORE_PREFIXES.some((p) => name.
 export const SYN_WEIGHT = 1.5;
 
 /** syn: 클래스 전체 이름 → 합성 질문들. 없으면 이전과 똑같이 동작한다. */
-export function buildIndex(corpus: CorpusEntry[], syn?: Record<string, string[]>): RecIndex {
+/** 합성 질문이 없는 클래스는 공식 한국어 설명을 절 단위로 잘라(AUTO_MODE 2) 합성 질문과 같은 방식으로 겹침을 잰다. 합성 질문이 있는 클래스만 유리해지는 쏠림을 줄이되 정답이 이미 합성된 흔한 질문을 밀어내지 않도록 0.8 배로 센다. */
+export const AUTO_MODE = 2, AUTO_WEIGHT = 1, AUTO_TAU = 0.25;
+export function buildIndex(corpus: CorpusEntry[], syn?: Record<string, string[]>, auto = AUTO_MODE): RecIndex {
   const docs: Doc[] = corpus.map((c) => {
     const base = c.n.split('.').pop() as string;
     return { c, base: base.toLowerCase(), name: new Set([...tokens(base), base.toLowerCase()]), desc: tokens(c.t), mem: new Set(tokens(c.m)) };
@@ -82,7 +84,9 @@ export function buildIndex(corpus: CorpusEntry[], syn?: Record<string, string[]>
   for (const d of docs) for (const t of new Set([...d.name, ...d.desc, ...d.mem])) df.set(t, (df.get(t) ?? 0) + 1);
   const synText: string[] = [], synOf: number[] = [];
   corpus.forEach((c, i) => { for (const q of syn?.[c.n] ?? []) { synText.push(q); synOf.push(i); } });
-  return { docs, df, N: docs.length, ko: gramIndex(corpus.map((c) => c.k ?? '')), ext: new Map(corpus.map((c) => [c.n, c.x])), syn: gramIndex(synText), synOf };
+  const autoText: string[] = [], autoOf: number[] = [];
+  if (auto) corpus.forEach((c, i) => { if (!syn?.[c.n]?.length) for (const q of autoPieces(c.k, auto)) { autoText.push(q); autoOf.push(i); } });
+  return { docs, df, N: docs.length, ko: gramIndex(corpus.map((c) => c.k ?? '')), ext: new Map(corpus.map((c) => [c.n, c.x])), syn: gramIndex(synText), synOf, auto: gramIndex(autoText), autoOf };
 }
 
 /** 질문이 길수록(공백 뺀 글자 수 LONG_FROM → LONG_TO) 한국어 설명 겹침 가중치를 KO_WEIGHT 에서 KO_WEIGHT_LONG 로 올린다. 서술형 질문은 설명 문장과 겹치는 낱말이 많아 믿을 만하다. */
@@ -98,7 +102,7 @@ export const KO_WEIGHT = 30, KO_WEIGHT_LONG = 90, PRIOR_WEIGHT = 25, SAPM = 1.15
 export const P = {
   ko: KO_WEIGHT, koLong: KO_WEIGHT_LONG, prior: PRIOR_WEIGHT, sapm: SAPM,
   name: 3, base: 3, desc: 0.8, mem: 0.6, matchedMix: 0.5, nameMix: 0.6,
-  control: 1.25, other: 1, cls: 0.7, dep: 0.35, nonCore: 0.7, syn: SYN_WEIGHT,
+  control: 1.25, other: 1, cls: 0.7, dep: 0.35, nonCore: 0.7, syn: SYN_WEIGHT, autoW: AUTO_WEIGHT, autoTau: AUTO_TAU,
 };
 
 /** 사전 낱말이 없는 질문에서 한국어 설명 겹침 점수가 이 값 이상인 후보만 인정한다. */
@@ -119,11 +123,16 @@ function koOnly(query: string, index: RecIndex, ko: Map<number, number>, used: U
   return { results: out.slice(0, limit), used, terms, unknown: out.length === 0, hasKorean };
 }
 
-export function recommend(index: RecIndex, query: string, intents: IntentEntry[], limit = 8, prior?: Map<string, number>): RecResult {
+export function recommend(index: RecIndex, query: string, intents: IntentEntry[], limit = 8, prior?: Map<string, number>, noAuto = false): RecResult {
   const { terms, used, hasKorean } = interpret(query, intents);
   // 사전 낱말도 영어 낱말도 없으면 모르는 질문으로 본다(한국어 설명의 우연한 겹침만으로는 지어내지 않는다).
   const ko = gramScores(index.ko, query);
-  if (P.syn && index.synOf.length) for (const [j, v] of gramScores(index.syn, query)) { const i = index.synOf[j]; const x = v * P.syn; if (x > (ko.get(i) ?? 0)) ko.set(i, x); }
+  if (P.syn && index.synOf.length) {
+    let top = 0;
+    for (const [j, v] of gramScores(index.syn, query)) { if (v > top) top = v; const i = index.synOf[j]; const x = v * P.syn; if (x > (ko.get(i) ?? 0)) ko.set(i, x); }
+    // 합성 질문이 이미 잘 맞는 질문(top >= AUTO_TAU)에는 자동 파생을 쓰지 않는다. 정답이 합성된 흔한 질문을 밀어내지 않기 위해서다.
+    if (!noAuto && index.autoOf.length && top < P.autoTau) for (const [j, v] of gramScores(index.auto, query)) { const i = index.autoOf[j]; const x = v * P.syn * P.autoW; if (x > (ko.get(i) ?? 0)) ko.set(i, x); }
+  }
   // 사전·영어 낱말이 없어도, 공식 설명의 한국어 번역과 충분히 겹치면 그것만으로 후보를 낸다(KO_ONLY_MIN 미만이면 모르는 질문).
   if (terms.size === 0) return koOnly(query, index, ko, used, terms, hasKorean, limit);
   const out: Rec[] = [];
