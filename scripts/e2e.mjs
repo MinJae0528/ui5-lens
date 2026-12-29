@@ -6,7 +6,7 @@ import { createServer } from 'node:http';
 const URL_ = process.argv[2] ?? 'http://localhost:5173/';
 const SHOTS = process.argv[3];
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
-const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'msedge', headless: true });
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  — ' + extra : ''}`); };
 const names = (page) => page.$$eval('#cands .card-name', (els) => els.map((e) => e.textContent));
