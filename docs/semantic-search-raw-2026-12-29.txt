@@ -1,0 +1,226 @@
+# 의미 검색 연구 원자료 (2026-12-29). 형식: <모델>/<문서 변형> <종류> <방식> tune t1/t3/t5 of n, hold ..., tail ...
+# 현재 = PR #62 병합본 점수식. cos = 코사인 단독, rrf = 현재 점수 순위와 코사인 순위 RRF(K=60), lin = 현재 점수/최고점 + λ·코사인 (λ 는 튜닝 풀 top-3 최대값).
+
+e5s/en control 현재          tune 107/137/142of161  hold 32/45/49of55  tail 11/22/37of97
+e5s/en control cos         tune 1/5/8of161  hold 0/0/2of55  tail 10/19/23of97
+e5s/en control rrf         tune 35/84/115of161  hold 13/33/42of55  tail 28/54/61of97
+e5s/en control lin(λ=4)    tune 107/138/147of161  hold 33/47/48of55  tail 16/33/45of97
+e5s/en member  현재          tune 70/94/96of119  hold 16/25/28of31  tail 21/42/57of123
+e5s/en member  cos         tune 4/9/11of119  hold 0/3/3of31  tail 19/29/31of123
+e5s/en member  rrf         tune 24/42/58of119  hold 6/15/18of31  tail 28/52/65of123
+e5s/en member  lin(λ=0.25) tune 71/95/97of119  hold 19/26/29of31  tail 25/45/59of123
+e5s/ko control 현재          tune 107/137/142of161  hold 32/45/49of55  tail 11/22/37of97
+e5s/ko control cos         tune 37/57/65of161  hold 13/21/30of55  tail 23/37/53of97
+e5s/ko control rrf         tune 71/100/112of161  hold 29/39/41of55  tail 26/48/54of97
+e5s/ko control lin(λ=0.25) tune 105/137/142of161  hold 32/46/49of55  tail 11/23/40of97
+e5s/ko member  현재          tune 70/94/96of119  hold 16/25/28of31  tail 21/42/57of123
+e5s/ko member  cos         tune 17/29/35of119  hold 6/11/13of31  tail 44/64/70of123
+e5s/ko member  rrf         tune 38/63/73of119  hold 15/20/21of31  tail 49/69/81of123
+e5s/ko member  lin(λ=2)    tune 75/96/99of119  hold 19/26/30of31  tail 30/53/64of123
+minilm/en control 현재          tune 107/137/142of161  hold 32/45/49of55  tail 11/22/37of97
+minilm/en control cos         tune 15/29/36of161  hold 2/6/10of55  tail 17/27/38of97
+minilm/en control rrf         tune 54/87/108of161  hold 18/31/37of55  tail 23/41/51of97
+minilm/en control lin(λ=0.25) tune 108/138/144of161  hold 31/46/49of55  tail 14/30/41of97
+minilm/en member  현재          tune 70/94/96of119  hold 16/25/28of31  tail 21/42/57of123
+minilm/en member  cos         tune 11/21/27of119  hold 5/7/9of31  tail 19/32/38of123
+minilm/en member  rrf         tune 42/62/72of119  hold 13/18/20of31  tail 39/61/68of123
+minilm/en member  lin(λ=1)    tune 79/95/98of119  hold 20/27/30of31  tail 35/62/72of123
+minilm/ko control 현재          tune 107/137/142of161  hold 32/45/49of55  tail 11/22/37of97
+minilm/ko control cos         tune 28/51/61of161  hold 6/15/16of55  tail 13/26/35of97
+minilm/ko control rrf         tune 61/99/115of161  hold 21/35/39of55  tail 21/38/51of97
+minilm/ko control lin(λ=0.25) tune 106/137/144of161  hold 32/47/49of55  tail 13/27/40of97
+minilm/ko member  현재          tune 70/94/96of119  hold 16/25/28of31  tail 21/42/57of123
+minilm/ko member  cos         tune 13/24/30of119  hold 5/9/10of31  tail 29/48/53of123
+minilm/ko member  rrf         tune 35/56/71of119  hold 12/18/18of31  tail 46/69/77of123
+minilm/ko member  lin(λ=0.5)  tune 76/96/99of119  hold 19/26/30of31  tail 32/55/67of123
+potion/en control 현재          tune 107/137/142of161  hold 32/45/49of55  tail 11/22/37of97
+potion/en control cos         tune 15/29/33of161  hold 3/6/9of55  tail 13/18/26of97
+potion/en control rrf         tune 46/79/97of161  hold 14/21/29of55  tail 17/33/43of97
+potion/en control lin(λ=0.25) tune 106/138/143of161  hold 32/45/49of55  tail 12/27/40of97
+potion/en member  현재          tune 70/94/96of119  hold 16/25/28of31  tail 21/42/57of123
+potion/en member  cos         tune 2/3/5of119  hold 0/0/1of31  tail 11/15/19of123
+potion/en member  rrf         tune 12/37/55of119  hold 3/10/14of31  tail 21/49/59of123
+potion/en member  lin(λ=0.25) tune 72/95/97of119  hold 18/26/29of31  tail 26/45/60of123
+potion/ko control 현재          tune 107/137/142of161  hold 32/45/49of55  tail 11/22/37of97
+potion/ko control cos         tune 45/63/70of161  hold 14/25/28of55  tail 17/32/36of97
+potion/ko control rrf         tune 75/91/102of161  hold 25/35/39of55  tail 22/36/41of97
+potion/ko control lin(λ=0.25) tune 106/135/143of161  hold 31/45/49of55  tail 12/26/41of97
+potion/ko member  현재          tune 70/94/96of119  hold 16/25/28of31  tail 21/42/57of123
+potion/ko member  cos         tune 10/20/28of119  hold 4/9/10of31  tail 28/42/49of123
+potion/ko member  rrf         tune 29/51/58of119  hold 12/15/17of31  tail 41/59/73of123
+potion/ko member  lin(λ=1)    tune 74/97/99of119  hold 20/27/30of31  tail 33/56/69of123
+staticmrl/en control 현재          tune 107/137/142of161  hold 32/45/49of55  tail 11/22/37of97
+staticmrl/en control cos         tune 12/23/30of161  hold 6/10/12of55  tail 14/21/26of97
+staticmrl/en control rrf         tune 43/70/87of161  hold 15/24/30of55  tail 17/33/48of97
+staticmrl/en control lin(λ=0.25) tune 106/137/142of161  hold 32/45/49of55  tail 12/25/40of97
+staticmrl/en member  현재          tune 70/94/96of119  hold 16/25/28of31  tail 21/42/57of123
+staticmrl/en member  cos         tune 9/11/12of119  hold 1/3/4of31  tail 15/29/35of123
+staticmrl/en member  rrf         tune 26/39/60of119  hold 7/11/16of31  tail 37/62/69of123
+staticmrl/en member  lin(λ=2)    tune 75/96/97of119  hold 17/24/28of31  tail 39/60/72of123
+staticmrl/ko control 현재          tune 107/137/142of161  hold 32/45/49of55  tail 11/22/37of97
+staticmrl/ko control cos         tune 39/53/59of161  hold 10/18/20of55  tail 18/28/32of97
+staticmrl/ko control rrf         tune 66/84/96of161  hold 25/40/45of55  tail 20/36/44of97
+staticmrl/ko control lin(λ=0.25) tune 105/136/142of161  hold 32/46/49of55  tail 12/26/41of97
+staticmrl/ko member  현재          tune 70/94/96of119  hold 16/25/28of31  tail 21/42/57of123
+staticmrl/ko member  cos         tune 10/15/17of119  hold 2/7/9of31  tail 30/46/53of123
+staticmrl/ko member  rrf         tune 24/44/49of119  hold 10/13/14of31  tail 46/65/71of123
+staticmrl/ko member  lin(λ=1)    tune 71/96/101of119  hold 21/27/30of31  tail 35/55/68of123
+own128/both control 현재          tune 107/137/142of161  hold 32/45/49of55  tail 11/22/37of97
+own128/both control cos         tune 71/99/111of161  hold 23/37/40of55  tail 13/28/38of97
+own128/both control rrf         tune 90/123/135of161  hold 31/42/45of55  tail 23/39/50of97
+own128/both control lin(λ=0.25) tune 108/138/143of161  hold 30/46/49of55  tail 11/26/42of97
+own128/both member  현재          tune 70/94/96of119  hold 16/25/28of31  tail 21/42/57of123
+own128/both member  cos         tune 16/26/29of119  hold 3/6/9of31  tail 30/47/54of123
+own128/both member  rrf         tune 37/52/66of119  hold 8/16/22of31  tail 38/59/64of123
+own128/both member  lin(λ=1)    tune 74/98/101of119  hold 18/25/28of31  tail 32/54/70of123
+own128/en control 현재          tune 107/137/142of161  hold 32/45/49of55  tail 11/22/37of97
+own128/en control cos         tune 68/95/105of161  hold 25/34/40of55  tail 21/38/48of97
+own128/en control rrf         tune 91/117/135of161  hold 28/42/44of55  tail 23/43/53of97
+own128/en control lin(λ=1)    tune 111/139/147of161  hold 31/46/47of55  tail 15/34/45of97
+own128/en member  현재          tune 70/94/96of119  hold 16/25/28of31  tail 21/42/57of123
+own128/en member  cos         tune 17/35/38of119  hold 5/10/11of31  tail 24/48/56of123
+own128/en member  rrf         tune 42/62/73of119  hold 13/18/21of31  tail 39/60/72of123
+own128/en member  lin(λ=0.25) tune 71/97/99of119  hold 18/26/28of31  tail 25/49/60of123
+own128/ko control 현재          tune 107/137/142of161  hold 32/45/49of55  tail 11/22/37of97
+own128/ko control cos         tune 63/83/102of161  hold 18/31/33of55  tail 16/22/26of97
+own128/ko control rrf         tune 84/115/121of161  hold 28/40/45of55  tail 13/30/40of97
+own128/ko control lin(λ=0.25) tune 109/136/143of161  hold 31/46/49of55  tail 12/26/40of97
+own128/ko member  현재          tune 70/94/96of119  hold 16/25/28of31  tail 21/42/57of123
+own128/ko member  cos         tune 3/16/19of119  hold 2/3/7of31  tail 21/37/43of123
+own128/ko member  rrf         tune 22/40/53of119  hold 8/13/15of31  tail 34/53/64of123
+own128/ko member  lin(λ=0.5)  tune 76/97/100of119  hold 19/25/30of31  tail 31/51/69of123
+labse/en control cos         tune 28/46/61of161  hold 8/19/26of55  tail 41/55/64of97
+labse/en control rrf         tune 66/94/113of161  hold 29/41/43of55  tail 29/47/63of97
+labse/en control lin(λ=0.25) tune 106/137/144of161  hold 32/46/49of55  tail 12/24/41of97
+labse/en member  cos         tune 15/30/42of119  hold 3/8/10of31  tail 42/64/73of123
+labse/en member  rrf         tune 42/61/76of119  hold 9/17/19of31  tail 55/80/90of123
+labse/en member  lin(λ=1)    tune 75/97/102of119  hold 21/26/30of31  tail 37/59/77of123
+labse/ko control cos         tune 59/80/88of161  hold 15/27/33of55  tail 25/46/52of97
+labse/ko control rrf         tune 85/104/119of161  hold 27/45/49of55  tail 24/43/49of97
+labse/ko control lin(λ=0.25) tune 107/136/142of161  hold 31/47/49of55  tail 12/28/41of97
+labse/ko member  cos         tune 28/42/46of119  hold 8/16/17of31  tail 40/66/73of123
+labse/ko member  rrf         tune 49/72/78of119  hold 14/19/20of31  tail 54/78/86of123
+labse/ko member  lin(λ=1)    tune 74/98/103of119  hold 21/26/30of31  tail 34/59/76of123
+own256/both control cos         tune 78/104/111of161  hold 23/37/39of55  tail 17/31/40of97
+own256/both control rrf         tune 94/123/136of161  hold 32/43/45of55  tail 22/39/47of97
+own256/both control lin(λ=1)    tune 111/139/147of161  hold 31/46/48of55  tail 15/33/44of97
+own256/both member  cos         tune 14/24/31of119  hold 5/9/11of31  tail 33/52/59of123
+own256/both member  rrf         tune 33/50/62of119  hold 12/16/20of31  tail 37/59/68of123
+own256/both member  lin(λ=1)    tune 75/98/101of119  hold 20/25/28of31  tail 32/56/70of123
+own256/en control cos         tune 74/102/107of161  hold 28/37/41of55  tail 24/43/49of97
+own256/en control rrf         tune 97/125/137of161  hold 30/44/45of55  tail 25/46/54of97
+own256/en control lin(λ=1)    tune 112/140/147of161  hold 31/46/48of55  tail 15/35/46of97
+own256/en member  cos         tune 22/35/43of119  hold 6/11/15of31  tail 29/51/65of123
+own256/en member  rrf         tune 43/64/73of119  hold 13/22/25of31  tail 40/64/73of123
+own256/en member  lin(λ=0.5)  tune 72/98/99of119  hold 18/26/28of31  tail 27/53/66of123
+own128ns/both control cos         tune 39/61/73of161  hold 9/19/23of55  tail 16/27/36of97
+own128ns/both control rrf         tune 68/93/106of161  hold 21/34/41of55  tail 24/39/49of97
+own128ns/both control lin(λ=0.25) tune 108/137/143of161  hold 30/45/49of55  tail 12/28/42of97
+own128ns/both member  cos         tune 7/15/18of119  hold 1/4/6of31  tail 28/41/51of123
+own128ns/both member  rrf         tune 26/37/47of119  hold 8/10/11of31  tail 35/54/67of123
+own128ns/both member  lin(λ=0.25) tune 71/96/97of119  hold 19/26/28of31  tail 26/47/59of123
+own128ns/en control cos         tune 33/57/68of161  hold 9/15/24of55  tail 20/31/37of97
+own128ns/en control rrf         tune 63/90/101of161  hold 22/30/39of55  tail 24/41/50of97
+own128ns/en control lin(λ=0.5)  tune 106/138/143of161  hold 29/44/48of55  tail 12/31/42of97
+own128ns/en member  cos         tune 8/14/22of119  hold 2/6/8of31  tail 24/41/52of123
+own128ns/en member  rrf         tune 22/40/53of119  hold 6/10/14of31  tail 37/59/70of123
+own128ns/en member  lin(λ=0.5)  tune 72/96/98of119  hold 18/26/28of31  tail 27/52/64of123
+own64/both control cos         tune 69/94/107of161  hold 23/33/37of55  tail 13/25/37of97
+own64/both control rrf         tune 88/123/133of161  hold 33/42/46of55  tail 22/40/48of97
+own64/both control lin(λ=0.5)  tune 110/137/146of161  hold 32/46/49of55  tail 12/29/42of97
+own64/both member  cos         tune 9/26/28of119  hold 2/4/7of31  tail 23/39/45of123
+own64/both member  rrf         tune 35/50/57of119  hold 10/15/20of31  tail 32/55/63of123
+own64/both member  lin(λ=1)    tune 75/97/98of119  hold 18/25/28of31  tail 31/53/69of123
+own64/en control cos         tune 63/87/94of161  hold 25/33/38of55  tail 15/32/42of97
+own64/en control rrf         tune 93/118/125of161  hold 32/41/43of55  tail 22/44/52of97
+own64/en control lin(λ=1)    tune 113/140/147of161  hold 33/46/47of55  tail 14/31/45of97
+own64/en member  cos         tune 12/24/29of119  hold 3/7/11of31  tail 15/34/45of123
+own64/en member  rrf         tune 35/53/67of119  hold 15/18/21of31  tail 33/56/67of123
+own64/en member  lin(λ=0.25) tune 73/97/99of119  hold 18/26/28of31  tail 25/47/59of123
+potionp/ko control cos         tune 44/65/70of161  hold 13/23/28of55  tail 18/33/36of97
+potionp/ko control rrf         tune 75/92/102of161  hold 26/35/40of55  tail 21/37/39of97
+potionp/ko control lin(λ=0.25) tune 106/135/142of161  hold 31/45/49of55  tail 12/26/41of97
+potionp/ko member  cos         tune 13/22/29of119  hold 3/8/10of31  tail 28/43/50of123
+potionp/ko member  rrf         tune 31/50/57of119  hold 12/15/17of31  tail 41/60/74of123
+potionp/ko member  lin(λ=1)    tune 75/97/99of119  hold 20/26/29of31  tail 34/56/70of123
+potionp/en control cos         tune 17/29/33of161  hold 3/7/9of55  tail 14/22/26of97
+potionp/en control rrf         tune 47/79/96of161  hold 16/22/30of55  tail 17/33/43of97
+potionp/en control lin(λ=0.25) tune 106/137/142of161  hold 32/45/49of55  tail 12/25/40of97
+potionp/en member  cos         tune 2/3/6of119  hold 0/0/1of31  tail 13/20/24of123
+potionp/en member  rrf         tune 15/38/53of119  hold 2/7/15of31  tail 25/46/59of123
+potionp/en member  lin(λ=0.25) tune 72/95/97of119  hold 18/26/28of31  tail 26/45/60of123
+staticmrlp/ko control cos         tune 40/54/60of161  hold 10/18/20of55  tail 17/25/31of97
+staticmrlp/ko control rrf         tune 66/84/96of161  hold 25/41/45of55  tail 19/34/41of97
+staticmrlp/ko control lin(λ=0.25) tune 106/137/143of161  hold 32/46/49of55  tail 12/25/40of97
+staticmrlp/ko member  cos         tune 10/15/17of119  hold 2/7/9of31  tail 31/46/53of123
+staticmrlp/ko member  rrf         tune 24/44/49of119  hold 10/13/14of31  tail 47/65/72of123
+staticmrlp/ko member  lin(λ=1)    tune 71/96/101of119  hold 21/27/30of31  tail 34/56/69of123
+staticmrlp/en control cos         tune 13/24/31of161  hold 6/10/12of55  tail 15/21/24of97
+staticmrlp/en control rrf         tune 43/71/87of161  hold 15/24/29of55  tail 16/35/48of97
+staticmrlp/en control lin(λ=0.25) tune 107/138/143of161  hold 32/45/49of55  tail 12/25/40of97
+staticmrlp/en member  cos         tune 9/11/12of119  hold 1/3/4of31  tail 12/28/34of123
+staticmrlp/en member  rrf         tune 26/39/60of119  hold 7/11/16of31  tail 36/62/68of123
+staticmrlp/en member  lin(λ=2)    tune 75/96/97of119  hold 17/24/28of31  tail 38/60/72of123
+
+# --- 받은 파일 출처(저장소@커밋)
+Xenova/LaBSE@147002d501fc76ecd313c631999ea796520fea74 config.json
+Xenova/LaBSE@147002d501fc76ecd313c631999ea796520fea74 onnx/model_quantized.onnx
+Xenova/LaBSE@147002d501fc76ecd313c631999ea796520fea74 tokenizer.json
+Xenova/LaBSE@147002d501fc76ecd313c631999ea796520fea74 tokenizer_config.json
+Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78 config.json
+Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78 onnx/model_quantized.onnx
+Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78 tokenizer.json
+Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78 tokenizer_config.json
+Xenova/paraphrase-multilingual-MiniLM-L12-v2@2c4055b12046f11709e9df2c122e59ffbdc2f900 config.json
+Xenova/paraphrase-multilingual-MiniLM-L12-v2@2c4055b12046f11709e9df2c122e59ffbdc2f900 onnx/model_quantized.onnx
+Xenova/paraphrase-multilingual-MiniLM-L12-v2@2c4055b12046f11709e9df2c122e59ffbdc2f900 tokenizer.json
+Xenova/paraphrase-multilingual-MiniLM-L12-v2@2c4055b12046f11709e9df2c122e59ffbdc2f900 tokenizer_config.json
+minishlab/potion-multilingual-128M@73908c3438cf03b6a01bcb9611d62b23d0726f08 config.json
+minishlab/potion-multilingual-128M@73908c3438cf03b6a01bcb9611d62b23d0726f08 model.safetensors
+minishlab/potion-multilingual-128M@73908c3438cf03b6a01bcb9611d62b23d0726f08 tokenizer.json
+sentence-transformers/LaBSE@836121a0533e5664b21c7aacc5d22951f2b8b25b 2_Dense/model.safetensors
+sentence-transformers/static-similarity-mrl-multilingual-v1@b68f4122911bcffcd6e1f695f2d99cd6788972d8 0_StaticEmbedding/model.safetensors
+sentence-transformers/static-similarity-mrl-multilingual-v1@b68f4122911bcffcd6e1f695f2d99cd6788972d8 0_StaticEmbedding/tokenizer.json
+
+# --- sha256 (전체)
+f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193 *e5s/onnx/model_quantized.onnx
+0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39 *e5s/tokenizer.json
+66fc00f5f29afcaff34092e1bdd20008ca3918265a82fb9695a551e510cc4ebc *minilm/onnx/model_quantized.onnx
+b60b6b43406a48bf3638526314f3d232d97058bc93472ff2de930d43686fa441 *minilm/tokenizer.json
+2d209704455c8e5718dbef9c46ca22c823eb35256b74b4122d90845310c7ef82 *labse/onnx/model_quantized.onnx
+09216b42d2697b7b4a26ac05ff09ba8bf52dc19b896c5ceee8bbff9f39055322 *labse/tokenizer.json
+f866c945fa2147ce4940c8ead0b4b20af4217e0f4664bd35f41c2a0967c4fe77 *labse/dense.safetensors
+14b5eb39cb4ce5666da8ad1f3dc6be4346e9b2d601c073302fa0a31bf7943397 *potion/model.safetensors
+19f1909063da3cfe3bd83a782381f040dccea475f4816de11116444a73e1b6a1 *potion/tokenizer.json
+8245ab78ee71dded845a82d2270fcb9e785b29dad0e1619f69d5390c47d9ba00 *staticmrl/model.safetensors
+11aaf894a4ccf3d95e8830e27c0f8152791fbbff2b988e29a265580b86edd216 *staticmrl/tokenizer.json
+5ab8361783822d02a57d1e97cf2514bceb451a628f2b29ae0d7b6e618201ff8f  onnxruntime-web 1.x ort-wasm-simd-threaded.jsep.wasm (npm onnxruntime-web, @huggingface/transformers 4.4.0 의존)
+
+# --- 크기(raw/gzip -6/brotli q9)
+{"f":"models/e5s/onnx/model_quantized.onnx","raw":118308185,"gzip":78350966,"brotli9":78898457,"sha256_16":"f80102d3f2a1229f"}
+{"f":"models/e5s/tokenizer.json","raw":17082730,"gzip":3983427,"brotli9":2740122,"sha256_16":"0b44a9d7b51c3c62"}
+{"f":"models/minilm/onnx/model_quantized.onnx","raw":118308126,"gzip":70689642,"brotli9":71708184,"sha256_16":"66fc00f5f29afcaf"}
+{"f":"models/minilm/tokenizer.json","raw":17082913,"gzip":3983586,"brotli9":2740312,"sha256_16":"b60b6b43406a48bf"}
+{"f":"models/labse/onnx/model_quantized.onnx","raw":471527949,"gzip":266385697,"brotli9":269168415,"sha256_16":"2d209704455c8e57"}
+{"f":"models/labse/tokenizer.json","raw":13631919,"gzip":4779891,"brotli9":3927208,"sha256_16":"09216b42d2697b7b"}
+{"f":"models/potion/model.safetensors","raw":512361560,"gzip":477041770,"brotli9":476573716,"sha256_16":"14b5eb39cb4ce566"}
+{"f":"models/potion/tokenizer.json","raw":18616131,"gzip":5438242,"brotli9":4001803,"sha256_16":"19f1909063da3cfe"}
+{"f":"models/staticmrl/model.safetensors","raw":433680480,"gzip":402728346,"brotli9":402036051,"sha256_16":"8245ab78ee71dded"}
+{"f":"models/staticmrl/tokenizer.json","raw":2563370,"gzip":798330,"brotli9":676042,"sha256_16":"11aaf894a4ccf3d9"}
+{"f":"web/ort/ort-wasm-simd-threaded.jsep.wasm","raw":29520971,"gzip":6983993,"brotli9":4735416,"sha256_16":"5ab8361783822d02"}
+{"f":"web/ort/ort-wasm-simd-threaded.wasm","raw":14848852,"gzip":3836894,"brotli9":2777663,"sha256_16":"4b884c203b0fa48d"}
+{"f":"models/labse/dense.safetensors","raw":2362528,"gzip":2185501,"brotli9":2183144,"sha256_16":"f866c945fa2147ce"}
+
+# --- 임베딩 벡터 파일 크기(int8, 클래스 1038 + 멤버 20066)
+{"spec":"e5s:ko","dim":384,"docs":21104,"int8Raw":8103936,"gzip":7720344,"brotli9":7697695}
+{"spec":"minilm:en","dim":384,"docs":21104,"int8Raw":8103936,"gzip":7531868,"brotli9":7506172}
+{"spec":"labse:en","dim":768,"docs":21104,"int8Raw":16207872,"gzip":14308615,"brotli9":14266045}
+{"spec":"own128:both","dim":128,"docs":21104,"int8Raw":2701312,"gzip":2227198,"brotli9":2159235}
+{"spec":"potion:ko","dim":256,"docs":21104,"int8Raw":5402624,"gzip":4744394,"brotli9":4611420}
+{"spec":"staticmrl:ko","dim":1024,"docs":21104,"int8Raw":21610496,"gzip":19788069,"brotli9":19672863}
+
+# --- 어휘 축소(문서·합성 질문에 나온 토큰만) 벡터 표 크기
+{"name":"potion","tokens":7398,"dim":256,"int8Raw":1893888,"gzip":1695600,"brotli9":1688191}
+{"name":"potion","tokens":7398,"dim":256,"int8Raw":1893888,"gzip":1695600,"brotli9":1688191}
+{"name":"staticmrl","tokens":5984,"dim":1024,"int8Raw":6127616,"gzip":5652713,"brotli9":5632080}
+{"name":"staticmrl","tokens":5984,"dim":256,"int8Raw":1531904,"gzip":1419893,"brotli9":1414558}
