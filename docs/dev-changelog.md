@@ -1,5 +1,12 @@
 # 개발 변경 기록
 
+## 2026-12-29 · 문서 목차 복원 (9라운드, 자율, 주인이 SAP-docs/sapui5 CC-BY-4.0 확인)
+
+- 무엇을: `scripts/gen-topics-sapui5.mjs` 로 SAP-docs/sapui5 `docs/index.md` 의 제목·계층과 각 파일 첫 줄 loio 키만 뽑아 `data/openui5/1.154/topics.index.json.gz`(53KB) 로 커밋. 기존 `build-data.mjs` 가 이 파일을 읽어 `topics.json.gz`(방문 시 목차 탭을 열 때만 받음)와 `counts.topics` 를 만든다. 배포·빌드 중 외부 요청 없음. 첫 화면 다운로드 변화 없음.
+- 출처 표기: NOTICE, LICENSES/CC-BY-4.0.txt(원본 LICENSE 와 같은 내용), 문서 목차 화면 하단(`GuideCredit`). 저작권 문구는 REUSE.toml 그대로. 받은 시점 커밋 913009e3b095(2026-12-02).
+- 한계: 최신 문서 하나뿐이라 1.154 에만 두고, 다른 버전은 `counts.topics` 0 이라 #68 의 숨김이 동작. 키가 없는 7개 항목은 제외. 목차 1,774개, 키 중복 0.
+- 시험: E2E 17g 로 교체(목차·출처·링크 형식·1.153 숨김과 m=guide 안내), 306/306.
+
 ## 2026-12-29 · 없는 버전·개념·ABAP 주소 한 줄 안내 (8라운드)
 
 - 무엇을: `App.tsx` 에서 route.v 가 버전 목록에 없거나, 개념·ABAP 항목 자료를 받은 뒤에도 id 가 없으면 상세 영역 맨 위에 `.notice[role=status]` 한 줄. 문서 가이드(tp)는 목차 자료가 앱에 없어(topics 0, OpenUI5 전환 때문) 대상에서 제외.

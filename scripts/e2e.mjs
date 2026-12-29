@@ -430,7 +430,7 @@ await page.context().close();
 page = await fresh();
 {
   const tabs = await page.$$eval('.mode-tabs [role=tab]', (e) => e.map((x) => ({ t: x.querySelector('.mt-label').textContent, on: x.getAttribute('aria-selected') })));
-  check('찾는 방법 탭 4개(이름, 하고 싶은 일, 라이브러리별, 개념 익히기, 문서 목차 자료가 없어 공식 문서 목차는 숨김), 기본은 이름', tabs.map((x) => x.t).join('|') === '이름으로 찾기|하고 싶은 일로 찾기|라이브러리별 보기|개념 익히기' && tabs[0].on === 'true', JSON.stringify(tabs));
+  check('찾는 방법 탭 5개(이름, 하고 싶은 일, 라이브러리별, 공식 문서 목차, 개념 익히기), 기본은 이름', tabs.map((x) => x.t).join('|') === '이름으로 찾기|하고 싶은 일로 찾기|라이브러리별 보기|공식 문서 목차|개념 익히기' && tabs[0].on === 'true', JSON.stringify(tabs));
 }
 // 17a. 메서드 이름 검색 → 묶음 → 클래스 선택 → 멤버 상세(4탭)
 await type(page, 'setText');
@@ -562,12 +562,19 @@ await page.waitForSelector('text=써 보기');
 check('개요 써 보기(sap.m.routing.Targets): sap.ui.define 형태에도 필수 인자가 보임', (await page.textContent('.tab-body')).includes('new Targets(/* oOptions: object */)'));
 await page.context().close();
 
-// 17g. 문서 목차 자료가 없는 동안 “공식 문서 목차” 방식은 탭·빠른 시작·도움말에서 숨기고, 주소(m=guide)로 열면 한 줄만 알린다.
+// 17g. 문서 목차(최신 문서 기준 하나, 1.154 에만 있음): 1.154 에서는 탭·목차·출처 표기가 있고, 목차 자료가 없는 버전에서는 탭이 숨겨지며 m=guide 주소는 한 줄 안내가 나온다.
 page = await fresh();
-check('문서 목차 숨김: 탭이 없고, 빠른 시작 줄에도 “공식 문서 목차”가 없음', !(await page.$('#mode-guide')) && !(await page.textContent('body')).includes('공식 문서 목차'));
-await page.goto(URL_ + '#?m=guide');
-await page.waitForSelector('.cands .notice[role=status]');
-check('주소로 m=guide 를 열면 한 줄 안내(불러오기 실패 경고와 구분)', (await page.textContent('.cands .notice')).includes('공식 문서 목차는 이 앱에 담겨 있지 않습니다') && !(await page.$('[role=alert]')));
+await page.click('#mode-guide');
+await page.waitForSelector('.guide .tree');
+check('문서 목차: 목차 트리가 보이고 항목이 1,000개 넘음 + 출처 표기(링크·CC BY 4.0·변경 여부)가 하단에 있음', (await page.$$('.guide .tree .tnode')).length > 5 && /SAP-docs\/sapui5/.test(await page.textContent('.guide-credit')) && /CC BY 4\.0/.test(await page.textContent('.guide-credit')) && /문서 제목 목록만 추출/.test(await page.textContent('.guide-credit')));
+await page.fill('#gq', 'data binding'); await page.waitForSelector('.topic-hits .class-row');
+await page.click('.topic-hits .class-row');
+await page.waitForSelector('.guide-page a.btn.primary');
+check('문서 목차: 항목을 열면 공식 문서 링크가 ui5.sap.com 주소(topic 키)로 걸림', /^https:\/\/ui5\.sap\.com\/[^/]+\/#\/topic\/[0-9a-f]{32}$/.test(await page.getAttribute('.guide-page a.btn.primary', 'href')), await page.getAttribute('.guide-page a.btn.primary', 'href'));
+await page.goto(URL_ + '#?v=1.153&q=&m=name'); await page.waitForSelector('.mode-tabs');
+check('목차 자료가 없는 버전(1.153): 탭 4개, 공식 문서 목차 탭이 없음', !(await page.$('#mode-guide')) && (await page.$$('.mode-tabs [role=tab]')).length === 4);
+await page.goto(URL_ + '#?v=1.153&m=guide'); await page.waitForSelector('.cands .notice[role=status]');
+check('목차 자료가 없는 버전에서 m=guide 주소: 한 줄 안내(불러오기 실패 경고와 구분)', (await page.textContent('.cands .notice')).includes('공식 문서 목차는 이 앱에 담겨 있지 않습니다') && !(await page.$('[role=alert]')));
 await page.context().close();
 
 // 17h. 한국어 자료: “준비 안 됨(404)” 과 “조회 실패” 를 구분
@@ -675,7 +682,7 @@ await page.context().close();
   let p = await fresh();
   const hash = () => p.evaluate(() => decodeURIComponent(location.hash));
   check('상위 탭 2개(UI5, ABAP), 기본은 UI5', (await p.$$eval('.ptab-list [role=tab]', (e) => e.map((x) => `${x.querySelector('b').textContent}:${x.getAttribute('aria-selected')}`).join('|'))) === 'UI5:true|ABAP:false');
-  check('UI5: 버전 선택과 찾는 방법 탭 4개가 보임', (await p.isVisible('#ver')) && (await p.$$('.mode-tabs [role=tab]')).length === 4);
+  check('UI5: 버전 선택과 찾는 방법 탭 5개가 보임', (await p.isVisible('#ver')) && (await p.$$('.mode-tabs [role=tab]')).length === 5);
   await p.click('#mode-feature');
   await p.click('#ptab-abap');
   await p.waitForSelector('.gchips');
@@ -1299,7 +1306,7 @@ await page.context().close();
     }, [want.get('m') ?? 'name', want.get('az'), want.get('api'), want.get('tab')], { timeout: 8000 }).then(() => true, () => false);
     if (!ok || !(await open())) bad.push(href);
   }
-  check(`설명서: 바로가기 ${links.length}개가 모두 해당 화면을 열고 패널은 유지`, links.length === 10 && bad.length === 0, bad.join(' '));
+  check(`설명서: 바로가기 ${links.length}개가 모두 해당 화면을 열고 패널은 유지`, links.length === 11 && bad.length === 0, bad.join(' '));
 
   await p.click('.help a[href*="q=Table"]');
   await p.waitForSelector('#ver');
