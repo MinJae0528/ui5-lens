@@ -62,7 +62,7 @@ export function App() {
       <button className="btn" onClick={() => setAttempt((a) => a + 1)}>다시 시도</button>
     </div>
   );
-  if (!g || !vd) return <div className="center-state" role="status"><div className="spinner" />{g ? `UI5 ${minor} 자료를 불러오는 중…` : '버전 목록을 불러오는 중…'}</div>;
+  if (!g || !vd) return <div className="center-state grow" role="status"><div className="spinner" />{g ? `UI5 ${minor} 자료를 불러오는 중…` : '버전 목록을 불러오는 중…'}</div>;
 
   return <Shell key={minor} g={g} vd={vd} route={route} setRoute={setRoute} help={help} setHelp={setHelp} onVersion={(m) => { lsSet(m); setRoute({ v: m }); }} />;
 }
