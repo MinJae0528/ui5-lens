@@ -3,6 +3,18 @@ import { loadTopics } from '../data';
 import { childrenOf, findTopic, flattenTopics, searchTopics, topicUrl, type FlatTopic } from '../domain/topics';
 import type { TopicNode } from '../types';
 
+/** CC BY 4.0 출처 표기: 출처 링크, 저작권 문구, 라이선스, 변경 여부. NOTICE 의 문구와 같아야 한다. */
+export function GuideCredit() {
+  return (
+    <p className="muted small guide-credit">
+      목차 출처: <a href="https://github.com/SAP-docs/sapui5" target="_blank" rel="noreferrer noopener">SAP-docs/sapui5<span className="sr-only"> (새 탭에서 열림)</span></a>,
+      © 2022-2023 SAP SE or an SAP affiliate company and sapui5 contributors,
+      {" "}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer noopener">CC BY 4.0<span className="sr-only"> (새 탭에서 열림)</span></a>.
+      변경: 문서 제목 목록만 추출.
+    </p>
+  );
+}
+
 /** 문서 가이드 목차를 불러온다. 목차가 없는 버전(1.38 등)은 tree=null. */
 export function useTopics(minor: string, hasTopics: boolean): { tree: TopicNode[] | null; flat: FlatTopic[]; loading: boolean; error: boolean } {
   const [st, setSt] = useState<{ minor: string; tree: TopicNode[] | null; error: boolean; done: boolean }>({ minor, tree: null, error: false, done: false });
@@ -70,6 +82,7 @@ export function Guide({ minor, hasTopics, tp, onTopic }: { minor: string; hasTop
       ) : (
         <ul className="tree" aria-label="문서 목차">{tree.map((n) => <Node key={n[0]} node={n} depth={0} open={open} toggle={toggle} selected={tp} onPick={onTopic} />)}</ul>
       )}
+      <GuideCredit />
     </div>
   );
 }
@@ -82,12 +95,13 @@ export function GuidePage({ minor, hasTopics, docBase, tp, onTopic, onBack }: { 
     return (
       <div className="landing">
         <h2>공식 문서 목차</h2>
-        <p className="lead">ui5.sap.com의 Documentation 목차를 그대로 훑어볼 수 있습니다. 왼쪽에서 항목을 고르면, 위치와 하위 문서, 그리고 <b>공식 문서 링크</b>가 여기에 나옵니다.</p>
-        <p className="muted">문서 본문은 복사하지 않습니다. 본문은 SAP가 관리하는 공식 사이트에서 읽고, ERP Lens는 “어디에 무슨 문서가 있는지” 찾는 것을 돕습니다. UI5 {minor} 기준 목차입니다.</p>
+        <p className="lead">공식 문서의 제목 목차입니다. 왼쪽에서 항목을 고르면 위치와 하위 문서, 공식 문서 링크가 여기에 나옵니다. 목차는 UI5 {minor}이 아니라 <b>최신 문서 기준</b> 하나뿐이라, 고른 버전에 없는 문서가 있을 수 있습니다.</p>
+        <p className="muted">문서 본문은 복사하지 않습니다. 본문(영어)은 공식 사이트에서 읽습니다.</p>
         <div className="about"><h3>이럴 때 보세요</h3><ul>
           <li>API 설명만으로는 감이 안 올 때, 개념 설명(데이터 바인딩, 라우팅, 컨트롤 개발 등)이 있는 문서를 찾을 때</li>
           <li>제목 검색: <code>binding</code>, <code>routing</code>, <code>XML view</code>처럼 영어 제목 낱말로 찾습니다(문서 제목은 영어입니다).</li>
         </ul></div>
+        <GuideCredit />
       </div>
     );
   }
@@ -109,6 +123,7 @@ export function GuidePage({ minor, hasTopics, docBase, tp, onTopic, onBack }: { 
           <ul className="plain">{flat.filter((x) => x.depth === t.depth && x.path.join('/') === t.path.join('/') && x.key !== t.key).slice(0, 15).map((x) => <li key={x.key}><button className="link" onClick={() => onTopic(x.key)}>{x.text}</button></li>)}</ul>
         </section>
       )}
+      <GuideCredit />
     </div>
   );
 }
