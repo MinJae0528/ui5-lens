@@ -1,5 +1,11 @@
 # 개발 변경 기록
 
+## 2026-12-29 · 글자 대비 5곳 + 버전 점 간격 (운영자 승인, 목업 contrast-and-touch.html 대로)
+
+- 무엇을: 라이트 `--muted` #5f6b7e → #4f5b6e, `.gchip span` opacity .75 → .85, `.dots` gap 3px → 10px (src/styles.css 3줄). 다크 토큰·점 크기는 불변.
+- 측정(Chrome, 실제 화면): 비활성 탭 3.70→4.72, UI5 버전 라벨·범위 표시·칩 4.39→5.59, 흰 패널 5.40→6.88, 다크 ABAP 칩 개수 4.37→5.20. 점 중심 간격 17→24px.
+- 캡처: docs/screenshots/contrast-before.png, contrast-after.png
+
 ## 2026-12-24 · 이름으로 찾기 결과 0개일 때 하고 싶은 일 추천 3개 표시 (운영자 승인, 목업대로)
 
 - 무엇을: `NameResults` 의 "결과 없음" 상자를 목업 [name-empty-suggest.html](mockups/name-empty-suggest.html) 의 "제안" 모양으로: 짧은 안내 + "하고 싶은 일로 찾으면 이런 후보가 나옵니다 [이름 일치 아님]" 후보 3개(이름, 추천 이유) + "더 보기 (하고 싶은 일로 찾기로 이동)". 후보가 없으면 옛 안내와 파란 버튼 그대로. 컨트롤러에 `suggest`(이름·멤버 결과가 모두 0개이고 멤버 색인을 받은 뒤에만 `useRec` 실행), 추천 이유 조각은 `domain/recWhere.ts` 로 분리해 추천 카드와 공유.
