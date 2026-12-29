@@ -237,7 +237,7 @@ docs/         문서와 목업
 - `main`에 push하면 Vercel이 자동 배포한다(배포 설정 기준). 주소: https://ui5-lens-ten.vercel.app/
 - `vercel.json`에는 **헤더만** 있고 빌드 명령이 없다. 그래서 Vercel에서 `public/data`를 어떻게 만드는지는 저장소만으로 확인되지 않는다.
 - 배포 설정 기준 값(2026-12-15, 대시보드 화면은 이 문서 작성자가 직접 보지 못함): Vercel의 Build Command는 `npm run fetch:api && npm run fetch:topics && npm run build`. 배포 때마다 공식 자료를 새로 받아 빌드한다는 뜻이다. **(미확인: 대시보드의 실제 값)**
-- 배포 서버의 헤더가 설정대로인지 이번에는 확인하지 않았다.
+- 배포 서버의 헤더는 2026-12-29 에 운영(https://ui5-lens-ten.vercel.app)에서 `curl -I` 로 `/`, `/nope`, `/example-runner.html`, `/data/versions.json` 을 확인했습니다: X-Content-Type-Options·Referrer-Policy·Permissions-Policy 는 네 경로 모두, 예제 러너는 Referrer-Policy 가 no-referrer 로 유지, CSP·X-Frame-Options 는 `/` 에만(러너는 전용 CSP).
 
 ### 4.7 처음 실행하기
 
@@ -298,7 +298,7 @@ npm run dev                 # 자료 빌드 후 http://localhost:5173
 | 4 | 시험의 고정 숫자 줄이기 | 자료를 늘릴 때마다 시험 여러 줄을 고친다. 자료에서 개수를 읽어 비교 | 작음 |
 | 5 | 작은 시험 자료로 CI에서 E2E | 지금은 PC에서 직접 돌려야 함([테스트 문서](testing.md)) | 중간 |
 | 6 | 로딩 훅과 검색 규칙을 `shell/Abap.tsx`에서 분리 | 2.3의 어긋난 경계. 화면 변화 없는 정리 | 작음 |
-| 7 | 접근성·배포 헤더 점검 | 미검증 | 중간 |
+| 7 | 접근성·배포 헤더 점검 | 헤더는 2026-12-29 운영에서 확인(SECURITY.md), 접근성은 9라운드 진단 참고 | 낮음 |
 | 8 | 기능 추천 정확도 개선 | 새 질문에서 낮음. 효과가 불확실해 뒤로 | 큼 |
 
 ## 6. 기존 문서의 낡은 부분
