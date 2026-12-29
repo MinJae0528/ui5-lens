@@ -62,7 +62,7 @@ export function DetailTabs({ tabs, cur, onTab, label }: { tabs: readonly DetailT
           </button>
         ))}
       </div>
-      {edge.r && <button type="button" className="tabs-more" tabIndex={-1} aria-hidden="true" onClick={more}>더 보기 ▸</button>}
+      {edge.r && <button type="button" className="tabs-more" tabIndex={-1} aria-hidden="true" onClick={more}>더 보기</button>}
     </div>
   );
 }

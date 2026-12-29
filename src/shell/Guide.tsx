@@ -75,7 +75,7 @@ export function Guide({ minor, hasTopics, tp, onTopic }: { minor: string; hasTop
       {q.trim() ? (
         <ul className="topic-hits">
           {hits.map((t) => (
-            <li key={t.key}><button className={`class-row ${tp === t.key ? 'sel' : ''}`} onClick={() => onTopic(t.key)}><span className="cname">{t.text}</span><span className="csum">{t.path.join(' › ') || '최상위'}</span></button></li>
+            <li key={t.key}><button className={`class-row ${tp === t.key ? 'sel' : ''}`} onClick={() => onTopic(t.key)}><span className="cname">{t.text}</span><span className="csum">{t.path.join(' / ') || '최상위'}</span></button></li>
           ))}
           {hits.length === 0 && <li className="muted pad">일치하는 문서 제목이 없습니다.</li>}
         </ul>
@@ -108,8 +108,8 @@ export function GuidePage({ minor, hasTopics, docBase, tp, onTopic, onBack }: { 
   const kids = childrenOf(tree, tp);
   return (
     <div className="detail guide-page">
-      <div className="detail-bar"><button className="btn back" onClick={onBack}>← 목차</button></div>
-      <div className="eyebrow">{t.path.length ? t.path.join(' › ') : '공식 문서 목차'}</div>
+      <div className="detail-bar"><button className="btn back" onClick={onBack}>목차</button></div>
+      <div className="eyebrow">{t.path.length ? t.path.join(' / ') : '공식 문서 목차'}</div>
       <h2 className="api-name">{t.text}</h2>
       <p><a className="btn primary" href={topicUrl(docBase, t.key)} target="_blank" rel="noreferrer noopener">공식 문서 열기(영어)<span className="sr-only"> (새 탭에서 열림)</span></a></p>
       <p className="muted small">이 화면은 목차만 보여 줍니다. 본문(영어)은 공식 사이트가 열립니다. 문서 ID: <code>{t.key}</code></p>

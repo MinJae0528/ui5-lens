@@ -124,7 +124,7 @@ export function ConceptDetail({ res, cp, vd, known, from, onPick, onList, onBack
   return (
     <article className="detail cp-detail" data-cp={e.id}>
       <nav className="cp-nav" aria-label="개념 이동">
-        {from && <button className="btn small cp-trail" onClick={onBack}>← 뒤로: {from.term}</button>}
+        {from && <button className="btn small cp-trail" onClick={onBack}>뒤로: {from.term}</button>}
         <button className="btn small cp-tolist" onClick={onList}>개념 목록</button>
       </nav>
       <h2>{e.term}</h2>
