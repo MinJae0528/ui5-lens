@@ -15,4 +15,4 @@ ERP Lens 는 서버·로그인·사용자 데이터 저장이 없는 정적 웹�
 
 ## 알려진 한계
 - 예제는 UI5 CDN(ui5.sap.com)의 스크립트를 무결성 검증(SRI) 없이 불러옵니다(UI5 는 수백 개 모듈을 동적으로 불러와 SRI 적용이 어렵습니다). 격리된 iframe 안에서만 실행됩니다.
-- 배포 호스트에서 보안 헤더가 실제로 적용되는지는 호스트별로 직접 확인해야 합니다(`public/_headers`, `vercel.json` 제공).
+- Vercel 운영은 2026-12-29 에 운영(https://ui5-lens-ten.vercel.app)에서 `curl -I` 로 `/`, `/nope`, `/example-runner.html`, `/data/versions.json` 을 확인했습니다: X-Content-Type-Options·Referrer-Policy·Permissions-Policy 는 네 경로 모두, 예제 러너는 Referrer-Policy 가 no-referrer 로 유지, CSP·X-Frame-Options 는 `/` 에만(러너는 전용 CSP). 다른 호스트에서는 같은 값을 호스트 설정에 옮긴 뒤 직접 확인해야 합니다(`public/_headers`, `vercel.json` 제공).
