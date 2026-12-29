@@ -1,6 +1,7 @@
 // 간단 설명 원고(scripts/ko-brief-spec.mjs)로 data/ko/<api>.json 을 만든다. 이미 있는 상세 문서(간단판이 아닌 것)는 덮어쓰지 않는다.
 //   node scripts/make-ko-brief.mjs
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readLibAll } from './lib-pack.mjs';
 import { readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 
@@ -18,7 +19,7 @@ for (const b of BRIEF) {
   if (existsSync(f) && JSON.parse(readFileSync(f, 'utf8')).provenance?.depth !== 'brief') { console.log(`건너뜀(상세 문서 있음): ${b.api}`); continue; }
   const e = idx.find((i) => i.n === b.api);
   if (!e) { console.error(`${b.api} 는 ${BASE} 자료에 없음`); process.exit(1); }
-  const cur = gz(`public/data/v/${BASE}/lib/${encodeURIComponent(e.l)}.json.gz`).find((d) => d.name === b.api);
+  const cur = readLibAll(BASE, e.l).find((d) => d.name === b.api);
   const doc = {
     api: b.api,
     provenance: {

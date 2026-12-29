@@ -176,22 +176,68 @@ await page.context().close();
 
 // ---- 11. 로딩·오류 상태
 page = await fresh();
-await page.route('**/data/v/1.154/lib/sap.m.json.gz', async (r) => { await new Promise((s) => setTimeout(s, 1200)); r.continue(); });
+await page.route('**/data/v/1.154/lib/sap.m.pack', async (r) => { await new Promise((s) => setTimeout(s, 1200)); r.continue(); });
 await type(page, 'Table');
 await page.click('#cands .card:has-text("sap.m.Table") >> nth=0');
 check('상세 로딩 상태 표시', await page.waitForSelector('text=상세 정보를 불러오는 중', { timeout: 1000 }).then(() => true, () => false));
 await page.waitForSelector('.api-name');
-await page.unroute('**/data/v/1.154/lib/sap.m.json.gz');
-await page.route('**/data/v/1.154/lib/sap.ui.table.json.gz', (r) => r.abort());
+await page.unroute('**/data/v/1.154/lib/sap.m.pack');
+await page.route('**/data/v/1.154/lib/sap.ui.table.pack', (r) => r.abort());
 await page.click('.siblings button:has-text("sap.ui.table.Table")');
 await page.waitForSelector('[role=alert]:has-text("공식 자료를 불러오지 못했습니다")');
 check('조회 실패 상태: 오류 안내 + 가짜 데이터 대체 안 함', (await page.textContent('[role=alert]')).includes('불러오지 못한 내용은 지어내지 않습니다'));
 await shot(page, '09-error');
-await page.unroute('**/data/v/1.154/lib/sap.ui.table.json.gz');
+await page.unroute('**/data/v/1.154/lib/sap.ui.table.pack');
 await page.click('text=다시 시도');
 await page.waitForFunction(() => document.querySelector('.api-name')?.textContent === 'sap.ui.table.Table');
 check('다시 시도하면 복구', true);
 await page.context().close();
+
+// 11b. 클래스 상세는 블록 단위 범위 요청으로 받는다: 요청량, 범위 미지원 호스트, 잘린 응답, 오프라인
+{
+  page = await fresh();
+  const reqs = [];
+  page.on('response', (r) => { if (/\/lib\/.*\.pack$/.test(r.url())) reqs.push({ url: r.url(), status: r.status(), range: r.request().headers()['range'], len: Number(r.headers()['content-length'] ?? 0) }); });
+  await type(page, 'Button');
+  await page.click('#cands .card:has-text("sap.m.Button") >> nth=0');
+  await page.waitForSelector('.api-name');
+  await page.waitForTimeout(800);
+  const total = reqs.reduce((a, r) => a + r.len, 0);
+  check('상세: 라이브러리 파일 전체가 아니라 범위 요청(206)으로 블록만 받음, 합계 200KB 미만', reqs.length >= 1 && reqs.every((r) => r.status === 206 && r.range) && total < 200 * 1024, JSON.stringify({ n: reqs.length, total }));
+  await page.context().close();
+
+  // 범위 요청을 지원하지 않는 호스트(Range 무시, 200 으로 전체 응답)에서도 같은 화면
+  page = await fresh();
+  await page.route('**/lib/*.pack', (r) => { const h = { ...r.request().headers() }; delete h['range']; r.continue({ headers: h }); });
+  await type(page, 'Button');
+  await page.click('#cands .card:has-text("sap.m.Button") >> nth=0');
+  await page.waitForSelector('.api-name');
+  check('범위 미지원 호스트(200 전체 응답)에서도 상세가 열림', (await page.textContent('.api-name')) === 'sap.m.Button');
+  await page.context().close();
+
+  // 잘린 응답은 지어내지 않고 오류로 알리며, 정상으로 돌아오면 다시 시도로 복구
+  page = await fresh();
+  await page.route('**/lib/sap.m.pack', (r) => r.fulfill({ status: 206, body: Buffer.from('xx') }));
+  await type(page, 'Button');
+  await page.click('#cands .card:has-text("sap.m.Button") >> nth=0');
+  await page.waitForSelector('[role=alert]:has-text("공식 자료를 불러오지 못했습니다")');
+  await page.unroute('**/lib/sap.m.pack');
+  await page.click('text=다시 시도');
+  await page.waitForFunction(() => document.querySelector('.api-name')?.textContent === 'sap.m.Button');
+  check('잘린 응답: 오류 안내 → 다시 시도로 복구', true);
+  // 오프라인: 아직 받지 않은 블록이면 오류 안내, 연결이 돌아오면 다시 시도로 복구
+  await type(page, 'ZoomNope');
+  await type(page, 'sap.m.Dialog');
+  await page.context().setOffline(true);
+  await page.click('#cands .card:has-text("sap.m.Dialog") >> nth=0');
+  await page.waitForSelector('[role=alert]:has-text("공식 자료를 불러오지 못했습니다")');
+  check('오프라인: 받지 않은 블록은 오류 안내(가짜 내용 없음)', (await page.textContent('[role=alert]')).includes('불러오지 못한 내용은 지어내지 않습니다'));
+  await page.context().setOffline(false);
+  await page.click('text=다시 시도');
+  await page.waitForFunction(() => document.querySelector('.api-name')?.textContent === 'sap.m.Dialog');
+  check('연결이 돌아오면 다시 시도로 복구', true);
+  await page.context().close();
+}
 
 // ---- 12. 작은 화면: 목록 복귀 시 검색어·스크롤 유지
 page = await fresh({ width: 420, height: 800 });

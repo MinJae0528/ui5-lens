@@ -1,5 +1,6 @@
 import { buildIndex, type CorpusEntry, type IntentEntry, type RecIndex } from './domain/recommend';
 import { buildAnchorIndex } from './domain/nameAnchor';
+import { findBlock, type LibBlock } from './domain/libPack';
 import { prepareModel, unpackModel, type PackedModel } from './domain/recipeModel';
 import type { HybridCtx } from './domain/hybrid';
 import type { Recipe } from './domain/recipes';
@@ -50,22 +51,60 @@ export function loadVersion(minor: string, force = false): Promise<VersionData> 
   return p;
 }
 
-const libCache = new Map<string, Promise<Map<string, ApiDoc>>>();
-function loadLib(minor: string, lib: string): Promise<Map<string, ApiDoc>> {
-  const key = `${minor}/${lib}`;
-  let p = libCache.get(key);
+// 클래스 상세는 라이브러리 전체가 아니라 그 클래스가 든 블록(수 KB~수십 KB)만 바이트 범위로 받는다. 구조: scripts/lib-pack.mjs, 설계: docs/design-detail-split-2026-12-24.md
+const blockIdxCache = new Map<string, Promise<Record<string, LibBlock[]>>>();
+function loadBlockIdx(minor: string): Promise<Record<string, LibBlock[]>> {
+  let p = blockIdxCache.get(minor);
   if (!p) {
-    p = getGz<ApiDoc[]>(`${BASE}/v/${minor}/lib/${encodeURIComponent(lib)}.json.gz`).then((arr) => new Map(arr.map((d) => [d.name, d])));
-    p.catch(() => libCache.delete(key));
-    libCache.set(key, p);
+    p = getGz<Record<string, LibBlock[]>>(`${BASE}/v/${minor}/lib/blocks.json.gz`);
+    p.catch(() => blockIdxCache.delete(minor));
+    blockIdxCache.set(minor, p);
   }
   return p;
+}
+const blockCache = new Map<string, Promise<Map<string, ApiDoc>>>();
+function loadBlock(minor: string, lib: string, blk: LibBlock): Promise<Map<string, ApiDoc>> {
+  const key = `${minor}/${lib}@${blk[1]}`;
+  let p = blockCache.get(key);
+  if (!p) {
+    p = fetchBlock(`${BASE}/v/${minor}/lib/${encodeURIComponent(lib)}.pack`, blk).then((arr) => new Map(arr.map((d) => [d.name, d])));
+    p.catch(() => blockCache.delete(key)); // 실패하면 다음 시도에서 다시 받는다
+    blockCache.set(key, p);
+  }
+  return p;
+}
+/** 범위 요청이 한 번이라도 어긋나면(호스트가 범위를 무시하거나 다시 압축함) 이후에는 처음부터 전체 받기로 간다. */
+let rangeBroken = false;
+async function fetchBlock(url: string, blk: LibBlock): Promise<ApiDoc[]> {
+  const [, off, len] = blk;
+  if (!rangeBroken) {
+    const res = await fetch(url, { headers: { Range: `bytes=${off}-${off + len - 1}` } }); // 네트워크 끊김은 그대로 오류로 올린다
+    if (res.status >= 400) throw new HttpError(res.status, url);
+    const buf = new Uint8Array(await res.arrayBuffer());
+    // 206: 요청한 블록만 왔다. 200: 범위를 무시하고 전체를 보낸 호스트라 필요한 곳만 쓴다.
+    const part = res.status === 206 ? buf : res.status === 200 && buf.length >= off + len ? buf.subarray(off, off + len) : null;
+    if (part && part.length === len) {
+      try { return await gunzipJson<ApiDoc[]>(part); } catch { /* 푸는 데 실패 = 범위가 어긋남(호스트가 다시 압축 등) */ }
+    }
+    rangeBroken = true;
+  }
+  const res = await fetch(url);
+  if (!res.ok) throw new HttpError(res.status, url);
+  const all = new Uint8Array(await res.arrayBuffer());
+  if (all.length < off + len) throw new Error(`블록 위치가 파일 밖입니다 · ${url}`);
+  return gunzipJson<ApiDoc[]>(all.subarray(off, off + len));
+}
+class HttpError extends Error { constructor(status: number, url: string) { super(`HTTP ${status} · ${url}`); } }
+async function gunzipJson<T>(buf: Uint8Array<ArrayBuffer>): Promise<T> {
+  const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).json();
 }
 export class NotInVersion extends Error {}
 export async function loadApi(v: VersionData, name: string): Promise<ApiDoc> {
   const lib = v.libOf.get(name);
   if (!lib) throw new NotInVersion(`${name}은(는) UI5 ${v.meta.version}의 공식 자료에 없습니다.`);
-  const doc = (await loadLib(v.meta.minor, lib)).get(name);
+  const blk = findBlock((await loadBlockIdx(v.meta.minor))[lib] ?? [], name);
+  const doc = blk ? (await loadBlock(v.meta.minor, lib, blk)).get(name) : undefined;
   if (!doc) throw new Error(`${name}: ${lib} 자료가 앱에 담겨 있지 않음`);
   return doc;
 }

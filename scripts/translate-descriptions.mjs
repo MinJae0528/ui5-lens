@@ -6,6 +6,7 @@
 //   node scripts/translate-descriptions.mjs --all                  # 만들어 둔 모든 버전
 // 필요: 환경변수 ANTHROPIC_API_KEY.  번역한 뒤 node scripts/build-data.mjs 를 다시 돌리면 화면 데이터에 붙는다.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { readLibAll } from './lib-pack.mjs';
 import { gunzipSync } from 'node:zlib';
 import { mtKey, mtUnit } from './mt-unit.mjs';
 
@@ -26,7 +27,7 @@ const units = new Map(); // key → text
 for (const minor of minors) {
   const idx = gz(`public/data/v/${minor}/index.json.gz`);
   for (const lib of new Set(idx.map((e) => e.l))) {
-    for (const d of gz(`public/data/v/${minor}/lib/${encodeURIComponent(lib)}.json.gz`)) {
+    for (const d of readLibAll(minor, lib)) {
       if (arg('--apis') === 'ko' && !koApis.has(d.name)) continue;
       const add = (html) => { const t = mtUnit(html); if (t) units.set(mtKey(t), t); };
       add(d.description);
