@@ -19,7 +19,7 @@ function Go({ to, version, onClose, code, children = '바로가기' }: { to: key
 }
 
 /** 오른쪽 사용 설명서. 열고 닫는 상태는 App 이 가진다(버전을 바꾸면 Shell 이 새로 만들어지기 때문). */
-export function HelpPanel({ version, onClose }: { version: string; onClose: () => void }) {
+export function HelpPanel({ version, onClose, guide }: { version: string; onClose: () => void; guide: boolean }) {
   const body = useRef<HTMLDivElement>(null);
   useEffect(() => {
     // 캡처 단계에서 본다. 검색창이 글자를 지우기 전의 값을 읽어야 Esc 한 번에 둘 다 닫히지 않는다.
@@ -56,7 +56,7 @@ export function HelpPanel({ version, onClose }: { version: string; onClose: () =
         <table className="tbl">
           <thead><tr><th>탭</th><th>메뉴</th></tr></thead>
           <tbody>
-            <tr><td>UI5</td><td>이름으로 찾기, 하고 싶은 일로 찾기, 라이브러리별 보기, 공식 문서 목차, 개념 익히기</td></tr>
+            <tr><td>UI5</td><td>{guide ? '이름으로 찾기, 하고 싶은 일로 찾기, 라이브러리별 보기, 공식 문서 목차, 개념 익히기' : '이름으로 찾기, 하고 싶은 일로 찾기, 라이브러리별 보기, 개념 익히기'}</td></tr>
             <tr><td>ABAP</td><td>문법 사전, tcode 사전, 헷갈리는 짝</td></tr>
           </tbody>
         </table>
@@ -105,10 +105,10 @@ export function HelpPanel({ version, onClose }: { version: string; onClose: () =
             <li>정확도가 낮은 부분이 있는 실험적 기능입니다. 이름을 알면 이름 검색이 정확합니다.</li></ul>
           <div className="help-go"><Go {...nav} to="feature" code /></div>
         </Sec>
-        <Sec title="라이브러리별 보기 · 공식 문서 목차">
+        <Sec title={guide ? '라이브러리별 보기 · 공식 문서 목차' : '라이브러리별 보기'}>
           <ul><li>라이브러리를 고른 뒤 클래스를 누릅니다. 이름 검색과 종류 단추로 좁힐 수 있습니다.</li>
-            <li>공식 문서 목차는 제목으로 찾아 공식 사이트(영어)로 이동합니다. 본문은 담고 있지 않습니다.</li></ul>
-          <div className="help-go"><Go {...nav} to="browse">라이브러리별 보기</Go><Go {...nav} to="guide">문서 목차</Go></div>
+            {guide && <li>공식 문서 목차는 제목으로 찾아 공식 사이트(영어)로 이동합니다. 본문은 담고 있지 않습니다.</li>}</ul>
+          <div className="help-go"><Go {...nav} to="browse">라이브러리별 보기</Go>{guide && <Go {...nav} to="guide">문서 목차</Go>}</div>
         </Sec>
         <Sec title="개념 익히기">
           <ul><li>MVC, 바인딩 같은 개념을 검색하거나 묶음별로 고릅니다.</li>

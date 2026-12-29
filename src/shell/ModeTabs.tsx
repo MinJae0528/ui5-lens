@@ -9,8 +9,9 @@ const TABS: { id: Mode; label: string; hint: string }[] = [
   { id: 'concept', label: '개념 익히기', hint: '연결해서 읽기' },
 ];
 
+/** `guide` 는 문서 목차 자료가 앱에 있을 때만 true 이고, 없으면 그 탭을 숨긴다. */
 /** UI5 안에서 무엇을 어떻게 찾을지 고르는 줄(ABAP 은 상위 탭에서 따로 고른다). 탭을 누르면 그 방식의 화면으로 바뀐다. */
-export function ModeTabs({ mode, onMode, docBase }: { mode: Mode; onMode: (m: Mode) => void; docBase: string }) {
+export function ModeTabs({ mode, onMode, docBase, guide }: { mode: Mode; onMode: (m: Mode) => void; docBase: string; guide: boolean }) {
   // 좁은 화면에서는 탭 줄이 옆으로 넘치므로, 지금 고른 탭이 보이게 줄만 옆으로 옮긴다.
   const nav = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -23,7 +24,7 @@ export function ModeTabs({ mode, onMode, docBase }: { mode: Mode; onMode: (m: Mo
   return (
     <nav ref={nav} className="mode-nav" aria-label="찾는 방법">
       <div className="mode-tabs" role="tablist" aria-label="찾는 방법">
-        {TABS.map((t) => (
+        {TABS.filter((t) => guide || t.id !== 'guide').map((t) => (
           <button key={t.id} role="tab" id={`mode-${t.id}`} aria-selected={mode === t.id} className={`mode-tab ${mode === t.id ? 'on' : ''}`} title={t.hint} onClick={() => onMode(t.id)}>
             <span className="mt-label">{t.label}</span><span className="sr-only"> · {t.hint}</span>
           </button>

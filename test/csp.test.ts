@@ -66,3 +66,10 @@ test('위험한 API 사용 지점이 정해진 한 곳에 한정된다', () => {
   assert.match(read('src/ui.tsx'), /sanitizeHtml/);
   for (const f of files) assert.doesNotMatch(read(`src/${f}`), /\beval\(|new Function\(|document\.write\(|\.outerHTML\s*=/);
 });
+
+test('404 페이지: 앱과 같은 CSP meta, 스크립트·외부 요청·인라인 처리기 없음(호스트 헤더가 404 에는 안 붙어서 meta 로 막는다)', () => {
+  const html = read('public/404.html');
+  assert.ok(html.includes(`content="${APP_CSP}"`), 'public/404.html 의 CSP 가 src/security/csp.ts 와 다름');
+  assert.doesNotMatch(html, /<script|<style|<form|<iframe|\son[a-z]+=|https?:/i);
+  assert.match(html, /<html lang="ko">/);
+});

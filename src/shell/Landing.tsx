@@ -5,7 +5,7 @@ import { libraries } from '../domain/browse';
 import { FEATURE_QUICK, METHOD_QUICK, NAME_QUICK, POPULAR } from './quick';
 
 /** 시작 화면: 지금 고른 찾기 방식을 설명하고 예시를 눌러 바로 써 보게 한다. 한국어 지원 범위와 도구 소개(공식 문서와의 관계·정확도 공개)도 함께 보여 준다. */
-export function Landing({ vd, g, mode, onQuick, onMode, onLib, onPick }: { vd: VersionData; g: Global; mode: Mode; onQuick: (s: string, m?: Mode) => void; onMode: (m: Mode) => void; onLib: (lib: string) => void; onPick: (n: string) => void }) {
+export function Landing({ vd, g, mode, onQuick, onMode, onLib, onPick, guide }: { guide: boolean; vd: VersionData; g: Global; mode: Mode; onQuick: (s: string, m?: Mode) => void; onMode: (m: Mode) => void; onLib: (lib: string) => void; onPick: (n: string) => void }) {
   const ko = vd.index.filter((i) => i.ko !== 'none' && i.p !== 0);
   const [ev, setEv] = useState<RecEval | null>(null);
   useEffect(() => { loadRecEval().then(setEv).catch(() => setEv(null)); }, []);
@@ -38,7 +38,7 @@ export function Landing({ vd, g, mode, onQuick, onMode, onLib, onPick }: { vd: V
           <div className="chips">{topLibs.map((l) => <button key={l.lib} className="chip mono-chip" onClick={() => onLib(l.lib)}>{l.lib} <small>{l.count}</small></button>)}</div></div>
       </>}
 
-      <p className="muted small">다른 방법: {mode !== 'name' && <button className="link" onClick={() => onMode('name')}>이름으로 찾기</button>}{mode !== 'name' && mode !== 'feature' ? ' · ' : ''}{mode !== 'feature' && <button className="link" onClick={() => onMode('feature')}>하고 싶은 일로 찾기</button>} · <button className="link" onClick={() => onMode('guide')}>공식 문서 목차</button></p>
+      <p className="muted small">다른 방법: {mode !== 'name' && <button className="link" onClick={() => onMode('name')}>이름으로 찾기</button>}{mode !== 'name' && mode !== 'feature' ? ' · ' : ''}{mode !== 'feature' && <button className="link" onClick={() => onMode('feature')}>하고 싶은 일로 찾기</button>}{guide && <> · <button className="link" onClick={() => onMode('guide')}>공식 문서 목차</button></>}</p>
 
       <section className="popular" aria-label="자주 쓰는 API">
         <h3>자주 쓰는 API</h3>
@@ -57,7 +57,7 @@ export function Landing({ vd, g, mode, onQuick, onMode, onLib, onPick }: { vd: V
           <li>공식 Demo Kit(<a href="https://ui5.sap.com" target="_blank" rel="noreferrer noopener">ui5.sap.com</a>)도 since·deprecated 색인을 제공합니다. ERP Lens는 OpenUI5 소스에서 만든 API 자료(SAPUI5 전용 라이브러리는 빠져 있음)를 한국어 검색과 버전 간 비교로 보완합니다. 코드를 대신 써 주는 AI 도구와 달리, 근거를 보며 직접 고르는 용도입니다.</li>
           {ev && <li>“하고 싶은 일로 찾기”는 생성형 AI가 아니라, 공식 이름·설명(한국어 번역 포함), 미리 정리한 작업 목록과 겹치는지 보고 고릅니다. 자체 평가에서 새 질문 {ev.fresh.n}개 중 {Math.round((ev.fresh.top3 / ev.fresh.n) * 100)}% 에서 상위 3개 안에 정답이 있었습니다(UI5 {ev.minor}, 컨트롤 기준). 못 찾는 표현도 많습니다.</li>}
         </ul>
-        <p className="muted small">데이터 기준: UI5 {meta.version} · 자료 생성 {meta.fetchedAt.slice(0, 10)} · 메서드·속성 {meta.counts.members?.toLocaleString() ?? '—'}개 · 공식 문서 목차 {meta.counts.topics ? meta.counts.topics.toLocaleString() + '개' : '없음'} · 한국어 {ko.length}개 중 검토 완료 {meta.counts.reviewedKo}개</p>
+        <p className="muted small">데이터 기준: UI5 {meta.version} · 자료 생성 {meta.fetchedAt.slice(0, 10)} · 메서드·속성 {meta.counts.members?.toLocaleString() ?? '—'}개 · 한국어 {ko.length}개 중 검토 완료 {meta.counts.reviewedKo}개</p>
       </section>
     </div>
   );

@@ -5,11 +5,39 @@
 - 무엇을: `train-embed.mjs` 가 공식 영어·한국어 설명 쌍과 합성 질문으로 64차원 정적 임베딩(`data/embed-model.bin`)을 학습, `build-data.mjs` 가 `embed-model.bin.gz`(245KB)로 배포. `src/domain/embed.ts`, `recommend.ts` `P.emb`, `memberRecommend.ts` `MP.emb` 가 어휘 점수에 코사인을 선형 결합. 어휘 후보가 없으면 결합 안 함, 로드 실패 시 이전과 동일. CSP·wasm 변경 없음.
 - 왜·수치: [embed-static-2026-12-29.md](embed-static-2026-12-29.md). 긴 꼬리 top-3 컨트롤 22→40/97, 메서드 42→53/123. 메서드 보류 25→24/31(-1, 기준 미달 표기). 첫 검색 전송 +241KB.
 - 시험: 단위 184→190, E2E 296/296, 한글 조합 통과. 실행한 SQL: 없음. 긴 꼬리를 보고 고른 설정 누적 약 60개.
+## 2026-12-29 · 문서 목차 복원 (9라운드, 자율, 주인이 SAP-docs/sapui5 CC-BY-4.0 확인)
+
+- 무엇을: `scripts/gen-topics-sapui5.mjs` 로 SAP-docs/sapui5 `docs/index.md` 의 제목·계층과 각 파일 첫 줄 loio 키만 뽑아 `data/openui5/1.154/topics.index.json.gz`(53KB) 로 커밋. 기존 `build-data.mjs` 가 이 파일을 읽어 `topics.json.gz`(방문 시 목차 탭을 열 때만 받음)와 `counts.topics` 를 만든다. 배포·빌드 중 외부 요청 없음. 첫 화면 다운로드 변화 없음.
+- 출처 표기: NOTICE, LICENSES/CC-BY-4.0.txt(원본 LICENSE 와 같은 내용), 문서 목차 화면 하단(`GuideCredit`). 저작권 문구는 REUSE.toml 그대로. 받은 시점 커밋 913009e3b095(2026-12-02).
+- 한계: 최신 문서 하나뿐이라 1.154 에만 두고, 다른 버전은 `counts.topics` 0 이라 #68 의 숨김이 동작. 키가 없는 7개 항목은 제외. 목차 1,774개, 키 중복 0.
+- 시험: E2E 17g 로 교체(목차·출처·링크 형식·1.153 숨김과 m=guide 안내), 306/306.
+
+## 2026-12-29 · 한국어 404 페이지 (9라운드, 자율)
+
+- 무엇을: `public/404.html` 추가(Vercel 이 없는 주소에 그대로 내줌). 스크립트·스타일·폼·외부 주소 없음. 호스트 헤더(CSP 등)는 404 응답에 안 붙으므로 앱과 같은 CSP 를 meta 로 넣음(`test/csp.test.ts` 가 `src/security/csp.ts` 값과 같은지와 금지 요소 없음을 검사). vercel.json·_headers·csp.ts 는 변경 없음(완화 없음).
+- 확인 못 함: 운영 배포 후의 실제 응답(로컬은 vite preview 가 없는 주소에 index.html 을 내려 404 를 재현 못 함, /404.html 을 직접 열어 확인). 캡처 docs/screenshots/notfound404-*.png.
+
+## 2026-12-29 · 없는 버전·개념·ABAP 주소 한 줄 안내 (8라운드)
+
+- 무엇을: `App.tsx` 에서 route.v 가 버전 목록에 없거나, 개념·ABAP 항목 자료를 받은 뒤에도 id 가 없으면 상세 영역 맨 위에 `.notice[role=status]` 한 줄. 문서 가이드(tp)는 목차 자료가 앱에 없어(topics 0, OpenUI5 전환 때문) 대상에서 제외.
+- 발견: 모든 버전의 meta.counts.topics 가 0 이라 "공식 문서 목차" 모드에는 목록이 없고 안내만 나옴(다음 후보).
+
+## 2026-12-29 · 목차 자료 0개일 때 "공식 문서 목차" 방식 숨기기 (8라운드, 자율)
+
+- 원인: 12/24 OpenUI5 이전(PR #43)부터 `fetch:topics` 가 안내만 출력해 모든 버전의 `meta.counts.topics` 가 0. 화면은 빈 목록과 모순된 안내문("왼쪽에서 항목을 고르면…")을 보였다.
+- 무엇을: `App.tsx` 의 `guideOn = (meta.counts.topics ?? 0) > 0` 로 `ModeTabs`, `Landing`(다른 방법·데이터 기준 줄), `Help`(표·절 제목·바로가기)에서 숨김. 자료가 생기면 자동으로 다시 나타남. `m=guide` 주소는 왼쪽 칸 한 줄 안내(`.notice role=status`)와 첫 화면. 공식 문서 링크는 그대로.
+- 시험: E2E 탭 4개·사용법 바로가기 10개·17g(숨김과 주소 안내)로 고침. 캡처 docs/screenshots/hideguide-*.png.
+- 조사(구현 안 함): 목차를 다시 채울 합법 출처 후보는 SAP-docs/sapui5(CC-BY-4.0)의 docs/index.md. OpenUI5 저장소 docs/ 에는 개발자 가이드 목차가 없음.
 
 ## 2026-12-29 · 검색 카드 반복 문장 제거 (7라운드, 주인 승인, 목업 round6-card-and-tabs.html 대로)
 
 - 무엇을: `Card.tsx` 에서 사용 상황 설명(ku)이 없고 한국어 요약(tk)만 있는 카드는 `card-use` 줄을 그리지 않음. ku 가 있거나 tk 도 없는 카드는 그대로.
 - 측정(Chrome): 카드 높이 171→125px(상세 없음, 요약 있음), 195→148px. 화면 안에 완전히 보이는 카드 수 2→3. 캡처 docs/screenshots/cards-*.png
+
+## 2026-12-29 · 내용 없는 쓰기 전 확인·예제 탭 숨기기 (7라운드, 주인 승인, 목업 round6-card-and-tabs.html 대로)
+
+- 무엇을: `Detail.tsx` 에서 한국어 자료에 사용 조건(usage 세 목록 중 하나)·예제가 있을 때만 탭을 그림. 한국어 자료를 못 불러온 경우(koError)와 주소로 그 탭을 연 경우는 보임.
+- 시험: E2E 11d 3건(sap.f.Card 9개, sap.m.Table 11개, tab=examples 주소). 캡처 docs/screenshots/tabs-*.png
 
 ## 2026-12-29 · 긴 꼬리 2차: 한국어→영어 용어 연관 사전 (운영자 지시, 화면·문구 변경 없음)
 

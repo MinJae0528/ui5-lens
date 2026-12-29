@@ -21,6 +21,16 @@ https://www.apache.org/licenses/LICENSE-2.0
 포함하지 않은 것: OpenUI5 저장소에 없는 SAPUI5 전용 라이브러리
 (sap.ushell, sap.suite, sap.fe, sap.gantt, sap.ui.comp 등)의 API 데이터는 이 앱에 없습니다.
 
+SAPUI5 문서 목차 (SAP-docs/sapui5)
+Copyright 2022-2023 SAP SE or an SAP affiliate company and sapui5 contributors.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+출처: https://github.com/SAP-docs/sapui5 (REUSE.toml 의 저작권 문구 그대로)
+라이선스: https://creativecommons.org/licenses/by/4.0/ , 전문은 이 저장소의 LICENSES/CC-BY-4.0.txt
+(SAP-docs/sapui5 의 LICENSE 와 같은 내용).
+변경 사항: 문서 제목, 문서 키(loio), 계층 구조만 추출해 data/openui5/1.154/topics.index.json.gz 에 담았습니다.
+문서 본문은 복사하지 않았습니다. 만든 방법은 scripts/gen-topics-sapui5.mjs 에 있고, 받은 시점의 저장소 커밋은 913009e3b095 (2026-12-02) 입니다.
+이 목차는 최신 문서 기준 하나뿐이며 SAP 나 SAP-docs 프로젝트가 보증하지 않습니다.
+
 이 프로젝트는 SAP SE 와 관련이 없는 학생 프로젝트입니다.
 SAP, SAPUI5, OpenUI5 및 관련 이름은 SAP SE 의 상표 또는 등록 상표일 수 있습니다.
 화면의 "공식 페이지" 링크는 SAP 사이트로 이동하는 링크이며, 이 앱은 그 내용을 받아 오지 않습니다.

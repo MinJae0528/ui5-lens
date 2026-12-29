@@ -127,12 +127,20 @@ function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global
   useEffect(() => { if (product === 'ui5') lastUi5.current = mode as Ui5Mode; }, [product, mode]);
   const onProduct = (p: Product) => { if (p !== product) setRoute(switchProduct(p, lastUi5.current), true); };
   const abapGroups = useMemo(() => abapGroupCounts(abap.doc?.entries ?? []), [abap.doc]);
+  // 주소의 개념·ABAP 항목·버전이 앱에 없으면 말없이 첫 화면으로 가지 않고 한 줄로 알린다. 자료가 아직 오는 중이면 알리지 않는다.
+  const abapDocNow = route.az === 'tcode' ? tcodes.doc : route.az === 'compare' ? compares.doc : abap.doc;
+  const missing =
+    route.v && g && !g.versions.versions.some((x) => x.minor === route.v) ? `UI5 ${route.v} 자료가 없어 ${meta.minor}로 열었습니다.`
+    : mode === 'concept' && route.cp && concepts.doc && !cpEntry ? `“${route.cp}” 항목을 찾지 못했습니다.`
+    : mode === 'abap' && route.ab && abapDocNow && !abapDocNow.entries.some((e) => e.id === route.ab) ? `“${route.ab}” 항목을 찾지 못했습니다.`
+    : null;
   const zone: AbapZoneId = route.az === 'tcode' ? 'tcode' : route.az === 'compare' ? 'compare' : 'syntax'; // ABAP 안의 구역(문법 사전 | tcode 사전 | 헷갈리는 짝)
   const tcodeGroups = useMemo(() => tcodeGroupCounts(tcodes.doc), [tcodes.doc]);
   const zoneGroups = zone === 'tcode' ? tcodeGroups : zone === 'compare' ? [] : abapGroups; // 헷갈리는 짝은 그룹 칩이 없다
   const abapGroup = zoneGroups.some(([name]) => name === route.ag) ? route.ag : ''; // 알 수 없는 그룹 이름(직접 고친 주소)은 전체로
   const hasDetail = !!route.api || cpOpen || (mode === 'guide' && !!route.tp) || (mode === 'abap' && !!route.ab);
-  const landing = <Landing vd={vd} g={g} mode={mode} onQuick={c.quick} onMode={c.setMode} onLib={(lib) => setRoute({ m: 'browse', lib, api: null }, true)} onPick={c.select} />;
+  const guideOn = (meta.counts.topics ?? 0) > 0; // 문서 목차 자료가 앱에 없으면 그 방식(탭·빠른 시작·도움말)을 숨긴다
+  const landing = <Landing guide={guideOn} vd={vd} g={g} mode={mode} onQuick={c.quick} onMode={c.setMode} onLib={(lib) => setRoute({ m: 'browse', lib, api: null }, true)} onPick={c.select} />;
 
   const status = (() => {
     if (pending) return '검색 중…';
@@ -174,7 +182,7 @@ function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global
       </header>
       <section className="ctx" id="ctx" role="tabpanel" aria-labelledby={`ptab-${product}`}>
         {product === 'ui5' ? (
-          <ModeTabs mode={mode} onMode={c.setMode} docBase={meta.docBase} />
+          <ModeTabs mode={mode} onMode={c.setMode} docBase={meta.docBase} guide={guideOn} />
         ) : (
           <>
             <AbapZones zone={zone} onZone={(z) => setRoute(switchAbapZone(z === 'tcode' ? 'tcode' : z === 'compare' ? 'compare' : ''), true)} syntaxCount={abap.doc?.entries.length} tcodeCount={tcodes.doc?.entries.length} compareCount={compares.doc?.entries.length} />
@@ -254,6 +262,7 @@ function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global
         </section>
 
         <section className="pane detail-pane" aria-label="상세" ref={detailRef}>
+          {missing && <p className="notice" role="status">{missing}</p>}
           {route.api ? (
             <Detail
               key={`${meta.minor}/${route.api}`} name={route.api} g={g} vd={vd} known={c.known} route={route} setRoute={setRoute} siblings={c.siblings}
@@ -268,14 +277,14 @@ function Shell({ g, vd, route, setRoute, onVersion, help, setHelp }: { g: Global
               : zone === 'compare'
               ? <CompareDetail res={compares} ab={route.ab} syntax={abap.doc} onBack={() => setRoute({ ab: '' }, true)} onSyntax={(ab) => setRoute({ az: '', ab, ag: '' }, true)} />
               : <AbapDetail res={abap} ab={route.ab} tcodes={tcodes.doc} compares={compares.doc} onCompare={(ab) => setRoute({ az: 'compare', ab, ag: '' }, true)} onTcode={(ab) => setRoute({ az: 'tcode', ab, ag: '' }, true)} onBack={() => setRoute({ ab: '' }, true)} />}</div>
-          ) : mode === 'guide' ? (
+          ) : mode === 'guide' && guideOn ? (
             <div className="detail-empty guide-wrap"><GuidePage minor={meta.minor} hasTopics={!!meta.counts.topics} docBase={meta.docBase} tp={route.tp} onTopic={(tp) => setRoute({ tp }, true)} onBack={() => setRoute({ tp: '' }, true)} /></div>
           ) : (
             <div className="detail-empty only-wide">{landing}</div>
           )}
         </section>
       </div>
-      {help && <HelpPanel version={route.v} onClose={closeHelp} />}
+      {help && <HelpPanel version={route.v} onClose={closeHelp} guide={guideOn} />}
       </main>
     </div>
   );
